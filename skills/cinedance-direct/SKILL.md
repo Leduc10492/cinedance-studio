@@ -9,6 +9,10 @@ description: CineDance Studio · 从想法、剧本、产品或参考素材出�
 
 **D1 拆解 → D2 诊断 → D3 构建 → D4 交付**, all in this session. You direct; scripts write. The prompt is written by `cinedance-scene` (Higgsfield's scene engine, `scripts/g40.py`) from a spec; acting fields come from `cinedance-acting`'s builder, fight beats from `cinedance-fight`'s builder. Never translate or patch a prompt the engine built: change the spec and build again. (A prompt written by hand on the faithful path below is a different thing and is allowed.)
 
+## Host selection
+
+During a Gemini-directed handoff explicitly requested by the user, keep D1 and D2 in the current session. Follow `cinedance-codex` for the requested D3 and/or D4 phases. Never recurse from a CLI worker. In normal Codex sessions use this package's local scripts directly. Keep projects outside the installed package. Host-specific connectors are optional for local preparation.
+
 ## The user's design comes first
 
 The pipeline serves the user's design; it never replaces it. Before D1, decide which of two things the user handed you:

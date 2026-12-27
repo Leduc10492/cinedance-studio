@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {"type": "string", "enum": ["COMPILED","BLOCKED","PASS","REVISE","NEEDS-USER"]},
+    "summary": {"type": "string"},
+    "findings": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["status","summary","findings"],
+  "additionalProperties": false
+}

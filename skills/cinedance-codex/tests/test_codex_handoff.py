@@ -23,7 +23,7 @@ def run_cli(*args):
 class TestCodexHandoff(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix='cd_codex_test_')
-        self.proj = self.tmp.name
+        self.proj = os.path.realpath(self.tmp.name)
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -54,7 +54,9 @@ class TestCodexHandoff(unittest.TestCase):
         self.assertIn('--skip-git-repo-check', cmd)
         self.assertIn('-C', cmd)
         self.assertEqual(cmd[cmd.index('-C') + 1], self.proj)
-        self.assertIn('--add-dir', cmd)
+        self.assertNotIn('--add-dir', cmd)
+        self.assertEqual(cmd[cmd.index('-s') + 1], 'workspace-write')
+        self.assertIn('--output-schema', cmd)
         self.assertIn('-m', cmd)
         self.assertEqual(cmd[cmd.index('-m') + 1], 'gpt-6.3')
         self.assertEqual(cmd[-1], '-')
@@ -79,7 +81,10 @@ class TestCodexHandoff(unittest.TestCase):
         self.assertIn('director reviewer', prompt.lower())
         self.assertIn('1,3', prompt)
         self.assertIn('第三段方向反了', prompt)
-        self.assertIn(os.path.join(self.proj, 'review.md'), prompt)
+        self.assertEqual(os.path.join(self.proj, 'review.md'), data['report'])
+        self.assertNotIn('--add-dir', cmd)
+        self.assertEqual(cmd[cmd.index('-s') + 1], 'read-only')
+        self.assertNotIn(self.proj, prompt)
 
 
 if __name__ == '__main__':
