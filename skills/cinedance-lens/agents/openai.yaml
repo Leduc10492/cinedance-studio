@@ -1,0 +1,4 @@
+interface:
+  display_name: CineDance · 变形宽银幕
+  short_description: 为画面设计焦段、椭圆焦外和横向眩光
+  default_prompt: 使用 cinedance-lens。给这场戏加上变形宽银幕镜头描述，沿用已有场景光线。

@@ -1,0 +1,55 @@
+{
+ "id": "A_sturgeon_dowager",
+ "world": "The Salt Khanate: a nomad empire on the dry bed of a vanished inland sea; rusted ship hulls in the dunes, salt crust, wine-red felt and gold thread",
+ "concept": "an elderly steppe noblewoman with the armour of a sturgeon grown into her skin, keeper of the khan's seal",
+ "framing": "waist-up",
+ "angle": "front view",
+ "aspect": "16:9",
+ "body": "a slight, upright woman's body with narrow shoulders and a straight back, two arms",
+ "head": "a human head and face with two eyes, one nose, one mouth and two small human ears; above the brow the skin turns into sturgeon hide",
+ "appendages": [
+  {"count": "Five", "name": "large diamond-shaped bony scutes", "root": "the middle of her brow", "joint": "one raised row along the top of the skull", "end": "at the nape of her neck"},
+  {"count": "Two", "name": "rows of smaller scutes", "root": "behind the ears", "joint": "the sides of the neck", "end": "on the tops of both shoulders"},
+  {"count": "Four", "name": "short fleshy barbels", "root": "the skin under the chin", "joint": "soft bases set in one row", "end": "in rounded tips just above the collarbone"}
+ ],
+ "hands": "two old, thin human hands, each with five fingers, with sturgeon hide on the backs of the hands",
+ "feet": null,
+ "forms": [
+  "diamond-shaped scutes with a raised central ridge on the skull, neck and shoulders",
+  "deep age lines around the eyes and the mouth",
+  "heavy folds of quilted felt on the robe"
+ ],
+ "costume": [
+  "a heavy floor-length felt robe with a tall stiff standing collar that opens at the back of the neck around the scute row",
+  "wide embroidered cuffs at the wrists",
+  "a necklace of rough salt crystals on a braided cord, lying below the barbels"
+ ],
+ "prop": "a heavy bronze seal the size of a fist, held upright in both hands at the waist, its square base toward the camera",
+ "pose": "standing straight, elbows close to the body, both hands holding the seal in front of the stomach",
+ "expression": "a calm unsmiling face looking straight into the lens",
+ "human_face": true,
+ "face": {
+  "who": "woman in her seventies from the Central Asian steppe",
+  "skin": "sun-darkened weathered skin with visible pores, deep lines around the eyes and mouth and a few dark age spots",
+  "hair": "grey hair pulled tightly back from the forehead",
+  "eyes": "narrow dark brown eyes under thin grey brows",
+  "shirt": "dark grey crew-neck t-shirt"
+ },
+ "materials": [
+  {"name": "sturgeon hide with bony scutes", "swatch": "Rows of pale diamond-shaped bony scutes, each with a raised central ridge and worn, chipped edges, set in rough skin with a fine sandpaper grain", "colour": "Ivory scutes on ash-grey skin, slightly wet", "where": "the scute rows and the grey hide on the head, neck, shoulders and the backs of the hands, ending at the hairline of the face"},
+  {"name": "wine-red felt embroidered with gold thread", "swatch": "Thick pressed wool felt with a fuzzy surface, covered in dense couched embroidery of tarnished gold thread in curling ram's-horn spirals", "colour": "Deep wine red with dull, worn gold", "where": "the robe, its collar and its cuffs"},
+  {"name": "raw salt crystals", "swatch": "A crust of rough white salt crystals, cubic and stepped, with grey grit trapped between them", "colour": "Off-white with grey grit", "where": "the crystals of the necklace"}
+ ],
+ "finish": [
+  "the seal is dark bronze with green patina in its recesses",
+  "the barbels are soft grey skin, paler at the tips"
+ ],
+ "counts": "she has two arms, two five-fingered hands, two eyes, one mouth, four barbels under the chin and one raised scute row over the skull",
+ "wear": [
+  "the felt is rubbed thin at the cuffs",
+  "salt dust sits in the folds of the robe",
+  "one scute above the left ear is chipped"
+ ],
+ "giant": false,
+ "mode": "iphone"
+}

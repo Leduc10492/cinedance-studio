@@ -1,0 +1,62 @@
+{
+ "prefix": "TON",
+ "style": "Kobudo tonfa",
+ "entries": [
+  {
+   "code": "TON-W1",
+   "name": "Head-line tonfa strike (shomen uchi)",
+   "kind": "weapon",
+   "move": "Gripping the handle, the arm swings the tonfa up and over in a vertical arc, the long end leading straight down the centre line as the knees bend, onto the opponent's raised guard.",
+   "contact": "The long end raps down onto the opponent's raised forearm or weapon.",
+   "reaction": "The guard is driven down and the opponent's head ducks under it."
+  },
+  {
+   "code": "TON-W2",
+   "name": "Downward tonfa strike",
+   "kind": "weapon",
+   "move": "The tonfa rises beside the ear and chops diagonally down, the hips turning behind it, onto the opponent's forearm or shoulder.",
+   "contact": "The long end strikes down onto the opponent's forearm or the meat of the shoulder.",
+   "reaction": "The struck shoulder sags and the opponent's weight drops onto the near leg."
+  },
+  {
+   "code": "TON-W3",
+   "name": "Reverse tonfa thrust",
+   "kind": "weapon",
+   "move": "With the long end lying along the forearm, the elbow drives straight back past the hip, the body turning behind it, jabbing the short butt at an opponent behind.",
+   "contact": "The butt end jabs into the opponent's ribs or forearm.",
+   "reaction": "The opponent folds sideways around the jab, weight shifting off the struck side."
+  },
+  {
+   "code": "TON-W4",
+   "name": "Around-the-head tonfa strike",
+   "kind": "weapon",
+   "move": "The tonfa spins out on its handle, circles behind the head as the shoulders turn, and whips horizontally across at the opponent's guard.",
+   "contact": "The spinning long end slaps across the opponent's raised forearm or weapon.",
+   "reaction": "The guard is swept aside and the opponent's head turns away, weight onto the far foot."
+  },
+  {
+   "code": "TON-W5",
+   "name": "Figure-eight tonfa strike",
+   "kind": "weapon",
+   "move": "The tonfa spins on its handle in a continuous diagonal figure eight, the wrist rolling over and under while the feet step forward behind each crossing, into the opponent's guard.",
+   "contact": "The spinning long end raps the opponent's forearms on each crossing.",
+   "reaction": "The opponent backpedals behind a raised guard, weight on the heels."
+  },
+  {
+   "code": "TON-W6",
+   "name": "Double side and vertical tonfa strikes (morote sayu ni to joge uchi)",
+   "kind": "weapon",
+   "move": "Both tonfa swing in from left and right at head height, then one rises and one chops down in a vertical pair, the hips turning and the stance sinking behind each pair.",
+   "contact": "The tonfa clack into the opponent's guard from both sides, then top and bottom.",
+   "reaction": "The opponent's guard is battered open and the body reels back step by step."
+  },
+  {
+   "code": "TON-W7",
+   "name": "Tonfa combination: high, inside, up and down (renzoku shomen naka joge uchi)",
+   "kind": "weapon",
+   "move": "One tonfa chops down the centre line, swings in across the middle, then rises and falls again in an unbroken chain, the feet stepping forward under each strike into the opponent's guard.",
+   "contact": "Each strike lands on the opponent's forearms or weapon as they cover high, middle and high again.",
+   "reaction": "The opponent is pushed back step by step, guard shifting up and down, weight on the heels."
+  }
+ ]
+}

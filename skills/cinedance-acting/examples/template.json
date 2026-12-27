@@ -1,0 +1,148 @@
+{
+ "id": "my_scene",
+ "title": "One line: who, where, what changes",
+ "speech": "English",
+ "tone": "live",
+ "sound": "the room tone of the place, two concrete sounds",
+ "people": {
+  "@a": {
+   "want": "to make @b do one concrete thing",
+   "hides": "the one fact @a keeps from @b",
+   "tell": [
+    4.4,
+    "her eyes go to the thing that gives her away and come back to his face"
+   ],
+   "task": {
+    "against": "the thing in her way, as a noun phrase",
+    "tactic": "what her hands do about it the whole scene, with one thing (a cup turned, a page folded)",
+    "eyes": "where her eyes work: his face, the thing, his face",
+    "inner": "one thought she leaves unsaid, in the third person"
+   }
+  },
+  "@b": {
+   "want": "to get one concrete thing from @a",
+   "task": {
+    "against": "the thing in his way, as a noun phrase",
+    "tactic": "what his hands do about it the whole scene, with one thing",
+    "eyes": "where his eyes work",
+    "inner": "one thought he leaves unsaid, in the third person"
+   }
+  }
+ },
+ "props": {
+  "cup": {
+   "name": "the cup",
+   "states": [
+    [
+     "full, held",
+     0,
+     7.5,
+     "in @b's hand"
+    ],
+    [
+     "set down",
+     7.5,
+     12.5,
+     "on the table"
+    ],
+    [
+     "pushed back to him",
+     12.5,
+     15,
+     "on the table in front of @b"
+    ]
+   ]
+  }
+ },
+ "beats": [
+  {
+   "type": "talk",
+   "who": "@a",
+   "to": "@b",
+   "t": 6,
+   "do": "where @a and @b are and what their hands are busy with",
+   "by": [
+    1.2,
+    "the one act @a aims at @b"
+   ],
+   "why": "why @a does it, in the third person",
+   "say": [
+    {
+     "who": "@a",
+     "line": "The line, word for word.",
+     "t": 2.0,
+     "act": "asks him",
+     "colour": "sharply",
+     "cause": "her hand on the table",
+     "shape": "the last word dropping"
+    }
+   ],
+   "face": "her eyes on his face, her mouth closed after the last word",
+   "force": {
+    "size": "chest",
+    "angle": "three_quarter"
+   },
+   "shot": "chest-up, three-quarter on A, B soft at the edge"
+  },
+  {
+   "type": "talk",
+   "who": "@b",
+   "to": "@a",
+   "t": 5,
+   "thing": "cup",
+   "do": "@b sits facing @a, the cup in his hand",
+   "react": {
+    "who": "@b",
+    "t": 7,
+    "cue": "her question",
+    "stops": "the cup stops halfway to his mouth",
+    "eyes": "his eyes go to her face",
+    "body": "he sits back in his chair",
+    "then": "he sets the cup down"
+   },
+   "why": "what he understands in that moment",
+   "say": [
+    {
+     "who": "@b",
+     "line": "The answer, word for word.",
+     "t": 7.8,
+     "act": "answers",
+     "colour": "wearily",
+     "cause": "his hands flat on the table",
+     "shape": "the voice cracking on one word"
+    }
+   ],
+   "face": "his eyes steady on her, his mouth closed after the last word",
+   "force": {
+    "size": "chest",
+    "angle": "ots"
+   },
+   "shot": "chest-up, over A's shoulder onto B"
+  },
+  {
+   "type": "intimate",
+   "who": "@a",
+   "to": "@b",
+   "t": 4,
+   "peak": true,
+   "key": 12.5,
+   "do": "@a stands facing @b; her mouth stays closed",
+   "by": [
+    12.5,
+    "she slides the cup back across the table to him and lets go of it"
+   ],
+   "why": "the decision it carries",
+   "face": "her eyes on his face, and stay",
+   "lands": [
+    13.4,
+    "the one thing that changes in him"
+   ],
+   "force": {
+    "size": "close",
+    "angle": "three_quarter"
+   },
+   "shot": "close-up, three-quarter on A, the cup at her fingertips",
+   "thing": "cup"
+  }
+ ]
+}

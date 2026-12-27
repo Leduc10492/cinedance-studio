@@ -1,0 +1,198 @@
+{
+ "prefix": "CAP",
+ "style": "Capoeira",
+ "entries": [
+  {
+   "code": "CAP-K1",
+   "name": "Front half-moon kick (meia lua de frente)",
+   "kind": "kick",
+   "move": "The straightened leg rises from the ginga and sweeps a wide arc across in front of the body from outside to inside at head height, the torso upright and the arms guarding the face.",
+   "contact": "The inner edge of the foot brushes across the side of the head.",
+   "reaction": "The head ducks or sways back under the arc, weight onto the rear leg."
+  },
+  {
+   "code": "CAP-K2",
+   "name": "Queixada",
+   "kind": "kick",
+   "move": "The fighter steps across the line, turns the hips, and swings the straightened rear leg upward in a wide outside arc past the opponent's head.",
+   "contact": "The outer edge of the foot lands across the side of the head.",
+   "reaction": "The head ducks low under the arc or is knocked sideways."
+  },
+  {
+   "code": "CAP-K3",
+   "name": "Armada",
+   "kind": "kick",
+   "move": "The fighter spins on the front foot, turning the back to the opponent, and the straightened rear leg sweeps a high horizontal arc around at head height, the eyes leading over the shoulder.",
+   "contact": "The outer edge of the foot or heel lands across the side of the head.",
+   "reaction": "The head drops into a low esquiva or is knocked sideways, weight onto the far leg."
+  },
+  {
+   "code": "CAP-K4",
+   "name": "Compass half-moon (meia lua de compasso)",
+   "kind": "kick",
+   "move": "The fighter drops the torso forward and down, plants one hand on the floor, and spins so the straight rear leg swings a wide heel-first arc at head height.",
+   "contact": "The heel lands across the jaw or temple.",
+   "reaction": "The head ducks low under the heel, or snaps sideways with the body spinning after it."
+  },
+  {
+   "code": "CAP-K5",
+   "name": "Blessing kick (bencao)",
+   "kind": "kick",
+   "move": "The rear knee lifts and the flat sole pushes straight forward into the opponent's chest or stomach, the hips driving forward and the arms guarding the face.",
+   "contact": "The flat of the sole lands on the chest or stomach.",
+   "reaction": "The receiver is shoved straight back, weight onto the heels."
+  },
+  {
+   "code": "CAP-K6",
+   "name": "Hammer kick (martelo)",
+   "kind": "kick",
+   "move": "The bent knee lifts and the hips turn over as the shin and instep snap open in a round arc to the side of the opponent's head or ribs.",
+   "contact": "The instep lands on the side of the head or the ribs.",
+   "reaction": "The head or torso is knocked sideways, weight onto the far leg."
+  },
+  {
+   "code": "CAP-K7",
+   "name": "Side sole kick (chapa lateral)",
+   "kind": "kick",
+   "move": "The body turns side-on, the knee chambers across, and the sole pushes straight out sideways into the opponent, the torso leaning away in line with the leg.",
+   "contact": "The flat sole lands on the ribs, hip or chest.",
+   "reaction": "The receiver is pushed sideways and back, weight off the near leg."
+  },
+  {
+   "code": "CAP-K8",
+   "name": "Backward sole kick (chapa de costas)",
+   "kind": "kick",
+   "move": "The fighter turns the back, leans the torso forward and down, and drives one sole straight back into the opponent, looking between the legs or over the shoulder.",
+   "contact": "The flat sole lands on the stomach or chest.",
+   "reaction": "The receiver is shoved straight back, torso folding forward."
+  },
+  {
+   "code": "CAP-K9",
+   "name": "Stamping kick (pisao)",
+   "kind": "kick",
+   "move": "The knee lifts high and the sole drives straight forward with a downward stamp into the opponent's body or thigh, the torso leaning back.",
+   "contact": "The sole lands on the stomach, hip or front of the thigh.",
+   "reaction": "The receiver is jammed backward, the posture breaking."
+  },
+  {
+   "code": "CAP-K10",
+   "name": "Hook kick (gancho)",
+   "kind": "kick",
+   "move": "The leg extends past the opponent's head and the heel hooks back in a returning arc, the knee bending to whip it home.",
+   "contact": "The heel lands on the back or side of the head.",
+   "reaction": "The head is pulled forward and sideways, weight tipping onto the toes."
+  },
+  {
+   "code": "CAP-K11",
+   "name": "Toe snap kick (ponteira)",
+   "kind": "kick",
+   "move": "The knee lifts and the foot snaps forward and upward in a short line, the toes or ball of the foot leading, then retracts.",
+   "contact": "The ball of the foot lands under the chin or on the stomach.",
+   "reaction": "The head tips back or the body jolts backward."
+  },
+  {
+   "code": "CAP-H1",
+   "name": "Head-butt (cabecada)",
+   "kind": "strike",
+   "move": "The fighter lowers the head and lunges forward from the ginga, driving the crown or forehead into the opponent, the legs pushing behind it.",
+   "contact": "The top of the head lands on the chest, stomach or face.",
+   "reaction": "The receiver is knocked straight back, weight onto the heels."
+  },
+  {
+   "code": "CAP-K12",
+   "name": "Knee strike (joelhada)",
+   "kind": "kick",
+   "move": "The knee drives sharply forward and upward into the opponent, the hips pushing behind it and the arms guarding the face.",
+   "contact": "The point of the knee lands on the stomach or face.",
+   "reaction": "The torso folds forward or the head snaps back."
+  },
+  {
+   "code": "CAP-H2",
+   "name": "Elbow strike (cotovelada)",
+   "kind": "strike",
+   "move": "The bent arm swings the elbow in a short arc into the opponent's face, the shoulders turning behind it.",
+   "contact": "The point of the elbow lands on the jaw or cheek.",
+   "reaction": "The head whips sideways, weight onto the far leg."
+  },
+  {
+   "code": "CAP-H3",
+   "name": "Backfist (godeme)",
+   "kind": "strike",
+   "move": "The bent arm whips the back of the fist out in a short sideways arc to the opponent's face, the shoulder turning behind it.",
+   "contact": "The back of the fist lands on the cheek or temple.",
+   "reaction": "The head snaps sideways."
+  },
+  {
+   "code": "CAP-H4",
+   "name": "Open-hand slap (galopante)",
+   "kind": "strike",
+   "move": "The open palm swings a wide sideways arc into the side of the opponent's head, the hips and shoulders turning behind it.",
+   "contact": "The cupped palm lands flat over the ear or cheek.",
+   "reaction": "The head is knocked sideways, the receiver stumbling to the side."
+  },
+  {
+   "code": "CAP-H5",
+   "name": "Short straight punch (asfixiante)",
+   "kind": "strike",
+   "move": "The closed fist drives a short straight line into the opponent's face or throat area, the body stepping in behind it.",
+   "contact": "The knuckles land on the chin or face.",
+   "reaction": "The head jolts back, weight onto the heels."
+  },
+  {
+   "code": "CAP-K13",
+   "name": "Striking cartwheel (au batido)",
+   "kind": "kick",
+   "move": "From a hand-supported cartwheel, the body stops upside down and one leg chops down in an arc onto the opponent.",
+   "contact": "The heel or sole lands on the head or shoulder from above.",
+   "reaction": "The head and shoulders drop, the receiver ducking or stumbling back."
+  },
+  {
+   "code": "CAP-K14",
+   "name": "Scorpion kick (escorpiao)",
+   "kind": "kick",
+   "move": "The fighter tips the torso forward or into a handstand and the heel curls up and over the back toward the opponent's head.",
+   "contact": "The heel or sole lands on the head or face from above and behind.",
+   "reaction": "The head is knocked down and back, weight onto the heels."
+  },
+  {
+   "code": "CAP-K15",
+   "name": "Bat flight (voo do morcego)",
+   "kind": "kick",
+   "move": "The fighter leaps forward, tucks the knees in the air, and shoots both feet straight out into the opponent's chest.",
+   "contact": "Both soles land flat on the chest.",
+   "reaction": "The receiver is blasted straight back off the feet."
+  },
+  {
+   "code": "CAP-H6",
+   "name": "Telephone (telefone)",
+   "kind": "strike",
+   "move": "Both open palms swing in from the sides at once and clap symmetrically over the opponent's ears, the elbows wide.",
+   "contact": "Both cupped palms land flat over the ears.",
+   "reaction": "The head jolts, the receiver freezing and stumbling back."
+  },
+  {
+   "code": "CAP-H7",
+   "name": "Double-hand strike (bochecho)",
+   "kind": "strike",
+   "move": "Both hands shoot forward together in a short strike at the opponent's face, the body stepping in behind them.",
+   "contact": "Both hands land on the face or cheeks.",
+   "reaction": "The head snaps back, weight onto the heels."
+  },
+  {
+   "code": "CAP-K16",
+   "name": "Whip kick (chibata)",
+   "kind": "kick",
+   "move": "The leg whips up in a loose fast arc, the foot snapping across at the end like a whip.",
+   "contact": "The instep or top of the foot lands across the side of the head or torso.",
+   "reaction": "The head or body is knocked sideways."
+  },
+  {
+   "code": "CAP-K17",
+   "name": "Low-supported hammer kick (martelo de chao)",
+   "kind": "kick",
+   "move": "From a low crouch with one hand on the floor, the fighter swings the top leg in a round arc up into the opponent, the body tilted sideways behind it.",
+   "contact": "The instep or shin lands on the ribs or side of the head.",
+   "reaction": "The torso folds sideways, weight onto the far leg."
+  }
+ ]
+}

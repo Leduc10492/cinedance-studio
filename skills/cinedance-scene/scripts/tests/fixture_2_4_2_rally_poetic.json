@@ -1,0 +1,533 @@
+{
+ "bible": "fixture_2_4_2_rally_bible.json",
+ "aspect": "21:9",
+ "resolution": "1080p",
+ "genre": "drama",
+ "id": "HALT30D_act",
+ "place": "halt",
+ "dur": 30,
+ "opener": {
+  "pref": "W"
+ },
+ "cast": [
+  "@jo",
+  "@tomas",
+  "@ines"
+ ],
+ "elements": [
+  "@jo",
+  "@tomas",
+  "@ines",
+  "@car",
+  "@halt"
+ ],
+ "treatment": {
+  "intent": {
+   "en": "A late-morning stage of a Corsican mountain rally, 1974, just after a rain shower, the sun breaking through. The white rally car slides into a wet gravel lay-by. @jo and @tomas run in from the service van: @tomas jacks the car up, @jo rattles the front wheel off with an air gun, @ines calls the time with a stopwatch at the driver's window. A wheel nut slips into a puddle; @tomas dives for it and slaps it into @jo's palm. The car drops, @ines slaps the roof, and the car launches onto the road, drenching the crew in gravel and water.",
+   "zh": "1974年科西嘉山地拉力赛上午的一个赛段，刚下过一阵雨，太阳破云而出。白色拉力赛车侧滑着冲进湿漉漉的碎石停车带。@jo 和 @tomas 从维修面包车那边跑过来：@tomas 把车顶起来，@jo 用风炮哒哒地卸下前轮，@ines 在驾驶座车窗外举着秒表报时。一颗螺母滑进水坑；@tomas 扑过去捞起来，啪地拍进 @jo 的手心。车子落地，@ines 拍了拍车顶，赛车冲上山路，把碎石和泥水甩了维修组一身。"
+  },
+  "mood": {
+   "en": "urgent, wet, bright, exhilarating",
+   "zh": "急迫、湿透、明亮、让人心跳"
+  },
+  "key_image": {
+   "en": "the white rally car launching out of the sunlit bay toward the road, its rear wheels throwing a sheet of gravel and water straight back over @jo and @tomas, @ines beside it with the stopwatch held up",
+   "zh": "白色拉力赛车从阳光下的空地冲向山路，后轮把一片碎石和泥水直直往后甩，甩了 @jo 和 @tomas 一身，@ines 在车旁举着秒表"
+  }
+ },
+ "blocking": {
+  "start": {
+   "@jo": {
+    "at": "van_door",
+    "faces": "car"
+   },
+   "@tomas": {
+    "at": [
+     -2.6,
+     7.4
+    ],
+    "faces": "car"
+   },
+   "@ines": {
+    "at": "rear",
+    "faces": "car"
+   }
+  },
+  "moves": [
+   {
+    "who": "@tomas",
+    "to": "jack",
+    "t0": 1.5,
+    "t1": 2.9,
+    "pose": "kneels",
+    "how": {
+     "en": "dashes across the gravel dragging the trolley jack",
+     "zh": "拖着卧式千斤顶冲过碎石地"
+    }
+   },
+   {
+    "who": "@jo",
+    "to": "wheel",
+    "t0": 1.7,
+    "t1": 3.1,
+    "pose": "kneels",
+    "how": {
+     "en": "dashes across the gravel with the wheel gun",
+     "zh": "提着风炮冲过碎石地"
+    }
+   },
+   {
+    "who": "@tomas",
+    "to": "puddle",
+    "t0": 15.6,
+    "t1": 16.2,
+    "pose": "crouches",
+    "how": {
+     "en": "lunges on his knees",
+     "zh": "跪着扑过去"
+    }
+   }
+  ]
+ },
+ "life": [
+  {
+   "where": "far",
+   "who": {
+    "en": "another white rally car far up the valley",
+    "zh": "山谷远处的另一辆白色拉力赛车"
+   },
+   "does": {
+    "en": "throws up spray on the wet switchbacks between the pines",
+    "zh": "在松林间湿漉漉的之字形山路上甩起一串水花"
+   }
+  }
+ ],
+ "direction": {
+  "en": "every second at the halt costs a place on the stage: three people, one wheel, forty seconds",
+  "zh": "维修点上每一秒都是名次：三个人，一个轮子，四十秒"
+ },
+ "want": {
+  "@jo": {
+   "en": "to get the wheel on before the clock runs out",
+   "zh": "想在表走完之前把轮子装上"
+  },
+  "@tomas": {
+   "en": "to keep the car up and be where she needs him",
+   "zh": "想把车稳稳顶住，她要什么就递什么"
+  },
+  "@ines": {
+   "en": "to send the car out inside forty seconds",
+   "zh": "想在四十秒之内把车送出去"
+  }
+ },
+ "tasks": {
+  "@jo": {
+   "wants": {
+    "en": "to get the wheel on before the clock runs out",
+    "zh": "想在表走完之前把轮子装上"
+   },
+   "against": {
+    "en": "a wet wheel nut and the clock",
+    "zh": "一颗湿滑的螺母和秒表"
+   },
+   "tactic": {
+    "en": "she rattles the nuts off with the wheel gun and swings the new wheel on in one move",
+    "zh": "她用风炮哒哒地打下螺母，一个动作把新轮子甩上去"
+   },
+   "eyes": {
+    "en": "on the wheel hub",
+    "zh": "盯着车轮"
+   },
+   "inner": {
+    "en": "one lost nut and the stage is over",
+    "zh": "丢一颗螺母，这一程就完了"
+   }
+  },
+  "@tomas": {
+   "wants": {
+    "en": "to keep the car up and be where she needs him",
+    "zh": "想把车稳稳顶住，她要什么就递什么"
+   },
+   "against": {
+    "en": "the first rally of his life",
+    "zh": "他这辈子第一次跑拉力赛"
+   },
+   "tactic": {
+    "en": "he pumps the jack handle in fast strokes and watches her hands",
+    "zh": "他飞快地一下下压千斤顶的手柄，眼睛盯着她的手"
+   },
+   "eyes": {
+    "en": "on her hands",
+    "zh": "盯着她的手"
+   },
+   "inner": {
+    "en": "she picked him for this crew",
+    "zh": "是她把他挑进这个队的"
+   }
+  },
+  "@ines": {
+   "wants": {
+    "en": "to send the car out inside forty seconds",
+    "zh": "想在四十秒之内把车送出去"
+   },
+   "against": {
+    "en": "the stopwatch in her hand",
+    "zh": "她手里的秒表"
+   },
+   "tactic": {
+    "en": "she calls the time with the stopwatch held up and her other hand on the roof",
+    "zh": "她举着秒表报时，另一只手按在车顶上"
+   },
+   "eyes": {
+    "en": "on the stopwatch, then on the wheel",
+    "zh": "盯着秒表，然后看轮子"
+   },
+   "inner": {
+    "en": "the leader is two minutes up the road",
+    "zh": "领先的车就在前面两分钟"
+   }
+  }
+ },
+ "people": {
+  "@jo": {
+   "voice": {
+    "en": "English with a strong French accent, a woman of forty-four, a hoarse voice",
+    "zh": "带浓重法语口音的英语，四十四岁的女人，嗓音沙哑"
+   }
+  },
+  "@tomas": {
+   "voice": {
+    "en": "English with an Italian accent, a young man of twenty-two, a bright voice",
+    "zh": "带意大利口音的英语，二十二岁的小伙子，声音清亮"
+   }
+  },
+  "@ines": {
+   "voice": {
+    "en": "English with a Portuguese accent, a woman of thirty-one, a sharp clear voice",
+    "zh": "带葡萄牙口音的英语，三十一岁的女人，声音尖锐清楚"
+   }
+  }
+ },
+ "beats": [
+  {
+   "type": "establish",
+   "who": "@tomas",
+   "to": "@jo",
+   "t": 4,
+   "thing": "car",
+   "do": {
+    "en": "at 1.6 s the white rally car slides sideways into the bay, its wheels spraying gravel and water, and stops in the middle of the bay with its front wheel an arm's length away, its engine roaring, a helmeted driver at the wheel; @tomas and @jo run in from the van; at 3.0 s @tomas skids onto his knees and rams the red trolley jack under the car's side",
+    "zh": "1.6秒时白色拉力赛车侧滑着冲进空地，车轮甩起碎石和泥水，停在空地中间，前轮离这里只有一臂远，发动机轰鸣，戴头盔的车手握着方向盘；@tomas 和 @jo 从面包车那边冲过来；3.0秒时 @tomas 跪着滑到车边，把红色卧式千斤顶猛地塞到车身下面"
+   },
+   "why": {
+    "en": "the leader is two minutes up the road",
+    "zh": "领先的车就在前面两分钟"
+   },
+   "force": {
+    "setup": "B",
+    "size": "full",
+    "angle": "low_under"
+   }
+  },
+  {
+   "type": "talk",
+   "who": "@ines",
+   "to": "@jo",
+   "t": 5,
+   "thing": "car",
+   "do": {
+    "en": "@ines stands outside the driver's window, the stopwatch held up in one hand, raindrops beaded on the glass; at 6.2 s the car jolts upward on the jack and the whole frame tilts with it",
+    "zh": "@ines 站在驾驶座车窗外，一只手举着秒表，玻璃上挂着雨珠；6.2秒时车身被千斤顶猛地顶起，整个画面跟着一歪"
+   },
+   "by": {
+    "en": "at 7.4s @ines bangs the roof once with her flat hand and leans to see the front wheel",
+    "zh": "7.4秒时 @ines 用手掌在车顶上拍了一下，探身去看前轮"
+   },
+   "why": {
+    "en": "the leader is two minutes up the road",
+    "zh": "领先的车就在前面两分钟"
+   },
+   "say": [
+    {
+     "who": "@ines",
+     "line": "Forty seconds!",
+     "how": {
+      "en": "calls the time sharply, stopwatch held up, leaning on the first word",
+      "zh": "举着秒表，尖锐地报时，重音压在第一个词上"
+     },
+     "t": 5.2
+    }
+   ],
+   "force": {
+    "setup": "F",
+    "size": "chest",
+    "angle": "glass"
+   },
+   "cross": true
+  },
+  {
+   "type": "detail",
+   "who": "@jo",
+   "t": 2,
+   "thing": "gun",
+   "do": {
+    "en": "at 10.0 s @jo reaches out with her arm stretched out and jams the wheel gun onto the hub; it rattles, the wheel nuts spin off and fly out across the wet gravel",
+    "zh": "10.0秒时 @jo 伸直胳膊，把风炮顶在车轮上，风炮哒哒狂响，螺母一颗颗旋下来，飞落在湿碎石上"
+   },
+   "force": {
+    "setup": "I",
+    "size": "insert"
+   }
+  },
+  {
+   "type": "detail",
+   "who": "@jo",
+   "t": 2,
+   "thing": "nut",
+   "do": {
+    "en": "at 12.0 s one wheel nut slips from @jo's wet fingers, bounces once on the gravel and rolls into the puddle beside the wheel; rings of ripples spread across the water",
+    "zh": "12.0秒时一颗螺母从 @jo 湿滑的手指间滑落，在碎石上弹了一下，滚进轮子旁边的水坑；水面上一圈圈波纹散开"
+   },
+   "force": {
+    "setup": "J",
+    "size": "insert",
+    "angle": "top_down"
+   }
+  },
+  {
+   "type": "talk",
+   "who": "@jo",
+   "to": "@tomas",
+   "t": 5,
+   "thing": "nut",
+   "do": {
+    "en": "@jo kneels at the front wheel with the wheel gun on the hub; @tomas kneels at the jack handle beyond her",
+    "zh": "@jo 跪在前轮旁，风炮抵着车轮；@tomas 跪在她身后的千斤顶手柄旁"
+   },
+   "by": {
+    "en": "at 16.8s she holds her open palm out toward him, her other hand keeping the wheel gun on the hub",
+    "zh": "16.8秒时她朝他摊开一只手掌，另一只手把风炮稳稳抵在车轮上"
+   },
+   "why": {
+    "en": "one lost nut and the stage is over",
+    "zh": "丢一颗螺母，这一程就完了"
+   },
+   "say": [
+    {
+     "who": "@jo",
+     "line": "Nut! Get the nut!",
+     "how": {
+      "en": "orders him urgently, eyes on the hub, a fraction too fast",
+      "zh": "眼睛盯着车轮，急切地命令他，快了半拍"
+     },
+     "t": 14.2
+    }
+   ],
+   "lands": {
+    "en": "at 15s the word 'nut': @tomas's hands leave the jack handle, his whole body turns toward the puddle; half a second of stillness; then at 15.6 s he lunges on his knees, plunges his hand into the puddle and at 16.4 s fishes out the nut; that stop is the whole reaction",
+    "zh": "15秒时听到“nut”这个词：@tomas 的双手离开千斤顶的手柄，他整个身子转向水坑，停住半秒；然后15.6秒时他跪着扑过去，把手插进水坑，16.4秒时捞出螺母；这一停就是全部反应"
+   },
+   "force": {
+    "setup": "G",
+    "size": "medium",
+    "angle": "low_under"
+   }
+  },
+  {
+   "type": "detail",
+   "who": "@tomas",
+   "to": "@jo",
+   "t": 2,
+   "thing": "nut",
+   "do": {
+    "en": "at 19.0 s @tomas slaps the dripping nut into @jo's open palm",
+    "zh": "19.0秒时 @tomas 啪地把滴着水的螺母拍进 @jo 摊开的手心"
+   },
+   "force": {
+    "setup": "I",
+    "size": "insert",
+    "angle": "through_fg"
+   }
+  },
+  {
+   "type": "establish",
+   "who": "@tomas",
+   "t": 2,
+   "thing": "jack",
+   "do": {
+    "en": "@jo spins the last nut on with the wheel gun; at 21.0 s @tomas yanks the jack handle and the car drops onto its new wheel and bounces on its springs",
+    "zh": "@jo 用风炮拧上最后一颗螺母；21.0秒时 @tomas 一把抽出千斤顶手柄，车子落到新轮子上，在弹簧上颠了一下"
+   },
+   "force": {
+    "size": "full",
+    "angle": "high_down",
+    "still": true
+   }
+  },
+  {
+   "type": "exit",
+   "who": "@ines",
+   "to": "@jo",
+   "t": 5,
+   "peak": true,
+   "key": 24.6,
+   "thing": "car",
+   "do": {
+    "en": "@jo and @tomas kneel at the front wheel; @ines stands at the driver's door on the far side of the car; at 23.0 s @ines slaps the roof twice with her flat hand",
+    "zh": "@jo 和 @tomas 跪在前轮旁；@ines 站在车子另一侧的驾驶座车门旁；23.0秒时 @ines 用手掌在车顶上拍了两下"
+   },
+   "by": {
+    "en": "at 24.6s @ines steps back with the stopwatch held up as the car launches out of the bay toward the road, its rear wheels throwing a sheet of gravel and water straight back over the near gravel, @jo and @tomas",
+    "zh": "24.6秒时 @ines 举着秒表往后退开，赛车从空地里冲向山路，后轮把一片碎石和泥水直直往后甩过近处的碎石地，甩了 @jo 和 @tomas 一身"
+   },
+   "why": {
+    "en": "the clock stops when the car moves",
+    "zh": "车一动，表就停"
+   },
+   "say": [
+    {
+     "who": "@ines",
+     "line": "Go! Go!",
+     "how": {
+      "en": "sends the car off urgently, slapping the roof, the last word rising",
+      "zh": "拍着车顶，急切地放车出发，最后一个词往上扬"
+     },
+     "t": 23.3
+    }
+   ],
+   "lands": {
+    "en": "at 25.2s the spray of gravel and water hitting her: @jo throws her forearm across her face, her shoulders hunch against the spray; half a second of stillness; then at 25.9 s she lowers her arm, water streaming off her cap; that stop is the whole reaction",
+    "zh": "25.2秒时被碎石和泥水甩了一身：@jo 抬起小臂挡住脸，她缩起肩膀顶住泥水，停住半秒；然后25.9秒时她放下胳膊，水从毛线帽上往下淌；这一停就是全部反应"
+   },
+   "force": {
+    "setup": "H",
+    "size": "medium",
+    "view": "84"
+   }
+  },
+  {
+   "type": "alone",
+   "who": "@jo",
+   "to": "@ines",
+   "t": 3,
+   "thing": "car",
+   "do": {
+    "en": "@jo kneels soaked on the empty gravel in the sun, the car's red tail-lamps vanishing round the bend beyond; @tomas sits back on his heels beside her",
+    "zh": "@jo 浑身湿透地跪在阳光下空荡荡的碎石地上，远处赛车的红色尾灯消失在拐弯处；@tomas 一屁股坐回脚跟上，坐在她旁边"
+   },
+   "by": {
+    "en": "at 28.2s @jo wipes the water from her eyes with the back of her wrist and nods once at @ines",
+    "zh": "28.2秒时 @jo 用手腕背擦掉眼睛上的水，朝 @ines 点了一下头"
+   },
+   "why": {
+    "en": "forty seconds, give or take",
+    "zh": "四十秒左右"
+   },
+   "end": {
+    "en": "the car's red tail-lamps gone round the sunlit bend, @jo and @tomas soaked in the sun, @ines beyond them with the stopwatch held up",
+    "zh": "赛车的红色尾灯消失在阳光下的拐弯处，@jo 和 @tomas 在阳光下浑身湿透，@ines 在他们后面举着秒表"
+   },
+   "force": {
+    "setup": "C",
+    "size": "medium",
+    "angle": "through_fg"
+   },
+   "cross": true
+  }
+ ],
+ "props": {
+  "car": {
+   "states": [
+    [
+     {
+      "en": "sliding into the bay",
+      "zh": "侧滑着冲进空地"
+     },
+     1,
+     4,
+     {
+      "en": "in the gravel bay",
+      "zh": "在碎石空地上"
+     }
+    ],
+    [
+     {
+      "en": "raised on the jack, the front wheel off",
+      "zh": "被千斤顶顶起，前轮卸下"
+     },
+     4,
+     21,
+     {
+      "en": "in the gravel bay",
+      "zh": "在碎石空地上"
+     }
+    ],
+    [
+     {
+      "en": "back on its wheels, the engine roaring",
+      "zh": "落回到轮子上，发动机咆哮"
+     },
+     21,
+     24.6,
+     {
+      "en": "in the gravel bay",
+      "zh": "在碎石空地上"
+     }
+    ],
+    [
+     {
+      "en": "gone",
+      "zh": "开走了"
+     },
+     24.6,
+     30,
+     {
+      "en": "out on the road toward the bend",
+      "zh": "在山路上驶向拐弯"
+     }
+    ]
+   ]
+  },
+  "nut": {
+   "states": [
+    [
+     {
+      "en": "in the puddle",
+      "zh": "掉在水坑里"
+     },
+     12,
+     16.4,
+     {
+      "en": "in the puddle beside the front wheel",
+      "zh": "在前轮旁边的水坑里"
+     }
+    ],
+    [
+     {
+      "en": "in @tomas's wet hand",
+      "zh": "在 @tomas 湿漉漉的手里"
+     },
+     16.4,
+     19,
+     {
+      "en": "above the puddle",
+      "zh": "水坑上方"
+     }
+    ],
+    [
+     {
+      "en": "in @jo's palm",
+      "zh": "在 @jo 的手心里"
+     },
+     19,
+     30,
+     {
+      "en": "at the front wheel",
+      "zh": "在前轮旁"
+     }
+    ]
+   ]
+  }
+ },
+ "camera_style": "poetic_handheld"
+}

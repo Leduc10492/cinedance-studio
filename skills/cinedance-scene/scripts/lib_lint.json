@@ -1,0 +1,1376 @@
+{
+ "meta": {
+  "name": "scene engine lint strings and patterns",
+  "version": "1.0.0",
+  "module": "scripts/lint40.py",
+  "severity": {
+   "fix": "the engine can fix it (re-solve with the hint, or normalise) and lint again",
+   "error": "a hard error: the bundle is blocked (exit 3) when it is left after the fix loop",
+   "check": "advice; printed under FIX BEFORE DELIVERING, never blocks"
+  }
+ },
+ "codes": {
+  "L01": {
+   "title": "unfilled {placeholder} outside dialogue",
+   "severity": "error",
+   "data": "prompt"
+  },
+  "L02": {
+   "title": "dict artefacts: a bare en/zh key, None, {'en', @someone, a word before %",
+   "severity": "error",
+   "data": "prompt"
+  },
+  "L03": {
+   "title": "language leak: Latin words in a ZH prompt, Han in an EN prompt (outside tags, lines, quotes, headers)",
+   "severity": "error",
+   "data": "prompt"
+  },
+  "L04": {
+   "title": "resolved.json v2 shape: types and enums of the fields the lint reads",
+   "severity": "error",
+   "data": "resolved v2"
+  },
+  "L05": {
+   "title": "grammar junk: from from, 's the, the a, as and, when holds, 的的, 上的…上的, \", :\", \"；。\", doubled items",
+   "severity": "fix",
+   "data": "prompt"
+  },
+  "L06": {
+   "title": "quotes of do in CAMERA/FOCUS: whole word, with a subject",
+   "severity": "fix",
+   "data": "prompt, do_final"
+  },
+  "L07": {
+   "title": "fixers never delete words and never touch quoted text",
+   "severity": "error",
+   "data": "resolved fixes"
+  },
+  "L08": {
+   "title": "ZH swaps never touch sound words",
+   "severity": "fix",
+   "data": "resolved fixes, lib"
+  },
+  "L09": {
+   "title": "FIRST FRAME only with start_frame and route last_frame",
+   "severity": "fix",
+   "data": "prompt, resolved join"
+  },
+  "L10": {
+   "title": "presence: every tag named in a shot is present",
+   "severity": "fix",
+   "data": "resolved v2"
+  },
+  "L11": {
+   "title": "role cues: no listener cue on a speaker; no line cue without a line",
+   "severity": "fix",
+   "data": "prompt, resolved v2"
+  },
+  "L12": {
+   "title": "hands at the sides for a person whose hands are busy",
+   "severity": "fix",
+   "data": "prompt, resolved hands_busy"
+  },
+  "L13": {
+   "title": "CAMERA \"X steps in\" needs an approach verb by X in do",
+   "severity": "fix",
+   "data": "prompt, resolved move/do_final"
+  },
+  "L14": {
+   "title": "gaze: cue target = do's target; no \"last look\" without a look back",
+   "severity": "fix",
+   "data": "prompt, resolved gaze"
+  },
+  "L15": {
+   "title": "along_arm names the owner of the outstretched arm in do",
+   "severity": "fix",
+   "data": "prompt, resolved angle/do_final"
+  },
+  "L16": {
+   "title": "two-shots: no person as the soft counterweight of a both-sharp frame",
+   "severity": "fix",
+   "data": "prompt, resolved angle_class/held_by_kind"
+  },
+  "L17": {
+   "title": "POV: a person viewer (or the animal variant) and a target do looks at",
+   "severity": "fix",
+   "data": "prompt, resolved angle/people/gaze"
+  },
+  "L18": {
+   "title": "animal: no human words in a clause about an animal tag",
+   "severity": "fix",
+   "data": "resolved people kind"
+  },
+  "L19": {
+   "title": "V.O.: no \"says:\", mouth-closes or listener clause; words in the head and SOUND",
+   "severity": "fix",
+   "data": "prompt, resolved lines vo"
+  },
+  "L20": {
+   "title": "count lock = the sum of counts of present people",
+   "severity": "fix",
+   "data": "resolved people/present"
+  },
+  "L21": {
+   "title": "prop place: \"in X's hand\" agrees with the prop state",
+   "severity": "fix",
+   "data": "resolved props/end_state"
+  },
+  "L22": {
+   "title": "time agreement: named seconds inside the shot and equal to resolved",
+   "severity": "fix",
+   "data": "prompt, resolved events/lines"
+  },
+  "L23": {
+   "title": "check sanity: every CHECK satisfiable by its own advice",
+   "severity": "error",
+   "data": "resolved checks"
+  },
+  "L24": {
+   "title": "assets: every attached tag not in have has an ASSET; ASSET text without test statistics",
+   "severity": "fix",
+   "data": "resolved references/have/assets"
+  },
+  "L25": {
+   "title": "card words only with an attached place card",
+   "severity": "fix",
+   "data": "prompt, resolved references"
+  },
+  "L26": {
+   "title": "risky words: (a) film-stock brands, (b) eye light, (c) visible breath unless cold, (d) scar/damage in reference texts",
+   "severity": "fix",
+   "data": "prompt"
+  },
+  "L27": {
+   "title": "weather nouns fit the place; no cloth/hair on a thing",
+   "severity": "fix",
+   "data": "prompt"
+  },
+  "L28": {
+   "title": "nobody shots: no person words",
+   "severity": "fix",
+   "data": "prompt, resolved present"
+  },
+  "L29": {
+   "title": "one height per shot; no \"floor out of frame\" with a ground action",
+   "severity": "fix",
+   "data": "prompt"
+  },
+  "L30": {
+   "title": "physics vs anatomy: floating people, fight law only for 2+ contacts",
+   "severity": "fix",
+   "data": "prompt, resolved people floats"
+  },
+  "L31": {
+   "title": "focus verb matches do",
+   "severity": "fix",
+   "data": "prompt, do_final"
+  },
+  "L32": {
+   "title": "geometry: a mark named in a shot is in the set-up's view",
+   "severity": "fix",
+   "data": "resolved plan/marks_in_view"
+  },
+  "L33": {
+   "title": "reading window: every line verbatim in the head inside ~2,000 tokens",
+   "severity": "fix",
+   "data": "prompt, resolved lines"
+  },
+  "L34": {
+   "title": "library self-lint: L05, L08, L26 over every lib string",
+   "severity": "error",
+   "data": "lib"
+  },
+  "L35": {
+   "title": "stable reference order across a film",
+   "severity": "fix",
+   "data": "all parts"
+  },
+  "L36": {
+   "title": "sticky freshness: a reused shot whose set-up changed is re-solved",
+   "severity": "fix",
+   "data": "resolved v1 vs v2"
+  },
+  "L39": {
+   "title": "glue: the engine's own text runs a tag or a word into the next seconds",
+   "severity": "error",
+   "data": "prompt"
+  }
+ },
+ "rx": {
+  "L39_tag": "@([A-Za-z_][A-Za-z0-9_-]*?)(\\d+(?:\\.\\d+)?)(?![A-Za-z0-9_-])",
+  "L39_word": {
+   "en": "(?<![@\\w-])([A-Za-z]+)(\\d+(?:\\.\\d+)?(?:[–-]\\d+(?:\\.\\d+)?)? ?s:)",
+   "zh": "(?<=[\\u4e00-\\u9fff])(?<![在于从到至第约段头有后和或])(\\d+(?:\\.\\d+)?(?:[–-]\\d+(?:\\.\\d+)?)?秒[：:])"
+  },
+  "shot_head": "^SHOT (\\d+)(?: \\(| · )(\\d+(?:\\.\\d+)?)[–-](\\d+(?:\\.\\d+)?) ?s\\b\\)?",
+  "block_head": "^([A-Z][A-Z0-9&/\\-]*(?: [A-Z][A-Z0-9&/\\-]*)*)(?:\\s*[(（][^)）\\n]{0,30}[)）])?\\s*(?:—|——|-{1,2} )",
+  "sub_head": "^(ACTION|FRAME|VIEW|CAMERA|LIGHT|WEATHER|FOCUS|MOVE|WHERE|LINE)\\s*(?:—|——)\\s?",
+  "row_head": "^SHOT (\\d+) · ",
+  "ledger_row": {
+   "en": "^(\\d+) · (?:shot (\\d+)|over shots? (\\d+)(?:[–-](\\d+)|(?:, \\d+)*)) · (?:from )?(\\d+(?:\\.\\d+)?)(?:–\\d+(?:\\.\\d+)?)? ?s · ",
+   "zh": "^(\\d+) · (?:镜头 ?(\\d+)|(?:画外音，盖在镜头 ?|跨镜头 ?)(\\d+)(?:[–-](\\d+)|(?:、\\d+)*)上?) · (?:从)?(\\d+(?:\\.\\d+)?)(?:–\\d+(?:\\.\\d+)?)? ?秒起? · "
+  },
+  "protected": "\\{[^{}\\n]*\\}|“[^”\\n]{0,600}”|\"[^\"\\n]{0,600}\"",
+  "tag": "@[A-Za-z0-9_]+",
+  "sentence_end": {
+   "en": "(?<!\\d)[.;!?](?!\\d)",
+   "zh": "[。；！？]|(?<!\\d)[.;](?!\\d)"
+  },
+  "do_end": {
+   "en": "\\s\\d+(?:\\.\\d+)?–\\d+(?:\\.\\d+)? s · |\\s@[A-Za-z0-9_]+ — |\\s@[A-Za-z0-9_]+ plays to |\\s(?:Body|Ends|Last frame|Far|Fight|Pad work|Throw|Thrown|Sound|Hits|Contact):|\\sMOVE —|\\sLINE —",
+   "zh": "\\s?\\d+(?:\\.\\d+)?–\\d+(?:\\.\\d+)?秒 · |\\s?@[A-Za-z0-9_]+ ?— |\\s?@[A-Za-z0-9_]+ ?(?:演给|对着|冲着|这一下是冲着|做的就是这一下) ?@?|(?:身体|结束时|最后一帧|远处|打斗|手靶训练|抛射|声音|击打|接触)：|MOVE —|LINE —"
+  },
+  "says": {
+   "en": "(@[A-Za-z0-9_]+) says(?: line \\d+)?: ?\\{",
+   "zh": "(@[A-Za-z0-9_]+) ?说(?:台词\\d+)?：\\{"
+  },
+  "line_brace": "\\{([^{}\\n]+)\\}",
+  "placeholder": "\\{([a-z][a-z0-9_]{1,30})\\}",
+  "L02": {
+   "en": [
+    "\\b(?:held by|past|beside|by|of|behind|over|with|from) (?:en|zh)\\b(?![\\w\\'-])",
+    "\\{\\s*[\\'\"](?:en|zh)[\\'\"]\\s*:",
+    "(?<![\\w@])None\\b(?! of\\b)",
+    "@someone\\b",
+    "(?<![\\d\\s.,])(?<!\\d )%",
+    "\\b(?:en|zh)%"
+   ],
+   "zh": [
+    "(?<![A-Za-z])(?:en|zh)(?![A-Za-z])",
+    "\\{\\s*[\\'\"](?:en|zh)[\\'\"]\\s*:",
+    "(?<![\\w@])None\\b",
+    "@someone\\b",
+    "[A-Za-z一-鿿]%"
+   ]
+  },
+  "L03_latin": "(?<![A-Za-z@_\\'’\\-])[a-z][a-z\\'’\\-]{2,}(?![A-Za-z])",
+  "L03_han": "[㐀-鿿]+",
+  "L03_blank": "@[A-Za-z0-9_]+|^[A-Z][A-Z0-9 ()&/\\-]*(?:—|——)|^SHOT[^\\n]*|\\b[A-Z][A-Za-z0-9\\'’\\-]*\\b|\\b\\d[\\w.,]*\\b|https?://\\S+",
+  "L05": {
+   "en": [
+    [
+     "from_from",
+     "\\bfrom from\\b",
+     "from"
+    ],
+    [
+     "poss_article",
+     "(?<= \\'s) (?:the|a|an|his|her|their|its) (?=[a-z])",
+     " "
+    ],
+    [
+     "poss_article_glued",
+     "\\b([A-Za-z]+)\\'s (?:the|his|her|their) (?=[a-z])",
+     null
+    ],
+    [
+     "article_article",
+     "\\b(?:the|a|an) ((?:the|a|an)) (?=\\w)",
+     "\\g<1> "
+    ],
+    [
+     "article_adj_article",
+     "\\b(?:the|a|an) (?:fresh|old|new|raw|deep|long|small|thin|pale|white|red|dark|faint|wide) (?:a|an) (?=\\w)",
+     null
+    ],
+    [
+     "as_conj",
+     "\\b(as|when|while) (?:and|or|but|then) (?=[a-z])",
+     "\\g<1> TAG "
+    ],
+    [
+     "as_verb",
+     "\\b(as|when|while) (?=(?:holds|takes|lifts|turns|says|steps|looks|walks|speaks|sets|puts|pulls|pushes|reaches|raises|drops|grabs|opens|closes|starts|stops|laughs|smiles|nods|leans|sits|stands|runs|throws|catches|slaps|hits|punches|kicks|shifts|moves|leaves|enters|answers|whispers|shouts|calls|points|offers|hands|touches|wipes|pours|picks|gives|breaks|falls|rises|kneels|crouches|glances|stares|slides|folds|grips|presses|tugs|yanks|swings|spins|bends|straightens|shrugs|blinks|swallows|exhales|inhales|sighs|flinches|freezes|hesitates|waits|reads|writes|counts|tears|rips|snaps|slams|knocks|taps|strokes|brushes|adjusts|straps|ties)\\b)",
+     "\\g<1> TAG "
+    ],
+    [
+     "comma_colon",
+     ",\\s*:",
+     ":"
+    ],
+    [
+     "comma_comma",
+     ",\\s*,",
+     ","
+    ],
+    [
+     "semi_semi",
+     ";\\s*;",
+     ";"
+    ],
+    [
+     "comma_stop",
+     ",\\s*\\.(?!\\.)",
+     "."
+    ],
+    [
+     "semi_stop",
+     ";\\s*\\.(?!\\.)",
+     "."
+    ],
+    [
+     "stop_stop",
+     "(?<![.\\d])\\.\\s+\\.(?![.\\d])",
+     "."
+    ],
+    [
+     "colon_empty",
+     ":\\s*[-–]?\\s*\\.(?!\\.)|:\\s*[,;]",
+     null
+    ],
+    [
+     "double_word",
+     "\\b(the|a|an|of|to|in|on|at|and|with|by|for|is|his|their|its|into|onto) \\1\\b",
+     "\\g<1>"
+    ]
+   ],
+   "zh": [
+    [
+     "de_de",
+     "的的(?!确)",
+     "的"
+    ],
+    [
+     "shang_de_double",
+     "([一-鿿]{1,8}上的)\\1",
+     "\\g<1>"
+    ],
+    [
+     "shang_de_chain",
+     "上的[^，。；：、\\s{}“”]{0,6}上的",
+     null
+    ],
+    [
+     "cong_cong",
+     "从从(?!容)",
+     "从"
+    ],
+    [
+     "zai_zai",
+     "(?<!实)在在",
+     "在"
+    ],
+    [
+     "comma_colon",
+     "[，,]\\s*：",
+     "："
+    ],
+    [
+     "colon_comma",
+     "：\\s*[，,]",
+     "："
+    ],
+    [
+     "semi_stop",
+     "；\\s*。",
+     "。"
+    ],
+    [
+     "stop_stop",
+     "。\\s*。",
+     "。"
+    ],
+    [
+     "comma_comma",
+     "，\\s*，",
+     "，"
+    ],
+    [
+     "dun_dun",
+     "、\\s*、",
+     "、"
+    ],
+    [
+     "comma_stop",
+     "[，、]\\s*。",
+     "。"
+    ],
+    [
+     "semi_semi",
+     "；\\s*；",
+     "；"
+    ],
+    [
+     "colon_empty",
+     "：\\s*。",
+     null
+    ]
+   ]
+  },
+  "L05_items": {
+   "en": "[,;:.()]",
+   "zh": "[，；：。、（）()]"
+  },
+  "L06_clause": "\\b(?:as|when|while|the moment) ([^,;:.\\n]{1,160})",
+  "L06_bad_first": "^(?:and|or|but|then|from|to|with|at|into|onto|on|in|by|for|of|toward|towards|over|under|through|after|before)\\b",
+  "L06_not_verb": "^(?:his|hers|its|this|thus|plus|perhaps|always|sometimes|towards|afterwards|nobody|is|was|has|does|as|us|yes|less|unless|across|whereas)$",
+  "first_frame": "^FIRST FRAME\\s*(?:—|——)",
+  "L11_listener_cue": {
+   "en": "\\blips closed\\b|\\bthe line it hears\\b|\\bmouth naturally closed\\b",
+   "zh": "嘴唇闭着|听到的那句话|嘴自然地闭着"
+  },
+  "L11_listens": {
+   "en": "(@[A-Za-z0-9_]+) listens\\b",
+   "zh": "(@[A-Za-z0-9_]+) ?在听"
+  },
+  "L11_needs_line": {
+   "en": "\\bthe line it hears\\b|\\bafter the line\\b",
+   "zh": "听到的那句话|说完从鼻子"
+  },
+  "cue_owner": {
+   "en": "(@[A-Za-z0-9_]+) — ",
+   "zh": "(@[A-Za-z0-9_]+) ?— "
+  },
+  "L12_cue": {
+   "en": "\\bthe hands still at the sides\\b",
+   "zh": "双手静静垂在身侧"
+  },
+  "L12_busy": {
+   "en": "\\b(?:holds?|holding|held|grips?|gripping|clutch(?:es|ing)?|carr(?:y|ies|ying)|palms?|fists?|pockets?|punch(?:es|ing)?|slaps?|slapping|wipes?|wiping|grabs?|grabbing|lifts?(?! (?:her|his|their|its) (?:chin|head|eyes|gaze|face|brows?|eyebrows?)\\b)|lifting|folds?|folding|pours?|pouring|hands? (?:over|it|him|her|them|back)|hand on|hands on|fingers (?:close|tighten|curl|work|turn|drum|tap)|presses|pressing|squeezes|twists|wrings|rubs|taps|drums|counts|deals|shuffles|writes|types|ties|unties|opens (?:the|a|his|her)|cuts|stirs|polishes|cleans|sews|smokes|drinks|eats|reach(?:es|ing)? (?:for|out|into|across|toward|towards)|points|offers|pulls(?! at (?:one|the) corner)(?! (?:away|back)\\b)|pushes|tugs|strokes|touches|takes (?:it|them|the [a-z]+ (?:from|out))|picks up|sets down|puts|places|throws|catches|seated[^.;]{0,30}hands)\\b",
+   "zh": "握|拿|攥|掌|攥拳|握拳|挥拳|一拳|重拳|兜|口袋|擦|按|抱|端|捧|提着|举|抓|递|伸出|叠|折|倒酒|倒水|切|写|摸|推|拉|扶|搭|捏|揉|拍|打向|打在|打开|抽烟|喝|吃|系上|系好|解开|翻开|翻动|数着|拧|扣上|扣住|撑|捂|挥|扔|接住|拎|夹"
+  },
+  "L12_hands_down": {
+   "en": "\\bhands? (?:hang(?:ing)?|stay(?:s|ing)?|rest(?:s|ing)?|still|loose|empty)? ?(?:at|by) (?:his|her|their) sides?\\b|\\bhands (?:hang|stay) (?:loose|low|down)\\b",
+   "zh": "双手(?:仍|一直|还)?(?:垂|放)在|手垂在|双手空着|双手垂着"
+  },
+  "L13_camera": {
+   "en": "pushed back one step as (@[A-Za-z0-9_]+) steps in",
+   "zh": "(@[A-Za-z0-9_]+) ?逼近一步时"
+  },
+  "L13_approach": {
+   "en": "\\b(?:steps? (?:in|forward|closer|toward|towards|up|into|across|over)|stepping (?:in|forward|closer|toward)|approach(?:es|ing)?|closes? (?:in|the (?:distance|gap))|walks? (?:up to|toward|towards|over to|to|in|into|across|straight)|moves? (?:in|closer|toward|towards|up)|advanc(?:es|ing)|comes? (?:closer|toward|towards|at|up to|in|over)|lunges?|leans? (?:in|closer|forward)|cross(?:es)? (?:to|toward|towards|the)|presses in|strides?|marches|charges|rushes|runs (?:at|to|toward|towards|up)|bears down|gets in (?:his|her|their) face|closes on|reaches (?!for\\b|out\\b|into\\b|across\\b)|climbs|stops [^.;]{0,30}(?:from|in front of|before) @|comes up|walks up|draws (?:near|close)|plants (?:himself|herself) in front)\\b",
+   "zh": "走近|逼近|上前|走向|走到|靠近|凑近|迈步|往前|向前|冲向|扑向|走过去|走过来|走出来|走上|爬上|来到|站到|跨|冲上|逼上|迎上|朝[^，。；]{0,8}走|站在[^，。；]{0,8}面前|停在[^，。；]{0,8}面前"
+  },
+  "L14_last_look": {
+   "en": "\\bone last look at\\b",
+   "zh": "最后看[^，。；]{0,16}一眼"
+  },
+  "L14_look_back": {
+   "en": "\\b(?:one|a) last (?:look|glance)\\b|\\blast time\\b|\\b(?:looks?|looking|glances?|glancing) back\\b|\\bover (?:his|her|their) shoulder\\b|\\bturns? (?:back )?to look\\b|\\blooks? at [^.;]{0,30} one (?:last|more) time\\b",
+   "zh": "回头|回望|回过头|回身看|扭头看|最后(?:一次)?看|最后一眼|看了?(?:他|她|它|他们)?一眼"
+  },
+  "L14_back_turned": {
+   "en": "\\b(?:(?:his|her|their) back (?:to|toward|towards|turned)|turns? (?:his|her|their) back|back to (?:camera|the camera|us|@[A-Za-z0-9_]+)|without (?:turning|looking back|a (?:backward )?glance)|does(?:n\\'t| not) (?:turn|look back)|never looks back|walks? (?:away|off|out)|leaves without)\\b",
+   "zh": "背对|背过身|背朝|头也不回|没有回头|不回头|转身走|转身离开|径直走"
+  },
+  "L14_cue_eyes": {
+   "en": "\\b(?:the eyes (?:fixed )?on|the eyes back on|the face turned toward|turned toward) (@[A-Za-z0-9_]+)",
+   "zh": "(?:目光(?:钉在|落在|回到)|转向) ?(@[A-Za-z0-9_]+) ?(?:身上)?"
+  },
+  "L14_do_back_to": {
+   "en": "\\b(?:his|her|their) back (?:to|toward|towards) (@[A-Za-z0-9_]+)|\\bturns? (?:his|her|their) back on (@[A-Za-z0-9_]+)",
+   "zh": "背对(?:着)? ?(@[A-Za-z0-9_]+)"
+  },
+  "L14_do_look": {
+   "en": "\\b(?:(?:looks?|looking|stares?|staring|gazes?|gazing|glances?|glancing|peers?|peering) (?:up |down |out |straight |only |still |hard |back )?(?:at|to|toward|towards|into|through|across|out of|over)|(?:speaks?|talks?|says it|answers?|calls?) (?:quietly |softly |low )?(?:to|toward|towards|into)) (@[A-Za-z0-9_]+|(?:the|a) [a-z][a-z \\-]{2,40})",
+   "zh": "(?:看着|望着|盯着|对着|看向|望向|盯向)\\s?(@[A-Za-z0-9_]+|[^，。；、@\\s他她它你我][^，。；、@\\s]{0,10}?)(?=[，。；、]|说|回答|低声|喊|问|开口|而|的时候|时|$)"
+  },
+  "L14_do_pronoun_look": {
+   "en": "\\b(?:looks?|looking|stares?|staring|gazes?|glances?|eyes?|turns?|speaks?|talks?|says it|watch(?:es|ing)?) [^.;]{0,25}\\b(?:at|to|toward|towards|on|onto|into) (?:him|her|them|his (?:face|eyes)|her (?:face|eyes)|their faces|(?:his|her|their) (?:father|mother|sister|brother|daughter|son|wife|husband|friend|lover|master|mistress))\\b|\\bholds? (?:his|her|their) (?:gaze|eyes)\\b|\\beyes? (?:stay|stays|fixed|lock|locks|locked|remain|rest|rests) (?:on|onto) (?:him|her|them|his|her|their)\\b",
+   "zh": "(?:看|望|盯|目光|眼睛|回到|落到|收回到|落在|停在|转向|对着|注视|凝视)[^，。；]{0,6}(?:他|她|他们|她们|父亲|母亲|妹妹|姐姐|哥哥|弟弟|女儿|儿子|妻子|丈夫)"
+  },
+  "L15_frame": {
+   "en": "looking along (@[A-Za-z0-9_]+) \\'s outstretched",
+   "zh": "顺着 ?(@[A-Za-z0-9_]+) ?伸出的"
+  },
+  "L15_arm": {
+   "en": "\\bhold(?:s|ing)? [^,.;]{0,40}\\bout\\b|\\bhold(?:s|ing)? out\\b|\\breach(?:es|ing)? (?:out|for|across|toward|towards)\\b|\\bpoint(?:s|ing)? (?:at|to|toward|towards)\\b|\\boffer(?:s|ing)?\\b|\\bextend(?:s|ing)?\\b|\\bstretch(?:es|ing)? out\\b|\\bhands? (?:over|it|him|her|them)\\b|\\bthrusts?\\b|\\bshows? (?:him|her|them) the\\b|\\b(?:lifts?|raises?) (?:his|her|their) (?:right |left )?(?:hand|arm)\\b|\\bpalm out\\b|\\bslips? [^,.;]{0,30} into (?:his|her|their)\\b",
+   "zh": "伸出|递|指向|指着|伸手|伸过去|伸进|伸向|伸到|塞进|塞到|亮出|举到"
+  },
+  "L16_both_sharp": {
+   "en": "\\bboth sharp\\b",
+   "zh": "两张脸都清晰"
+  },
+  "L16_person_soft": {
+   "en": "(@[A-Za-z0-9_]+) soft at the (?:left|right) edge|between their faces[^.;]{0,30}?(@[A-Za-z0-9_]+) soft",
+   "zh": "两张脸之间的空隙里是 ?(@[A-Za-z0-9_]+) ?虚着|(@[A-Za-z0-9_]+) ?虚着贴在画面"
+  },
+  "L17_pov": {
+   "en": "(@[A-Za-z0-9_]+) \\'s point of view[^:]{0,80}: (@[A-Za-z0-9_]+|[^;.]{1,60}?) as \\1 sees it",
+   "zh": "(@[A-Za-z0-9_]+) ?的主观视角[^：]{0,40}：看到的是 ?(@[A-Za-z0-9_]+|[^；。]{1,40})"
+  },
+  "L17_look": {
+   "en": "\\b(?:looks?|looking|stares?|staring|gazes?|gazing|glances?|glancing|watch(?:es|ing)?|sees?|eyes?|faces?|holds? (?:his|her|their) (?:gaze|eyes))\\b",
+   "zh": "看|望|盯|注视|凝视|平视|对视|直视|瞪"
+  },
+  "L18_human": {
+   "en": "\\b(?:hand|hands|fingers|cheek|cheeks|lips|chin|brow|brows|eyebrows?|costume|forearms?|knuckles)\\b|\\bonly the person\\b|\\bmouth naturally closed\\b|\\bmouth closes cleanly\\b",
+   "zh": "手指|手掌|脸颊|嘴唇|下巴|眉毛|眉头|服装|前臂|只取人物本身|嘴自然地闭着|嘴(?:干净|利落)地合上|的手|只手"
+  },
+  "L19_vo": {
+   "en": "voice-over|voiceover|\\bV\\.O\\.",
+   "zh": "画外音|旁白"
+  },
+  "L19_mouth": {
+   "en": "mouth closes cleanly|@[A-Za-z0-9_]+ listens\\b",
+   "zh": "嘴干净地合上|在听"
+  },
+  "L20_count": {
+   "en": "\\bExactly (\\w+) (?:people|persons) in this scene: ([^;\\n]*)",
+   "zh": "(?:这场戏|这一段)里正好(\\S{1,3}?)个人：([^；\\n]*)"
+  },
+  "L20_one": {
+   "en": "\\bExactly one person in this scene: (@[A-Za-z0-9_]+)",
+   "zh": "(?:这场戏|这一段)里只有一个人：(@[A-Za-z0-9_]+)"
+  },
+  "L21_in_hand": {
+   "en": "\\bin (@[A-Za-z0-9_]+) \\'s (?:own )?(?:left |right )?hand\\b",
+   "zh": "在 ?(@[A-Za-z0-9_]+) ?的(?:左|右)?手里"
+  },
+  "L21_in_hand_402": {
+   "en": "\\bin (@[A-Za-z0-9_]+) ?\\'s (?:own |open |free |gloved )?(?:left |right )?(?:hand|hands|fist|grip)\\b",
+   "zh": "(?:在 ?)?(@[A-Za-z0-9_]+) ?的?(?:左|右)?(?:手里|手中|手上|拳头里|掌心里)"
+  },
+  "L22_second": {
+   "en": "(?<![\\d.–-])(?:at |from |until |by )?(\\d{1,3}(?:\\.\\d+)?) ?s\\b(?! ·)(?!–)",
+   "zh": "(?<![\\d.–-])(?<!这)(?<!约)(?<!共)(?<!每)第?(\\d{1,3}(?:\\.\\d+)?) ?秒(?! ·)(?!–)(?![里内钟长])(?!左右)"
+  },
+  "L25_card": {
+   "en": "\\bthe card\\b|\\bcard\\'s\\b|\\bon the card\\b",
+   "zh": "场景卡|卡片上|卡片里|卡片的|卡片"
+  },
+  "ref_place": {
+   "en": "^@[A-Za-z0-9_]+ — place:",
+   "zh": "^@[A-Za-z0-9_]+ ?— ?场景："
+  },
+  "ref_person": {
+   "en": "^(@[A-Za-z0-9_]+) — (?:identity|state|wardrobe):",
+   "zh": "^(@[A-Za-z0-9_]+) ?— ?(?:身份|状态|服装)："
+  },
+  "ref_group": {
+   "en": "^[^@\\n]{1,60} = ",
+   "zh": "^[^@\\n]{1,60} = "
+  },
+  "L26a": {
+   "en": "\\bKodak\\b|\\bVision ?3\\b|\\bARRI\\b|\\bAlexa\\b|\\bFuji ?film\\b|\\bPortra\\b|\\bEktachrome\\b|\\bCineStill\\b|\\bEterna\\b|\\b(?:50|200|250|500)[DT]\\b",
+   "zh": "柯达|Kodak|Vision ?3|ARRI|Alexa|富士胶片|Portra|(?<![\\d])(?:50|200|250|500)[DT](?![A-Za-z])"
+  },
+  "L26b": {
+   "en": "\\bcatch-?lights?\\b|\\b(?:point|points|flame|flames|spark|sparks|glint|glints|pinpoints?|dots?|stars?|reflections?|bulbs?)\\b[^.;:]{0,40}?\\bin (?:each|both|his|her|their|the) (?:wet |dark |living |own )?eyes?\\b|\\beach holding a small point of\\b|\\bglowing eyes\\b|\\beyes (?:glow|glowing|shine|shining|gleam|gleaming|sparkle|sparkling|blaze|blazing)\\b|\\bbright eyes\\b|\\b(?:glint|light|spark|fire) in (?:his|her|their|the) eyes?\\b",
+   "zh": "眼神光|每只眼(?:睛)?里|眼睛里各有|眼里[^，。；]{0,8}(?:亮点|光点|火苗|小火|星光|光斑)|眼睛(?:发光|发亮|闪光|闪着光)|发光的眼睛|目光如炬|眼中闪着光"
+  },
+  "L26c": {
+   "en": "\\bvisible breath\\b|\\bbreath visible\\b|\\bthe breath visible\\b|\\bbreath (?:smokes|clouds|fogs|steams)\\b",
+   "zh": "呼吸可见|看得见呼吸|呼吸看得见|哈出白气|呼出的白气"
+  },
+  "L26c_cold": {
+   "en": "\\b(?:snow|snowy|snowing|frost|frosty|freezing|icy|ice|sub-zero|below zero|winter night|blizzard|sleet)\\b",
+   "zh": "雪|霜|严寒|冰冷|结冰|零下|寒冬|冰天"
+  },
+  "L26d": {
+   "en": "\\b(?:fresh |raw |red |deep |long |jagged |old )?scars?\\b|\\bwounds?\\b|\\b(?:nose once broken|once-broken nose|broken nose)\\b|\\bbruis(?:e|es|ed)\\b|\\bstitches\\b|\\bgash(?:es)?\\b",
+   "zh": "疤|伤口|伤痕|淤青|鼻梁断过|断过的鼻|缝针|血痂"
+  },
+  "L27_leaves": {
+   "en": "\\bleaves\\b|\\bleaf\\b",
+   "zh": "叶子|落叶|树叶"
+  },
+  "L27_grit": {
+   "en": "\\bgrit\\b",
+   "zh": "细尘"
+  },
+  "L27_trees": {
+   "en": "\\b(?:trees?|forest|woods?|wooded|park|garden|orchard|hedges?|bush(?:es)?|vines?|palms?|branches|foliage|birch(?:es)?|oaks?|pines?|willows?|maples?|leaves|leafy|courtyard tree)\\b",
+   "zh": "树|林|园|灌木|藤|枝|落叶|树叶"
+  },
+  "L27_sea": {
+   "en": "\\b(?:sea|ocean|pier|deck|harbou?r|ferry|beach|shore|surf|boat|ship|quay|jetty|coast|bay)\\b",
+   "zh": "海|码头|甲板|港|船|沙滩|岸边"
+  },
+  "L27_grass": {
+   "en": "\\b(?:steppe|grassland|meadow|prairie|savanna|tall grass|hayfield)\\b",
+   "zh": "草原|草地|田野|牧场"
+  },
+  "L27_snow": {
+   "en": "\\b(?:snow|snowy|snowfield|blizzard)\\b",
+   "zh": "雪"
+  },
+  "L27_cloth": {
+   "en": "(?<![@\\w])((?:the|a|an) [a-z][a-z \\-]{1,40}?)(?:\\'s| \\'s) hair and clothes",
+   "zh": "(?<![@A-Za-z0-9_ ])([一-鿿]{2,16})的头发和衣服"
+  },
+  "L28_person": {
+   "en": "\\b(?:face|faces|head|heads|hair|people|person|skin|eyes|figure|figures)\\b|\\bActing\\b|\\bbehind a face\\b|\\bevery head\\b",
+   "zh": "脸|头发|头顶|人物|表演|每个人|眼睛|皮肤|身影|人影|脑袋"
+  },
+  "nobody_lock": {
+   "en": "\\bOnly the place and its things are in frame\\b",
+   "zh": "画面里只有场景和它的东西"
+  },
+  "L29_height": {
+   "en": "\\b(knee|hip|chest|shoulder|eye|waist|head|ground|floor) height\\b|\\babove (?:@[A-Za-z0-9_]+ \\'s )?head, looking down\\b",
+   "zh": "(膝盖|腰胯|胸口|肩膀|眼睛|头顶|地面)的高度|高过 ?@[A-Za-z0-9_]+ ?头顶"
+  },
+  "L29_floor": {
+   "en": "\\bthe floor out of frame\\b",
+   "zh": "地面不在画面里"
+  },
+  "L29_ground": {
+   "en": "\\b(?:kneels?|kneeling|crouch(?:es|ing)?|squats?|squatting|lies (?:on|in|flat|face)|lying (?:on|in|flat)|sprawl(?:s|ed|ing)?|falls?(?! asleep| silent| still| quiet)|collapses?|crawls?|crawling|on (?:his|her|their) knees|on all fours|sits? on the (?:floor|ground)|(?:picks?|lifts?|scoops?) [^,.;]{0,25}(?:from|off) the (?:floor|ground)|drops? to (?:the|his|her|their) knees|sweeps? the floor)\\b",
+   "zh": "跪|蹲|趴|躺|摔倒|倒在|倒下|爬|坐在地上|从地上|往地上|捡起"
+  },
+  "L30_base": {
+   "en": "\\bevery foot sits on the ground\\b",
+   "zh": "每只脚都踩在地上"
+  },
+  "L30_float": {
+   "en": "(@[A-Za-z0-9_]+)(?: [a-z\\']+){0,3}? (?:floats|hovers|levitates|drifts (?:above|over)|is floating|is hovering)\\b",
+   "zh": "(@[A-Za-z0-9_]+) ?(?:整个人|全身|身体)?(?:飘浮|悬浮|飘在|浮在|悬在空中)"
+  },
+  "L30_law": {
+   "en": "\\bFight: every attack travels\\b",
+   "zh": "打斗：每一次攻击"
+  },
+  "L30_contacts": {
+   "en": "\\babout (\\d+) contacts in these\\b",
+   "zh": "约有(\\d+)次接触"
+  },
+  "L30_hit": {
+   "en": "\\b(?:punch(?:es)?|hits?|strikes?|kicks?|slaps?|elbows?|knees? (?:him|her|them)|headbutts?|jabs?|hooks?|uppercuts?|swings? at|backhands?|shoves?|stabs?|slashes?|drives? (?:the |a |his |her |its |their )?\\w+ into)\\b",
+   "zh": "一拳|出拳|挥拳|拳头打|踢|一巴掌|耳光|扇|撞向|肘击|砸向|刺向"
+  },
+  "L30_many": {
+   "en": "\\b(?:again|exchange|flurry|trade blows|trading blows|combination|twice|three times|keeps? hitting|rain(?:s)? blows|fight|fights|brawl)\\b",
+   "zh": "又|再|连续|几拳|对打|交手|一阵|乱打|互殴"
+  },
+  "L31_focus_lift": {
+   "en": "\\bas (@[A-Za-z0-9_]+) lifts\\b",
+   "zh": "(@[A-Za-z0-9_]+) ?把[^，。；]{1,40}举到前景"
+  },
+  "L31_lift": {
+   "en": "\\b(?:lifts?|lifting|raises?|raising|holds? up|holding up|brings? up|picks? up|hold(?:s|ing)? [^,.;]{0,30} up)\\b",
+   "zh": "举|抬|拿起|捧起"
+  },
+  "L31_not_lift": {
+   "en": "\\bwithout lifting\\b|\\bslides?\\b|\\bsliding\\b|\\bsets? (?:it |them )?down\\b|\\bpush(?:es)?\\b",
+   "zh": "没有举|不举|推|滑|放下"
+  },
+  "ref_tag_line": "^(@[A-Za-z0-9_]+)\\s?—"
+ },
+ "words": {
+  "number": {
+   "one": 1,
+   "two": 2,
+   "three": 3,
+   "four": 4,
+   "five": 5,
+   "six": 6,
+   "seven": 7,
+   "eight": 8,
+   "nine": 9,
+   "ten": 10,
+   "eleven": 11,
+   "twelve": 12,
+   "thirteen": 13,
+   "fourteen": 14,
+   "fifteen": 15,
+   "sixteen": 16,
+   "seventeen": 17,
+   "eighteen": 18,
+   "nineteen": 19,
+   "twenty": 20,
+   "一": 1,
+   "两": 2,
+   "二": 2,
+   "三": 3,
+   "四": 4,
+   "五": 5,
+   "六": 6,
+   "七": 7,
+   "八": 8,
+   "九": 9,
+   "十": 10,
+   "十一": 11,
+   "十二": 12,
+   "十三": 13,
+   "十四": 14,
+   "十五": 15,
+   "十六": 16,
+   "十七": 17,
+   "十八": 18,
+   "十九": 19,
+   "二十": 20
+  },
+  "heights_zh": {
+   "膝盖": "knee",
+   "腰胯": "hip",
+   "胸口": "chest",
+   "肩膀": "shoulder",
+   "眼睛": "eye",
+   "头顶": "above",
+   "地面": "ground"
+  },
+  "latin_ok": [
+   "mm",
+   "cm",
+   "km",
+   "kg",
+   "fps",
+   "iso"
+  ],
+  "head_blocks": [
+   "TASK",
+   "REFERENCES",
+   "WHO PLAYS WHAT",
+   "LINES",
+   "WHERE EVERYONE IS",
+   "SHOT LIST",
+   "FORMAT",
+   "GOAL",
+   "FIRST FRAME"
+  ],
+  "dedupe_blocks": [
+   "STYLE",
+   "SOUND",
+   "SOUND1",
+   "LIGHT",
+   "WEATHER"
+  ],
+  "kinds": [
+   "person",
+   "animal",
+   "group",
+   "thing",
+   "place",
+   "being"
+  ],
+  "angle_classes": [
+   "single",
+   "shoulder",
+   "two",
+   "depth",
+   "side",
+   "pov",
+   "insert",
+   "wide",
+   "frame",
+   "face",
+   "profile",
+   "other"
+  ],
+  "held_by_kinds": [
+   "person",
+   "thing",
+   "landmark",
+   "fg",
+   "place",
+   "none"
+  ],
+  "sees": [
+   "front",
+   "three_quarter",
+   "profile",
+   "back",
+   "absent",
+   "unknown"
+  ],
+  "two_classes": [
+   "two",
+   "depth",
+   "side"
+  ],
+  "hand_places": [
+   "hand",
+   "hands",
+   "left hand",
+   "right hand",
+   "both hands"
+  ],
+  "sound_words_zh": [
+   "嘎吱",
+   "吱嘎",
+   "咔嚓",
+   "咔哒",
+   "咔嗒",
+   "哐啷",
+   "哐当",
+   "咣当",
+   "噼啪",
+   "噼里啪啦",
+   "窸窣",
+   "窸窸窣窣",
+   "咚咚",
+   "咕噜",
+   "嗒嗒",
+   "噔噔",
+   "吱吱",
+   "啪啪",
+   "砰砰",
+   "沙沙",
+   "哗哗",
+   "滴答",
+   "叮当",
+   "轰隆"
+  ],
+  "verbs3": [
+   "holds",
+   "takes",
+   "lifts",
+   "turns",
+   "says",
+   "steps",
+   "looks",
+   "walks",
+   "speaks",
+   "sets",
+   "puts",
+   "pulls",
+   "pushes",
+   "reaches",
+   "raises",
+   "drops",
+   "grabs",
+   "opens",
+   "closes",
+   "starts",
+   "stops",
+   "laughs",
+   "smiles",
+   "nods",
+   "leans",
+   "sits",
+   "stands",
+   "runs",
+   "throws",
+   "catches",
+   "slaps",
+   "hits",
+   "punches",
+   "kicks",
+   "shifts",
+   "moves",
+   "leaves",
+   "enters",
+   "answers",
+   "whispers",
+   "shouts",
+   "calls",
+   "points",
+   "offers",
+   "hands",
+   "touches",
+   "wipes",
+   "pours",
+   "picks",
+   "gives",
+   "breaks",
+   "falls",
+   "rises",
+   "kneels",
+   "crouches",
+   "glances",
+   "stares",
+   "slides",
+   "folds",
+   "grips",
+   "presses",
+   "tugs",
+   "yanks",
+   "swings",
+   "spins",
+   "bends",
+   "straightens",
+   "shrugs",
+   "blinks",
+   "swallows",
+   "exhales",
+   "inhales",
+   "sighs",
+   "flinches",
+   "freezes",
+   "hesitates",
+   "waits",
+   "reads",
+   "writes",
+   "counts",
+   "tears",
+   "rips",
+   "snaps",
+   "slams",
+   "knocks",
+   "taps",
+   "strokes",
+   "brushes",
+   "adjusts",
+   "straps",
+   "ties"
+  ],
+  "sound_chars_zh": "嘎吱咔嚓哒嗒哐啷咣噼啪啦窸窣咚咕噜噔砰哗叮轰嘭嗖呼噗",
+  "meta_keys": [
+   "status",
+   "evidence",
+   "note",
+   "notes",
+   "sources",
+   "source",
+   "why",
+   "doc",
+   "comment",
+   "meta",
+   "test",
+   "tested",
+   "date",
+   "name",
+   "version",
+   "title",
+   "catches",
+   "data"
+  ],
+  "lib_exempt": {
+   "L26c": [
+    "light_gen.air.kinds.breath"
+   ]
+  },
+  "regex_tables": [
+   "infer",
+   "fixes",
+   "zh_swaps",
+   "zh_swap_words",
+   "zh_common",
+   "split"
+  ],
+  "delete_ok": [
+   "F-SIMILE"
+  ],
+  "place_thing": {
+   "note": "2.3.2 CHECK F-PLACE-THING: a room or a shop named after a thing, printed from the place's own words (its name, map, marks, spots, set-ups; a bible place): the model draws the thing (the door \"to the boot room\" drew boots). Each word maps to the thing it draws. English: a space also matches a hyphen or no space, and a plural; Chinese: as written. `keep: [\"F-PLACE-THING\"]` silences it.",
+   "en": {
+    "boot room": "boots",
+    "gun room": "guns",
+    "coat room": "coats",
+    "map room": "maps",
+    "flower shop": "flowers",
+    "florist's": "flowers",
+    "book shop": "books",
+    "book store": "books",
+    "shoe shop": "shoes",
+    "toy shop": "toys",
+    "wine cellar": "wine bottles",
+    "tool shed": "tools"
+   },
+   "zh": {
+    "靴子间": "boots",
+    "靴室": "boots",
+    "枪房": "guns",
+    "枪械室": "guns",
+    "衣帽间": "coats",
+    "地图室": "maps",
+    "花店": "flowers",
+    "书店": "books",
+    "鞋店": "shoes",
+    "玩具店": "toys",
+    "酒窖": "wine bottles",
+    "工具棚": "tools"
+   }
+  }
+ },
+ "fields": {
+  "ACTION": "beat `do` (or `how`, a state name) of this shot",
+  "FRAME": "the set-up / angle choice of this shot (engine), or a place `stage_near`/`near` text",
+  "VIEW": "the place `landmarks` / set-up `landmark`",
+  "CAMERA": "beat `do` (the quoted clause) or the set-up text",
+  "FOCUS": "beat `do` / `thing`",
+  "LIGHT": "the place light fields of the card (never rewritten by the prompt)",
+  "WEATHER": "spec `weather`",
+  "REFERENCES": "bible person `ref` / `anchor` / `states` / `name`",
+  "REFERENCE DETAIL": "bible person `ref` / `costume`",
+  "GOAL": "spec `goal`",
+  "TASK": "spec `goal` / beats",
+  "WHO PLAYS WHAT": "bible `want` / `hides` / beat `by`/`why`",
+  "LINES": "beat `say` items",
+  "WHERE EVERYONE IS": "spec `blocking` / place `plan`",
+  "SHOT LIST": "the shot choice (engine)",
+  "PLACE": "the place text / `landmarks` / `setups`",
+  "STATES": "spec `states` (state names and places)",
+  "LOCKS": "bible `costume` / `anatomy` / props",
+  "CAST": "bible `voice` / `want`",
+  "SOUND": "spec `sfx` / place `sound`",
+  "STYLE": "spec `look` / genre",
+  "PHYSICS": "bible `anatomy` / props `weight`",
+  "FORMAT": "spec `surface` / `dur` / shots",
+  "TEXT": "the field that wrote this text"
+ },
+ "msgs": {
+  "L01": {
+   "en": "{block}: unfilled placeholder {what}; the template that wrote it lacks this key (engine: pass every V key and assert after fill); writer: nothing to change.",
+   "zh": "{block}：未填的占位符{what}；写它的模板缺这个键（引擎：传入全部键并在填写后检查）；写作者无需改动。"
+  },
+  "L02": {
+   "en": "{block}: dict artefact \"{what}\" (a {{en, zh}} or empty field printed as text); change: {field} to a plain string or a list.",
+   "zh": "{block}：字典残留“{what}”（{{en, zh}}或空字段被当成文字打印）；修改：把{field}写成纯文本或列表。"
+  },
+  "L03.zh": {
+   "en": "{block}: Latin words in a Chinese prompt: {what}; change: give {field} a zh text (translate before the build).",
+   "zh": "{block}：中文提示词里有拉丁字母的词：{what}；修改：给{field}写中文（构建前翻译）。"
+  },
+  "L03.en": {
+   "en": "{block}: Chinese characters in an English prompt: {what}; change: give {field} an en text.",
+   "zh": "{block}：英文提示词里有汉字：{what}；修改：给{field}写英文。"
+  },
+  "L04": {
+   "en": "resolved.json: {what}; change: the engine field {field}.",
+   "zh": "resolved.json：{what}；修改：引擎字段{field}。"
+  },
+  "L05": {
+   "en": "{block}: grammar junk \"{what}\" ({rule}); normalise() fixes it.",
+   "zh": "{block}：语法残渣“{what}”（{rule}）；normalise() 会修好。"
+  },
+  "L05.nofix": {
+   "en": "{block}: grammar junk \"{what}\" ({rule}) that normalise() cannot fix; change: the template or {field}.",
+   "zh": "{block}：语法残渣“{what}”（{rule}），normalise() 修不了；修改：模板或{field}。"
+  },
+  "L05.subject": {
+   "en": "{block}: \"{what}\" has no subject ({rule}) and normalise() cannot tell whose clause it is; engine: prepend the beat subject from do_final (or camera.body_cause); change: beat `do` (start the clause with its subject).",
+   "zh": "{block}：“{what}”没有主语（{rule}），normalise() 判断不出是谁的动作；引擎：按 do_final 补上主语（或用 camera.body_cause）；修改：镜头的`do`（句子以主语开头）。"
+  },
+  "L05.dup": {
+   "en": "{block}: the item \"{what}\" is written twice in one block; normalise() drops the second copy.",
+   "zh": "{block}：同一段里“{what}”写了两次；normalise() 删掉第二次。"
+  },
+  "L06.subject": {
+   "en": "shot {shot} {block}: the quoted clause \"{what}\" has no subject; change: beat {shot} `do` (start the clause with its subject) or the engine prepends the subject / uses camera.body_cause.",
+   "zh": "镜头{shot} {block}：引用的“{what}”没有主语；修改：镜头{shot}的`do`（句子以主语开头），或由引擎补上主语/改用 camera.body_cause。"
+  },
+  "L06.cut": {
+   "en": "shot {shot} {block}: the quote of `do` is cut mid-word (\"{what}\"); engine: quote the first clause at a word boundary.",
+   "zh": "镜头{shot} {block}：对`do`的引用在词中间被截断（“{what}”）；引擎：在词边界处引用第一个分句。"
+  },
+  "L07.delete": {
+   "en": "fix {fix} ({what}): it deleted words without a replacement (\"{before}\" -> \"{after}\"); change: the fixer table entry {fix} (rewrite the whole clause, never delete).",
+   "zh": "修正{fix}（{what}）：删掉了词而没有替换（“{before}”->“{after}”）；修改：修正表{fix}（整句改写，绝不删除）。"
+  },
+  "L07.quote": {
+   "en": "fix {fix} ({what}): it changed quoted text \"{before}\"; change: the fixer {fix} must skip {{…}}, \"…\" and “…”.",
+   "zh": "修正{fix}（{what}）：改动了引号内的文字“{before}”；修改：修正{fix}必须跳过{{…}}、\"…\"和“…”。"
+  },
+  "L08": {
+   "en": "fix {fix}: the zh swap changed the sound word \"{what}\"; engine: revert the swap; change: remove the sound word from zh_swaps / zh_swap_words.",
+   "zh": "修正{fix}：中文替换改掉了拟声词“{what}”；引擎：撤销替换；修改：从 zh_swaps / zh_swap_words 里删掉这个拟声词。"
+  },
+  "L09": {
+   "en": "FIRST FRAME is printed but {why}; engine: drop the block; change: spec `surface.start_frame` (true only when a start frame is really passed) or the join route.",
+   "zh": "打印了 FIRST FRAME，但{why}；引擎：删掉这一段；修改：spec `surface.start_frame`（只有真的传入首帧时才为 true）或衔接方式。"
+  },
+  "L10": {
+   "en": "shot {shot}: {who} is named in {block} (\"{what}\") but is not present in this shot; engine: re-solve `with`/`toward` from present people; change: beat {shot} `with`/`to`, or the blocking (enter/exit).",
+   "zh": "镜头{shot}：{block}里写到了{who}（“{what}”），但这个镜头里他/她不在场；引擎：只从在场的人里重新确定`with`/`toward`；修改：镜头{shot}的`with`/`to`，或站位（进场/离场）。"
+  },
+  "L11.speaker": {
+   "en": "shot {shot}: {who} speaks in this shot but gets the listener cue \"{what}\"; engine: the cue by role (speaker -> talk cue); change: beat {shot} `type` or `who`.",
+   "zh": "镜头{shot}：{who}在这个镜头里说话，却拿到了听者提示“{what}”；引擎：按角色选提示（说话的人用说话提示）；修改：镜头{shot}的`type`或`who`。"
+  },
+  "L11.noline": {
+   "en": "shot {shot}: the cue \"{what}\" assumes a line, but no line plays in this shot; engine: the no-line variant; change: beat {shot} `type` (listen/alone) or give the shot a line.",
+   "zh": "镜头{shot}：提示“{what}”假定有一句台词，但这个镜头里没有台词；引擎：用无台词的版本；修改：镜头{shot}的`type`（listen/alone）或给这个镜头一句台词。"
+  },
+  "L12": {
+   "en": "shot {shot}: \"{what}\" while {who}'s hands are busy (\"{why}\"); engine: drop the hands slot of the cue; change: nothing (or beat {shot} `do`).",
+   "zh": "镜头{shot}：写了“{what}”，但{who}的手正忙着（“{why}”）；引擎：去掉提示里的手部槽位；修改：无（或镜头{shot}的`do`）。"
+  },
+  "L13": {
+   "en": "shot {shot}: CAMERA says {who} steps in (\"{what}\") but `do` has no approach by {who}; engine: re-pick the move without pushed_back; change: beat {shot} `do` only if {who} really steps in.",
+   "zh": "镜头{shot}：CAMERA 写{who}逼近一步（“{what}”），但`do`里{who}没有走近的动作；引擎：重新选运动，排除 pushed_back；修改：只有{who}真的走近时才改镜头{shot}的`do`。"
+  },
+  "L14.last": {
+   "en": "shot {shot}: \"{what}\" but `do` names no look back{why}; engine: the exit cue without the last look (the back stays turned); change: beat {shot} `do` if {who} does look back.",
+   "zh": "镜头{shot}：写了“{what}”，但`do`里没有回头看{why}；引擎：用不带最后一眼的离场提示（背一直对着）；修改：如果{who}确实回头，改镜头{shot}的`do`。"
+  },
+  "L14.gaze": {
+   "en": "shot {shot}: the cue aims {who}'s eyes at {target} (\"{what}\") but `do` gives the gaze to {gaze}; engine: toward = {gaze}; change: beat {shot} `to` or `do`.",
+   "zh": "镜头{shot}：提示把{who}的目光对准{target}（“{what}”），但`do`里目光给了{gaze}；引擎：toward = {gaze}；修改：镜头{shot}的`to`或`do`。"
+  },
+  "L14.back": {
+   "en": "shot {shot}: the cue aims {who}'s eyes at {target} (\"{what}\") but `do` turns the back to {target} (\"{gaze}\"); engine: the back-turned cue (no eyes on {target}) and a back angle; change: beat {shot} `do` if the face turns.",
+   "zh": "镜头{shot}：提示把{who}的目光对准{target}（“{what}”），但`do`里是背对{target}（“{gaze}”）；引擎：用背对的提示（不写目光落在{target}身上）并选背面角度；修改：如果脸会转过来，改镜头{shot}的`do`。"
+  },
+  "L15": {
+   "en": "shot {shot}: along_arm runs along {owner}'s outstretched arm, but {why}; engine: {action}; change: beat {shot} `do` (who holds the arm out).",
+   "zh": "镜头{shot}：顺着手臂的角度沿着{owner}伸出的手臂，但{why}；引擎：{action}；修改：镜头{shot}的`do`（是谁伸出手臂）。"
+  },
+  "L16": {
+   "en": "shot {shot}: FRAME calls the pair sharp but holds {who} soft as the counterweight (\"{what}\"); engine: held_by from the foreground, a landmark or a thing; change: nothing.",
+   "zh": "镜头{shot}：FRAME 说两人都清晰，却让{who}虚着当配重（“{what}”）；引擎：配重改用前景、地标或场景里的东西；修改：无。"
+  },
+  "L17": {
+   "en": "shot {shot}: POV {why}; engine: re-pick the angle (no POV); change: beat {shot} `thing` or `do` (what the viewer looks at).",
+   "zh": "镜头{shot}：主观视角{why}；引擎：重新选角度（不用主观视角）；修改：镜头{shot}的`thing`或`do`（看的人看的是什么）。"
+  },
+  "L18": {
+   "en": "{block}: the human word \"{what}\" in a clause about the animal {who}; engine: the animal swap table; change: nothing (or the bible `kind` of {who}).",
+   "zh": "{block}：关于动物{who}的句子里有人类用词“{what}”；引擎：动物替换表；修改：无（或圣经里{who}的`kind`）。"
+  },
+  "L19": {
+   "en": "shot {shot}: the voice-over line of {who} {why}; engine: the V.O. form (no \"says:\", no mouth or listener clause); change: mark the line `vo: true` in the spec.",
+   "zh": "镜头{shot}：{who}的画外音台词{why}；引擎：用画外音格式（不写“说：”，不写嘴和听者）；修改：在 spec 里把这句标为`vo: true`。"
+  },
+  "L19.head": {
+   "en": "the voice-over line {n} (\"{what}\") is missing from {where}; engine: print every V.O. in the LINES ledger and SOUND.",
+   "zh": "画外音台词{n}（“{what}”）没有出现在{where}；引擎：把每句画外音写进 LINES 和 SOUND。"
+  },
+  "L20": {
+   "en": "LOCKS: \"{what}\" but the present people count {m} ({list}); engine: N = the sum of `count` of present people; change: the group `count` in the bible/spec.",
+   "zh": "LOCKS：“{what}”，但在场人数合计是{m}（{list}）；引擎：N = 在场者`count`之和；修改：圣经/spec 里群体的`count`。"
+  },
+  "L20.group": {
+   "en": "LOCKS: the count lock does not name the group {who}; engine: list every group with its count.",
+   "zh": "LOCKS：人数锁没有写到群体{who}；引擎：把每个群体和人数都写上。"
+  },
+  "L21": {
+   "en": "{block}: \"{what}\" puts {prop} in {who}'s hand, but its state says {where}; engine: print the state place; change: the state row or `holder` of {prop}.",
+   "zh": "{block}：“{what}”把{prop}放在{who}手里，但它的状态是{where}；引擎：写状态里的位置；修改：{prop}的状态行或`holder`。"
+  },
+  "L22.window": {
+   "en": "shot {shot} {block}: names {t} s, outside the shot window {ts}–{te} s; engine: rewrite the second from resolved times; change: `at`/`say_t` of that event or line.",
+   "zh": "镜头{shot} {block}：写的是{t}秒，在镜头时间{ts}–{te}秒之外；引擎：按 resolved 的时间改写；修改：这个事件或台词的`at`/`say_t`。"
+  },
+  "L22.nomatch": {
+   "en": "shot {shot} {block}: names {t} s, which matches no resolved event or line of the shot; engine: rewrite from resolved; change: the event `at` of beat {shot}.",
+   "zh": "镜头{shot} {block}：写的是{t}秒，和 resolved 里这个镜头的任何事件或台词都对不上；引擎：按 resolved 改写；修改：镜头{shot}事件的`at`。"
+  },
+  "L22.ledger": {
+   "en": "LINES row {n}: {what}, resolved says {why}; engine: rewrite the ledger from resolved.",
+   "zh": "LINES 第{n}行：{what}，resolved 是{why}；引擎：按 resolved 重写台词表。"
+  },
+  "L23": {
+   "en": "CHECK {check} cannot be satisfied by its own advice ({why}); change: the generator of {check} (engine bug, unit-test it).",
+   "zh": "CHECK {check} 按它自己的建议也无法消除（{why}）；修改：{check}的生成代码（引擎错误，需单元测试）。"
+  },
+  "L24.missing": {
+   "en": "{who} is attached but not in `have` and has no ASSET line; engine: emit the ASSET; change: `have` (spec/bible `elements`) if the user already has it.",
+   "zh": "{who}被引用了，但不在`have`里，也没有 ASSET 行；引擎：输出 ASSET；修改：如果用户已经有了，把它加进`have`（spec/圣经的`elements`）。"
+  },
+  "L24.stats": {
+   "en": "the ASSET text for {who} carries test statistics (\"{what}\"); engine: the clean user text.",
+   "zh": "{who}的 ASSET 文字里带着测试统计（“{what}”）；引擎：用干净的用户文字。"
+  },
+  "L25": {
+   "en": "the prompt speaks of the card (\"{what}\") but no place card is attached; engine: emit the card ASSET and its reference line, or drop the card words; change: `have` or the place card.",
+   "zh": "提示词里提到了场景卡（“{what}”），但没有附上场景卡；引擎：输出场景卡 ASSET 和引用行，或删掉这些词；修改：`have`或场景卡。"
+  },
+  "L26a": {
+   "en": "{block}: film-stock brand \"{what}\"; engine: the brand-free stock wording; change: nothing.",
+   "zh": "{block}：胶片品牌“{what}”；引擎：改成不带品牌的胶片说法；修改：无。"
+  },
+  "L26b": {
+   "en": "{block}: eye-light wording \"{what}\" (it renders glowing eyes); engine: the matte-eye wording; change: {field} if the words came from the spec.",
+   "zh": "{block}：眼睛里的光“{what}”（会画出发光的眼睛）；引擎：改成哑光眼睛的说法；修改：如果这些词来自 spec，改{field}。"
+  },
+  "L26c": {
+   "en": "{block}: \"{what}\" in a place that is not cold; engine: the breath moves the chest and shoulders; change: `cold: true` on the place only if it is cold.",
+   "zh": "{block}：在不冷的地方写了“{what}”；引擎：改成呼吸带动胸口和肩膀；修改：只有真的冷时才给场景加`cold: true`。"
+  },
+  "L26d": {
+   "en": "{block}: risky damage word \"{what}\" in a reference text; engine: the risk table (\"{repl}\"); change: bible `ref`/`costume`/`anatomy`{who}.",
+   "zh": "{block}：引用文字里有危险的伤痕词“{what}”；引擎：风险替换表（“{repl}”）；修改：圣经的`ref`/`costume`/`anatomy`{who}。"
+  },
+  "L27.leaves": {
+   "en": "{block}: \"{what}\" blows at a place without trees; engine: weather debris = {debris}; change: spec `weather.debris`.",
+   "zh": "{block}：没有树的地方吹起了“{what}”；引擎：风里的东西改成{debris}；修改：spec `weather.debris`。"
+  },
+  "L27.grit": {
+   "en": "{block}: \"{what}\" at the sea; engine: weather debris = spray; change: spec `weather.debris`.",
+   "zh": "{block}：海边写了“{what}”；引擎：风里的东西改成浪花水沫；修改：spec `weather.debris`。"
+  },
+  "L27.cloth": {
+   "en": "{block}: hair and clothes on a thing (\"{what}\"); engine: drop the cloth clause for a non-person.",
+   "zh": "{block}：东西上写了头发和衣服（“{what}”）；引擎：对非人物删掉衣物这一句。"
+  },
+  "L28": {
+   "en": "{block}: person words (\"{what}\") where nobody is present; engine: the nobody profile for this block.",
+   "zh": "{block}：没有人在场，却写了人物用词（“{what}”）；引擎：这一段改用无人版本。"
+  },
+  "L29.height": {
+   "en": "shot {shot}: FRAME says {h1} height, CAMERA says {h2}; engine: one height source (the angle takes the CAMERA height); change: nothing.",
+   "zh": "镜头{shot}：FRAME 写{h1}的高度，CAMERA 写{h2}；引擎：只用一个高度来源（角度取 CAMERA 的高度）；修改：无。"
+  },
+  "L29.floor": {
+   "en": "shot {shot}: \"{what}\" while `do` acts on the ground (\"{why}\"); engine: drop the clause or re-pick the angle.",
+   "zh": "镜头{shot}：写了“{what}”，但`do`的动作在地面上（“{why}”）；引擎：删掉这一句或重新选角度。"
+  },
+  "L30.float": {
+   "en": "PHYSICS: \"{what}\" for everyone while {who} floats; engine: the float physics line and exclude {who} from the base; change: `floats: true` on {who}.",
+   "zh": "PHYSICS：给所有人写了“{what}”，但{who}是飘着的；引擎：加飘浮的物理说明，并把{who}排除在基本句之外；修改：给{who}加`floats: true`。"
+  },
+  "L30.fight": {
+   "en": "{block}: \"{what}\" for {n} blow(s) in `do`; engine: a single-contact line, no fight law; change: beat `contacts` only if it is a real exchange.",
+   "zh": "{block}：`do`里只有{n}次击打，却写了“{what}”；引擎：改成单次接触，不加打斗规则；修改：只有真的互相交手才写`contacts`。"
+  },
+  "L31": {
+   "en": "shot {shot}: FOCUS says \"{what}\" but `do` {why}; engine: the verb from `do` or the neutral rack (\"as it comes toward the lens\"); change: nothing.",
+   "zh": "镜头{shot}：FOCUS 写“{what}”，但`do`{why}；引擎：用`do`里的动词，或中性的转焦（“当它朝镜头移近时”）；修改：无。"
+  },
+  "L32": {
+   "en": "shot {shot}: {block} names {mark} (\"{what}\"), which set-up {setup} does not see; engine: re-pick the set-up or drop the mark.",
+   "zh": "镜头{shot}：{block}写到了{mark}（“{what}”），但视点{setup}看不到它；引擎：重新选视点或删掉这个地标。"
+  },
+  "L33.line": {
+   "en": "the line \"{what}\" is not in the head: it first appears in {where} (about {tok} tokens in); engine: the LINES ledger in the HEAD, word for word.",
+   "zh": "台词“{what}”不在 HEAD 里：它第一次出现在{where}（约第{tok}个 token）；引擎：把台词逐字写进 HEAD 的台词表。"
+  },
+  "L33.late": {
+   "en": "the line \"{what}\" is in the head but ends at about {tok} tokens, past the ~2,000-token reading window; engine: move the LINES ledger up / compact the rows above it.",
+   "zh": "台词“{what}”在 HEAD 里，但结束在约{tok}个 token 处，超出了约2,000 token 的阅读窗口；引擎：把台词表往前放，或把它前面的行写紧凑。"
+  },
+  "L33.head": {
+   "en": "HEAD is about {tok} tokens (> 2,000); engine: write the SHOT LIST rows in compact label form (never cut).",
+   "zh": "HEAD 约{tok}个 token（> 2,000）；引擎：SHOT LIST 改用紧凑的标签行（绝不删减）。"
+  },
+  "L33.refs": {
+   "en": "REFERENCES alone is about {tok} tokens (> 2,000); change: shorter bible `anchor`s for the references.",
+   "zh": "仅 REFERENCES 就约有{tok}个 token（> 2,000）；修改：给参考图写更短的`anchor`。"
+  },
+  "L34": {
+   "en": "lib {path}: {what} ({rule}); change: this lib string.",
+   "zh": "库 {path}：{what}（{rule}）；修改：这条库字符串。"
+  },
+  "L35": {
+   "en": "part {part}: shared references in another order ({what}) than part {first} ({why}); engine: the film-wide bible order.",
+   "zh": "第{part}段：共同的参考图顺序（{what}）和第{first}段（{why}）不同；引擎：整部片统一用圣经顺序。"
+  },
+  "L36": {
+   "en": "shot {shot}: the sticky choice was kept although set-up {setup} changed; engine: re-solve the shot fresh.",
+   "zh": "镜头{shot}：视点{setup}已经改了，却还沿用旧的选择；引擎：重新求解这个镜头。"
+  },
+  "L39": {
+   "en": "{block}: \"{what}\" runs a tag or a word into the next seconds; engine: the template before it lost its sentence end (a full stop, or a space before the time); writer: nothing to change.",
+   "zh": "{block}：“{what}”把人物标签或词和后面的秒数粘在了一起；引擎：前面那个模板丢了句末（句号，或时间前的空格）；写作者无需改动。"
+  }
+ },
+ "why": {
+  "L09.nostart": {
+   "en": "no start frame is passed (surface.start_frame is false or unknown)",
+   "zh": "没有传入首帧（surface.start_frame 为 false 或未知）"
+  },
+  "L09.route": {
+   "en": "the join route is {route}, not last_frame",
+   "zh": "衔接方式是{route}，不是 last_frame"
+  },
+  "L14.back": {
+   "en": ", and it turns the back (\"{x}\")",
+   "zh": "，而且是背过身的（“{x}”）"
+  },
+  "L15.noverb": {
+   "en": "`do` has no arm-extension verb",
+   "zh": "`do`里没有伸手臂的动作"
+  },
+  "L15.other": {
+   "en": "the arm in `do` belongs to {x}",
+   "zh": "`do`里伸出手臂的是{x}"
+  },
+  "L15.act_swap": {
+   "en": "fill the angle with {x} as the arm owner",
+   "zh": "让{x}当伸手臂的人"
+  },
+  "L15.act_drop": {
+   "en": "re-pick the angle without along_arm",
+   "zh": "重新选角度，不用 along_arm"
+  },
+  "L17.animal": {
+   "en": "from the animal {x} (no animal POV variant)",
+   "zh": "是从动物{x}的眼睛看的（没有动物版本）"
+  },
+  "L17.target": {
+   "en": "aims at {x}, whom `do` does not look at",
+   "zh": "对准了{x}，但`do`里并没有看他/她"
+  },
+  "L19.says": {
+   "en": "is written as a spoken line (\"says:\")",
+   "zh": "被写成了当面说的话（“说：”）"
+  },
+  "L19.mouth": {
+   "en": "gets a mouth or listener clause (\"{x}\")",
+   "zh": "带了嘴或听者的句子（“{x}”）"
+  },
+  "L31.nolift": {
+   "en": "has no lift verb",
+   "zh": "里没有举起的动作"
+  },
+  "L31.not": {
+   "en": "says \"{x}\"",
+   "zh": "写的是“{x}”"
+  }
+ },
+ "replace": {
+  "L26a": {
+   "en": "35 mm colour negative, a daylight stock's texture by day, a tungsten stock's by night",
+   "zh": "35毫米彩色负片，白天是日光片的质感，夜里是灯光片的质感"
+  },
+  "L26b": {
+   "en": "the eyes natural and matte, lit only by the place, the iris its own colour",
+   "zh": "眼睛自然、不反光，只受场景的光照着，虹膜是它自己的颜色"
+  },
+  "L26c": {
+   "en": "the breath moves the chest and shoulders",
+   "zh": "呼吸带动胸口和肩膀起伏"
+  },
+  "L26d.scar": {
+   "en": "an old flat line the colour of the skin, no redness, about 2 cm",
+   "zh": "一道和皮肤同色的旧的平线，不发红，约2厘米"
+  },
+  "L26d.nose": {
+   "en": "a slightly crooked nose",
+   "zh": "鼻子微微有点歪"
+  },
+  "L26d.bruise": {
+   "en": "a patch of skin a shade darker, matte and dry",
+   "zh": "一小块颜色深一点的皮肤，不反光，干的"
+  }
+ },
+ "debris": {
+  "spray": {
+   "en": "spray and salt mist",
+   "zh": "浪花水沫和带盐的雾气"
+  },
+  "grass_seed": {
+   "en": "grass seed and dry stalks",
+   "zh": "草籽和干草茎"
+  },
+  "snow": {
+   "en": "loose snow",
+   "zh": "散雪"
+  },
+  "dust": {
+   "en": "dust and scraps of paper",
+   "zh": "尘土和碎纸片"
+  }
+ },
+ "hints": {
+  "normalise": "run normalise(text) and lint again",
+  "exclude_move": "re-solve the shot with this camera move excluded (−100)",
+  "exclude_angle": "re-solve the shot with this angle excluded (−100)",
+  "exclude_setup": "re-solve the shot with this set-up excluded (−100)",
+  "drop_slot": "render the acting cue without this slot (hands, eyes, …) for this person in this shot",
+  "set_toward": "set the gaze / toward target of this person in this shot to the given target",
+  "cue_role": "choose the acting cue by role: speaker (talk cue), no_line (wordless variant), exit_back (no last look)",
+  "arm_owner": "fill along_arm with this tag as the arm owner (or exclude along_arm when null)",
+  "held_by_from": "take held_by from these sources only (never a person in frame)",
+  "exclude_tag": "re-solve with/toward/listener of the shot without this tag (only present people)",
+  "vo_line": "print this line in the V.O. form (no \"says:\", no mouth/listener clause), in LINES and SOUND",
+  "set_count": "write the count lock with this N and every group with its count",
+  "prop_place": "print the prop at this holder/place (the state row) instead of \"in X's hand\"",
+  "rewrite_seconds": "rewrite the named seconds of this block from resolved times ([old, new] pairs; new = null means the shot window)",
+  "emit_asset": "emit an ASSET line (and the reference) for this tag",
+  "clean_asset_text": "replace the ASSET text by the user text without statistics",
+  "drop_card_words": "drop the card words when no card is attached (or emit the card ASSET)",
+  "replace": "replace the first string by the second in the named block (risk table)",
+  "drop_clause": "drop this clause from the named block",
+  "drop_block": "do not print this block",
+  "weather_debris": "set the weather debris to this key (lib_lint debris)",
+  "nobody_profile": "render this block with the nobody profile",
+  "height": "use this one height in FRAME and CAMERA",
+  "physics_float": "add the float physics line for these tags and exclude them from the base line",
+  "contacts": "set the contact count of the shot (1 = single-contact line, no fight law)",
+  "focus_verb": "take the FOCUS verb from do (\"from_do\") or the neutral rack (\"neutral\")",
+  "lines_to_head": "print these lines (by n, or the words) in the LINES ledger of the HEAD",
+  "compact_rows": "write the SHOT LIST rows in compact label form",
+  "ref_order": "list the references in this order",
+  "resolve_fresh": "drop the sticky choice of this shot and solve it fresh",
+  "revert_fix": "undo this fix (index into resolved fixes)",
+  "translate": "the field needs a text in the build language (agent translates, or the other language with a NOTE)",
+  "field": "the writer must change this spec/bible field; no engine action",
+  "engine_bug": "a generator bug: fix the code (unit test), not the spec",
+  "block": "context: the block the finding is in",
+  "at": "context: the character offset in the prompt",
+  "shot": "context: the 1-based shot number as printed (resolved shots[i] with i = shot - 1)"
+ }
+}

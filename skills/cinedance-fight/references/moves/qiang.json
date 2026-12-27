@@ -1,0 +1,70 @@
+{
+ "prefix": "QG",
+ "style": "Wushu spear (qiang)",
+ "entries": [
+  {
+   "code": "QG-W1",
+   "name": "Straight thrust (Zha qiang)",
+   "kind": "weapon",
+   "move": "The rear hand drives the spear shaft forward through the loose front hand so the spearhead shoots straight out at chest height, the hips and bow stance driving behind it.",
+   "contact": "The spearhead meets the opponent's blade or shaft and slides along it.",
+   "reaction": "The opponent's torso pulls back and weight drops onto the rear leg."
+  },
+  {
+   "code": "QG-W2",
+   "name": "Piercing thrust (Chuan qiang)",
+   "kind": "weapon",
+   "move": "The spear slides through the front hand in a long straight thrust that travels the full length of the shaft, the body stepping in deep behind it.",
+   "contact": "The spearhead is caught on the opponent's weapon and deflected past the body.",
+   "reaction": "The opponent leans away from the line and steps back."
+  },
+  {
+   "code": "QG-W3",
+   "name": "Upward flick (Beng qiang)",
+   "kind": "weapon",
+   "move": "The rear hand snaps down so the spearhead flicks sharply upward from level, aimed at the opponent's wrists.",
+   "contact": "The spearhead knocks up into the underside of the opponent's blade or wrists guard.",
+   "reaction": "The opponent's weapon jumps upward and their arms lift."
+  },
+  {
+   "code": "QG-W4",
+   "name": "Downward tap (Dian qiang)",
+   "kind": "weapon",
+   "move": "The rear hand lifts so the spearhead taps sharply downward from level onto the opponent's hands or weapon.",
+   "contact": "The spearhead taps down on the opponent's blade or wrist guard.",
+   "reaction": "The opponent's weapon dips and their hands drop."
+  },
+  {
+   "code": "QG-W5",
+   "name": "Rising butt strike (Tiao ba)",
+   "kind": "weapon",
+   "move": "The spear's butt end swings up from low behind the body on a vertical arc toward the opponent's chin or weapon, the hips turning into it.",
+   "contact": "The butt end knocks up into the opponent's weapon or under the forearm as blunt contact.",
+   "reaction": "The opponent's arms are flung upward and their head tilts back."
+  },
+  {
+   "code": "QG-T1",
+   "name": "Outer parry (Lan qiang)",
+   "kind": "defence",
+   "move": "The spearhead circles outward and counterclockwise, the shaft sweeping the opponent's spear away to the outside line as the hips turn.",
+   "contact": "The shaft knocks against the opponent's shaft and pushes it wide.",
+   "reaction": "The opponent's spear is carried off line and their front shoulder turns open."
+  },
+  {
+   "code": "QG-T2",
+   "name": "Inner parry (Na qiang)",
+   "kind": "defence",
+   "move": "The spearhead circles inward and clockwise, the shaft pressing the opponent's spear down and in toward the center as the hips turn back.",
+   "contact": "The shaft presses on the opponent's shaft and pins it downward.",
+   "reaction": "The opponent's spearhead drops to the floor and their weight leans forward."
+  },
+  {
+   "code": "QG-W6",
+   "name": "Vertical figure-eight (Wu hua qiang)",
+   "kind": "weapon",
+   "move": "Both hands spin the spear in vertical figure-eight rings on either side of the body, the shaft sweeping close past the shoulders while the feet step.",
+   "contact": "The spinning shaft knocks aside weapons that enter the rings.",
+   "reaction": "The opponent stays back from the spinning shaft, weight on the rear foot."
+  }
+ ]
+}

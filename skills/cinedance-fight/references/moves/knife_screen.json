@@ -1,0 +1,62 @@
+{
+ "prefix": "KN",
+ "style": "Knife, dagger, machete and karambit (stage combat)",
+ "entries": [
+  {
+   "code": "KN-W1",
+   "name": "Straight knife thrust",
+   "kind": "weapon",
+   "move": "The knife hand drives straight forward from the hip toward the opponent's midsection, the rear foot pushing and the shoulder extending behind it, met by the defender's block.",
+   "contact": "The defender's forearm or knife intercepts the attacking wrist before the point arrives.",
+   "reaction": "The defender pivots off the line, weight onto the outside foot, and takes the wrist."
+  },
+  {
+   "code": "KN-W2",
+   "name": "Downward knife attack",
+   "kind": "weapon",
+   "move": "The knife rises in an icepick grip beside the ear and drives straight down at the collarbone line, the body dropping its weight behind it, into the defender's raised block.",
+   "contact": "The attacking wrist lands on the defender's crossed forearms above the head.",
+   "reaction": "The defender's knees bend under the force, then they turn and drive the arm down and away."
+  },
+  {
+   "code": "KN-W3",
+   "name": "Upward knife attack",
+   "kind": "weapon",
+   "move": "The knife sweeps up from below the waist toward the opponent's midsection in a rising arc, the legs driving up behind it, met by the defender's low block.",
+   "contact": "The defender's forearm presses down onto the attacking wrist at belt height.",
+   "reaction": "The defender's hips pull back out of line and the weight drops onto the rear foot."
+  },
+  {
+   "code": "KN-W4",
+   "name": "Horizontal knife slash",
+   "kind": "weapon",
+   "move": "The knife hand whips flat across at chest height from one side to the other, the shoulders turning behind it, while the defender sways back out of reach or blocks the forearm.",
+   "contact": "The defender's forearm or knife meets the attacking wrist in mid-swing.",
+   "reaction": "The defender's torso leans back out of reach, weight on the heels."
+  },
+  {
+   "code": "KN-W5",
+   "name": "Diagonal knife slash",
+   "kind": "weapon",
+   "move": "The knife hand swings diagonally from shoulder height down across the body to the opposite hip, the hips turning behind it, into the defender's guarding blade or forearm.",
+   "contact": "Blade meets blade with a sharp clink, or the defender's forearm catches the attacking wrist.",
+   "reaction": "The defender steps back on a diagonal, weight shifting to the rear foot."
+  },
+  {
+   "code": "KN-W6",
+   "name": "Return knife slash",
+   "kind": "weapon",
+   "move": "After a slash ends, the knife hand turns over and snaps straight back along the same line on a backhand, the shoulders reversing behind it, toward the defender's guarding blade.",
+   "contact": "The returning blade clinks off the defender's blade or is caught at the wrist.",
+   "reaction": "The defender twists away from the return, weight onto the far foot."
+  },
+  {
+   "code": "KN-W7",
+   "name": "Knife butt strike",
+   "kind": "weapon",
+   "move": "From close range, the knife hand drives the butt of the grip forward and down in a short hammer-fist arc, the body dropping behind it, onto the opponent's forearm or shoulder.",
+   "contact": "The butt of the grip knocks onto the opponent's forearm or the top of the shoulder.",
+   "reaction": "The struck shoulder sags and the opponent's head dips forward."
+  }
+ ]
+}

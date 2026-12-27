@@ -1,0 +1,142 @@
+{
+ "prefix": "FEN",
+ "style": "Sport fencing",
+ "entries": [
+  {
+   "code": "FEN-W1",
+   "name": "Direct thrust",
+   "kind": "weapon",
+   "move": "The sword arm straightens fully forward on a direct line to the opponent's target as the front foot lunges, the rear leg extending and the free arm dropping behind.",
+   "contact": "The blunt tip arrives on the jacket and the blade bends in a shallow arc.",
+   "reaction": "The opponent's torso recoils back, weight onto the rear foot."
+  },
+  {
+   "code": "FEN-W2",
+   "name": "Disengagement thrust",
+   "kind": "weapon",
+   "move": "The point dips under the opponent's blade in a small half-circle from one line to the other, then the arm extends straight in the new line as the lunge follows.",
+   "contact": "The blunt tip lands on the jacket in the opened line, the blade bowing.",
+   "reaction": "The opponent's parry closes on empty air and their weight drops back."
+  },
+  {
+   "code": "FEN-W3",
+   "name": "Counter-disengagement thrust",
+   "kind": "weapon",
+   "move": "As the opponent changes line, the point circles in the same direction to slip around their blade and extends straight in the line they just left, the lunge driving it.",
+   "contact": "The blunt tip finds the jacket around the opponent's late parry.",
+   "reaction": "The opponent's guard is left off line and their shoulders flinch back."
+  },
+  {
+   "code": "FEN-W4",
+   "name": "Cut-over thrust (Coupe)",
+   "kind": "weapon",
+   "move": "The wrist lifts the point up and over the tip of the opponent's blade into the other line, then the arm drops and extends into a straight lunge.",
+   "contact": "The blunt tip lands on the jacket on the far side of the opponent's blade.",
+   "reaction": "The opponent's guard lags behind and they lean back onto the rear foot."
+  },
+  {
+   "code": "FEN-W5",
+   "name": "Head cut (sabre)",
+   "kind": "weapon",
+   "move": "The sabre arm extends and the blade drops on a short vertical arc onto the top of the opponent's mask as the front foot lunges.",
+   "contact": "The flexible blade slaps flat on top of the mask.",
+   "reaction": "The opponent's head ducks forward and down, weight settling onto the front foot."
+  },
+  {
+   "code": "FEN-W6",
+   "name": "Cheek cut (sabre)",
+   "kind": "weapon",
+   "move": "The sabre swings on a short horizontal arc from the wrist and forearm to the side of the opponent's mask as the lunge lands.",
+   "contact": "The blade slaps against the side of the mask.",
+   "reaction": "The opponent's head tilts away from the touch, weight onto the far foot."
+  },
+  {
+   "code": "FEN-W7",
+   "name": "Flank cut (sabre)",
+   "kind": "weapon",
+   "move": "The sabre sweeps horizontally under the opponent's arm onto the side of the torso as the body lunges forward.",
+   "contact": "The blade slaps flat against the side of the jacket.",
+   "reaction": "The opponent's elbow closes down to the hip and the torso twists away."
+  },
+  {
+   "code": "FEN-W8",
+   "name": "Chest cut (sabre)",
+   "kind": "weapon",
+   "move": "The sabre crosses diagonally from the outside onto the front of the opponent's chest, the arm extending with the lunge.",
+   "contact": "The blade slaps flat across the front of the jacket.",
+   "reaction": "The opponent's chest caves slightly and weight rocks back onto the heels."
+  },
+  {
+   "code": "FEN-W9",
+   "name": "Arm cut (sabre)",
+   "kind": "weapon",
+   "move": "The sabre flicks on a small arc from the wrist onto the outside of the opponent's sword arm without a full lunge.",
+   "contact": "The blade taps against the sleeve of the forearm.",
+   "reaction": "The opponent's sword arm jerks back toward the body."
+  },
+  {
+   "code": "FEN-W10",
+   "name": "Attack",
+   "kind": "weapon",
+   "move": "The sword arm extends first and the front foot advances into a lunge or a running advance, the point threatening the target before the feet arrive.",
+   "contact": "The blunt tip or blade arrives on the jacket at the end of the extension.",
+   "reaction": "The opponent retreats with a quick step back, weight on the rear leg."
+  },
+  {
+   "code": "FEN-T1",
+   "name": "Riposte",
+   "kind": "weapon",
+   "move": "Right after the parry deflects the opponent's blade, the sword arm extends straight back along the closed line at the attacker's chest, often without moving the feet.",
+   "contact": "The blunt tip lands on the attacker's jacket while they are still in the lunge.",
+   "reaction": "The attacker, stuck forward in the lunge, flinches back and scrambles to recover."
+  },
+  {
+   "code": "FEN-T2",
+   "name": "Counter-riposte",
+   "kind": "weapon",
+   "move": "The original attacker parries the riposte and immediately extends back along the line, the blade answering from the lunge or the recovery.",
+   "contact": "The blunt tip lands on the riposting fencer's jacket.",
+   "reaction": "The opponent's arm stays extended too long and their torso jerks back."
+  },
+  {
+   "code": "FEN-T3",
+   "name": "Stop hit",
+   "kind": "weapon",
+   "move": "As the opponent prepares or advances, the sword arm shoots straight out into their oncoming line with a short step or none, landing before their attack finishes.",
+   "contact": "The blunt tip meets the advancing opponent's jacket or sleeve.",
+   "reaction": "The opponent's advance halts mid-step, weight caught on the front foot."
+  },
+  {
+   "code": "FEN-T4",
+   "name": "Stop hit with opposition",
+   "kind": "weapon",
+   "move": "The sword arm extends into the opponent's attack while the blade and guard close the line against their blade, deflecting it and landing in the same motion.",
+   "contact": "The blunt tip lands on the jacket while the opponent's blade slides off the guard.",
+   "reaction": "The opponent's blade is pushed wide and their lunge ends off balance forward."
+  },
+  {
+   "code": "FEN-W11",
+   "name": "Remise",
+   "kind": "weapon",
+   "move": "After the first attack is parried and not answered at once, the arm stays extended and replaces the point in the same line without withdrawing it.",
+   "contact": "The blunt tip lands again on the jacket in the same line.",
+   "reaction": "The opponent, late on the riposte, pulls the torso back."
+  },
+  {
+   "code": "FEN-W12",
+   "name": "Redoublement",
+   "kind": "weapon",
+   "move": "After the first attack is parried, the arm withdraws slightly and renews the attack in a new line with a disengage or cut-over, the feet still in the lunge.",
+   "contact": "The blunt tip lands on the jacket in the new line.",
+   "reaction": "The opponent's held parry is left behind and they lean back."
+  },
+  {
+   "code": "FEN-W13",
+   "name": "Reprise",
+   "kind": "weapon",
+   "move": "The fencer recovers forward or back to guard, then launches a fresh attack with a new lunge or advance.",
+   "contact": "The blunt tip lands on the jacket at the end of the renewed lunge.",
+   "reaction": "The opponent retreats again, weight shifting back."
+  }
+ ]
+}

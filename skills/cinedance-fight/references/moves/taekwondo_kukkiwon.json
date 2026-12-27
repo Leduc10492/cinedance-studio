@@ -1,0 +1,742 @@
+{
+ "prefix": "TKD",
+ "style": "Taekwondo (Kukkiwon / WT)",
+ "entries": [
+  {
+   "code": "TKD-K1",
+   "name": "Front kick (ap chagi)",
+   "kind": "kick",
+   "move": "The kicking knee lifts high in front of the chest and the foot snaps straight forward along the centre line to the opponent's stomach or chin, hips pushing in behind it, then the lower leg recoils and the foot sets back down.",
+   "contact": "The ball of the foot lands square on the stomach or under the chin with a short snapping thrust.",
+   "reaction": "The torso folds forward over the stomach and the weight drops back onto the heels; on a high target the chin tips up and the head rocks back."
+  },
+  {
+   "code": "TKD-K2",
+   "name": "Side kick (yeop chagi)",
+   "kind": "kick",
+   "move": "The kicking knee chambers across the body, the support foot pivots until the heel points at the opponent, and the foot drives straight out sideways edge-first to the ribs or face, hip, shoulder and kicking heel in one line.",
+   "contact": "The heel and outer blade of the foot land flat on the ribs or chest in a straight driving line.",
+   "reaction": "The whole body is shoved straight backwards, feet skidding, the torso bending around the impact."
+  },
+  {
+   "code": "TKD-K3",
+   "name": "Back kick (dwi chagi)",
+   "kind": "kick",
+   "move": "The kicker turns his back to the opponent, looks over the shoulder, and the heel drives straight backwards in a line to the stomach or chest, the sole facing up and the upper body leaning forward for counterweight.",
+   "contact": "The heel lands right in the centre on the stomach or chest with a straight piercing thrust.",
+   "reaction": "The opponent doubles over and is driven straight back, weight collapsing onto the heels."
+  },
+  {
+   "code": "TKD-K4",
+   "name": "Roundhouse kick (dollyeo chagi)",
+   "kind": "kick",
+   "move": "The kicking knee lifts to the side, the support foot pivots and the hips turn over, and the instep whips around on a horizontal arc to the ribs or the side of the head, then the leg rechambers.",
+   "contact": "The instep or ball of the foot snaps across the side of the ribs or the jaw.",
+   "reaction": "The torso jolts sideways away from the kick; on a head kick the head whips around and the knees buckle."
+  },
+  {
+   "code": "TKD-K5",
+   "name": "Inside crescent kick (an chagi)",
+   "kind": "kick",
+   "move": "The straight leg swings up from outside to inside on a vertical arc in front of the body, the sole of the foot sweeping across the target at head height.",
+   "contact": "The sole or inner edge of the foot sweeps across the face or the guarding arms.",
+   "reaction": "The head turns away with the arc and the guard is knocked across the body."
+  },
+  {
+   "code": "TKD-K6",
+   "name": "Outside crescent kick (bakkat chagi)",
+   "kind": "kick",
+   "move": "The straight leg swings up from inside to outside on a vertical arc across the front of the body, the outer edge of the foot sweeping through the target at head height.",
+   "contact": "The outer edge of the foot sweeps across the side of the face or knocks the guard aside.",
+   "reaction": "The head turns with the sweep and the weight tips onto the far foot."
+  },
+  {
+   "code": "TKD-K7",
+   "name": "Half-moon kick (bandal chagi)",
+   "kind": "kick",
+   "move": "The kicking knee rises at an angle and the foot travels a short half-circle inward, between a front kick and a roundhouse, the ball of the foot leading to the midsection.",
+   "contact": "The ball of the foot or instep lands on the side of the stomach on a short rising curve.",
+   "reaction": "The torso folds slightly toward the struck side and the weight drops onto the near leg."
+  },
+  {
+   "code": "TKD-K8",
+   "name": "Twisting kick (biteureo chagi)",
+   "kind": "kick",
+   "move": "The knee chambers across the centre, then the leg twists outward and the foot snaps forward and out on a reverse arc, hip rolling inward, to the opponent's ribs or face on the open side.",
+   "contact": "The instep or ball of the foot snaps into the side of the body or face from the inside line.",
+   "reaction": "The opponent's torso turns away from the kick and the weight shifts onto the outside foot."
+  },
+  {
+   "code": "TKD-K9",
+   "name": "Hook kick (huryeo chagi)",
+   "kind": "kick",
+   "move": "The leg extends past the side of the opponent's head, then the knee bends sharply and the heel whips back across on a horizontal arc to the back or side of the head.",
+   "contact": "The heel hooks into the side or back of the head at the end of the whip.",
+   "reaction": "The head jerks sideways along the arc of the heel and the knees dip."
+  },
+  {
+   "code": "TKD-K10",
+   "name": "Spinning hook kick (dwi huryeo chagi)",
+   "kind": "kick",
+   "move": "The kicker spins backwards on the lead foot, the head turning first to spot the target, and the straightening rear leg whips the heel around on a full horizontal circle to the head.",
+   "contact": "The heel whips across the jaw or temple at the end of the spin.",
+   "reaction": "The head snaps around in the direction of the spin and the body twists and drops toward the floor."
+  },
+  {
+   "code": "TKD-K11",
+   "name": "Hooking heel kick (nakka chagi)",
+   "kind": "kick",
+   "move": "The leg rises straight past the opponent's guard, then the knee folds and the heel hooks sharply back down and in, finishing the kick with a snapping bend of the leg.",
+   "contact": "The heel hooks onto the back of the head or the shoulder, pulling down.",
+   "reaction": "The head and shoulders are dragged forward and down, weight spilling onto the toes."
+  },
+  {
+   "code": "TKD-K12",
+   "name": "Axe kick (naeryeo chagi)",
+   "kind": "kick",
+   "move": "The straight leg swings high above the opponent's head, then the heel chops straight down in a vertical line onto the top of the head, collarbone or chest, the body settling behind it.",
+   "contact": "The heel or sole drops onto the crown, face or collarbone from above.",
+   "reaction": "The head is driven down and the knees buckle, the body sinking straight under the blow."
+  },
+  {
+   "code": "TKD-K13",
+   "name": "Pushing front kick (mireo ap chagi)",
+   "kind": "kick",
+   "move": "The knee lifts in front and the sole of the foot thrusts straight forward into the opponent's stomach, hips pushing through as a shove rather than a snap.",
+   "contact": "The flat sole or ball of the foot plants in the stomach and keeps pushing.",
+   "reaction": "The opponent is shoved straight back three or four steps, arms flung forward, weight on the heels."
+  },
+  {
+   "code": "TKD-K14",
+   "name": "Pushing side kick (mireo yeop chagi)",
+   "kind": "kick",
+   "move": "From a side-on stance the knee chambers and the foot thrusts straight out sideways in a long pushing line, the hip driving in behind the heel to move the opponent off the spot.",
+   "contact": "The heel and blade of the foot press flat into the chest or stomach and shove.",
+   "reaction": "The opponent is pushed bodily backwards, feet sliding, torso bent over the foot."
+  },
+  {
+   "code": "TKD-K15",
+   "name": "Stomping kick (jitjjigi)",
+   "kind": "kick",
+   "move": "The kicking knee lifts high and the sole drives short and straight down onto a target near the floor, such as the instep or a downed opponent's shoulder, the body weight dropping behind it.",
+   "contact": "The sole stamps flat onto the foot, ankle or a low target at floor level.",
+   "reaction": "The pinned foot stays planted and the upper body lurches forward; a downed opponent flattens to the floor."
+  },
+  {
+   "code": "TKD-K16",
+   "name": "Full-spin roundhouse kick (dolgae chagi)",
+   "kind": "kick",
+   "move": "The kicker spins a full turn on the support foot, the head spotting the target, and the kicking leg comes around with the spin into a roundhouse arc to the head or body.",
+   "contact": "The instep snaps across the head or ribs at the end of the full rotation.",
+   "reaction": "The head or torso is knocked sideways along the arc and the receiver stumbles off line."
+  },
+  {
+   "code": "TKD-K17",
+   "name": "Jumping double front kick (dubal dangseong chagi)",
+   "kind": "kick",
+   "move": "The kicker jumps and the two feet fire forward one after the other in the air, the first front kick rising as a feint or chamber and the second snapping straight to the chin or chest.",
+   "contact": "The ball of the second foot lands on the chin or chest at the peak of the jump.",
+   "reaction": "The head snaps up and back, the weight thrown onto the heels."
+  },
+  {
+   "code": "TKD-K18",
+   "name": "Jumping double roundhouse kick (narae chagi)",
+   "kind": "kick",
+   "move": "In one jump the feet alternate two roundhouse kicks in quick succession, hips switching in the air, the first instep whipping to the body and the second to the head or the other side.",
+   "contact": "Two insteps snap across the ribs or head one after the other.",
+   "reaction": "The torso is knocked side to side and the guard collapses toward the second kick."
+  },
+  {
+   "code": "TKD-K19",
+   "name": "Scissor kick (gawi chagi)",
+   "kind": "kick",
+   "move": "The kicker jumps and both legs split apart at once in the air, one foot driving forward and the other sideways or behind, each reaching a separate opponent.",
+   "contact": "Each foot lands on a different opponent's chest or head at the same moment.",
+   "reaction": "Both opponents are knocked away in opposite directions, each falling back from the foot."
+  },
+  {
+   "code": "TKD-K20",
+   "name": "Double-foot front kick (modum ap chagi)",
+   "kind": "kick",
+   "move": "The kicker jumps, tucks both knees, and both feet shoot straight forward together into the opponent's chest, the body horizontal behind them.",
+   "contact": "Both soles land together on the chest or stomach.",
+   "reaction": "The opponent is launched straight backwards, often off the feet."
+  },
+  {
+   "code": "TKD-K21",
+   "name": "Double-foot side kick (modum yeop chagi)",
+   "kind": "kick",
+   "move": "The kicker jumps sideways, chambers both knees, and both feet drive out together in a side kick, edges first, into the opponent's torso.",
+   "contact": "Both heels and foot blades hit the chest or ribs at once.",
+   "reaction": "The opponent is thrown backwards off the feet, arms flung out."
+  },
+  {
+   "code": "TKD-K22",
+   "name": "Repeated front kicks, same leg (geodeup ap chagi)",
+   "kind": "kick",
+   "move": "The same kicking leg fires two or three front kicks in a row without touching down, the knee rechambering between each, rising from stomach to chin.",
+   "contact": "The ball of the foot taps the stomach, then the chest or chin.",
+   "reaction": "The opponent backs up step by step, the head finally tipping back."
+  },
+  {
+   "code": "TKD-K23",
+   "name": "Repeated roundhouse kicks, same leg (geodeup dollyeo chagi)",
+   "kind": "kick",
+   "move": "The kicker balances on one leg while the other whips three roundhouse arcs in a row, low then high, the knee rechambering between kicks without the foot landing.",
+   "contact": "The instep snaps into the ribs, then across the head.",
+   "reaction": "The guard drops to the ribs and the head is caught open, snapping sideways."
+  },
+  {
+   "code": "TKD-K24",
+   "name": "Repeated side kicks, same leg (geodeup yeop chagi)",
+   "kind": "kick",
+   "move": "The same leg fires repeated side kicks without touching down, knee rechambering each time, low to the thigh or knee then high to the ribs or head.",
+   "contact": "The heel lands on the thigh, then the ribs or face, in straight lines.",
+   "reaction": "The opponent is driven back in jolts, the torso folding at the last kick."
+  },
+  {
+   "code": "TKD-K25",
+   "name": "Alternating roundhouse kicks (ieo dollyeo chagi)",
+   "kind": "kick",
+   "move": "The kicker throws a roundhouse with one leg and, as it lands, the other leg immediately whips a second roundhouse, the hips switching in a continuous rhythm.",
+   "contact": "Alternate insteps snap into the ribs on both sides.",
+   "reaction": "The torso is knocked from side to side and the receiver backpedals."
+  },
+  {
+   "code": "TKD-K26",
+   "name": "Flip kick (gongjung jebi chagi)",
+   "kind": "kick",
+   "move": "The kicker launches into a vertical backward flip and the foot swings up over the top of the rotation to strike the opponent's chin before landing.",
+   "contact": "The top of the foot catches under the chin at the height of the flip.",
+   "reaction": "The head snaps straight up and back and the opponent topples backwards."
+  },
+  {
+   "code": "TKD-K27",
+   "name": "Jumping front kick (ttwieo ap chagi)",
+   "kind": "kick",
+   "move": "The kicker jumps off both feet, tucks one knee and snaps the other foot straight forward at the peak of the jump to the chin or chest.",
+   "contact": "The ball of the foot lands under the chin or on the sternum from above.",
+   "reaction": "The head snaps back and the opponent falls back onto the heels."
+  },
+  {
+   "code": "TKD-K28",
+   "name": "Jumping side kick (ttwieo yeop chagi)",
+   "kind": "kick",
+   "move": "The kicker runs or steps in, leaps, chambers the knee in the air and drives the foot straight out sideways, edge first, to the chest or head, body horizontal behind it.",
+   "contact": "The heel and blade of the foot hit the chest or face in a straight flying line.",
+   "reaction": "The opponent is hurled backwards off the feet."
+  },
+  {
+   "code": "TKD-K29",
+   "name": "Jumping back kick (ttwieo dwi chagi)",
+   "kind": "kick",
+   "move": "The kicker jumps and turns in the air, back to the opponent, and drives the heel straight back into the stomach or chest while looking over the shoulder.",
+   "contact": "The heel lands in the centre of the stomach or chest.",
+   "reaction": "The opponent folds in half and is thrown backwards."
+  },
+  {
+   "code": "TKD-K30",
+   "name": "Jumping roundhouse kick (ttwieo dollyeo chagi)",
+   "kind": "kick",
+   "move": "The kicker leaps, hips turning over in the air, and the instep whips around on a horizontal arc to the side of the head.",
+   "contact": "The instep snaps across the jaw or temple.",
+   "reaction": "The head whips sideways and the body drops toward the floor."
+  },
+  {
+   "code": "TKD-K31",
+   "name": "Jumping spinning hook kick (ttwieo dwi huryeo chagi)",
+   "kind": "kick",
+   "move": "The kicker jumps and spins backwards in the air, and the straightening leg whips the heel around in a reverse horizontal circle to the head.",
+   "contact": "The heel sweeps across the jaw or back of the head mid-air.",
+   "reaction": "The head snaps around with the spin and the opponent spins down to the floor."
+  },
+  {
+   "code": "TKD-K32",
+   "name": "Jumping twisting kick (ttwieo biteureo chagi)",
+   "kind": "kick",
+   "move": "The kicker jumps and the kicking leg twists outward in the air, the instep snapping forward and out on a reverse arc to the opponent's open side.",
+   "contact": "The instep or ball of the foot snaps into the ribs or face from the inside line.",
+   "reaction": "The torso turns away and the receiver staggers sideways."
+  },
+  {
+   "code": "TKD-K33",
+   "name": "Jumping spinning axe kick (dwidora twieo naeryeo chagi)",
+   "kind": "kick",
+   "move": "The kicker spins, jumps, and swings the straight leg high over the opponent's head, then chops the heel straight down onto the head or shoulder as he lands.",
+   "contact": "The heel drops onto the crown, face or collarbone from above.",
+   "reaction": "The head is driven down and the knees fold."
+  },
+  {
+   "code": "TKD-K34",
+   "name": "Skipping roundhouse kick (balbuchyeo dollyeo chagi)",
+   "kind": "kick",
+   "move": "The rear foot skips up to the lead foot in a short hop, closing distance, and the lead leg whips a fast roundhouse to the ribs or head.",
+   "contact": "The instep snaps across the ribs or jaw.",
+   "reaction": "The torso jolts sideways and the weight drops onto the far foot."
+  },
+  {
+   "code": "TKD-K35",
+   "name": "Skipping side kick (balbuchyeo yeop chagi)",
+   "kind": "kick",
+   "move": "The rear foot skips forward to the lead foot and the lead leg immediately drives a side kick, heel first, straight into the opponent.",
+   "contact": "The heel and foot blade land flat on the ribs or stomach.",
+   "reaction": "The opponent is shoved straight back, feet skidding."
+  },
+  {
+   "code": "TKD-K36",
+   "name": "Skipping hook kick (balbuchyeo huryeo chagi)",
+   "kind": "kick",
+   "move": "After a short skip forward, the lead leg extends past the opponent's head and the heel whips back across in a hooking arc.",
+   "contact": "The heel hooks into the side or back of the head.",
+   "reaction": "The head jerks sideways along the arc."
+  },
+  {
+   "code": "TKD-K37",
+   "name": "Skipping axe kick (balbuchyeo naeryeo chagi)",
+   "kind": "kick",
+   "move": "After a short skip forward, the lead leg swings straight up high and the heel chops down onto the head or collarbone.",
+   "contact": "The heel drops onto the crown, face or collarbone.",
+   "reaction": "The head is driven down and the knees buckle."
+  },
+  {
+   "code": "TKD-K38",
+   "name": "Stamp-step roundhouse kick (gulleo dollyeo chagi)",
+   "kind": "kick",
+   "move": "The lead foot stamps the floor to set the rhythm and the rear leg immediately whips a roundhouse kick to the body or head, the stamp loading the hips.",
+   "contact": "The instep snaps into the ribs or across the head.",
+   "reaction": "The torso jolts sideways, weight onto the far foot."
+  },
+  {
+   "code": "TKD-K39",
+   "name": "Stamp-step side kick (gulleo yeop chagi)",
+   "kind": "kick",
+   "move": "The kicker stamps the floor with one foot and the other leg drives straight out in a side kick, the stamp throwing the hip in behind the heel.",
+   "contact": "The heel lands flat on the chest or ribs in a driving line.",
+   "reaction": "The opponent is shoved straight backwards."
+  },
+  {
+   "code": "TKD-H1",
+   "name": "Straight punch (jumeok jireugi)",
+   "kind": "strike",
+   "move": "The fist drives straight out from the hip or guard along the centre line to the chest or face, twisting palm-down at the end while the other fist pulls back to the hip and the hips turn in.",
+   "contact": "The two front knuckles land square on the sternum or face.",
+   "reaction": "The torso jolts back from the chest, weight onto the heels."
+  },
+  {
+   "code": "TKD-H2",
+   "name": "Knuckle punch (bam jumeok jireugi)",
+   "kind": "strike",
+   "move": "The fist with the middle knuckle of the middle finger pushed forward drives straight out to a small target such as the philtrum, throat or ribs, the hip turning in behind it.",
+   "contact": "The single raised knuckle lands on a small point like the upper lip or between the ribs.",
+   "reaction": "The head flinches back sharply or the body curls around the struck point."
+  },
+  {
+   "code": "TKD-H3",
+   "name": "Pincer-fist strike (jipge jumeok jireugi)",
+   "kind": "strike",
+   "move": "The hand, half-closed with thumb and fingers spread like pincers, drives forward to the opponent's throat, the arm straightening behind it.",
+   "contact": "The open curve between thumb and fingers lands against the front of the throat.",
+   "reaction": "The head jerks back and the hands fly up toward the neck."
+  },
+  {
+   "code": "TKD-H4",
+   "name": "Flat-fist punch (pyeon jumeok jireugi)",
+   "kind": "strike",
+   "move": "The half-closed fist, fingers bent flat at the second joints, drives straight forward so the row of folded finger joints leads to the throat or solar plexus.",
+   "contact": "The flat row of middle finger joints lands on the throat or solar plexus.",
+   "reaction": "The torso folds and the chin drops toward the chest."
+  },
+  {
+   "code": "TKD-H5",
+   "name": "Uppercut (chi jireugi)",
+   "kind": "strike",
+   "move": "The fist drops slightly, then drives straight up a vertical line under the opponent's chin, palm toward the face, the legs and hips lifting behind it.",
+   "contact": "The knuckles land under the chin or on the solar plexus, driving upward.",
+   "reaction": "The head snaps straight up and back, heels lifting."
+  },
+  {
+   "code": "TKD-H6",
+   "name": "Inverted punch (jeocheo jireugi)",
+   "kind": "strike",
+   "move": "The fist travels a short rising line from below with the palm facing up, driving into the opponent's stomach or ribs at close range.",
+   "contact": "The knuckles dig upward into the stomach or lower ribs.",
+   "reaction": "The opponent doubles over the fist, weight forward onto the toes."
+  },
+  {
+   "code": "TKD-H7",
+   "name": "Hook punch (dollyeo jireugi)",
+   "kind": "strike",
+   "move": "The fist travels a horizontal circular arc from the side into the opponent's jaw or temple, elbow bent and the hips turning in behind it.",
+   "contact": "The knuckles land on the side of the jaw or temple.",
+   "reaction": "The head whips sideways along the arc and the knees dip."
+  },
+  {
+   "code": "TKD-H8",
+   "name": "Back punch (dwi jireugi)",
+   "kind": "strike",
+   "move": "The fighter turns the shoulders and drives the fist backwards past the own hip or over the shoulder to an opponent standing behind.",
+   "contact": "The knuckles land on the face or stomach of the opponent behind.",
+   "reaction": "The rear opponent's head snaps back or the body folds."
+  },
+  {
+   "code": "TKD-H9",
+   "name": "Downward punch (naeryeo jireugi)",
+   "kind": "strike",
+   "move": "The fist drives straight down a descending line from shoulder height onto a low or bent-over opponent, the knees sinking behind it.",
+   "contact": "The knuckles land on the back, ribs or face of a low opponent.",
+   "reaction": "The struck body is pressed flatter toward the floor."
+  },
+  {
+   "code": "TKD-H10",
+   "name": "Vertical-fist punch (sewo jireugi)",
+   "kind": "strike",
+   "move": "The fist drives straight forward with the knuckles vertical, thumb on top, to the chin or solar plexus, elbow down and the hips pushing in.",
+   "contact": "The vertical row of knuckles lands on the chin or solar plexus.",
+   "reaction": "The head tips back or the torso folds, weight back on the heels."
+  },
+  {
+   "code": "TKD-H11",
+   "name": "Side punch (yeop jireugi)",
+   "kind": "strike",
+   "move": "From a sideways stance the fist drives straight out to the side at shoulder height into an opponent standing beside the fighter, the head turned to the target.",
+   "contact": "The knuckles land on the face or ribs of the opponent at the side.",
+   "reaction": "The struck opponent is knocked straight away sideways."
+  },
+  {
+   "code": "TKD-H12",
+   "name": "Pulling punch (danggyeo jireugi)",
+   "kind": "strike",
+   "move": "One hand grips and pulls the opponent's collar or wrist toward the fighter while the other fist drives straight into the face or stomach.",
+   "contact": "The fist lands on the face or stomach as the pull draws the body onto it.",
+   "reaction": "The opponent is jerked forward into the punch and the head snaps back."
+  },
+  {
+   "code": "TKD-H13",
+   "name": "Fork double punch (chetdari jireugi)",
+   "kind": "strike",
+   "move": "Both fists drive forward at the same time on two separated lines, one high and one low or one to each side, with the body sinking into a stance.",
+   "contact": "Both fists land at once, typically chest and stomach.",
+   "reaction": "The torso folds and is shoved straight back."
+  },
+  {
+   "code": "TKD-H14",
+   "name": "U-shape double punch (digeutja jireugi)",
+   "kind": "strike",
+   "move": "Both fists drive forward together, one on a high line to the face and one on a low line to the stomach, forming a U between the arms.",
+   "contact": "One fist lands on the face, the other on the stomach, simultaneously.",
+   "reaction": "The head snaps back while the stomach caves, weight back on the heels."
+  },
+  {
+   "code": "TKD-H15",
+   "name": "Diamond punch (geumgang jireugi)",
+   "kind": "strike",
+   "move": "One forearm rises above the head as a block while the other fist drives straight forward or to the side into the opponent's face or body.",
+   "contact": "The fist lands on the face or ribs while the raised arm covers the head.",
+   "reaction": "The head snaps back or the body jolts sideways."
+  },
+  {
+   "code": "TKD-H16",
+   "name": "Front backfist strike (deungjumeok ap chigi)",
+   "kind": "strike",
+   "move": "The fist flips forward on a short vertical arc from the opposite shoulder, the back of the knuckles snapping out at the face as the elbow extends.",
+   "contact": "The back of the knuckles snaps onto the nose or forehead.",
+   "reaction": "The head snaps back and the eyes close."
+  },
+  {
+   "code": "TKD-H17",
+   "name": "Outward backfist strike (deungjumeok bakkat chigi)",
+   "kind": "strike",
+   "move": "The fist starts near the opposite shoulder and whips outward on a horizontal arc, the back of the knuckles leading to the temple or face.",
+   "contact": "The back of the knuckles lands on the temple or side of the face.",
+   "reaction": "The head jerks sideways away from the strike."
+  },
+  {
+   "code": "TKD-H18",
+   "name": "Downward backfist strike (deungjumeok naeryeo chigi)",
+   "kind": "strike",
+   "move": "The fist rises above the head and drops on a vertical arc, the back of the knuckles snapping down onto the nose or face.",
+   "contact": "The back of the knuckles drops onto the nose or face.",
+   "reaction": "The head snaps down and back, the knees dipping."
+  },
+  {
+   "code": "TKD-H19",
+   "name": "Side backfist strike (deungjumeok yeop chigi)",
+   "kind": "strike",
+   "move": "From a side-on stance the arm unfolds straight out sideways, the back of the fist leading to the face of an opponent at the side.",
+   "contact": "The back of the knuckles lands on the side of the face.",
+   "reaction": "The head is knocked sideways away."
+  },
+  {
+   "code": "TKD-H20",
+   "name": "Inward hammer fist (me jumeok an chigi)",
+   "kind": "strike",
+   "move": "The arm swings on a converging horizontal arc from outside to the centre, the bottom edge of the fist leading to the temple or ribs.",
+   "contact": "The bottom of the fist lands on the temple, jaw or ribs.",
+   "reaction": "The head or torso is knocked sideways in the direction of the arc."
+  },
+  {
+   "code": "TKD-H21",
+   "name": "Outward hammer fist (me jumeok bakkat chigi)",
+   "kind": "strike",
+   "move": "The arm swings on a diverging arc from across the body outward, the bottom edge of the fist leading to the temple or ribs.",
+   "contact": "The bottom of the fist lands on the side of the head or ribs.",
+   "reaction": "The head or torso is knocked away from the centre."
+  },
+  {
+   "code": "TKD-H22",
+   "name": "Downward hammer fist (me jumeok naeryeo chigi)",
+   "kind": "strike",
+   "move": "The fist rises above the head and chops straight down, bottom edge first, onto the nose, collarbone or the back of a bent opponent, knees sinking behind it.",
+   "contact": "The bottom of the fist drops onto the face, collarbone or back.",
+   "reaction": "The head or body is driven straight down."
+  },
+  {
+   "code": "TKD-H23",
+   "name": "Side hammer fist (me jumeok yeop chigi)",
+   "kind": "strike",
+   "move": "From a side-on stance the arm unfolds outward to the side, the bottom of the fist leading into the ribs or head of an opponent beside the fighter.",
+   "contact": "The bottom of the fist lands on the ribs or temple.",
+   "reaction": "The struck body jolts sideways away."
+  },
+  {
+   "code": "TKD-H24",
+   "name": "Inward knife-hand strike (sonnal an chigi)",
+   "kind": "strike",
+   "move": "The open hand, fingers together, swings inward on a horizontal arc, palm up, so the outer edge of the hand chops into the neck or temple.",
+   "contact": "The outer edge of the hand chops into the side of the neck.",
+   "reaction": "The head tips away from the chop and the shoulders sag."
+  },
+  {
+   "code": "TKD-H25",
+   "name": "Outward knife-hand strike (sonnal bakkat chigi)",
+   "kind": "strike",
+   "move": "The open hand starts at the opposite shoulder and swings outward on a horizontal arc, palm down, the outer edge chopping into the neck or temple.",
+   "contact": "The outer edge of the hand lands on the side of the neck or temple.",
+   "reaction": "The head is knocked sideways and the body sways off balance."
+  },
+  {
+   "code": "TKD-H26",
+   "name": "Downward knife-hand strike (sonnal naeryeo chigi)",
+   "kind": "strike",
+   "move": "The open hand rises above the head and chops straight down, outer edge first, onto the collarbone, the bridge of the nose or the back of the neck.",
+   "contact": "The edge of the hand drops onto the collarbone or the back of the neck.",
+   "reaction": "The shoulder drops and the body sinks under the chop."
+  },
+  {
+   "code": "TKD-H27",
+   "name": "Side knife-hand strike (sonnal yeop chigi)",
+   "kind": "strike",
+   "move": "From a side-on stance the open hand drives straight out sideways, outer edge leading, to the neck or ribs of an opponent beside the fighter.",
+   "contact": "The outer edge of the hand chops into the neck or ribs.",
+   "reaction": "The struck opponent bends away from the strike."
+  },
+  {
+   "code": "TKD-H28",
+   "name": "Inward ridge-hand strike (sonnaldeung an chigi)",
+   "kind": "strike",
+   "move": "The open hand, thumb tucked into the palm, swings on an inward horizontal arc so the thumb-side ridge of the hand strikes the temple or neck.",
+   "contact": "The inner ridge of the hand lands on the temple or side of the neck.",
+   "reaction": "The head is knocked sideways in the direction of the arc."
+  },
+  {
+   "code": "TKD-H29",
+   "name": "Outward ridge-hand strike (sonnaldeung bakkat chigi)",
+   "kind": "strike",
+   "move": "The open hand swings outward on a horizontal arc from across the body, thumb tucked, the thumb-side ridge leading to the temple or neck.",
+   "contact": "The inner ridge of the hand lands on the side of the head or neck.",
+   "reaction": "The head jerks away from the centre."
+  },
+  {
+   "code": "TKD-H30",
+   "name": "Downward ridge-hand strike (sonnaldeung naeryeo chigi)",
+   "kind": "strike",
+   "move": "The open hand rises and chops down, thumb tucked, the thumb-side ridge dropping onto the collarbone or the bridge of the nose.",
+   "contact": "The inner ridge lands on the collarbone or bridge of the nose.",
+   "reaction": "The shoulder and head drop under the strike."
+  },
+  {
+   "code": "TKD-H31",
+   "name": "Side ridge-hand strike (sonnaldeung yeop chigi)",
+   "kind": "strike",
+   "move": "The open hand drives out sideways, thumb tucked, the thumb-side ridge leading into the neck or ribs of an opponent at the side.",
+   "contact": "The inner ridge of the hand lands on the neck or ribs.",
+   "reaction": "The struck opponent bends away from the strike."
+  },
+  {
+   "code": "TKD-H32",
+   "name": "Forward palm-heel strike (batangson ap chigi)",
+   "kind": "strike",
+   "move": "The hand bends back at the wrist and the heel of the palm drives straight forward into the chin or nose, the hips pushing in behind it.",
+   "contact": "The heel of the palm lands flat under the nose or on the chin.",
+   "reaction": "The head snaps back and the weight rocks onto the heels."
+  },
+  {
+   "code": "TKD-H33",
+   "name": "Inward palm-heel strike (batangson an chigi)",
+   "kind": "strike",
+   "move": "The palm heel swings on a short inward arc into the side of the jaw or the opponent's elbow, the shoulder turning behind it.",
+   "contact": "The heel of the palm lands on the jaw or the side of the arm.",
+   "reaction": "The head turns sharply sideways or the arm is knocked across the body."
+  },
+  {
+   "code": "TKD-H34",
+   "name": "Rising palm-heel strike (batangson ollyeo chigi)",
+   "kind": "strike",
+   "move": "The palm heel drives straight up from chest height under the opponent's chin, fingers pointing back, legs lifting behind it.",
+   "contact": "The heel of the palm lands under the chin and pushes upward.",
+   "reaction": "The head snaps straight up and back, heels lifting off the floor."
+  },
+  {
+   "code": "TKD-H35",
+   "name": "Rising bent-wrist strike (gupin sonmok ollyeo chigi)",
+   "kind": "strike",
+   "move": "The hand hangs bent down at the wrist and the back of the bent wrist drives straight up under the opponent's chin or armpit.",
+   "contact": "The top of the bent wrist lands under the chin or the armpit.",
+   "reaction": "The head tips up and back, or the arm is lifted away from the body."
+  },
+  {
+   "code": "TKD-H36",
+   "name": "Arc-hand strike (ageumson ap chigi)",
+   "kind": "strike",
+   "move": "The open hand forms an arc between thumb and index finger and drives forward into the front of the opponent's throat.",
+   "contact": "The curve between thumb and index finger lands against the throat.",
+   "reaction": "The head jerks back and the hands rise toward the neck."
+  },
+  {
+   "code": "TKD-H37",
+   "name": "Roundhouse elbow (palgup dollyeo chigi)",
+   "kind": "strike",
+   "move": "The arm folds tight and the elbow swings on a short horizontal arc into the jaw or temple, the hips and shoulders turning in behind it.",
+   "contact": "The point and forearm side of the elbow land on the jaw or temple.",
+   "reaction": "The head whips sideways and the knees sag."
+  },
+  {
+   "code": "TKD-H38",
+   "name": "Back elbow (dwi chigi)",
+   "kind": "strike",
+   "move": "The fighter drives the elbow straight back past the own ribs into an opponent standing behind, the body turning slightly into it.",
+   "contact": "The point of the elbow lands in the stomach or ribs of the opponent behind.",
+   "reaction": "The rear opponent doubles forward over the elbow."
+  },
+  {
+   "code": "TKD-H39",
+   "name": "Downward elbow (palgup naeryeo chigi)",
+   "kind": "strike",
+   "move": "The arm rises above the head and the elbow point drops straight down onto the back or neck of a bent-over opponent, the knees sinking behind it.",
+   "contact": "The point of the elbow drops onto the upper back or back of the neck.",
+   "reaction": "The bent opponent is driven down toward the floor."
+  },
+  {
+   "code": "TKD-H40",
+   "name": "Rising elbow (palgup ollyeo chigi)",
+   "kind": "strike",
+   "move": "The elbow drives straight up close in front of the body under the opponent's chin, the legs lifting behind it.",
+   "contact": "The point of the elbow lands under the chin.",
+   "reaction": "The head snaps straight up and back, heels lifting."
+  },
+  {
+   "code": "TKD-H41",
+   "name": "Side elbow (palgup yeop chigi)",
+   "kind": "strike",
+   "move": "From a side-on stance the folded arm drives straight out sideways, the elbow point leading into the ribs or head of an opponent at the side, the other hand pushing the fist.",
+   "contact": "The point of the elbow lands on the ribs or jaw.",
+   "reaction": "The struck opponent folds sideways and stumbles away."
+  },
+  {
+   "code": "TKD-H42",
+   "name": "Double side elbow (du palgup yeop chigi)",
+   "kind": "strike",
+   "move": "Both arms fold and both elbows drive out to the sides at the same time into two opponents standing left and right.",
+   "contact": "Each elbow lands on the ribs of an opponent at either side.",
+   "reaction": "Both opponents fold and stagger away to their sides."
+  },
+  {
+   "code": "TKD-K40",
+   "name": "Rising knee strike (mureup ollyeo chigi)",
+   "kind": "kick",
+   "move": "The hands pull the opponent's head or shoulders down while the knee drives straight up into the face or stomach, the hips pushing forward.",
+   "contact": "The kneecap lands on the face or solar plexus.",
+   "reaction": "The head snaps up from the knee, or the body folds over it."
+  },
+  {
+   "code": "TKD-K41",
+   "name": "Roundhouse knee strike (mureup dollyeo chigi)",
+   "kind": "kick",
+   "move": "The hip opens and the knee swings on a short horizontal arc into the side of the opponent's ribs or thigh while the hands hold the neck.",
+   "contact": "The inside of the knee lands on the ribs or the side of the thigh.",
+   "reaction": "The torso bends toward the struck side and the leg buckles."
+  },
+  {
+   "code": "TKD-H43",
+   "name": "Swallow-form palm strike (jebipum batangson ap chigi)",
+   "kind": "strike",
+   "move": "One forearm rises to guard above the head while the other palm heel drives straight forward into the opponent's chin or chest.",
+   "contact": "The heel of the palm lands on the chin or chest.",
+   "reaction": "The head snaps back or the chest is pushed back, weight on the heels."
+  },
+  {
+   "code": "TKD-H44",
+   "name": "Swallow-form knife-hand strike (jebipum sonnal an chigi)",
+   "kind": "strike",
+   "move": "One forearm rises as a high block while the other open hand swings inward on a horizontal arc, outer edge chopping into the neck.",
+   "contact": "The edge of the hand chops into the side of the neck.",
+   "reaction": "The head tips away and the shoulders sag."
+  },
+  {
+   "code": "TKD-H45",
+   "name": "Flat fingertip thrust (pyeon sonkkeut eopeo jjireugi)",
+   "kind": "strike",
+   "move": "The open hand, fingers straight and together with the palm facing down, thrusts straight forward to the throat or soft tissue below the ribs.",
+   "contact": "The fingertips jab into the throat or under the ribs.",
+   "reaction": "The head flinches back or the body curls around the jab."
+  },
+  {
+   "code": "TKD-H46",
+   "name": "Vertical fingertip thrust (pyeon sonkkeut sewo jjireugi)",
+   "kind": "strike",
+   "move": "The open hand, fingers straight and together, thumb up, thrusts straight forward to the solar plexus or throat, the other hand pressing the opponent's arm down.",
+   "contact": "The fingertips jab into the solar plexus or throat.",
+   "reaction": "The torso folds and the breath leaves the body."
+  },
+  {
+   "code": "TKD-H47",
+   "name": "Upturned fingertip thrust (jeocheo jjireugi)",
+   "kind": "strike",
+   "move": "The open hand, palm facing up, thrusts forward and slightly upward with straight fingers into the lower stomach.",
+   "contact": "The fingertips jab upward into the lower abdomen.",
+   "reaction": "The opponent doubles over, weight forward."
+  },
+  {
+   "code": "TKD-H48",
+   "name": "Scissor-finger thrust (gawi sonkkeut jjireugi)",
+   "kind": "strike",
+   "move": "The index and middle fingers spread in a V and thrust straight forward toward the opponent's eyes, the arm extending quickly from the guard.",
+   "contact": "The two fingertips flick at the eyes.",
+   "reaction": "The head jerks back and the hands fly up to the face."
+  },
+  {
+   "code": "TKD-H49",
+   "name": "Single-finger thrust (han sonkkeut sewo jjireugi)",
+   "kind": "strike",
+   "move": "The index finger extends stiff from a closed hand and thrusts straight forward to a small target such as the hollow of the throat.",
+   "contact": "The tip of the finger jabs into the hollow of the throat.",
+   "reaction": "The head jerks back and the hands rise to the throat."
+  },
+  {
+   "code": "TKD-H50",
+   "name": "Two-finger thrust (moeun du sonkkeut sewo jjireugi)",
+   "kind": "strike",
+   "move": "The index and middle fingers held together extend stiff and thrust straight forward to the throat or under the collarbone.",
+   "contact": "The two joined fingertips jab into the throat or the hollow above the collarbone.",
+   "reaction": "The head flinches back and the shoulders hunch."
+  },
+  {
+   "code": "TKD-H51",
+   "name": "Three-finger thrust (moeun se sonkkeut sewo jjireugi)",
+   "kind": "strike",
+   "move": "The index, middle and ring fingers held together extend stiff and thrust straight forward to the throat or solar plexus.",
+   "contact": "The three joined fingertips jab into the throat or solar plexus.",
+   "reaction": "The torso folds and the head drops forward."
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "prefix": "BJJ",
+ "style": "Brazilian Jiu-Jitsu",
+ "entries": [
+  {
+   "code": "BJJ-G1",
+   "name": "Mount control",
+   "kind": "control",
+   "move": "The top fighter sits astride the opponent's belly with both knees on the mat high under the armpits, hips heavy and low, hands posted on the mat or on the chest for balance.",
+   "contact": "Hips and knees pin the opponent's torso flat to the mat.",
+   "reaction": "The bottom fighter lies flat on the back, pushing at the hips, shoulders pinned."
+  },
+  {
+   "code": "BJJ-G2",
+   "name": "Side control",
+   "kind": "control",
+   "move": "The top fighter lies chest to chest across the opponent's torso at a right angle, one arm under the head and the other at the far hip, knees tight to the near side.",
+   "contact": "Chest presses down across the chest, arms framing head and hip.",
+   "reaction": "The bottom fighter is pinned flat, head turned away, hips trying to shrimp out."
+  },
+  {
+   "code": "BJJ-G3",
+   "name": "Back take from the mount",
+   "kind": "grapple",
+   "move": "As the bottom fighter turns face down to escape the mount, the top fighter rises on the knees, follows the turn, slides the hooks in over the thighs and snakes one arm over the shoulder and one under the armpit.",
+   "contact": "Heels hook inside the thighs, arms in a seatbelt grip across the chest.",
+   "reaction": "The bottom fighter is pulled back onto the attacker's chest, hips trapped, hands fighting the arm across the neck."
+  },
+  {
+   "code": "BJJ-G4",
+   "name": "Double underhook guard passing",
+   "kind": "grapple",
+   "move": "From inside the closed guard the top fighter slides both arms under the opponent's thighs, stacks the hips up toward the head, then walks the knees around to one side and drops chest to chest.",
+   "contact": "Both arms hook under the thighs, shoulders press the legs back toward the face.",
+   "reaction": "The bottom fighter's hips roll up onto the shoulders, then flatten sideways as the top fighter settles in side control."
+  },
+  {
+   "code": "BJJ-G5",
+   "name": "Trap and roll escape from the mount",
+   "kind": "grapple",
+   "move": "The bottom fighter traps one arm of the mounting fighter with both hands, steps the foot over the same-side leg, bridges the hips straight up and rolls over the trapped shoulder.",
+   "contact": "Both hands clamp the arm to the chest, the foot blocks the outside of the same-side foot.",
+   "reaction": "The top fighter tips over the trapped side and lands on the back, the roles reversed."
+  },
+  {
+   "code": "BJJ-G6",
+   "name": "Elbow escape from the mount",
+   "kind": "grapple",
+   "move": "The bottom fighter turns onto one hip, pushes the opponent's knee with the elbow and slides the leg free underneath, then turns to the other side and recovers both legs into guard.",
+   "contact": "Elbow and forearm wedge against the top fighter's knee.",
+   "reaction": "The top fighter's weight slips sideways off the hips and ends up between the bottom fighter's legs."
+  },
+  {
+   "code": "BJJ-G7",
+   "name": "Shrimp escape from side control",
+   "kind": "grapple",
+   "move": "The bottom fighter frames both forearms against the neck and hip of the top fighter, bridges, then drives the hips away with a sideways shrimping kick of the heels to open space and slip a knee inside.",
+   "contact": "Forearms frame against the neck and the hip.",
+   "reaction": "The top fighter is held at arm's length and slides back as the knee comes in between the bodies."
+  },
+  {
+   "code": "BJJ-G8",
+   "name": "Elevator sweep from guard",
+   "kind": "grapple",
+   "move": "From open guard the bottom fighter hooks one instep under the opponent's thigh, grips the far arm, and lifts the leg up and over while falling sideways, tipping the top fighter onto the back.",
+   "contact": "The instep hooks under the inner thigh, the hand grips the arm or sleeve.",
+   "reaction": "The top fighter's base lifts off one side and the body rolls over sideways onto the back."
+  },
+  {
+   "code": "BJJ-G9",
+   "name": "Double ankle sweep",
+   "kind": "grapple",
+   "move": "With the opponent standing in the open guard, the bottom fighter cups both heels with the hands and pushes the hips back with both feet, pulling the base out from under.",
+   "contact": "Both hands grab behind the ankles, both feet press the hips or thighs.",
+   "reaction": "The standing fighter sits down hard straight backward, landing on the seat."
+  },
+  {
+   "code": "BJJ-G10",
+   "name": "Double-leg takedown",
+   "kind": "throw",
+   "move": "The attacker drops the level, steps the lead knee in between the opponent's feet, wraps both arms behind the knees and drives forward with the shoulder in the belly, turning the corner to take the opponent down.",
+   "contact": "Arms clamp behind both knees, shoulder and head drive into the belly and hip.",
+   "reaction": "The legs are pulled together and the body falls back onto the mat, arms flung out."
+  },
+  {
+   "code": "BJJ-G11",
+   "name": "Americana armlock from the mount",
+   "kind": "grapple",
+   "move": "From the mount the top fighter pins the opponent's wrist to the mat beside the head, threads the other arm under the upper arm to grip its own wrist, then lifts the elbow and drags the hand down along the mat.",
+   "contact": "Figure-four grip around the wrist and under the elbow, the bent arm pinned palm up.",
+   "reaction": "The shoulder twists up off the mat and the bottom fighter taps with the free hand."
+  },
+  {
+   "code": "BJJ-G12",
+   "name": "Kimura armlock from guard",
+   "kind": "grapple",
+   "move": "From closed guard the bottom fighter grips the opponent's wrist, threads the other arm over the shoulder to lock its own wrist, opens the guard and turns the bent arm behind the opponent's back.",
+   "contact": "Figure-four grip on the wrist and behind the elbow, the forearm rotated behind the back.",
+   "reaction": "The top fighter's shoulder rolls forward and the body twists to follow the lock, then taps."
+  },
+  {
+   "code": "BJJ-G13",
+   "name": "Straight armlock from guard",
+   "kind": "grapple",
+   "move": "The bottom fighter controls one arm across the chest, swings the leg over the opponent's head, pinches the knees together and lifts the hips under the straightened elbow.",
+   "contact": "The extended arm lies between the thighs, the thumb pointing up, the hips under the elbow.",
+   "reaction": "The top fighter is levered back on the elbow and taps quickly."
+  },
+  {
+   "code": "BJJ-G14",
+   "name": "Triangle choke from guard",
+   "kind": "grapple",
+   "move": "The bottom fighter traps the opponent's head and one arm between the legs, locks the shin behind the neck with the other knee folded over the ankle, and pulls the head down.",
+   "contact": "The legs form a triangle around the neck and one shoulder.",
+   "reaction": "The top fighter's head is pulled down, the face reddens and the free hand taps the leg."
+  }
+ ]
+}

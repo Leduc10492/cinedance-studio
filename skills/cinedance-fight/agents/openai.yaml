@@ -1,0 +1,4 @@
+interface:
+  display_name: CineDance · 动作编排
+  short_description: 设计打戏节奏与机位，生成动作卡片
+  default_prompt: 使用 cinedance-fight。给这段影视打戏设计动作卡，保留结尾和人物的左右关系。

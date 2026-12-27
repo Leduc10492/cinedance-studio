@@ -1,0 +1,82 @@
+{
+ "people": {
+  "@driss": {
+   "want": {
+    "en": "to make the foreman pay what he owes",
+    "zh": "想让工头把欠他的钱还上"
+   },
+   "task": {
+    "against": "",
+    "tactic": "",
+    "eyes": "",
+    "inner": ""
+   }
+  },
+  "@hamid": {
+   "want": {
+    "en": "to throw the boy out of his yard",
+    "zh": "想把这小子扔出他的院子"
+   },
+   "task": {
+    "against": "",
+    "tactic": "",
+    "eyes": "",
+    "inner": ""
+   }
+  }
+ },
+ "beats": [
+  {
+   "by": {
+    "en": "at 0.8s his eyes go to the foreman's low hands",
+    "zh": "0.8秒时他的眼睛落在工头垂着的手上"
+   },
+   "why": {
+    "en": "the big man's hands hang at his apron",
+    "zh": "大个子的手垂在围裙边"
+   }
+  },
+  {
+   "by": {
+    "en": "at 2.8s his eyes fix on the boy's undershirt",
+    "zh": "2.8秒时他的眼睛盯住小子的背心"
+   },
+   "why": {
+    "en": "close in, the bigger man wins",
+    "zh": "贴近了，块头大的占上风"
+   }
+  },
+  {},
+  {
+   "by": {
+    "en": "at 6.8s his eyes drop to the ribs under the foreman's arm",
+    "zh": "6.8秒时他的眼睛落到工头胳膊下面的肋部"
+   },
+   "why": {
+    "en": "the big man's arms are locked on his shirt",
+    "zh": "大个子的两只手还死死攥着他的背心"
+   }
+  },
+  {
+   "by": {
+    "en": "at 8.8s he watches the foreman back toward the vat",
+    "zh": "8.8秒时他看着工头往染池那边退"
+   },
+   "why": {
+    "en": "the big man is backing toward the vat",
+    "zh": "大个子正往染池那边退"
+   }
+  },
+  {
+   "by": {
+    "en": "at 10.8s his eyes go to the foreman's lowered guard",
+    "zh": "10.8秒时他的眼睛落到工头放低的手上"
+   },
+   "why": {
+    "en": "one more and the big man goes over",
+    "zh": "再来一下，大个子就翻过去了"
+   }
+  },
+  {}
+ ]
+}

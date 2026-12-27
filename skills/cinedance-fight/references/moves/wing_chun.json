@@ -1,0 +1,254 @@
+{
+ "prefix": "WC",
+ "style": "Wing Chun",
+ "entries": [
+  {
+   "code": "WC-S1",
+   "name": "Wing Chun training stance (yee ji kim yeung ma)",
+   "kind": "stance",
+   "move": "The fighter faces the opponent square-on, feet barely wider than the hips with toes turned slightly in and knees pressed toward each other, weight sunk low in the pelvis, both hands stacked on the centre line of the chest, one arm half-extended with fingertips forward and the other folded at the sternum, elbows hanging close to the ribs.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "WC-S2",
+   "name": "Asking hand and guarding hand frame (man sao / wu sao)",
+   "kind": "stance",
+   "move": "The lead arm floats half-extended down the centre line with the fingertips probing forward, while the rear palm waits open beside the sternum, two layers guarding one vertical line.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "WC-F1",
+   "name": "Shifting step (juen ma)",
+   "kind": "footwork",
+   "move": "The feet stay planted as the whole body pivots a quarter turn on the heels, the square frame swinging like a door on its hinge so the incoming punch slides past the chest a palm's width away.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "WC-F2",
+   "name": "Pressing step",
+   "kind": "footwork",
+   "move": "The fighter shuffles forward in small flat steps, rear foot pushing and front foot skimming the floor, each step half a shoe long, walking into the opponent and never letting a gap open.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "WC-H1",
+   "name": "Chain punches (lin wan keun)",
+   "kind": "strike",
+   "move": "Both fists take turns pistoning from the centre of the chest down one straight rail, knuckles vertical and elbows brushing the ribs, each fist returning to the sternum as the other fires three or four times a second while flat pressing steps eat the space.",
+   "contact": "A rapid drumroll of vertical fists into the face and chest, each one landing on the centre line.",
+   "reaction": "The head and chest rattle backward under the barrage, weight driven onto the heels until the back hits a wall."
+  },
+  {
+   "code": "WC-H2",
+   "name": "Palm-heel strike (wang jeung)",
+   "kind": "strike",
+   "move": "The heel of the palm rams straight out from the sternum with the fingers up, the whole arm driving like a piston and the body sinking behind it.",
+   "contact": "The heel of the palm lands flat under the chin.",
+   "reaction": "The head jolts back as if hitting a doorframe, weight rocking onto the heels."
+  },
+  {
+   "code": "WC-H3",
+   "name": "Thrusting fingers (biu jee)",
+   "kind": "strike",
+   "move": "The arm floats out soft and relaxed, then in the last finger-width stiffens like a cracking whip, the fingertips spearing forward along the centre line toward the throat.",
+   "contact": "The stiff fingertips jab into the base of the throat.",
+   "reaction": "The hands fly to the neck, the body folding forward and stumbling backward."
+  },
+  {
+   "code": "WC-E1",
+   "name": "Wing Chun elbows (kup jarn / gwoi jarn)",
+   "kind": "strike",
+   "move": "At chest-to-chest range the folded arm drops a short diagonal elbow across the collarbone line, a heavy chop from the frame itself with no wind-up, the whole body sinking with it.",
+   "contact": "The point of the elbow chops down onto the collarbone and side of the neck.",
+   "reaction": "The shoulder buckles and drops, the knees dip under the weight."
+  },
+  {
+   "code": "WC-K1",
+   "name": "Front stamping kick",
+   "kind": "kick",
+   "move": "The knee lifts on the centre line and the flat of the foot stamps straight forward into the opponent's thigh, driving through as if closing a heavy drawer with the sole.",
+   "contact": "The whole sole lands flat on the front of the thigh just above the knee.",
+   "reaction": "The hip shoots back and the frame folds at the waist, weight thrown onto the rear foot."
+  },
+  {
+   "code": "WC-G1",
+   "name": "Pull and counter strike",
+   "kind": "grapple",
+   "move": "One hand clamps the opponent's wrist and rips it toward the body while the other palm-heel fires forward, so the opponent's own stumble adds to the blow.",
+   "contact": "The palm-heel meets the chin as the opponent is jerked forward onto it.",
+   "reaction": "The head snaps back while the body is still lurching forward, knees buckling."
+  },
+  {
+   "code": "WC-D1",
+   "name": "Wooden dummy training (muk yan jong)",
+   "kind": "drill",
+   "move": "The fighter drums around the wooden dummy's three arms in a fast steady pulse, forearms knocking wood, palms slapping, a low kick thudding into the bent leg, the heavy post shivering in its frame as the rhythm breaks and restarts.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "WC-H4",
+   "name": "Vertical fist straight punch (yat chi keun)",
+   "kind": "strike",
+   "move": "The fist, knuckles vertical, drives straight out from the centre of the chest along the centre line, elbow down and tucked, the rear heel pressing the body forward behind it.",
+   "contact": "The bottom three knuckles land on the nose or sternum.",
+   "reaction": "The head snaps back, weight shifts onto the heels."
+  },
+  {
+   "code": "WC-H5",
+   "name": "One-inch punch",
+   "kind": "strike",
+   "move": "From a fist resting almost on the target, the rear foot drives, the hips and shoulder snap forward and the vertical fist bursts a few centimetres straight through the chest.",
+   "contact": "The fist lands flat on the sternum with almost no travel.",
+   "reaction": "The torso is shoved backward off its feet, arms flailing, two or three stumbling steps back."
+  },
+  {
+   "code": "WC-H6",
+   "name": "Side palm strike (wang jeung)",
+   "kind": "strike",
+   "move": "The open palm, fingers pointing sideways, shoots forward from the chest on a short horizontal line, the shoulder turning slightly in behind it.",
+   "contact": "The palm lands flat on the ribs or the side of the jaw.",
+   "reaction": "The torso jolts sideways, weight dropping onto the far leg."
+  },
+  {
+   "code": "WC-H7",
+   "name": "Double palm strike (po pai)",
+   "kind": "strike",
+   "move": "Both palms, one high and one low, thrust forward together from the chest, the body stepping in and sinking so the full weight goes into the push.",
+   "contact": "Both palms land at once, one on the chest and one on the lower ribs.",
+   "reaction": "The whole body is launched backward, feet skidding, arms thrown wide."
+  },
+  {
+   "code": "WC-H8",
+   "name": "Spade hand thrust (jeng sau)",
+   "kind": "strike",
+   "move": "The open hand, fingers together and palm up, slides forward and slightly upward from the centre line under the opponent's guard, elbow staying low.",
+   "contact": "The edge of the fingers digs under the ribs or into the soft belly.",
+   "reaction": "The torso curls forward around the hit, weight sinking onto the toes."
+  },
+  {
+   "code": "WC-H9",
+   "name": "Whisking hand (fak sau)",
+   "kind": "strike",
+   "move": "The open hand whips sideways in a short horizontal arc at neck height, the edge of the hand leading and the elbow snapping straight at the end.",
+   "contact": "The edge of the hand slaps into the side of the neck.",
+   "reaction": "The head jerks sideways away from the hand, the shoulders tilting after it."
+  },
+  {
+   "code": "WC-E2",
+   "name": "Vertical elbow (kup jarn)",
+   "kind": "strike",
+   "move": "The folded arm drives the elbow down in a vertical plane from above the shoulder, the body dropping its weight with the strike.",
+   "contact": "The tip of the elbow lands on the collarbone or the top of the shoulder.",
+   "reaction": "The shoulder collapses downward, the knees dip."
+  },
+  {
+   "code": "WC-E3",
+   "name": "Sinking elbow (gwoi jarn)",
+   "kind": "strike",
+   "move": "The elbow travels a short downward arc across the centre while the whole body kneels slightly into it, adding dropped body weight to the point.",
+   "contact": "The elbow comes down on the forearm, chest or collarbone.",
+   "reaction": "The guard is crushed down and the torso bends forward."
+  },
+  {
+   "code": "WC-E4",
+   "name": "Level elbow (pai jarn)",
+   "kind": "strike",
+   "move": "The forearm stays horizontal as the elbow swings across at head height, the waist turning to drive it.",
+   "contact": "The point of the elbow strikes the side of the jaw or the temple.",
+   "reaction": "The head whips sideways, the knees buckle toward the floor."
+  },
+  {
+   "code": "WC-E5",
+   "name": "Sliding elbow (chair pai)",
+   "kind": "strike",
+   "move": "A short sliding step carries the body forward as the elbow shoots out horizontally into close range, the forearm skimming along the opponent's arm to reach the head.",
+   "contact": "The elbow lands on the cheekbone or jaw as the body arrives.",
+   "reaction": "The head turns away from the impact, weight falling onto the back leg."
+  },
+  {
+   "code": "WC-K2",
+   "name": "Front kick (dim gerk)",
+   "kind": "kick",
+   "move": "The knee lifts on the centre line and the heel drives straight forward, the sole flat and the hips square, the supporting leg slightly bent.",
+   "contact": "The heel lands on the belly or the front of the hip.",
+   "reaction": "The hips are knocked back and the torso folds forward."
+  },
+  {
+   "code": "WC-K3",
+   "name": "Side kick (wang gerk)",
+   "kind": "kick",
+   "move": "The body turns side-on, the knee lifts and the foot thrusts straight out sideways, the outside edge and heel leading, the hip turning over behind it.",
+   "contact": "The heel and outer edge of the foot land on the knee, thigh or ribs.",
+   "reaction": "The struck leg buckles or the torso is driven backward sideways."
+  },
+  {
+   "code": "WC-K4",
+   "name": "Spade kick (chang gerk)",
+   "kind": "kick",
+   "move": "The foot swings forward low and rises on a scooping line, the toes turned out like a spade, the knee straightening at the end.",
+   "contact": "The inner edge and sole scoop into the shin or the inside of the knee.",
+   "reaction": "The leg is lifted and pushed off its line, balance tipping backward."
+  },
+  {
+   "code": "WC-K5",
+   "name": "Back kick (hau gerk)",
+   "kind": "kick",
+   "move": "The fighter glances over the shoulder and the heel thrusts straight backward along a low line, the body leaning forward to counterbalance.",
+   "contact": "The heel lands on the knee, thigh or belly of an opponent behind.",
+   "reaction": "The opponent folds at the waist and stumbles backward."
+  },
+  {
+   "code": "WC-K6",
+   "name": "Stamping kick (chai gerk)",
+   "kind": "kick",
+   "move": "The knee lifts and the sole stamps down and forward on a short descending line, the whole body weight dropping onto the heel.",
+   "contact": "The sole drives down onto the knee, shin or instep.",
+   "reaction": "The leg buckles, weight drops onto the struck knee."
+  },
+  {
+   "code": "WC-K7",
+   "name": "Snap kick (tai gerk)",
+   "kind": "kick",
+   "move": "The lower leg whips out from a raised knee in a short snap and immediately recoils, the foot never staying extended.",
+   "contact": "The instep or toes flick into the shin or groin.",
+   "reaction": "The opponent hunches forward, knees pinching together."
+  },
+  {
+   "code": "WC-K8",
+   "name": "Slant thrusting kick (che tsong gerk)",
+   "kind": "kick",
+   "move": "The foot drives forward on a diagonal line from an angled body, the heel leading toward the opponent's hip or knee, the hips turning behind it.",
+   "contact": "The heel lands on the side of the knee or the hip.",
+   "reaction": "The leg bends inward and the hip twists away."
+  },
+  {
+   "code": "WC-H10",
+   "name": "Rising punch (tai kuen)",
+   "kind": "strike",
+   "move": "The vertical fist travels forward and upward from the centre of the chest, the elbow staying low and the knees lifting the body slightly into it.",
+   "contact": "The knuckles land under the chin.",
+   "reaction": "The chin lifts and the head tips back, weight onto the heels."
+  },
+  {
+   "code": "WC-H11",
+   "name": "Outside rising punch (oi tai kuen)",
+   "kind": "strike",
+   "move": "The fist rises along an outside arc, curling up and around the opponent's guarding arm toward the jaw, the elbow dropping inward at the finish.",
+   "contact": "The knuckles land on the side of the jaw from below and outside.",
+   "reaction": "The head turns and lifts, the shoulders twisting away."
+  },
+  {
+   "code": "WC-H12",
+   "name": "Rotating punch (kwun kuen)",
+   "kind": "strike",
+   "move": "The fist drives forward with a strong twist of the wrist, rotating the forearm as it extends so it corkscrews over the opponent's bridging arm.",
+   "contact": "The rotating fist lands on the face or chest after spiralling over the arm.",
+   "reaction": "The head snaps back and turns slightly, weight onto the heels."
+  }
+ ]
+}

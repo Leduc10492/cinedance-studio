@@ -1,0 +1,54 @@
+{
+ "prefix": "SIL",
+ "style": "Silat",
+ "entries": [
+  {
+   "code": "SIL-H1",
+   "name": "Straight punch",
+   "kind": "strike",
+   "move": "The fist drives straight out from the chest to the opponent's face or sternum, the rear hip turning and the back foot pushing the body in behind it.",
+   "contact": "The knuckles land square on the opponent's chin or sternum.",
+   "reaction": "the head snaps back, weight onto the heels"
+  },
+  {
+   "code": "SIL-H2",
+   "name": "Hook punch",
+   "kind": "strike",
+   "move": "The bent arm swings the fist in a horizontal arc to the side of the opponent's jaw, the hips and shoulders turning together behind it.",
+   "contact": "The fist lands on the side of the jaw or ribs.",
+   "reaction": "the head whips to the side, weight onto the far foot"
+  },
+  {
+   "code": "SIL-H3",
+   "name": "Palm strike",
+   "kind": "strike",
+   "move": "The open hand pushes out from the chest with the heel of the palm leading toward the opponent's chin or chest, the body sinking and stepping in behind it.",
+   "contact": "The heel of the palm lands on the chin or the centre of the chest.",
+   "reaction": "the head tips back and the torso is shoved backward, weight onto the heels"
+  },
+  {
+   "code": "SIL-K1",
+   "name": "Front kick",
+   "kind": "kick",
+   "move": "The knee lifts high and the foot snaps straight out toward the opponent's stomach, the hips pushing forward behind it.",
+   "contact": "The ball or sole of the foot lands in the opponent's stomach.",
+   "reaction": "the body folds forward and is pushed back, weight onto the heels"
+  },
+  {
+   "code": "SIL-K2",
+   "name": "Roundhouse kick",
+   "kind": "kick",
+   "move": "The supporting foot pivots and the hips turn over as the shin or instep swings in a horizontal arc toward the opponent's ribs or thigh.",
+   "contact": "The shin or instep lands on the side of the ribs or thigh.",
+   "reaction": "the body bends toward the kicked side, weight dropping onto the other leg"
+  },
+  {
+   "code": "SIL-K3",
+   "name": "Side kick (depak)",
+   "kind": "kick",
+   "move": "The body turns side-on, the knee chambers across, and the heel thrusts out in a straight line to the opponent's midsection.",
+   "contact": "The heel lands flat in the opponent's stomach or ribs.",
+   "reaction": "the body is driven backward, weight onto the heels"
+  }
+ ]
+}

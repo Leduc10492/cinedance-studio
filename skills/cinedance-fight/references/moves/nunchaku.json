@@ -1,0 +1,62 @@
+{
+ "prefix": "NUN",
+ "style": "Kobudo nunchaku",
+ "entries": [
+  {
+   "code": "NUN-W1",
+   "name": "Downward nunchaku strike",
+   "kind": "weapon",
+   "move": "The right hand whips the free stick from behind the shoulder straight down over the top in a vertical arc, the body sinking and the elbow driving down behind it, onto the opponent's raised forearm.",
+   "contact": "The free stick cracks down onto the opponent's forearm or raised guard.",
+   "reaction": "The guarding arm is knocked down and the opponent's head ducks forward under the impact."
+  },
+  {
+   "code": "NUN-W2",
+   "name": "Reverse nunchaku thrust",
+   "kind": "weapon",
+   "move": "Gripping both sticks together, the hand drives the butt ends straight back past the hip as the body turns, jabbing at the opponent behind or beside.",
+   "contact": "The butt ends jab into the opponent's ribs or forearm in a short blunt thrust.",
+   "reaction": "The opponent folds sideways around the jab, weight dropping onto the near leg."
+  },
+  {
+   "code": "NUN-W3",
+   "name": "Around-the-head nunchaku strike",
+   "kind": "weapon",
+   "move": "The free stick circles once around the back of the head, the shoulders turning to feed it, then whips out horizontally across at the opponent's guard.",
+   "contact": "The stick slaps across the opponent's raised forearm or weapon from the side.",
+   "reaction": "The guard is swept aside and the opponent's head turns away, weight shifting onto the far foot."
+  },
+  {
+   "code": "NUN-W4",
+   "name": "Figure-eight nunchaku (san kai jodan uchi)",
+   "kind": "weapon",
+   "move": "The nunchaku spins in a continuous diagonal figure eight in front of the body, the wrist rolling over and under, the stance stepping forward to drive the spinning stick into the opponent's guard.",
+   "contact": "The spinning stick raps the opponent's forearms on each crossing.",
+   "reaction": "The opponent backpedals behind a raised guard, weight on the heels."
+  },
+  {
+   "code": "NUN-W5",
+   "name": "Throat-line thrust (nodo nuki tsuki)",
+   "kind": "weapon",
+   "move": "With one stick folded along the forearm, the hand drives the stick end straight forward at collar height as the rear foot pushes the hips in behind it, stopping at the opponent's guard.",
+   "contact": "The stick end jabs into the opponent's crossed forearms in front of the collarbone.",
+   "reaction": "The opponent's chin tucks and the upper body jolts backward, weight onto the rear foot."
+  },
+  {
+   "code": "NUN-W6",
+   "name": "Up-and-down head-line strike (joge shomen uchi)",
+   "kind": "weapon",
+   "move": "The free stick swings up from below the waist in a rising arc and immediately whips back down along the centre line, the knees bending to drive the downward half at the opponent's raised guard.",
+   "contact": "The stick clips the underside of the guard on the way up and raps its top on the way down.",
+   "reaction": "The opponent's arms jerk up then are knocked down, the head ducking low."
+  },
+  {
+   "code": "NUN-W7",
+   "name": "Big-wheel head-line strike (o sharin shomen uchi)",
+   "kind": "weapon",
+   "move": "The nunchaku swings in a large full wheel beside the body, the shoulder rolling through, and comes over the top down the centre line onto the opponent's guard.",
+   "contact": "The free stick comes down hard onto the opponent's crossed forearms.",
+   "reaction": "The opponent's guard collapses downward and the knees buckle a little, weight dropping."
+  }
+ ]
+}

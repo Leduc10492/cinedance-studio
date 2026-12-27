@@ -1,0 +1,163 @@
+{
+ "tone": "quiet",
+ "speech": "Mandarin Chinese",
+ "speech_zh": "普通话",
+ "direction": {
+  "en": "keep it an errand: things handed back, the goodbye left unsaid",
+  "zh": "把这当成一趟跑腿：东西还回去，再见两个字留在嘴里"
+ },
+ "people": {
+  "@xiaoman": {
+   "want": {
+    "en": "to make him take his things and go",
+    "zh": "想让他拿上东西就走"
+   },
+   "hides": {
+    "en": "that she washed his shirt tonight to give it back clean",
+    "zh": "她今晚是特意把他这件衬衫洗干净，好还给他"
+   },
+   "tell": [
+    8.0,
+    "her fingertips smooth the collar that is already flat",
+    "她的指尖又抚了一遍早就平整的领口"
+   ],
+   "task": {
+    "against": {
+     "en": "his hand on the bag across the counter",
+     "zh": "他隔着桌子搭在纸袋上的手"
+    },
+    "tactic": {
+     "en": "her hands keep folding his shirt, edge to edge, until it is small enough to hand back",
+     "zh": "她的双手一直在叠他的衬衫，边对边，一直叠到能递回去那么小"
+    },
+    "eyes": {
+     "en": "on the shirt's collar and cuffs; once to the open bag",
+     "zh": "看着衬衫的领口和袖口；只看一次敞开的纸袋"
+    },
+    "inner": {
+     "en": "one look at him and she will ask him to stay",
+     "zh": "只要看他一眼，她就会开口留他"
+    }
+   }
+  },
+  "@ayuan": {
+   "want": {
+    "en": "to make her look up at him once",
+    "zh": "想让她抬头看他一眼"
+   },
+   "hides": {
+    "en": "that he stood outside the door for ten minutes before coming in",
+    "zh": "他在门外站了十分钟才进来"
+   },
+   "tell": [
+    4.0,
+    "his thumb rubs the paper cord handle of the bag once",
+    "他的拇指在纸袋的纸绳提手上蹭了一下"
+   ],
+   "task": {
+    "against": {
+     "en": "her hands that keep folding",
+     "zh": "她一直在叠衣服的手"
+    },
+    "tactic": {
+     "en": "his hand sets the bag down within her reach and stays on it",
+     "zh": "他的手把纸袋放到她够得着的地方，手一直搭在上面"
+    },
+    "eyes": {
+     "en": "on her face, waiting for her eyes to come up; on her hands",
+     "zh": "看着她的脸，等她抬眼；再看她的手"
+    },
+    "inner": {
+     "en": "if she looks up once, he will have something to say",
+     "zh": "她只要抬一次头，他就有话可说"
+    }
+   }
+  }
+ },
+ "beats": [
+  {},
+  {
+   "by": [
+    2.0,
+    "sets the paper bag down on the counter within her reach",
+    "把纸袋放在桌上她够得着的地方"
+   ],
+   "why": {
+    "en": "she will have to look up to take it",
+    "zh": "她要拿就得抬头"
+   },
+   "say": {
+    "who": "@ayuan",
+    "line": "你的东西，都在这儿了。",
+    "t": 2.6,
+    "act": "tells her",
+    "colour": "briskly",
+    "cause": "his hand still on the bag",
+    "shape": "the last word dropping",
+    "zh": "干脆地告诉她，手还搭在纸袋上，最后一个词往下落"
+   },
+   "listens": {
+    "who": "@xiaoman",
+    "by": [
+     3.4,
+     "her hands stop on the folded shirt, then go on folding",
+     "她的手在叠好的衬衫上停住，接着又叠下去"
+    ]
+   }
+  },
+  {
+   "say": {
+    "who": "@xiaoman",
+    "line": "嗯，放着吧。",
+    "t": 7.0,
+    "act": "answers him",
+    "colour": "briskly",
+    "cause": "to the shirt in her hands",
+    "shape": "a fraction too fast",
+    "zh": "对着手里的衬衫干脆地答他，快了半拍"
+   },
+   "by": [
+    8.6,
+    "her eyes go to the open paper bag on the counter",
+    "她的目光移到桌上敞开的纸袋里"
+   ],
+   "why": {
+    "en": "a bit of red cord shows at its top",
+    "zh": "袋口露出一点红绳"
+   },
+   "listens": {
+    "who": "@ayuan",
+    "by": [
+     7.8,
+     "his thumb stops on the cord handle",
+     "他的拇指停在纸绳提手上"
+    ]
+   }
+  },
+  {},
+  {
+   "by": [
+    13.0,
+    "lays the folded grey shirt on top of the bag and pushes the bag back across the counter to him",
+    "把叠好的灰衬衫放在纸袋上，隔着桌子把纸袋推回给他"
+   ],
+   "why": {
+    "en": "the key says he is done, so his things go with him too",
+    "zh": "那把钥匙说明他是真的要走了，他的东西也该跟他走"
+   },
+   "face": {
+    "en": "her eyes on the counter, her mouth closed",
+    "zh": "她的目光落在桌面上，嘴合着"
+   },
+   "lands": [
+    13.5,
+    "his hand closes on the cord handle",
+    "他的手握住了纸绳提手"
+   ],
+   "sfx": {
+    "en": "the dryers keep rumbling",
+    "zh": "烘干机照样轰隆隆地转"
+   }
+  }
+ ]
+}

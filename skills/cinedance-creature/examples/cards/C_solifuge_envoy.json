@@ -1,0 +1,81 @@
+{
+ "id": "C_solifuge_envoy",
+ "world": "The Salt Khanate: a nomad empire on the dry bed of a vanished inland sea; rusted ship hulls in the dunes, salt crust, wine-red felt and gold thread",
+ "concept": "a camel spider the size of a large dog, herald of the khan",
+ "framing": "full-length",
+ "angle": "slight three-quarter view from the front, the camera low",
+ "aspect": "16:9",
+ "body": "a long, low arachnid body: one rounded head section carrying the jaws, a narrow waist and one long oval abdomen behind; the body rides a hand's width above the floor on bent legs, the weight spread over all eight legs",
+ "head": "two small eyes close together on a raised bump on top of the head, no face and no mouth other than the jaws; the two jaws are the only pincers on the body",
+ "appendages": [
+  {
+   "count": "Two",
+   "name": "huge plier-like jaws of hooked fangs",
+   "root": "the front of the head",
+   "joint": "thick hinged bases",
+   "end": "in curved toothed tips pointing forward"
+  },
+  {
+   "count": "Two",
+   "name": "long, thin leg-like feelers",
+   "root": "the sides of the head",
+   "joint": "jointed segments as thin as the legs",
+   "end": "in small rounded pads held up in front of the jaws"
+  },
+  {
+   "count": "Eight",
+   "name": "long walking legs",
+   "root": "the underside of the body, four on each side",
+   "joint": "bent joints",
+   "end": "in thin pointed feet on the floor"
+  }
+ ],
+ "hands": "none; the two feelers do the work of hands",
+ "feet": "eight thin pointed feet, all on the floor",
+ "forms": [
+  "dense bristly hair on the legs, feelers and abdomen",
+  "ridged segments across the abdomen",
+  "fine teeth along both jaws"
+ ],
+ "costume": [
+  "a saddle-cloth of quilted felt with an embroidered border draped over the abdomen, with tassels hanging at its four corners",
+  "a brass message cylinder strapped on top of the saddle-cloth with two leather straps that pass under the abdomen between the legs",
+  "a collar of salt-crystal beads around the narrow waist"
+ ],
+ "prop": null,
+ "pose": "standing still on all eight legs, the feelers raised forward, the jaws slightly open",
+ "expression": "alert and still, the eyes on the camera",
+ "human_face": false,
+ "materials": [
+  {
+   "name": "camel-spider cuticle",
+   "swatch": "Hard segmented exoskeleton plates with fine seams between them, a dry, slightly waxy surface, and long coarse bristles growing from small pits, sparse on the plates and dense along the seams",
+   "colour": "Sand yellow to rusty tan, darker brown along the seams",
+   "where": "the whole body, legs, feelers and jaws, with darker reddish-brown jaw tips"
+  },
+  {
+   "name": "wine-red felt embroidered with gold thread",
+   "swatch": "Thick pressed wool felt with a fuzzy surface, covered in dense couched embroidery of tarnished gold thread in curling ram's-horn spirals",
+   "colour": "Deep wine red with dull, worn gold",
+   "where": "the saddle-cloth and its border"
+  },
+  {
+   "name": "raw salt crystals",
+   "swatch": "A crust of rough white salt crystals, cubic and stepped, with grey grit trapped between them",
+   "colour": "Off-white with grey grit",
+   "where": "the beads of the collar"
+  }
+ ],
+ "finish": [
+  "the message cylinder is dull brass with a dark wax seal",
+  "the straps are dark leather and the tassels are tarnished gold thread"
+ ],
+ "counts": "it has eight walking legs, two thin feelers, two jaws that are its only pincers, two small eyes and one abdomen, and no arms or hands",
+ "wear": [
+  "the saddle-cloth is frayed at one corner",
+  "salt dust clings to the leg hairs",
+  "one jaw tip is chipped"
+ ],
+ "giant": false,
+ "mode": "iphone"
+}

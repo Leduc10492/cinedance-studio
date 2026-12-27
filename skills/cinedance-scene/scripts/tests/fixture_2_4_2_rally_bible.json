@@ -1,0 +1,503 @@
+{
+ "title": "Scene post 07b: the service halt, Corsica 1974",
+ "era": {
+  "en": "a mountain rally in Corsica, 1974",
+  "zh": "1974年科西嘉山地拉力赛"
+ },
+ "people": {
+  "@jo": {
+   "name": "Jo",
+   "pronoun": "she",
+   "sheet": "@jo",
+   "age": "about 44",
+   "anchor": {
+    "en": "a compact strong Frenchwoman of about forty-four in a knitted navy watch cap, oil-stained navy mechanic's overalls over a cream knitted jumper",
+    "zh": "一个四十四岁上下矮壮结实的法国女人，戴藏青色针织毛线帽，沾满油污的藏青色工装连体服里面是米白色粗毛衣"
+   },
+   "costume": {
+    "en": "a knitted navy watch cap, oil-stained navy mechanic's overalls with the sleeves pushed up, a cream knitted jumper, black leather work boots",
+    "zh": "藏青色针织毛线帽，袖子推上去、沾满油污的藏青色工装连体服，米白色粗毛衣，黑色皮工作靴"
+   },
+   "voice": {
+    "en": "English with a strong French accent, a woman of forty-four, a hoarse voice",
+    "zh": "带浓重法语口音的英语，四十四岁的女人，嗓音沙哑"
+   }
+  },
+  "@tomas": {
+   "name": "Tomas",
+   "pronoun": "he",
+   "sheet": "@tomas",
+   "age": "about 22",
+   "anchor": {
+    "en": "a tall gangly young Italian of about twenty-two with black curly hair and a thin moustache, an orange rain jacket open over navy overalls, a red bandana at the throat",
+    "zh": "一个二十二岁上下又高又瘦的意大利小伙子，黑色卷发，细细的小胡子，敞开的橙色雨衣里是藏青色工装连体服，脖子上系着红头巾"
+   },
+   "costume": {
+    "en": "an orange waterproof rain jacket open over navy mechanic's overalls, a red cotton bandana knotted at the throat, black rubber boots",
+    "zh": "敞开的橙色防水雨衣，里面是藏青色工装连体服，脖子上系着红色棉头巾，黑色胶靴"
+   },
+   "voice": {
+    "en": "English with an Italian accent, a young man of twenty-two, a bright voice",
+    "zh": "带意大利口音的英语，二十二岁的小伙子，声音清亮"
+   }
+  },
+  "@ines": {
+   "name": "Ines",
+   "pronoun": "she",
+   "sheet": "@ines",
+   "age": "about 31",
+   "anchor": {
+    "en": "a lean Portuguese woman of about thirty-one with a dark brown ponytail, a white racing overall tied at the waist over a black roll-neck jumper, a steel stopwatch in her hand",
+    "zh": "一个三十一岁上下精瘦的葡萄牙女人，深棕色马尾辫，白色赛车服上半身脱下系在腰间，里面是黑色高领毛衣，手里握着一块钢秒表"
+   },
+   "costume": {
+    "en": "a white racing overall unzipped and tied at the waist by its arms, a fitted black roll-neck jumper, white racing boots",
+    "zh": "拉链拉开、两只袖子系在腰间的白色赛车服，合身的黑色高领毛衣，白色赛车靴"
+   },
+   "voice": {
+    "en": "English with a Portuguese accent, a woman of thirty-one, a sharp clear voice",
+    "zh": "带葡萄牙口音的英语，三十一岁的女人，声音尖锐清楚"
+   }
+  }
+ },
+ "things": {
+  "car": {
+   "name": {
+    "en": "the rally car",
+    "zh": "拉力赛车"
+   },
+   "tag": {
+    "en": "the white rally coupé",
+    "zh": "白色拉力双门轿跑"
+   },
+   "design": {
+    "en": "a small white 1970s rally coupé with one broad red stripe over the bonnet, roof and boot, four round driving lamps on the grille, mud along the sills",
+    "zh": "一辆小小的七十年代白色拉力双门轿跑，一道宽宽的红色条纹从引擎盖经车顶到后备箱，车头格栅上四盏圆形射灯，车身下沿全是泥"
+   },
+   "scale": {
+    "en": "4 metres long",
+    "zh": "四米长"
+   },
+   "sheet": "@car"
+  },
+  "nut": {
+   "name": {
+    "en": "the wheel nut",
+    "zh": "车轮螺母"
+   },
+   "tag": {
+    "en": "the steel wheel nut",
+    "zh": "钢制车轮螺母"
+   },
+   "design": {
+    "en": "a steel wheel nut",
+    "zh": "一颗钢制车轮螺母"
+   },
+   "scale": {
+    "en": "the size of a thumb",
+    "zh": "拇指那么大"
+   }
+  },
+  "gun": {
+   "name": {
+    "en": "the wheel gun",
+    "zh": "风炮"
+   },
+   "tag": {
+    "en": "the air wheel gun",
+    "zh": "气动风炮扳手"
+   },
+   "design": {
+    "en": "a heavy grey air wheel gun on a black hose",
+    "zh": "一把接着黑色气管的沉甸甸的灰色气动风炮扳手"
+   },
+   "scale": {
+    "en": "the length of a forearm",
+    "zh": "一条小臂那么长"
+   }
+  },
+  "jack": {
+   "name": {
+    "en": "the trolley jack",
+    "zh": "卧式千斤顶"
+   },
+   "tag": {
+    "en": "the red trolley jack",
+    "zh": "红色卧式千斤顶"
+   },
+   "design": {
+    "en": "a low red trolley jack on four small wheels with a long steel handle",
+    "zh": "一台带四个小轮子、长钢手柄的低矮红色卧式千斤顶"
+   },
+   "scale": {
+    "en": "the length of an arm",
+    "zh": "一条胳膊那么长"
+   }
+  }
+ },
+ "places": {
+  "halt": {
+   "card": "@halt",
+   "name": {
+    "en": "the rally service halt",
+    "zh": "拉力赛维修点"
+   },
+   "hour": "day",
+   "exterior": true,
+   "era": {
+    "en": "a mountain road in Corsica, 1974",
+    "zh": "1974年科西嘉的一条山路"
+   },
+   "map": {
+    "en": "a gravel lay-by beside a wet mountain road in the late morning just after a rain shower, the sun breaking through: an old grey service van with its rear doors open on the left, the gravel bay in the middle shining with puddles, a tall floodlight pole standing switched off at its far end, a stack of spare wheels and red fuel cans at its edge, the road curving away to the right past a low stone parapet, a wet rock wall on the right",
+    "zh": "上午刚下过一阵雨、太阳破云而出时，湿漉漉的山路旁的一块碎石停车带：左边一辆后门敞开的旧灰色维修面包车，中间是满是水坑、闪闪发亮的碎石空地，空地尽头立着一根关着灯的高高的探照灯杆，空地边上码着备胎和红色油桶，山路经过一道矮石栏向右拐走，右边是湿漉漉的岩壁"
+   },
+   "ground": {
+    "en": "the wet gravel",
+    "zh": "湿碎石地"
+   },
+   "sound": {
+    "en": "water dripping off the pines and the van roof, the rally car's engine idling hard, the hiss of the air hose, birds in the pines after the rain, a far engine echoing up the valley",
+    "zh": "雨后松树和面包车顶上的水滴滴答答往下落，拉力赛车的发动机轰轰地怠速，气管嘶嘶作响，雨后的松林里有鸟叫，远处另一辆车的引擎声在山谷里回荡"
+   },
+   "light": {
+    "key": {
+     "type": "sun_high",
+     "what": {
+      "en": "the late-morning sun breaking through the clearing clouds",
+      "zh": "穿过渐渐散开的云层的上午阳光"
+     },
+     "az": 70,
+     "el": "high",
+     "colour": {
+      "en": "warm white",
+      "zh": "暖白"
+     },
+     "lands": {
+      "en": "the gravel bay, the car and every puddle, which flash with the bright sky",
+      "zh": "碎石空地、赛车和每一个水坑，水坑里闪着亮亮的天光"
+     },
+     "place": {
+      "en": "high over the rock wall on the right",
+      "zh": "右边岩壁上方的高处"
+     }
+    },
+    "air": {
+     "kind": "steam"
+    },
+    "palette": {
+     "en": "warm white, wet slate grey, pine green, rust red",
+     "zh": "暖白、湿石板灰、松绿、铁锈红"
+    },
+    "dark": {
+     "en": "the shade inside the van and under the pines",
+     "zh": "面包车里和松树下的阴影"
+    }
+   },
+   "plan": {
+    "card_cam": [
+     0,
+     0
+    ],
+    "card_facing": 0,
+    "marks": {
+     "van": {
+      "box": [
+       [
+        -6.0,
+        7.5
+       ],
+       [
+        -3.6,
+        10.5
+       ]
+      ],
+      "en": "the grey service van with its rear doors open",
+      "zh": "后门敞开的灰色维修面包车"
+     },
+     "pole": {
+      "at": [
+       -2.5,
+       16.0
+      ],
+      "r": 0.2,
+      "en": "the floodlight pole",
+      "zh": "探照灯杆"
+     },
+     "wheels": {
+      "at": [
+       0.6,
+       14.0
+      ],
+      "r": 0.6,
+      "low": true,
+      "en": "the stack of spare wheels and the red fuel cans",
+      "zh": "码着的备胎和红色油桶"
+     },
+     "road": {
+      "at": [
+       6.0,
+       15.0
+      ],
+      "r": 1.5,
+      "exit": true,
+      "en": "the road out of the lay-by",
+      "zh": "驶出停车带的山路"
+     },
+     "puddle": {
+      "at": [
+       0.0,
+       8.6
+      ],
+      "r": 0.5,
+      "low": true,
+      "en": "the puddle beside the front wheel",
+      "zh": "前轮旁边的水坑"
+     },
+     "car": {
+      "box": [
+       [
+        -2.8,
+        10.0
+       ],
+       [
+        1.2,
+        11.2
+       ]
+      ],
+      "low": true,
+      "en": "the white rally car",
+      "zh": "白色拉力赛车"
+     }
+    },
+    "spots": {
+     "wheel": {
+      "at": [
+       0.6,
+       9.2
+      ],
+      "en": "kneeling at the car's front wheel",
+      "zh": "赛车前轮旁边"
+     },
+     "jack": {
+      "at": [
+       -0.7,
+       9.3
+      ],
+      "en": "at the jack under the car's side",
+      "zh": "赛车侧面的千斤顶旁边"
+     },
+     "rear": {
+      "at": [
+       -0.6,
+       11.9
+      ],
+      "en": "at the driver's door on the far side of the car, a hand on the roof",
+      "zh": "车子另一侧的驾驶座车门旁，一只手搭在车顶上"
+     },
+     "van_door": {
+      "at": [
+       -3.3,
+       7.0
+      ],
+      "en": "at the van's open rear doors",
+      "zh": "在面包车敞开的后门旁"
+     }
+    }
+   },
+   "setups": {
+    "A": {
+     "en": "the near end of the lay-by beside the road",
+     "zh": "停车带靠近山路的这一头",
+     "card": true,
+     "at": [
+      0,
+      0
+     ],
+     "facing": 0
+    },
+    "B": {
+     "en": "low at wheel height in front of the car, along its side",
+     "zh": "在车头前方车轮的高度，顺着车身",
+     "at": [
+      2.2,
+      8.9
+     ],
+     "facing": -100,
+     "low": true,
+     "near": [
+      {
+       "en": "the front driving lamps",
+       "zh": "车头的射灯"
+      }
+     ],
+     "behind": {
+      "en": "the van and the dark pines",
+      "zh": "面包车和漆黑的松林"
+     }
+    },
+    "C": {
+     "en": "at the van's open rear doors, across the bay toward the car and the road",
+     "zh": "在面包车敞开的后门旁，横过空地望向赛车和山路",
+     "at": [
+      -3.8,
+      7.6
+     ],
+     "facing": 55,
+     "near": [
+      {
+       "en": "the edge of the van's open door",
+       "zh": "面包车敞开的车门边"
+      }
+     ],
+     "behind": {
+      "en": "the road bend and the stone parapet",
+      "zh": "山路的拐弯和石栏"
+     }
+    },
+    "D": {
+     "en": "on the road at the bend, looking back into the lay-by at the car's nose",
+     "zh": "在山路拐弯处，回望停车带里的车头",
+     "at": [
+      4.6,
+      12.6
+     ],
+     "facing": -105,
+     "low": true,
+     "near": [
+      {
+       "en": "the wet stone parapet",
+       "zh": "湿漉漉的石栏"
+      }
+     ],
+     "behind": {
+      "en": "the van and the floodlight pole",
+      "zh": "面包车和探照灯杆"
+     }
+    },
+    "E": {
+     "en": "high beside the floodlight pole, looking down into the bay",
+     "zh": "在探照灯杆旁的高处，俯看空地",
+     "at": [
+      -2.2,
+      15.2
+     ],
+     "facing": 172,
+     "near": [
+      {
+       "en": "the wet steel of the floodlight pole",
+       "zh": "探照灯杆湿漉漉的钢杆"
+      }
+     ],
+     "behind": {
+      "en": "the dark road and the rock wall",
+      "zh": "漆黑的山路和岩壁"
+     }
+    },
+    "F": {
+     "en": "inside the rally car behind the helmeted driver, through the driver's side window",
+     "zh": "在拉力赛车里、戴头盔的车手身后，隔着驾驶座侧窗",
+     "at": [
+      -0.6,
+      10.5
+     ],
+     "facing": 0,
+     "glass": {
+      "en": "the side window beaded with raindrops",
+      "zh": "挂着雨珠的侧窗"
+     },
+     "near": [
+      {
+       "en": "the driver's helmet",
+       "zh": "车手的头盔"
+      }
+     ],
+     "behind": {
+      "en": "the floodlight pole and the sunlit pines",
+      "zh": "探照灯杆和阳光下的松林"
+     }
+    },
+    "G": {
+     "en": "low on the wet gravel at the edge of the puddle, at the water's surface, on @tomas's side",
+     "zh": "在水坑边湿碎石地上，贴着水面，在 @tomas 这一侧",
+     "at": [
+      -1.0,
+      7.9
+     ],
+     "facing": 32,
+     "low": true,
+     "near": [
+      {
+       "en": "the puddle's rippling surface",
+       "zh": "水坑起伏的水面"
+      }
+     ],
+     "behind": {
+      "en": "the car's white flank and the bright sky",
+      "zh": "赛车白色的车身和明亮的天空"
+     }
+    },
+    "H": {
+     "en": "low on the gravel behind the car's tail, along its flank toward the road",
+     "zh": "在车尾后面低低的碎石地上，顺着车身望向山路",
+     "at": [
+      -3.2,
+      8.6
+     ],
+     "facing": 65,
+     "low": true,
+     "near": [
+      {
+       "en": "the wet gravel",
+       "zh": "湿碎石"
+      }
+     ],
+     "behind": {
+      "en": "the road bend and the stone parapet",
+      "zh": "山路的拐弯和石栏"
+     }
+    },
+    "I": {
+     "en": "low behind @jo's right shoulder at the front wheel, looking down her arm at the hub",
+     "zh": "在前轮旁 @jo 右肩后面低低的位置，顺着她的胳膊看向车轮",
+     "at": [
+      1.0,
+      8.1
+     ],
+     "facing": -35,
+     "low": true,
+     "near": [
+      {
+       "en": "@jo's wet shoulder",
+       "zh": "@jo 湿透的肩膀"
+      }
+     ],
+     "behind": {
+      "en": "the car's muddy white flank",
+      "zh": "赛车满是泥点的白色车身"
+     }
+    },
+    "J": {
+     "en": "high above the front wheel and the puddle, looking straight down",
+     "zh": "在前轮和水坑正上方的高处，笔直往下看",
+     "at": [
+      0.4,
+      8.0
+     ],
+     "facing": 0,
+     "high": true,
+     "near": [
+      {
+       "en": "the steam rising off the gravel",
+       "zh": "从碎石地上升起的水汽"
+      }
+     ],
+     "behind": {
+      "en": "the wet gravel",
+      "zh": "湿碎石地"
+     }
+    }
+   }
+  }
+ }
+}

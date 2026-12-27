@@ -1,0 +1,723 @@
+{
+ "id": "TANNERY3",
+ "title": "Post 02: a young dyer against the foreman in an old tannery, 1962",
+ "aspect": "21:9",
+ "resolution": "1080p",
+ "dur": 15,
+ "genre": "action",
+ "register": "action",
+ "fight": "stunt",
+ "brief": {
+  "en": "An old tannery in a North African medina, 1962, late afternoon. Driss, a young dyer who boxes, comes for his wages; Hamid, the heavy foreman and an old village wrestler, refuses. Driss opens with a jab and a cross, Hamid grabs him and drives him into the wooden ladder, Driss breaks out with a body hook that sends Hamid into the hanging skins, and two hooks drive Hamid back over the rim into the indigo vat.",
+  "zh": "1962年，北非一座老城里的老染坊，傍晚。会打拳的年轻染工德里斯来讨工钱；工头哈米德，一个又壮又重、当年在村里摔过跤的人，一口回绝。德里斯先出刺拳接直拳，哈米德一把揪住他，把他推撞到木梯上；德里斯一记勾拳打在他肋部挣脱出来，把哈米德打进挂着的生皮里；最后两记勾拳把哈米德逼退，翻过池沿栽进靛蓝染池。"
+ },
+ "cast": [
+  "@driss",
+  "@hamid"
+ ],
+ "elements": [
+  "@driss",
+  "@hamid",
+  "@tannery"
+ ],
+ "people": {
+  "@driss": {
+   "name": "Driss",
+   "pronoun": "he",
+   "sheet": "@driss",
+   "age": "about 24",
+   "anchor": {
+    "en": "a lean wiry Moroccan man of about twenty-four with short black hair, a sleeveless white undershirt stained blue with indigo, grey trousers rolled to the knee, forearms dyed blue to the elbow",
+    "zh": "一个二十四岁上下精瘦的摩洛哥青年，黑色短发，被靛蓝染得发蓝的白色无袖背心，卷到膝盖的灰色长裤，小臂一直到手肘都染成了蓝色"
+   },
+   "costume": {
+    "en": "a sleeveless white cotton undershirt stained blue with indigo, loose grey cotton trousers rolled to the knee, black rubber sandals",
+    "zh": "被靛蓝染得发蓝的白色无袖棉背心，卷到膝盖的宽松灰色棉裤，黑色橡胶凉鞋"
+   },
+   "voice": {
+    "en": "a young man of twenty-four, a hard clear voice",
+    "zh": "二十四岁的年轻男人，声音硬朗清楚"
+   }
+  },
+  "@hamid": {
+   "name": "Hamid",
+   "pronoun": "he",
+   "sheet": "@hamid",
+   "age": "about 46",
+   "anchor": {
+    "en": "a big heavy Moroccan man of about forty-six with a short grey-black beard and a white knitted skullcap, a striped brown and cream shirt with rolled sleeves, a stiff leather work apron",
+    "zh": "一个四十六岁上下又高又壮的摩洛哥男人，留着修短的灰黑胡子，戴白色针织小圆帽，袖子卷起的棕白条纹衬衫，系一条硬皮工作围裙"
+   },
+   "costume": {
+    "en": "a white knitted skullcap, a striped brown and cream cotton shirt with the sleeves rolled to the elbows, a stiff leather work apron, wide dark brown trousers, brown leather slippers",
+    "zh": "白色针织小圆帽，袖子卷到手肘的棕白条纹棉衬衫，硬皮工作围裙，宽大的深棕色长裤，棕色皮拖鞋"
+   },
+   "voice": {
+    "en": "a man of forty-six, a deep rough voice",
+    "zh": "四十六岁的男人，声音低沉粗哑"
+   }
+  }
+ },
+ "place": {
+  "card": "@tannery",
+  "name": {
+   "en": "the tannery courtyard",
+   "zh": "染坊的院子"
+  },
+  "hour": "day",
+  "exterior": true,
+  "map": {
+   "en": "a tannery courtyard in an old medina: a narrow wet stone walkway running away between rows of round stone dye vats with knee-high rims, the nearest one deep indigo, others saffron and red; on the left a tall ochre plaster wall with raw skins hung over a wooden rail and a wooden ladder leaning against it; a low arched doorway at the far end",
+   "zh": "老城里的一座染坊院子：一条湿漉漉的窄石头走道伸向远处，两边是一排排圆形石砌染池，池沿到膝盖高，最近的一个是深靛蓝色，其他是藏红花黄和红色；左边一堵高高的赭色灰泥墙，墙边木杆上搭着生皮，还靠着一架木梯；尽头是一道低矮的拱门"
+  },
+  "ground": {
+   "en": "the wet stone",
+   "zh": "湿石头地面"
+  },
+  "sound": {
+   "en": "water dripping off the skins, the slosh of dye in the vats, swallows over the courtyard, the call of a seller from the lane",
+   "zh": "生皮上的水滴答滴落，染池里的染液晃荡，燕子在院子上空掠过，巷子里传来小贩的吆喝"
+  },
+  "light": {
+   "key": {
+    "type": "sun_low",
+    "what": {
+     "en": "the low late-afternoon sun",
+     "zh": "傍晚低低的太阳"
+    },
+    "az": -40,
+    "el": "low",
+    "colour": {
+     "en": "warm gold",
+     "zh": "暖金色"
+    },
+    "lands": {
+     "en": "long gold stripes across the wet stone, the rims of the vats and the shining dye",
+     "zh": "湿石地上、染池沿上和发亮的染液上一道道长长的金光"
+    },
+    "place": {
+     "en": "low over the wall on the left",
+     "zh": "左边墙头上方低处"
+    }
+   },
+   "air": {
+    "kind": "steam"
+   },
+   "palette": {
+    "en": "indigo blue, saffron yellow, brick red, ochre",
+    "zh": "靛蓝、藏红花黄、砖红、赭色"
+   },
+   "dark": {
+    "en": "the shade under the walls and the arched doorway",
+    "zh": "墙下的阴影和拱门里面"
+   }
+  },
+  "plan": {
+   "card_cam": [
+    0,
+    0
+   ],
+   "card_facing": 0,
+   "marks": {
+    "wall": {
+     "line": [
+      [
+       -2.9,
+       2.0
+      ],
+      [
+       -2.9,
+       14.0
+      ]
+     ],
+     "en": "the ochre plaster wall",
+     "zh": "赭色灰泥墙"
+    },
+    "ladder": {
+     "at": [
+      -2.6,
+      7.0
+     ],
+     "r": 0.4,
+     "en": "the wooden ladder against the wall",
+     "zh": "靠在墙上的木梯"
+    },
+    "rail": {
+     "line": [
+      [
+       -2.7,
+       8.2
+      ],
+      [
+       -2.7,
+       10.0
+      ]
+     ],
+     "en": "the raw skins hung over the wooden rail",
+     "zh": "搭在木杆上的生皮"
+    },
+    "vat": {
+     "at": [
+      0.6,
+      6.2
+     ],
+     "r": 1.0,
+     "low": true,
+     "en": "the indigo vat nearest the walkway",
+     "zh": "离走道最近的靛蓝染池"
+    },
+    "door": {
+     "at": [
+      -3.5,
+      18.0
+     ],
+     "r": 0.8,
+     "exit": true,
+     "en": "the arched doorway",
+     "zh": "拱门"
+    }
+   },
+   "spots": {
+    "d_start": {
+     "at": [
+      -1.2,
+      8.4
+     ],
+     "en": "on the walkway, on the wall side",
+     "zh": "走道上，靠墙的一侧"
+    },
+    "h_start": {
+     "at": [
+      -0.3,
+      8.8
+     ],
+     "en": "on the walkway, on the vat side",
+     "zh": "走道上，靠染池的一侧"
+    },
+    "d_ladder": {
+     "at": [
+      -2.1,
+      7.4
+     ],
+     "en": "with his back against the ladder",
+     "zh": "木梯前，后背抵着木梯"
+    },
+    "h_ladder": {
+     "at": [
+      -1.3,
+      7.8
+     ],
+     "en": "right in front of the ladder",
+     "zh": "木梯跟前"
+    },
+    "h_rail": {
+     "at": [
+      -2.2,
+      8.6
+     ],
+     "en": "at the hanging skins",
+     "zh": "挂着的生皮跟前"
+    },
+    "d_mid": {
+     "at": [
+      -1.4,
+      7.9
+     ],
+     "en": "a step out from the ladder",
+     "zh": "木梯前一步远的地方"
+    },
+    "h_rim": {
+     "at": [
+      -0.2,
+      7.0
+     ],
+     "en": "at the rim of the indigo vat",
+     "zh": "靛蓝染池沿边"
+    },
+    "d_rim": {
+     "at": [
+      -1.0,
+      7.6
+     ],
+     "en": "a step from the indigo vat",
+     "zh": "离靛蓝染池一步远"
+    }
+   }
+  },
+  "setups": {
+   "A": {
+    "en": "at the near end of the walkway",
+    "zh": "走道近处这一头",
+    "card": true,
+    "at": [
+     0,
+     0
+    ],
+    "facing": 0
+   },
+   "B": {
+    "en": "low on the vat rims across the walkway, toward the wall",
+    "zh": "在走道对面的染池沿上低处，望向墙",
+    "at": [
+     2.6,
+     8.2
+    ],
+    "facing": -95,
+    "low": true,
+    "near": [
+     {
+      "en": "the rim of a saffron vat",
+      "zh": "藏红花黄染池的池沿"
+     }
+    ],
+    "behind": {
+     "en": "the ochre wall and the ladder",
+     "zh": "赭色的墙和木梯"
+    }
+   },
+   "C": {
+    "en": "by the hanging skins, back down the walkway toward the indigo vat",
+    "zh": "在挂着的生皮旁，顺着走道往回望向靛蓝染池",
+    "at": [
+     -2.2,
+     11.8
+    ],
+    "facing": 160,
+    "near": [
+     {
+      "en": "the edge of a hanging skin",
+      "zh": "一张挂着的生皮的边"
+     }
+    ],
+    "behind": {
+     "en": "the indigo vat and the rows of vats",
+     "zh": "靛蓝染池和一排排染池"
+    }
+   },
+   "D": {
+    "en": "behind the indigo vat, across its surface toward the walkway",
+    "zh": "在靛蓝染池后面，隔着池面望向走道",
+    "at": [
+     1.9,
+     5.0
+    ],
+    "facing": -60,
+    "low": true,
+    "near": [
+     {
+      "en": "the shining indigo surface",
+      "zh": "发亮的靛蓝染液"
+     }
+    ],
+    "behind": {
+     "en": "the wall, the ladder and the skins",
+     "zh": "墙、木梯和生皮"
+    }
+   },
+   "E": {
+    "en": "high on the terrace above the courtyard, looking down",
+    "zh": "在院子上方的露台高处，往下俯看",
+    "at": [
+     1.5,
+     13.5
+    ],
+    "facing": -165,
+    "near": [
+     {
+      "en": "a skin drying on the terrace edge",
+      "zh": "露台边上晾着的一张生皮"
+     }
+    ],
+    "behind": {
+     "en": "the rows of coloured vats",
+     "zh": "一排排彩色染池"
+    }
+   },
+   "F": {
+    "en": "against the wall beside the ladder, across the walkway toward the vats",
+    "zh": "靠着木梯旁的墙，横过走道望向染池",
+    "at": [
+     -2.5,
+     6.0
+    ],
+    "facing": 70,
+    "near": [
+     {
+      "en": "a rung of the wooden ladder",
+      "zh": "木梯的一根横档"
+     }
+    ],
+    "behind": {
+     "en": "the rows of coloured vats",
+     "zh": "一排排彩色染池"
+    }
+   },
+   "G": {
+    "en": "on the walkway close behind @hamid's shoulder, toward the wall and the ladder",
+    "zh": "在走道上，紧贴 @hamid 的肩膀后面，望向墙和木梯",
+    "at": [
+     0.4,
+     10.0
+    ],
+    "facing": -138,
+    "near": [
+     {
+      "en": "@hamid's broad shoulder",
+      "zh": "@hamid 宽厚的肩膀"
+     }
+    ],
+    "behind": {
+     "en": "the ochre wall and the ladder",
+     "zh": "赭色的墙和木梯"
+    }
+   },
+   "H": {
+    "en": "low on the far end of the walkway, side-on to the two men",
+    "zh": "在走道远端低处，正对两人的侧面",
+    "at": [
+     -0.7,
+     11.2
+    ],
+    "facing": 180,
+    "low": true,
+    "near": [
+     {
+      "en": "the wet stones of the walkway",
+      "zh": "走道上湿漉漉的石头"
+     }
+    ],
+    "behind": {
+     "en": "the indigo vat and the rows of vats",
+     "zh": "靛蓝染池和一排排染池"
+    }
+   },
+   "I": {
+    "en": "low by the wall beside the indigo vat, side-on to the men at its rim",
+    "zh": "在靛蓝染池旁的墙边低处，正对池沿边两人的侧面",
+    "at": [
+     -1.9,
+     5.5
+    ],
+    "facing": 36,
+    "low": true,
+    "near": [
+     {
+      "en": "the rim of the indigo vat",
+      "zh": "靛蓝染池的池沿"
+     }
+    ],
+    "behind": {
+     "en": "the hanging skins and the arched doorway",
+     "zh": "挂着的生皮和拱门"
+    }
+   }
+  }
+ },
+ "blocking": {
+  "start": {
+   "@driss": {
+    "at": "d_start",
+    "faces": "@hamid"
+   },
+   "@hamid": {
+    "at": "h_start",
+    "faces": "@driss"
+   }
+  },
+  "moves": [
+   {
+    "who": "@driss",
+    "to": "d_ladder",
+    "t0": 4.0,
+    "t1": 5.0,
+    "how": {
+     "en": "driven back two steps",
+     "zh": "被推着往后倒退两步"
+    },
+    "pose": "stands"
+   },
+   {
+    "who": "@hamid",
+    "to": "h_ladder",
+    "t0": 4.0,
+    "t1": 5.0,
+    "how": {
+     "en": "driving forward behind his grip",
+     "zh": "攥着他往前推"
+    },
+    "pose": "stands"
+   },
+   {
+    "who": "@hamid",
+    "to": "h_rail",
+    "t0": 7.0,
+    "t1": 7.7,
+    "how": {
+     "en": "stumbles sideways",
+     "zh": "侧着踉跄过去"
+    },
+    "pose": "stands"
+   },
+   {
+    "who": "@driss",
+    "to": "d_mid",
+    "t0": 7.0,
+    "t1": 7.7,
+    "how": {
+     "en": "one step off the ladder",
+     "zh": "离开木梯迈出一步"
+    },
+    "pose": "stands"
+   },
+   {
+    "who": "@hamid",
+    "to": "h_rim",
+    "t0": 7.7,
+    "t1": 9.0,
+    "how": {
+     "en": "backs away across the walkway",
+     "zh": "横过走道往后退"
+    },
+    "pose": "stands"
+   },
+   {
+    "who": "@driss",
+    "to": "d_rim",
+    "t0": 7.7,
+    "t1": 9.0,
+    "how": {
+     "en": "steps after him",
+     "zh": "跟着逼上去"
+    },
+    "pose": "stands"
+   }
+  ]
+ },
+ "want": {
+  "@driss": {
+   "en": "to make the foreman pay what he owes",
+   "zh": "想让工头把欠他的钱还上"
+  },
+  "@hamid": {
+   "en": "to throw the boy out of his yard",
+   "zh": "想把这小子扔出他的院子"
+  }
+ },
+ "beats": [
+  {
+   "type": "hit",
+   "who": "@driss",
+   "to": "@hamid",
+   "with": "@hamid",
+   "t": 3,
+   "power": "firm",
+   "contacts": 2,
+   "do": {
+    "en": "@driss and @hamid stand a step apart on the wet stone walkway between the vats, @driss's fists up at his cheeks, @hamid's thick hands hanging at his apron; at 1.0s @driss snaps his lead fist straight into @hamid's chin from a half step in, and @hamid's head snaps back, his beard jerking up; then he drives his rear fist straight into @hamid's cheek, his rear hip turning over behind it",
+    "zh": "@driss 和 @hamid 在染池之间湿漉漉的石头走道上相隔一步站着，@driss 双拳举在脸颊边，@hamid 粗大的双手垂在围裙边；1.0秒时 @driss 半步上前，前手直拳直直打在 @hamid 的下巴上，@hamid 的头往后一仰，胡子往上一甩；紧接着他后手直拳直打 @hamid 的脸颊，后胯跟着拧过去"
+   },
+   "by": {
+    "en": "at 0.8s his eyes go to the foreman's low hands",
+    "zh": "0.8秒时他的眼睛落在工头垂着的手上"
+   },
+   "why": {
+    "en": "the big man's hands hang at his apron",
+    "zh": "大个子的手垂在围裙边"
+   },
+   "contact": {
+    "t": 1.7,
+    "on": "@hamid",
+    "part": {
+     "en": "cheek",
+     "zh": "脸颊"
+    },
+    "cause": {
+     "en": "@driss turns his rear hip and shoulder through the straight",
+     "zh": "@driss 拧过后胯和后肩送出这一记直拳"
+    },
+    "end": {
+     "en": "@hamid's head turns, he rocks back one step onto his heels and his hands come up",
+     "zh": "@hamid 的头被打偏，往后退了一步，重心落到脚跟，双手抬了起来"
+    }
+   },
+   "target": {
+    "en": "chin and cheek",
+    "zh": "下巴和脸颊"
+   },
+   "force": {
+    "size": "chest",
+    "angle": "three_quarter"
+   },
+   "_codes": "BOX-H1 → BOX-H3"
+  },
+  {
+   "type": "confront",
+   "who": "@hamid",
+   "to": "@driss",
+   "with": "@driss",
+   "t": 3,
+   "do": {
+    "en": "at 4.0s @hamid lunges in, grips @driss's undershirt at the chest with both hands and drives him back across the walkway, his legs pumping; the grip takes the whole weight at once: the legs behind the push drive and the feet giving ground skid; then @driss's back slams into the wooden ladder against the wall, and the ladder slides sideways and clatters down onto the stones",
+    "zh": "4.0秒时 @hamid 猛扑上去，两只手攥住 @driss 胸前的背心，双腿蹬地把他横着推过走道；抓住的那一下就吃住了全部重量：推的一方双腿蹬地，退的一方脚下打滑；紧接着 @driss 的后背撞到墙边的木梯上，木梯往一边滑开，哗啦一声倒在石头地上"
+   },
+   "by": {
+    "en": "at 3.8s his eyes fix on the boy's undershirt",
+    "zh": "3.8秒时他的眼睛盯住小子的背心"
+   },
+   "why": {
+    "en": "close in, the bigger man wins",
+    "zh": "贴近了，块头大的占上风"
+   },
+   "force": {
+    "size": "chest",
+    "angle": "three_quarter"
+   },
+   "_codes": "(no code)"
+  },
+  {
+   "type": "hit",
+   "who": "@driss",
+   "to": "@hamid",
+   "with": "@hamid",
+   "t": 2,
+   "power": "firm",
+   "contacts": 1,
+   "do": {
+    "en": "at 7.0s @driss twists his lead hip and whips a short lead hook into @hamid's ribs under his arm",
+    "zh": "7.0秒时 @driss 拧过前胯，一记短勾拳狠狠打进 @hamid 胳膊下面的肋部"
+   },
+   "by": {
+    "en": "at 6.8s his eyes drop to the ribs under the foreman's arm",
+    "zh": "6.8秒时他的眼睛落到工头胳膊下面的肋部"
+   },
+   "why": {
+    "en": "the big man's arms are locked on his shirt",
+    "zh": "大个子的两只手还死死攥着他的背心"
+   },
+   "contact": {
+    "t": 7.0,
+    "on": "@hamid",
+    "part": {
+     "en": "ribs",
+     "zh": "肋部"
+    },
+    "cause": {
+     "en": "@driss turns his whole trunk behind the short hook",
+     "zh": "@driss 整个上身拧过去送出这记短勾拳"
+    },
+    "end": {
+     "en": "@hamid's grip opens, he folds around the ribs and stumbles sideways into the raw skins hanging on the rail",
+     "zh": "@hamid 的手松开了，身子护着肋部弯下去，往一边踉跄，撞进木杆上挂着的生皮里"
+    }
+   },
+   "force": {
+    "size": "chest",
+    "angle": "three_quarter"
+   },
+   "_codes": "BOX-H7"
+  },
+  {
+   "type": "hit",
+   "who": "@driss",
+   "to": "@hamid",
+   "with": "@hamid",
+   "t": 2,
+   "power": "firm",
+   "contacts": 1,
+   "do": {
+    "en": "at 9.0s @driss sinks a rear hook into @hamid's belly above the apron",
+    "zh": "9.0秒时 @driss 一记后手勾拳沉沉打进 @hamid 围裙上方的肚子"
+   },
+   "by": {
+    "en": "at 8.8s he watches the foreman back toward the vat",
+    "zh": "8.8秒时他看着工头往染池那边退"
+   },
+   "why": {
+    "en": "the big man is backing toward the vat",
+    "zh": "大个子正往染池那边退"
+   },
+   "contact": {
+    "t": 9.0,
+    "on": "@hamid",
+    "part": {
+     "en": "belly",
+     "zh": "腹部"
+    },
+    "cause": {
+     "en": "@driss turns his rear hip and shoulder through the hook",
+     "zh": "@driss 拧过后胯和后肩送出勾拳"
+    },
+    "end": {
+     "en": "@hamid doubles over his belly, his guard sinking to his apron",
+     "zh": "@hamid 捂着肚子弯下腰，护着的手垂到围裙上"
+    }
+   },
+   "force": {
+    "size": "chest",
+    "angle": "three_quarter"
+   },
+   "_codes": "BOX-H8"
+  },
+  {
+   "type": "hit",
+   "who": "@driss",
+   "to": "@hamid",
+   "with": "@hamid",
+   "t": 3,
+   "power": "full",
+   "contacts": 1,
+   "peak": true,
+   "do": {
+    "en": "at 11.0s @driss whips his lead hook up around @hamid's lowered guard into the side of his jaw",
+    "zh": "11.0秒时 @driss 前手勾拳绕过 @hamid 放低的手，打在他的下巴侧面"
+   },
+   "by": {
+    "en": "at 10.8s his eyes go to the foreman's lowered guard",
+    "zh": "10.8秒时他的眼睛落到工头放低的手上"
+   },
+   "why": {
+    "en": "one more and the big man goes over",
+    "zh": "再来一下，大个子就翻过去了"
+   },
+   "contact": {
+    "t": 11.0,
+    "on": "@hamid",
+    "part": {
+     "en": "jaw",
+     "zh": "下巴"
+    },
+    "cause": {
+     "en": "@driss turns his lead hip and shoulder through the hook, his front heel turning out",
+     "zh": "@driss 拧过前胯和前肩送出勾拳，前脚跟向外转"
+    },
+    "end": {
+     "en": "@hamid's head turns hard, the backs of his knees hit the rim of the indigo vat and he tips backwards",
+     "zh": "@hamid 的头被打得猛地一偏，膝盖窝撞上靛蓝染池的池沿，整个人往后仰"
+    }
+   },
+   "force": {
+    "size": "close",
+    "angle": "deep_34"
+   },
+   "_codes": "BOX-H5"
+  },
+  {
+   "type": "confront",
+   "who": "@hamid",
+   "to": "@driss",
+   "t": 2,
+   "do": {
+    "en": "at 14.0s @hamid falls backwards over the rim into the indigo vat, and the dark blue dye bursts up in a heavy splash over the stones",
+    "zh": "14.0秒时 @hamid 仰面翻过池沿栽进靛蓝染池，深蓝的染液轰地溅起来，泼了一地"
+   },
+   "force": {
+    "size": "full"
+   }
+  }
+ ],
+ "end": {
+  "en": "@hamid bursts up out of the indigo vat to his chest, gasping, his face, beard and skullcap dyed dark blue, dye pouring off him; @driss stands at the rim breathing hard, his fists still up",
+  "zh": "@hamid 从靛蓝染池里猛地冒出来，水齐到胸口，大口喘气，脸、胡子和小圆帽全被染成深蓝，染液哗哗往下淌；@driss 站在池沿边大口喘气，双拳还举着"
+ },
+ "regime": "handheld"
+}

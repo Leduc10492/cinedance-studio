@@ -1,0 +1,110 @@
+{
+ "prefix": "FL",
+ "style": "Chain, whip, rope and sectional weapons (stage combat)",
+ "entries": [
+  {
+   "code": "FL-W1",
+   "name": "Downward flexible-weapon swing",
+   "kind": "weapon",
+   "move": "Both hands whip the chain overhead and bring it straight down on the centre line, the shoulders dropping and the knees bending behind the fall of the links.",
+   "contact": "The chain end cracks down onto the opponent's raised staff or forearm guard.",
+   "reaction": "the guard buckles downward, weight sinking onto the front foot"
+  },
+  {
+   "code": "FL-W2",
+   "name": "Diagonal flexible-weapon swing",
+   "kind": "weapon",
+   "move": "The rear hand swings the chain from high over one shoulder down across the body on a diagonal toward the opponent's opposite hip, the hips turning through with it.",
+   "contact": "The links slap across the opponent's blocking weapon at a slant.",
+   "reaction": "the weapon is knocked aside and the torso twists away, weight onto the back foot"
+  },
+  {
+   "code": "FL-W3",
+   "name": "Horizontal flexible-weapon swing",
+   "kind": "weapon",
+   "move": "The fighter turns the hips and sweeps the chain flat at chest height from one side to the other, the arm extended and the free hand balancing out the spin.",
+   "contact": "The chain end whips flat into the opponent's guarding stick or forearm.",
+   "reaction": "the opponent ducks or leans back from the line, weight onto the heels"
+  },
+  {
+   "code": "FL-W4",
+   "name": "Rising flexible-weapon swing",
+   "kind": "weapon",
+   "move": "The hand drops the chain low beside the knee and whips it upward along the centre line toward the opponent's weapon hand, the body rising out of a crouch behind it.",
+   "contact": "The links snap up into the opponent's wrist or weapon from below.",
+   "reaction": "the arm is flung upward and the weapon may fly loose, weight lifting onto the toes"
+  },
+  {
+   "code": "FL-W5",
+   "name": "Circular flexible-weapon strike",
+   "kind": "weapon",
+   "move": "The wrist keeps the chain spinning in a full circle beside the body and releases it outward on the turn so the end travels in a wide arc toward the opponent's guard.",
+   "contact": "The chain end lands at the end of the arc on the opponent's raised weapon.",
+   "reaction": "the opponent steps back out of the circle, weight shifting to the rear leg"
+  },
+  {
+   "code": "FL-W6",
+   "name": "Reverse flexible-weapon strike",
+   "kind": "weapon",
+   "move": "After a swing finishes, the hand snaps back against it so the chain reverses in mid-air and whips back along its own path toward the opponent's guard.",
+   "contact": "The returning end slaps the opponent's weapon from the unexpected side.",
+   "reaction": "the guard twists the other way, weight lurching sideways"
+  },
+  {
+   "code": "FL-W7",
+   "name": "Chain spin",
+   "kind": "weapon",
+   "move": "The fighter spins the chain or rope dart in tight figure-eights and circles around the body, passing it behind the back and around the shoulders, feet shifting to keep the circle clear.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "FL-W8",
+   "name": "Rope dart launch",
+   "kind": "weapon",
+   "move": "The hand snaps the rope forward from the hip or off the foot and shoots the dart straight out along the rope's length toward the opponent's weapon, the body leaning into the throw.",
+   "contact": "The dart knocks against the opponent's raised weapon or shield.",
+   "reaction": "the weapon jolts back and the opponent rocks onto the heels"
+  },
+  {
+   "code": "FL-W9",
+   "name": "Rope dart recall",
+   "kind": "weapon",
+   "move": "The hand yanks the rope back and wraps it once around the forearm or neck so the dart flies back to the hand, the fighter turning to catch it.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "FL-W10",
+   "name": "Three-section staff fold",
+   "kind": "weapon",
+   "move": "The fighter swings the three-section staff so the outer sections whip around and fold back together, catching two sections in one hand and the third under the arm, ready to strike again.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "FL-W11",
+   "name": "Kusarigama chain-to-sickle switch",
+   "kind": "weapon",
+   "move": "The fighter swings the weighted chain to hold the opponent at range, then reels it in hand over hand and shifts the sickle forward into a blade-ready guard as the distance closes.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "FL-W12",
+   "name": "Flexible sword arc (urumi)",
+   "kind": "weapon",
+   "move": "The arm swings the flexible sword in long overhead and flat arcs around the body, the blade rippling like a ribbon and keeping a wide circle of space around the fighter.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "FL-W13",
+   "name": "Flexible-weapon wrap",
+   "kind": "weapon",
+   "move": "The fighter swings the chain or whip so it coils around the opponent's wrist or weapon, then pulls back hard with both hands to drag the arm off line.",
+   "contact": "The flexible weapon wraps tight around the opponent's wrist or weapon shaft.",
+   "reaction": "the trapped arm is jerked forward, weight pulled onto the front foot off balance"
+  }
+ ]
+}

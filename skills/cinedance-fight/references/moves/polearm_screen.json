@@ -1,0 +1,54 @@
+{
+ "prefix": "PL",
+ "style": "Spear and polearms (stage combat)",
+ "entries": [
+  {
+   "code": "PL-W1",
+   "name": "Polearm thrust",
+   "kind": "weapon",
+   "move": "The rear hand drives the shaft forward through the front hand as the front foot lunges, the head of the polearm extending straight out at chest height toward the opponent's guard.",
+   "contact": "The spearhead is beaten aside by the opponent's shaft or blade, shaft clacking on shaft.",
+   "reaction": "The opponent turns sideways off the line, weight onto the rear foot."
+  },
+  {
+   "code": "PL-W2",
+   "name": "Diagonal polearm cut",
+   "kind": "weapon",
+   "move": "The long shaft swings from high over the shoulder diagonally down across the body, the hips turning and the rear foot pivoting behind it, the head arcing into the opponent's shaft.",
+   "contact": "The polearm head slams into the opponent's raised shaft or shield.",
+   "reaction": "The opponent's guard is driven down and sideways, body twisting with it."
+  },
+  {
+   "code": "PL-W3",
+   "name": "Downward polearm chop",
+   "kind": "weapon",
+   "move": "The polearm lifts high overhead in both hands and chops straight down along the centre line as the knees bend, the head falling onto the opponent's horizontally held shaft.",
+   "contact": "The head crashes down onto the opponent's shaft held above the head.",
+   "reaction": "The opponent's arms buckle and the knees bend under the weight."
+  },
+  {
+   "code": "PL-W4",
+   "name": "Horizontal polearm sweep",
+   "kind": "weapon",
+   "move": "The shaft swings flat across at waist height in a wide arc, the whole body turning behind it, into the opponent's upright shaft or shield.",
+   "contact": "The shaft slams sideways into the opponent's upright shaft or shield.",
+   "reaction": "The opponent is knocked sideways a full step, weight onto the outside foot."
+  },
+  {
+   "code": "PL-W5",
+   "name": "Rising polearm strike",
+   "kind": "weapon",
+   "move": "The polearm head sweeps up from near the ground in a rising arc, the legs driving up behind it, into the underside of the opponent's shaft.",
+   "contact": "The head strikes up into the opponent's shaft and lifts it.",
+   "reaction": "The opponent's arms fly up with the shaft, chest opening, weight onto the heels."
+  },
+  {
+   "code": "PL-W6",
+   "name": "Butt-end shaft strike",
+   "kind": "weapon",
+   "move": "The hands rotate the shaft so the butt end swings forward and up in a short arc, the hips turning behind it, into the opponent's forearm or flank.",
+   "contact": "The blunt butt end knocks into the opponent's forearm or ribs.",
+   "reaction": "The opponent folds sideways around the blow, weight dropping onto the near leg."
+  }
+ ]
+}

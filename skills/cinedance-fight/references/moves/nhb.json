@@ -1,0 +1,30 @@
+{
+ "prefix": "NHB",
+ "style": "Screen no-holds-barred fighting",
+ "entries": [
+  {
+   "code": "NHB-G1",
+   "name": "Stand-up exchange into a ground fight",
+   "kind": "other",
+   "move": "Two fighters trade punches on their feet until one ducks under a swing, wraps the waist and drives both of them down to the mat, where the fight continues in scrambling grappling.",
+   "contact": "Fists land on faces and bodies, then arms wrap around the waist and both bodies hit the mat.",
+   "reaction": "The taken-down fighter lands on the back with the weight of the other on top, legs trying to wrap the waist."
+  },
+  {
+   "code": "NHB-G2",
+   "name": "Ground position fight with strikes",
+   "kind": "other",
+   "move": "Two fighters roll and scramble on the mat for the top position, and between each change of position the one on top lands short punches and elbows before the other rolls again.",
+   "contact": "Short punches and elbows land on the head and ribs between grips.",
+   "reaction": "The fighter underneath covers the face, then bridges and turns to roll the attacker off."
+  },
+  {
+   "code": "NHB-F1",
+   "name": "Clinch break and re-entry",
+   "kind": "other",
+   "move": "Locked chest to chest, the fighters shove each other apart with forearms and palms, trade a few quick punches at range, then crash together again into a new clinch.",
+   "contact": "Palms and forearms shove the chest, then fists land on faces before the bodies collide again.",
+   "reaction": "Each fighter is shoved back a step, then both lean in, heads down, weight driving forward."
+  }
+ ]
+}

@@ -1,0 +1,278 @@
+{
+ "prefix": "KAR",
+ "style": "Karate (Shotokan)",
+ "entries": [
+  {
+   "code": "KAR-H1",
+   "name": "Straight punch (choku-zuki)",
+   "kind": "strike",
+   "move": "From a natural stance the fist drives straight out from the hip, rotating palm-down at the end, while the other fist pulls back to the hip.",
+   "contact": "The two front knuckles land on the solar plexus or the face.",
+   "reaction": "The head or chest snaps back, weight onto the heels."
+  },
+  {
+   "code": "KAR-H2",
+   "name": "Reverse punch (gyaku-zuki)",
+   "kind": "strike",
+   "move": "The rear fist drives straight out from the hip as the hips and rear shoulder rotate forward, the rear heel pressing into the floor and the lead fist pulling back to the hip.",
+   "contact": "The front knuckles land hard on the solar plexus or the jaw.",
+   "reaction": "The torso folds or the head snaps back, the body driven a step backward."
+  },
+  {
+   "code": "KAR-H3",
+   "name": "Lunge punch (oi-zuki)",
+   "kind": "strike",
+   "move": "The rear leg steps through into a long front stance and the same-side fist drives straight out at the moment the foot lands, the body weight travelling forward behind it.",
+   "contact": "The fist lands on the face or chest at the end of the step.",
+   "reaction": "The upper body is knocked backward, the feet stumbling back."
+  },
+  {
+   "code": "KAR-H4",
+   "name": "Lead jab (kizami-zuki)",
+   "kind": "strike",
+   "move": "The lead fist snaps straight forward from the guard while the front foot slides in, the hips turning slightly to add reach.",
+   "contact": "The front knuckles land on the nose or chin.",
+   "reaction": "The head flicks back, eyes blinking."
+  },
+  {
+   "code": "KAR-H5",
+   "name": "Rising punch (age-zuki)",
+   "kind": "strike",
+   "move": "The fist travels upward in a tight arc from the hip toward the chin, the elbow staying under the fist and the legs lifting the body into it.",
+   "contact": "The knuckles land under the chin.",
+   "reaction": "The head tips back and up, the heels lift."
+  },
+  {
+   "code": "KAR-H6",
+   "name": "Round punch (mawashi-zuki)",
+   "kind": "strike",
+   "move": "The fist swings in a circular sideways arc from the hip toward the side of the head, the elbow bent and the hips turning to power it.",
+   "contact": "The front knuckles land on the temple or the jaw.",
+   "reaction": "The head whips sideways, weight shifting onto the far foot."
+  },
+  {
+   "code": "KAR-H7",
+   "name": "Vertical fist punch (tate-zuki)",
+   "kind": "strike",
+   "move": "The fist drives straight forward with the thumb on top and the knuckles vertical, the elbow staying down behind it.",
+   "contact": "The fist lands on the ribs or the solar plexus.",
+   "reaction": "The torso bends around the blow, a half-step back."
+  },
+  {
+   "code": "KAR-H8",
+   "name": "Hook punch (kagi-zuki)",
+   "kind": "strike",
+   "move": "The fist travels a short horizontal line across the front of the body with the arm bent at a right angle, the forearm level with the floor.",
+   "contact": "The knuckles land on the side of the ribs or the jaw at close range.",
+   "reaction": "The body leans away from the impact, the elbow drops to cover."
+  },
+  {
+   "code": "KAR-H9",
+   "name": "Close uppercut, palm up (ura-zuki)",
+   "kind": "strike",
+   "move": "At close range the fist, palm facing up, drives a short distance forward and slightly upward from the hip into the body.",
+   "contact": "The knuckles land on the stomach or the floating ribs.",
+   "reaction": "The torso folds forward, weight onto the toes."
+  },
+  {
+   "code": "KAR-H10",
+   "name": "Double parallel punch (morote-zuki)",
+   "kind": "strike",
+   "move": "Both fists drive straight forward together on parallel lines from the hips, the stance dropping and the body lunging behind them.",
+   "contact": "Both fists land at the same height on the chest or face.",
+   "reaction": "The whole upper body is knocked backward, arms flung out."
+  },
+  {
+   "code": "KAR-H11",
+   "name": "U-punch, palms facing (awase-zuki)",
+   "kind": "strike",
+   "move": "Both fists drive forward at once, the upper fist palm-down toward the face and the lower fist palm-up toward the belly, the body leaning in behind them.",
+   "contact": "One fist lands on the face and the other on the stomach at the same instant.",
+   "reaction": "The body doubles over while the head is knocked back."
+  },
+  {
+   "code": "KAR-H12",
+   "name": "Mountain punch (yama-zuki)",
+   "kind": "strike",
+   "move": "Both fists fire at once on widely separated lines, the upper arm arching over toward the face and the lower arm driving under toward the belly, the torso leaning forward in a wide stance.",
+   "contact": "The upper fist lands on the face and the lower on the body.",
+   "reaction": "The torso folds while the head is driven back."
+  },
+  {
+   "code": "KAR-H13",
+   "name": "Scissor punch (hasami-zuki)",
+   "kind": "strike",
+   "move": "Both fists swing in from the sides on circular paths and converge on the opponent's ribs from left and right at once.",
+   "contact": "Both fists land on opposite sides of the ribcage simultaneously.",
+   "reaction": "The torso is squeezed and folds forward, arms dropping."
+  },
+  {
+   "code": "KAR-H14",
+   "name": "Alternating punch series (ren-zuki / sanbon-zuki)",
+   "kind": "strike",
+   "move": "Two or three straight punches fire in rapid alternation, one fist driving out as the other pulls back to the hip, each with a short forward step.",
+   "contact": "A chain of fists lands on the face, then the body.",
+   "reaction": "The head and chest are driven backward step by step."
+  },
+  {
+   "code": "KAR-H15",
+   "name": "Backfist strike (uraken-uchi)",
+   "kind": "strike",
+   "move": "The bent arm snaps open in a short vertical or horizontal arc, the back of the fist whipping out from in front of the opposite shoulder and recoiling at once.",
+   "contact": "The back of the two front knuckles lands on the bridge of the nose or the temple.",
+   "reaction": "The head flicks back or sideways, eyes squeezing shut."
+  },
+  {
+   "code": "KAR-H16",
+   "name": "Hammer-fist strike (tetsui-uchi)",
+   "kind": "strike",
+   "move": "The closed fist swings down or across in a chopping arc from above the shoulder, the fleshy bottom edge of the fist leading.",
+   "contact": "The bottom of the fist lands on the collarbone, temple or the back of the neck.",
+   "reaction": "The head and shoulder are driven down, the knees dip."
+  },
+  {
+   "code": "KAR-H17",
+   "name": "Rising elbow (tate-enpi)",
+   "kind": "strike",
+   "move": "The elbow drives straight up from the hip past the chest, the forearm folded tight and the legs lifting the body into it.",
+   "contact": "The point of the elbow lands under the chin.",
+   "reaction": "The head snaps upward and back, the heels lift."
+  },
+  {
+   "code": "KAR-H18",
+   "name": "Side elbow (yoko-enpi)",
+   "kind": "strike",
+   "move": "The folded arm thrusts the elbow straight out sideways at chest height, the stance dropping into a side-on horse stance behind it.",
+   "contact": "The point of the elbow lands on the ribs of an opponent at the side.",
+   "reaction": "The torso is knocked sideways and folds around the ribs."
+  },
+  {
+   "code": "KAR-H19",
+   "name": "Back elbow (ushiro-enpi)",
+   "kind": "strike",
+   "move": "The elbow drives straight back past the ribs in a short line, the body leaning back into it toward an opponent behind.",
+   "contact": "The point of the elbow lands on the solar plexus or the ribs of an opponent behind.",
+   "reaction": "The opponent behind doubles over, the grip loosening."
+  },
+  {
+   "code": "KAR-H20",
+   "name": "Downward elbow (otoshi-enpi)",
+   "kind": "strike",
+   "move": "The elbow is raised high and drops straight down, the knees bending so the whole body weight falls with it.",
+   "contact": "The point of the elbow lands on the back of the neck or the spine of a bent-over opponent.",
+   "reaction": "The opponent is driven down toward the floor, knees collapsing."
+  },
+  {
+   "code": "KAR-H21",
+   "name": "Roundhouse elbow (mawashi-enpi)",
+   "kind": "strike",
+   "move": "The forearm stays level as the elbow swings in a horizontal arc across the body at head height, the hips rotating hard behind it.",
+   "contact": "The point of the elbow lands on the jaw or the temple.",
+   "reaction": "The head whips sideways and the body spins away, knees buckling."
+  },
+  {
+   "code": "KAR-K1",
+   "name": "Front kick (mae-geri)",
+   "kind": "kick",
+   "move": "The knee lifts high in front, the lower leg snaps straight forward with the toes pulled back so the ball of the foot leads, and the leg recoils to the chambered position.",
+   "contact": "The ball of the foot lands on the stomach or the solar plexus.",
+   "reaction": "The torso folds forward and the hips jerk back, weight onto the heels."
+  },
+  {
+   "code": "KAR-K2",
+   "name": "Lead-leg front kick (kizami mae-geri)",
+   "kind": "kick",
+   "move": "The front knee lifts quickly from the guard and the lead foot snaps straight forward in a short, fast kick, the rear leg barely shifting.",
+   "contact": "The ball of the foot lands on the belly or the hip.",
+   "reaction": "The hips are pushed back, the advance stopped."
+  },
+  {
+   "code": "KAR-K3",
+   "name": "Snapping side kick (yoko-geri keage)",
+   "kind": "kick",
+   "move": "From a raised knee the foot snaps upward and outward sideways, the edge of the foot leading, and whips straight back.",
+   "contact": "The edge of the foot lands under the chin or the armpit.",
+   "reaction": "The head flicks up and back, the arm drops."
+  },
+  {
+   "code": "KAR-K4",
+   "name": "Thrusting side kick (yoko-geri kekomi)",
+   "kind": "kick",
+   "move": "The body turns side-on, the knee lifts and the heel drives straight out sideways like a piston, the hip locking behind it.",
+   "contact": "The heel and edge of the foot land on the ribs, the belly or the knee.",
+   "reaction": "The body is shoved straight back, folding at the waist."
+  },
+  {
+   "code": "KAR-K5",
+   "name": "Roundhouse kick (mawashi-geri)",
+   "kind": "kick",
+   "move": "The knee lifts sideways, the hips turn over and the lower leg whips round on a horizontal arc toward the head or ribs, the supporting foot pivoting.",
+   "contact": "The instep or the ball of the foot lands on the side of the head or the ribs.",
+   "reaction": "The head snaps sideways or the torso bends toward the struck side, weight falling to the far leg."
+  },
+  {
+   "code": "KAR-K6",
+   "name": "Back kick (ushiro-geri)",
+   "kind": "kick",
+   "move": "The fighter turns the back to the opponent, glances over the shoulder and drives the heel straight back along a horizontal line, the torso leaning forward.",
+   "contact": "The heel lands on the stomach or the solar plexus.",
+   "reaction": "The body is launched backward, folding at the waist."
+  },
+  {
+   "code": "KAR-K7",
+   "name": "Crescent kick (mikazuki-geri)",
+   "kind": "kick",
+   "move": "The straight leg swings up and across in a wide crescent arc in front of the body, the sole of the foot leading.",
+   "contact": "The sole slaps across the face or knocks the opponent's arm aside.",
+   "reaction": "The head turns with the sweep, the guard knocked open."
+  },
+  {
+   "code": "KAR-K8",
+   "name": "Reverse roundhouse kick (gyaku mawashi-geri)",
+   "kind": "kick",
+   "move": "The leg lifts and the heel whips round on a horizontal arc in the opposite direction to a roundhouse, from the inside outward toward the head.",
+   "contact": "The heel or sole lands on the side of the head.",
+   "reaction": "The head snaps sideways, the body staggering away."
+  },
+  {
+   "code": "KAR-K9",
+   "name": "Spinning hook kick (ushiro mawashi-geri)",
+   "kind": "kick",
+   "move": "The body spins backward through a full turn and the extended leg whips round on a reverse horizontal arc, the heel leading to the head.",
+   "contact": "The heel lands on the jaw or the back of the head.",
+   "reaction": "The head whips sideways and the body spins after it, legs buckling."
+  },
+  {
+   "code": "KAR-K10",
+   "name": "Stamping kick (fumikomi-geri)",
+   "kind": "kick",
+   "move": "The knee lifts high and the heel or outer edge of the foot stamps down and forward onto a low target, the whole body weight dropping behind it.",
+   "contact": "The heel lands on the knee, the shin or the instep.",
+   "reaction": "The knee buckles and the opponent drops weight onto the struck leg."
+  },
+  {
+   "code": "KAR-K11",
+   "name": "Knee strike (hiza-geri)",
+   "kind": "kick",
+   "move": "At close range both hands pull the opponent's head or shoulders down while the knee drives straight up, the hips thrusting forward.",
+   "contact": "The kneecap lands on the stomach, the thigh or the face.",
+   "reaction": "The body doubles over around the knee, the head jerking."
+  },
+  {
+   "code": "KAR-K12",
+   "name": "Jumping front kick (tobi mae-geri)",
+   "kind": "kick",
+   "move": "The fighter springs off the floor, the first knee lifts to gain height and the second foot snaps straight forward at the peak of the jump.",
+   "contact": "The ball of the foot lands on the chest or the chin.",
+   "reaction": "The head snaps back and the body is knocked off its feet backward."
+  },
+  {
+   "code": "KAR-K13",
+   "name": "Jumping side kick (tobi yoko-geri)",
+   "kind": "kick",
+   "move": "The fighter leaps forward, turns side-on in the air and thrusts the heel straight out sideways at the height of the jump.",
+   "contact": "The heel lands on the chest or the head.",
+   "reaction": "The body is launched backward through the air, landing on the back."
+  }
+ ]
+}

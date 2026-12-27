@@ -1,0 +1,206 @@
+{
+ "prefix": "BOX",
+ "style": "Boxing",
+ "entries": [
+  {
+   "code": "BOX-H1",
+   "name": "Jab (straight lead)",
+   "kind": "strike",
+   "move": "The lead fist drives straight out from the chin to the opponent's nose, the lead shoulder rolling up to cover the jaw, then snaps straight back to guard.",
+   "contact": "The lead knuckles pop flat onto the nose or forehead.",
+   "reaction": "the head snaps back, weight onto the heels"
+  },
+  {
+   "code": "BOX-H2",
+   "name": "Jab to the body",
+   "kind": "strike",
+   "move": "The knees bend to drop the level, and the lead fist drives straight out to the opponent's solar plexus, head held off the centerline behind the shoulder, then returns to guard.",
+   "contact": "The lead fist thumps into the solar plexus or stomach.",
+   "reaction": "the torso flinches back around the stomach, guard dropping"
+  },
+  {
+   "code": "BOX-H3",
+   "name": "Cross (straight rear hand)",
+   "kind": "strike",
+   "move": "The rear fist drives straight from the chin to the opponent's jaw as the rear foot pivots, the hip and shoulder turning through behind it, then snaps back to guard.",
+   "contact": "The rear knuckles land square on the jaw or nose.",
+   "reaction": "the head snaps back and twists, weight falling back onto the heels"
+  },
+  {
+   "code": "BOX-H4",
+   "name": "Straight rear hand to the body",
+   "kind": "strike",
+   "move": "The knees dip, the rear foot pivots and the rear fist drives straight into the opponent's solar plexus, hips and shoulders turning through behind it, head tucked behind the lead shoulder.",
+   "contact": "The rear fist drives deep into the solar plexus.",
+   "reaction": "the torso folds forward, weight dropping onto the heels"
+  },
+  {
+   "code": "BOX-H5",
+   "name": "Lead hook",
+   "kind": "strike",
+   "move": "The lead arm bends to a right angle and swings around in a flat horizontal arc, the lead foot and hip pivoting hard behind it, fist landing on the side of the opponent's jaw.",
+   "contact": "The lead fist cracks into the side of the jaw.",
+   "reaction": "the head whips sideways, weight spilling onto the far leg"
+  },
+  {
+   "code": "BOX-H6",
+   "name": "Rear hook",
+   "kind": "strike",
+   "move": "The rear arm bends at the elbow and swings around in a horizontal arc as the rear foot pivots and the whole torso turns through, fist landing on the side of the opponent's jaw.",
+   "contact": "The rear fist slams into the side of the jaw or temple.",
+   "reaction": "the head whips sideways and the knees buckle"
+  },
+  {
+   "code": "BOX-H7",
+   "name": "Lead hook to the body",
+   "kind": "strike",
+   "move": "The knees bend and the body drops slightly to the lead side, then the bent lead arm swings in a short horizontal arc into the opponent's liver, hip turning hard behind it.",
+   "contact": "The lead fist digs into the side of the ribs or liver.",
+   "reaction": "the body folds sideways toward the struck side, a knee dipping"
+  },
+  {
+   "code": "BOX-H8",
+   "name": "Rear hook to the body",
+   "kind": "strike",
+   "move": "The level drops and the bent rear arm swings in a short horizontal arc into the opponent's ribs, rear foot pivoting and the torso turning through behind it.",
+   "contact": "The rear fist digs into the ribs or spleen side.",
+   "reaction": "the torso curls sideways around the punch, weight sagging onto one leg"
+  },
+  {
+   "code": "BOX-H9",
+   "name": "Lead uppercut",
+   "kind": "strike",
+   "move": "The lead shoulder dips, then the bent lead arm drives straight up from below, knees and hips rising behind it, fist rising under the opponent's chin.",
+   "contact": "The lead fist drives up under the chin.",
+   "reaction": "the chin jerks up and the head tips back, weight onto the heels"
+  },
+  {
+   "code": "BOX-H10",
+   "name": "Rear uppercut",
+   "kind": "strike",
+   "move": "The rear knee dips and the rear fist rises in a tight vertical arc, the rear hip driving up and forward behind it, under the opponent's chin.",
+   "contact": "The rear fist lifts up under the chin.",
+   "reaction": "the head snaps up and back, the body rocking onto the heels"
+  },
+  {
+   "code": "BOX-H11",
+   "name": "Lead uppercut to the body",
+   "kind": "strike",
+   "move": "At close range the knees bend and the lead fist rises in a short upward arc, hip lifting behind it, into the opponent's solar plexus.",
+   "contact": "The lead fist digs upward into the solar plexus.",
+   "reaction": "the torso folds over the fist, weight tipping forward"
+  },
+  {
+   "code": "BOX-H12",
+   "name": "Rear uppercut to the body",
+   "kind": "strike",
+   "move": "At close range the rear knee dips and the rear fist rises in a short upward arc, rear hip driving forward behind it, into the opponent's stomach.",
+   "contact": "The rear fist digs upward into the stomach.",
+   "reaction": "the torso doubles over the fist, the body hunching forward"
+  },
+  {
+   "code": "BOX-H13",
+   "name": "Step jab",
+   "kind": "strike",
+   "move": "The lead foot steps forward and the lead fist shoots straight out to the opponent's face so fist and foot land together, rear foot sliding up behind to keep the stance.",
+   "contact": "The lead fist pops onto the face as the step lands.",
+   "reaction": "the head snaps back, weight onto the heels"
+  },
+  {
+   "code": "BOX-H14",
+   "name": "Flicker jab",
+   "kind": "strike",
+   "move": "From a low lead hand held by the hip, the lead arm whips out loose like a towel in a short upward-curving flick to the opponent's face and snaps straight back.",
+   "contact": "The knuckles flick sharply across the nose or eyes.",
+   "reaction": "the head flinches back, eyes blinking"
+  },
+  {
+   "code": "BOX-H15",
+   "name": "Power jab",
+   "kind": "strike",
+   "move": "The lead foot pushes forward a half step and the lead fist drives straight out to the opponent's chin with the weight shifting onto the front leg and the hip turning in behind it.",
+   "contact": "The lead fist lands heavy on the chin or nose.",
+   "reaction": "the head snaps back and the body steps back onto the heels"
+  },
+  {
+   "code": "BOX-H16",
+   "name": "Shovel hook",
+   "kind": "strike",
+   "move": "The elbow tucks against the hip and the fist, palm angled up, scoops in a diagonal arc halfway between a hook and an uppercut, the knees and hip lifting behind it, into the opponent's liver.",
+   "contact": "The fist digs diagonally up under the ribs into the liver.",
+   "reaction": "the body folds sideways and down around the punch, a knee dropping"
+  },
+  {
+   "code": "BOX-H17",
+   "name": "Overhand",
+   "kind": "strike",
+   "move": "The rear fist loops up over the top and drops in a high downward arc over the opponent's guard, the body leaning forward and turning through behind it, onto the side of the head.",
+   "contact": "The rear fist crashes down onto the temple or jaw over the guard.",
+   "reaction": "the head drops sideways and down, the knees buckling"
+  },
+  {
+   "code": "BOX-H18",
+   "name": "Check hook",
+   "kind": "strike",
+   "move": "As the opponent rushes in, the lead hook swings across the opponent's jaw while the lead foot pivots and the whole body turns aside out of the opponent's path.",
+   "contact": "The lead fist catches the side of the jaw as the opponent charges in.",
+   "reaction": "the opponent's momentum carries him past and stumbling forward, head twisted sideways"
+  },
+  {
+   "code": "BOX-H19",
+   "name": "Sidestep check hook",
+   "kind": "strike",
+   "move": "The fighter steps out sideways off the line of the charging opponent and in the same beat throws the lead hook across the opponent's jaw.",
+   "contact": "The lead fist lands on the jaw from the side as the opponent arrives.",
+   "reaction": "the opponent's head twists and he stumbles forward past the hitter"
+  },
+  {
+   "code": "BOX-H20",
+   "name": "Backstep check hook",
+   "kind": "strike",
+   "move": "As the opponent closes, the fighter steps back and throws the lead hook in the same motion, meeting the opponent's jaw as he steps into the space.",
+   "contact": "The lead fist meets the jaw as the opponent steps forward.",
+   "reaction": "the head twists sideways and the forward step stalls, weight falling forward"
+  },
+  {
+   "code": "BOX-H21",
+   "name": "Switch-stance check hook",
+   "kind": "strike",
+   "move": "The feet switch so the rear foot becomes the lead, and the new lead hand throws a hook across the opponent's jaw as the body turns off the line.",
+   "contact": "The new lead fist cracks across the jaw.",
+   "reaction": "the head whips sideways, the opponent stumbling past"
+  },
+  {
+   "code": "BOX-H22",
+   "name": "Bolo punch, uppercut finish",
+   "kind": "strike",
+   "move": "The rear arm winds in a wide circular swing low and down, then sweeps up as an uppercut under the opponent's chin, body rising behind it.",
+   "contact": "The fist swings up under the chin or into the stomach.",
+   "reaction": "the head jerks up and back, weight onto the heels"
+  },
+  {
+   "code": "BOX-H23",
+   "name": "Bolo punch, hook finish",
+   "kind": "strike",
+   "move": "The arm winds in a big circular swing at the side, then whips across as a hook into the side of the opponent's head, body turning behind it.",
+   "contact": "The fist lands on the side of the head or ribs.",
+   "reaction": "the head whips sideways, weight onto the far leg"
+  },
+  {
+   "code": "BOX-H24",
+   "name": "Gazelle punch",
+   "kind": "strike",
+   "move": "From a deep crouch the legs spring the body forward and up in a short hop, and the lead hook rises across the opponent's jaw at the top of the jump.",
+   "contact": "The lead fist lands rising across the jaw.",
+   "reaction": "the head snaps sideways and up, the body staggering back"
+  },
+  {
+   "code": "BOX-H25",
+   "name": "Downward angled hook",
+   "kind": "strike",
+   "move": "The bent arm swings in a sideways arc angled downward, shoulder rolling over the top behind it, onto the side of the opponent's head as he ducks low.",
+   "contact": "The fist chops down onto the side of the head or behind the ear.",
+   "reaction": "the head is driven down and sideways, knees dipping"
+  }
+ ]
+}

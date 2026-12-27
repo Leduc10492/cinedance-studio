@@ -1,0 +1,695 @@
+{
+ "id": "worked_kitchen",
+ "aspect": "16:9",
+ "dur": 15,
+ "genre": "drama",
+ "register": "drama",
+ "brief": {
+  "en": "INT. SMALL FLAT KITCHEN - 2 AM. One lamp over the table. Abel, in his sixties, washes a cup that is already clean. His daughter Marta, about thirty, comes in holding a debt collector's letter she found in his coat. She puts it on the table. He keeps washing. She: How long? He: Since spring. He turns off the tap.",
+  "zh": "内景 小公寓厨房 凌晨两点。桌子上方只有一盏灯。六十多岁的 Abel 在洗一只早已干净的杯子。他三十岁左右的女儿 Marta 走进来，手里拿着她在他外套里发现的催债信。她把信放在桌上。他继续洗。她问：多久了？他答：从春天开始。他关上水龙头。"
+ },
+ "treatment": {
+  "intent": {
+   "en": "Two in the morning in a small flat kitchen. @abel, in his sixties, keeps rinsing a cup that has been clean for a long time. His daughter @marta comes in with a debt collector's letter she found in his coat, lays it flat on the table and closes in behind his back, waiting for him to tell her himself. He gives her two words, sets the cup down and turns off the tap.",
+   "zh": "凌晨两点，一间小公寓的厨房。六十多岁的 @abel 一遍遍冲洗一只早就干净的杯子。女儿 @marta 拿着她在他外套口袋里发现的催债信走进来，把信平放在桌上，一步步走到他背后，等他自己开口。他只给了她两个词，放下杯子，关上了水龙头。"
+  },
+  "stakes": {
+   "en": "@marta needs the truth from his own mouth; @abel wants one more ordinary night before his shame is spoken.",
+   "zh": "@marta 要他亲口说出真相；@abel 想在羞耻被说破之前，再过一个平常的夜晚。"
+  },
+  "subtext": {
+   "en": "her calm holds down her fear for him, his washing holds down his shame; the running water is the only thing still talking",
+   "zh": "她用镇定压住替他的害怕，他用冲洗压住羞耻；流水声是屋里唯一还在说话的东西"
+  },
+  "peak": {
+   "en": "at 13 s he sets the cup in the sink and turns off the tap, and the sudden quiet is his confession",
+   "zh": "13秒，他把杯子放进水槽，关上水龙头，突然的安静就是他的认错"
+  },
+  "mood": {
+   "en": "hushed and close, a family secret at night",
+   "zh": "压低的、贴近的，一个深夜里的家庭秘密"
+  },
+  "look": {
+   "en": "35 mm colour negative, fine grain, the one warm pool on the yellow oilcloth and the rest of the room sinking into brown dark that keeps its texture",
+   "zh": "35毫米彩色负片，细腻的颗粒，黄色油布上一圈暖光，屋里其余的地方沉进仍有质感的褐色暗处"
+  },
+  "key_image": {
+   "en": "@abel's two hands resting on the edge of the sink, the clean cup lying in it, @marta one step behind him",
+   "zh": "@abel 的双手撑在水槽边上，干净的杯子躺在水槽里，@marta 在他身后一步远"
+  },
+  "wants": {
+   "@marta": {
+    "en": "to make him say it himself",
+    "zh": "让他自己说出来"
+   },
+   "@abel": {
+    "en": "to keep the night ordinary",
+    "zh": "让这个夜晚再平常一会儿"
+   }
+  },
+  "blocking": "She closes the distance in three moves (doorway, table, his back) and gives back one step after his answer; he never leaves the sink.",
+  "camera": "Her side from the doorway past a chair back; his face only at the end, low from the draining rack."
+ },
+ "cast": [
+  "@abel",
+  "@marta"
+ ],
+ "people": {
+  "@abel": {
+   "name": "Abel",
+   "pronoun": "he",
+   "sheet": "@abel",
+   "age": "about 64",
+   "anchor": {
+    "en": "a lean grey-haired man of about sixty-four, gold reading glasses pushed up on his forehead, a dark brown cardigan over a blue-grey checked shirt",
+    "zh": "一个六十四岁上下、清瘦的灰发男人，金丝老花镜推在额头上，蓝灰格子衬衫外穿一件深棕色开衫"
+   },
+   "ref": {
+    "en": "a lean man of about sixty-four, a long narrow face with hollow temples, thick grey brows, ears that stand out a little, grey hair combed back",
+    "zh": "一个六十四岁上下的清瘦男人，长而窄的脸，太阳穴凹陷，浓密的灰眉，耳朵微微外扩，灰发向后梳"
+   },
+   "costume": {
+    "en": "thin gold-wire reading glasses pushed up on his forehead, a faded blue-grey checked flannel shirt, a buttoned dark brown knitted cardigan with the sleeves pushed up to the forearms, charcoal wool trousers, worn brown leather slippers",
+    "zh": "推在额头上的细金丝老花镜，褪色的蓝灰格子法兰绒衬衫，扣着扣子的深棕色针织开衫，袖子推到小臂，炭灰色羊毛裤，磨旧的棕色皮拖鞋"
+   },
+   "eyes": {
+    "en": "dark brown",
+    "zh": "深棕色"
+   },
+   "voice": {
+    "en": "a slightly hoarse sixty-four-year-old man's voice with a light Portuguese accent",
+    "zh": "六十四岁左右的男声，略带沙哑，带一点葡萄牙口音"
+   },
+   "speech": "English"
+  },
+  "@marta": {
+   "name": "Marta",
+   "pronoun": "she",
+   "sheet": "@marta",
+   "age": "about 31",
+   "anchor": {
+    "en": "a tall slim woman of about thirty, dark hair in a low ponytail, a long mustard cardigan over a black T-shirt",
+    "zh": "一个三十岁上下、高挑清瘦的女人，深色头发扎成低马尾，黑色T恤外穿一件长长的芥末黄开衫"
+   },
+   "ref": {
+    "en": "a tall slim woman of about thirty, a heart-shaped face with strong cheekbones, large dark brown eyes, small gold hoop earrings, dark hair in a low ponytail",
+    "zh": "一个三十岁上下、高挑清瘦的女人，心形脸，颧骨分明，深棕色的大眼睛，戴着小小的金色圈形耳环，深色头发扎成低马尾"
+   },
+   "costume": {
+    "en": "small gold hoop earrings, a black crew-neck T-shirt, an open long mustard-yellow knitted cardigan to mid-thigh, faded blue jeans, grey wool socks in dark green felt slippers",
+    "zh": "小小的金色圈形耳环，黑色圆领T恤，敞开的芥末黄长款针织开衫，长到大腿中部，褪色的蓝色牛仔裤，灰色羊毛袜配深绿色毛毡拖鞋"
+   },
+   "eyes": {
+    "en": "dark brown",
+    "zh": "深棕色"
+   },
+   "voice": {
+    "en": "a clear thirty-year-old woman's voice with a light Portuguese accent",
+    "zh": "三十岁左右的女声，清亮，带一点葡萄牙口音"
+   },
+   "speech": "English"
+  }
+ },
+ "things": {
+  "letter": {
+   "name": {
+    "en": "the debt collector's letter",
+    "zh": "催债公司的信"
+   },
+   "tag": {
+    "en": "the folded letter",
+    "zh": "那封折起来的信"
+   },
+   "design": {
+    "en": "one sheet of white paper folded in three, a printed red band across its top edge",
+    "zh": "一张折成三折的白纸，顶端印着一道红色横条"
+   },
+   "scale": {
+    "en": "about the size of a hand",
+    "zh": "大约一只手那么大"
+   },
+   "count": 1
+  },
+  "cup": {
+   "name": {
+    "en": "the white cup",
+    "zh": "那只白色杯子"
+   },
+   "tag": {
+    "en": "the clean white cup",
+    "zh": "那只干净的白色杯子"
+   },
+   "design": {
+    "en": "one plain white ceramic cup",
+    "zh": "一只素白的陶瓷杯"
+   },
+   "scale": {
+    "en": "a small tea cup",
+    "zh": "一只小茶杯"
+   },
+   "count": 1,
+   "sheet": "@kitchen"
+  }
+ },
+ "place": {
+  "card": "@kitchen",
+  "name": {
+   "en": "the small kitchen of the flat",
+   "zh": "公寓的小厨房"
+  },
+  "hour": "night",
+  "exterior": false,
+  "ceiling_m": 2.6,
+  "map": {
+   "en": "a small old flat kitchen at two in the morning: the open doorway to the dark hallway on the left wall, a narrow cream fridge in the far corner, a white enamel sink under a dark window, pale green cupboards running along the right wall, a small table with a yellow oilcloth in the middle of the floor under one hanging lamp",
+   "zh": "凌晨两点，一间老公寓的小厨房：左墙上是通往漆黑走廊的门口，远处角落是一台窄窄的米色冰箱，黑窗下是白色搪瓷水槽，右墙边一排浅绿色橱柜，地面中间一张铺着黄色油布的小桌，上方吊着一盏灯"
+  },
+  "ground": {
+   "en": "the small cream-and-brown floor tiles",
+   "zh": "米色和棕色相间的小地砖"
+  },
+  "sound": {
+   "en": "the tap running into the enamel sink, the low hum of the old fridge",
+   "zh": "水龙头的水流进搪瓷水槽的声音，旧冰箱低低的嗡嗡声"
+  },
+  "plan": {
+   "card_cam": [
+    0,
+    0
+   ],
+   "card_facing": 0,
+   "ceiling_m": 2.6,
+   "marks": {
+    "doorway": {
+     "at": [
+      -1.9,
+      3.0
+     ],
+     "en": "the open doorway to the dark hallway",
+     "zh": "通往漆黑走廊的门口",
+     "exit": true,
+     "opening": true
+    },
+    "fridge": {
+     "at": [
+      -0.3,
+      4.7
+     ],
+     "en": "the narrow cream fridge",
+     "zh": "窄窄的米色冰箱"
+    },
+    "sink": {
+     "at": [
+      0.8,
+      4.5
+     ],
+     "en": "the white enamel sink under the dark window",
+     "zh": "黑窗下的白色搪瓷水槽"
+    },
+    "counter": {
+     "line": [
+      [
+       1.3,
+       4.1
+      ],
+      [
+       2.8,
+       1.4
+      ]
+     ],
+     "en": "the pale green cupboards under the worktop",
+     "zh": "台面下浅绿色的橱柜"
+    },
+    "table": {
+     "box": [
+      [
+       -0.7,
+       2.6
+      ],
+      [
+       0.2,
+       3.5
+      ]
+     ],
+     "en": "the small table with the yellow oilcloth",
+     "zh": "铺着黄色油布的小桌",
+     "low": true
+    }
+   },
+   "spots": {
+    "sink": {
+     "at": [
+      0.6,
+      4.0
+     ],
+     "en": "at the white enamel sink under the dark window",
+     "zh": "在黑窗下的白色搪瓷水槽前"
+    },
+    "doorway_in": {
+     "at": [
+      -1.6,
+      3.0
+     ],
+     "en": "just inside the doorway from the hallway",
+     "zh": "刚从走廊进门的地方"
+    },
+    "table_door": {
+     "at": [
+      -0.9,
+      3.1
+     ],
+     "en": "at the small table, on the doorway side",
+     "zh": "在小桌靠门口的一侧"
+    },
+    "table_corner": {
+     "at": [
+      0.4,
+      2.9
+     ],
+     "en": "at the corner of the small table nearest the sink",
+     "zh": "小桌靠水槽的那个角"
+    },
+    "behind_abel": {
+     "at": [
+      -0.3,
+      3.4
+     ],
+     "en": "a step behind him, between the table and the sink",
+     "zh": "他身后一步远，小桌和水槽之间"
+    }
+   }
+  },
+  "setups": {
+   "A": {
+    "en": "the near corner of the kitchen, toward the fridge",
+    "zh": "厨房靠近的角落，望向冰箱",
+    "card": true,
+    "at": [
+     0,
+     0.3
+    ],
+    "facing": 0,
+    "behind": {
+     "en": "the fridge and the dark doorway",
+     "zh": "冰箱和漆黑的门口"
+    }
+   },
+   "B": {
+    "en": "beside the sink, across the table toward the doorway",
+    "zh": "在水槽旁边，越过小桌望向门口",
+    "at": [
+     1.1,
+     3.7
+    ],
+    "facing": -105,
+    "near": [
+     {
+      "en": "the chrome tap",
+      "zh": "镀铬水龙头"
+     }
+    ],
+    "behind": {
+     "en": "the dark doorway",
+     "zh": "漆黑的门口"
+    }
+   },
+   "C": {
+    "en": "by the doorway, past the table toward the sink",
+    "zh": "在门口旁边，越过小桌望向水槽",
+    "at": [
+     -1.5,
+     2.5
+    ],
+    "facing": 55,
+    "near": [
+     {
+      "en": "the back of a wooden chair",
+      "zh": "一把木椅的椅背"
+     }
+    ],
+    "behind": {
+     "en": "the dark window over the sink",
+     "zh": "水槽上方的黑窗"
+    }
+   },
+   "D": {
+    "en": "along the cupboards, toward the sink and the fridge",
+    "zh": "顺着橱柜，望向水槽和冰箱",
+    "at": [
+     1.6,
+     2.6
+    ],
+    "facing": -40,
+    "near": [
+     {
+      "en": "the dented aluminium kettle",
+      "zh": "凹了一块的铝水壶"
+     }
+    ],
+    "behind": {
+     "en": "the cream fridge",
+     "zh": "米色冰箱"
+    }
+   },
+   "E": {
+    "en": "over the worktop beside the draining rack, toward the sink",
+    "zh": "在沥水架旁的台面上方，望向水槽",
+    "at": [
+     1.4,
+     3.5
+    ],
+    "facing": -58,
+    "near": [
+     {
+      "en": "the draining rack with two plates",
+      "zh": "放着两个盘子的沥水架"
+     }
+    ],
+    "behind": {
+     "en": "the cream fridge",
+     "zh": "米色冰箱"
+    }
+   }
+  },
+  "light": {
+   "key": {
+    "type": "lamp",
+    "what": {
+     "en": "the bare bulb in the white enamel shade over the table",
+     "zh": "小桌上方白色搪瓷灯罩里的裸灯泡"
+    },
+    "az": 0,
+    "el": "overhead",
+    "lands": {
+     "en": "a warm amber circle on the yellow oilcloth, its edge reaching the sink and the tap",
+     "zh": "一圈暖黄的光落在黄色油布上，光的边缘够到水槽和水龙头"
+    },
+    "place": {
+     "en": "low over the middle of the table",
+     "zh": "低低地吊在小桌中间的上方"
+    }
+   },
+   "bounce": [
+    {
+     "what": {
+      "en": "the yellow oilcloth",
+      "zh": "黄色油布"
+     },
+     "material": "cloth"
+    }
+   ],
+   "palette": {
+    "en": "faded yellow, pale green, cream, brown-black",
+    "zh": "褪色的黄、浅绿、米白、近黑的深棕"
+   }
+  }
+ },
+ "want": {
+  "@marta": {
+   "en": "to make him say it himself",
+   "zh": "想让他自己把话说出来"
+  },
+  "@abel": {
+   "en": "to keep this night ordinary a little longer",
+   "zh": "想让这个夜晚再平常一会儿"
+  }
+ },
+ "hides": {
+  "@abel": {
+   "en": "the shame of the debt",
+   "zh": "欠债的羞耻"
+  },
+  "@marta": {
+   "en": "that she is frightened for him",
+   "zh": "她在替他害怕"
+  }
+ },
+ "plays": {
+  "@marta": {
+   "en": "with composure over fear",
+   "zh": "用镇定压住害怕"
+  },
+  "@abel": {
+   "en": "with routine over shame",
+   "zh": "用手上的家务压住羞耻"
+  }
+ },
+ "props": {
+  "letter": {
+   "states": [
+    [
+     {
+      "en": "folded, held",
+      "zh": "折着，拿在手里"
+     },
+     0,
+     4.2,
+     {
+      "en": "in @marta's right hand",
+      "zh": "在 @marta 的右手里"
+     }
+    ],
+    [
+     {
+      "en": "folded, lying flat",
+      "zh": "折着，平放着"
+     },
+     4.2,
+     15,
+     {
+      "en": "on the yellow oilcloth of the table",
+      "zh": "在小桌的黄色油布上"
+     }
+    ]
+   ]
+  },
+  "cup": {
+   "states": [
+    [
+     {
+      "en": "white, turning under the running water",
+      "zh": "白色的，在流水下转着"
+     },
+     0,
+     13,
+     {
+      "en": "in @abel's hands",
+      "zh": "在 @abel 的手里"
+     }
+    ],
+    [
+     {
+      "en": "white, set down",
+      "zh": "白色的，放下了"
+     },
+     13,
+     15,
+     {
+      "en": "in the white sink",
+      "zh": "在白色水槽里"
+     }
+    ]
+   ]
+  }
+ },
+ "blocking": {
+  "start": {
+   "@abel": {
+    "at": "sink",
+    "faces": 85
+   },
+   "@marta": {
+    "at": "off",
+    "beyond": "doorway"
+   }
+  },
+  "moves": [
+   {
+    "who": "@marta",
+    "enter": "doorway",
+    "to": "table_door",
+    "t0": 1.2,
+    "t1": 2.8,
+    "how": {
+     "en": "in from the dark hallway, straight to the table",
+     "zh": "从漆黑的走廊进来，径直走到小桌边"
+    }
+   },
+   {
+    "who": "@marta",
+    "to": "table_corner",
+    "t0": 4.6,
+    "t1": 5.8,
+    "how": {
+     "en": "round the table toward him, one hand trailing the oilcloth",
+     "zh": "绕过小桌朝他走去，一只手划过油布"
+    }
+   },
+   {
+    "who": "@marta",
+    "to": "behind_abel",
+    "t0": 8.0,
+    "t1": 9.0,
+    "how": {
+     "en": "two steps in behind him",
+     "zh": "向前两步，走到他身后"
+    }
+   },
+   {
+    "who": "@marta",
+    "to": "table_corner",
+    "t0": 13.6,
+    "t1": 14.6,
+    "how": {
+     "en": "one step back to the table, giving him room",
+     "zh": "退回小桌边一步，给他留出地方"
+    }
+   }
+  ],
+  "turns": []
+ },
+ "beats": [
+  {
+   "t": 3,
+   "type": "establish",
+   "who": "@abel",
+   "to": "@marta",
+   "thing": "cup",
+   "do": {
+    "en": "@abel stands at the white sink, turned toward the draining rack, rinsing the clean white cup under the running tap and turning it in his big hands; at 1.2s @marta comes in through the doorway from the dark hallway, the folded letter in her right hand, and crosses straight to the table",
+    "zh": "@abel 站在白色水槽前，身子朝着沥水架，在流着的水龙头下冲洗那只干净的白杯子，在一双大手里转着它；1.2秒时 @marta 从漆黑的走廊穿过门口进来，右手拿着那封折起来的信，径直走到小桌边"
+   },
+   "by": {
+    "en": "at 2s his hands slow on the cup, still turning it under the water",
+    "zh": "2秒时他转杯子的手慢了下来，杯子还在水流下转着"
+   },
+   "why": {
+    "en": "he hears her steps behind him",
+    "zh": "他听见身后她的脚步声"
+   }
+  },
+  {
+   "t": 3,
+   "type": "handover",
+   "who": "@marta",
+   "to": "@abel",
+   "thing": "letter",
+   "do": {
+    "en": "@marta stands at the table on the doorway side, her eyes on his back; after the letter is down, at 4.6s she comes round the table toward him",
+    "zh": "@marta 站在小桌靠门口的一侧，目光落在他的背上；信放下后，4.6秒时她绕过小桌朝他走去"
+   },
+   "by": {
+    "en": "at 4.2s sets the folded letter flat on the yellow oilcloth and slides it toward the sink side of the table",
+    "zh": "4.2秒时把那封折起来的信平放在黄色油布上，推向小桌靠水槽的一边"
+   },
+   "why": {
+    "en": "she wants it to be the first thing he sees when he turns",
+    "zh": "她想让他一转身就先看到它"
+   },
+   "leak": {
+    "who": "@abel",
+    "en": "at 5s his hands stop on the cup for a breath, then go on rinsing it",
+    "zh": "5秒时他的手在杯子上停了一口气，然后又接着冲洗"
+   },
+   "force": {
+    "size": "medium",
+    "angle": "three_quarter"
+   }
+  },
+  {
+   "t": 4,
+   "type": "talk",
+   "who": "@marta",
+   "to": "@abel",
+   "do": {
+    "en": "@abel keeps rinsing the cup at the sink, his back to @marta; @marta stands at the corner of the table, two fingertips on the letter; at 8s she leaves the letter and steps in behind him",
+    "zh": "@abel 在水槽前继续冲洗杯子，背对着 @marta ； @marta 站在小桌的角上，两根指尖按在信上；8秒时她丢下信，走上前站到他身后"
+   },
+   "say": {
+    "who": "@marta",
+    "line": "How long?",
+    "how": {
+     "en": "asks his back plainly, her fingertips on the letter",
+     "zh": "对着他的背直白地问，指尖按在信上"
+    }
+   },
+   "by": {
+    "en": "at 7s her eyes go from the letter to the back of his head, and stay",
+    "zh": "7秒时她的目光从信上移到他的后脑勺，停在那里"
+   },
+   "why": {
+    "en": "she wants him to answer it himself",
+    "zh": "她要他自己回答"
+   },
+   "leak": {
+    "en": "at 8.9s she swallows once, her eyes still on him",
+    "zh": "8.9秒时她咽了一下，目光还在他身上"
+   },
+   "force": {
+    "size": "chest",
+    "angle": "three_quarter"
+   }
+  },
+  {
+   "t": 5,
+   "type": "talk",
+   "who": "@abel",
+   "to": "@marta",
+   "peak": true,
+   "key": 13,
+   "do": {
+    "en": "@abel stands at the sink, turned toward the draining rack, @marta a step behind him; at 13.6s she steps back to the table",
+    "zh": "@abel 站在水槽前，身子朝着沥水架， @marta 在他身后一步远；13.6秒时她退回到小桌边"
+   },
+   "say": {
+    "who": "@abel",
+    "line": "Since spring.",
+    "how": {
+     "en": "admits it wearily to the cup in his hands",
+     "zh": "对着手里的杯子疲惫地承认"
+    }
+   },
+   "by": {
+    "en": "at 11s his hands hold the cup still under the running water",
+    "zh": "11秒时他的双手把杯子停在流水下"
+   },
+   "why": {
+    "en": "the cup has been clean for a long time",
+    "zh": "杯子早就洗干净了"
+   },
+   "turn": {
+    "t": 13,
+    "cause": {
+     "en": "tiredness wins over shame; the cup is clean",
+     "zh": "疲惫压过了羞耻；杯子已经干净了"
+    },
+    "by": {
+     "en": "he sets the cup down in the sink and turns off the tap; both hands come to rest on the edge of the sink",
+     "zh": "他把杯子放进水槽，关上水龙头；双手落在水槽边上"
+    }
+   },
+   "face": {
+    "en": "his eyes on the cup in the sink, his mouth closed after the last word",
+    "zh": "他的目光落在水槽里的杯子上，说完最后一个词后嘴合上"
+   },
+   "sfx": {
+    "en": "the running water stops at 13s; the hum of the fridge stays",
+    "zh": "13秒时流水声停了；冰箱的嗡嗡声还在"
+   },
+   "force": {
+    "size": "medium",
+    "angle": "three_quarter",
+    "setup": "E"
+   }
+  }
+ ],
+ "end": {
+  "en": "@abel stands at the sink, both hands resting on its edge, the clean cup in the sink",
+  "zh": "@abel 站在水槽前，双手撑在水槽边上，那只干净的杯子在水槽里"
+ },
+ "elements": [
+  "@abel",
+  "@marta",
+  "@kitchen"
+ ]
+}

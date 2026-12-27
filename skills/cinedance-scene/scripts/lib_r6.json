@@ -1,0 +1,1065 @@
+{
+ "meta": {
+  "name": "scene engine speech v2 and camera v2 strings"
+ },
+ "speech": {
+  "timing": {
+   "lead": 1.0,
+   "gap": 0.7,
+   "tail_last": 2.0,
+   "tail_last_tight": 0.7,
+   "min_window": 1.5,
+   "syl_rate": 3.5,
+   "lag": 0.5,
+   "squeeze_min_window": 1.0,
+   "min_shot": 1.5
+  },
+  "title": {
+   "en": "LINES — every line is spoken once, by its own speaker, in natural, conversational {variety} at an everyday pace, the pitch rising and falling with the meaning, like people really talk.",
+   "zh": "LINES — 每句只说一次，由说这句话的人说出；全部用自然的{variety}，日常语速，语调随着意思自然起伏，就像真人在说话。"
+  },
+  "variety_us": {
+   "en": "American English",
+   "zh": "美式英语口语"
+  },
+  "variety_accents": {
+   "en": "English, each speaker in their own accent,",
+   "zh": "英语口语，每个人带着自己的口音"
+  },
+  "variety_lang": {
+   "en": "{lang}",
+   "zh": "{lang}口语"
+  },
+  "row": {
+   "en": "{n} · shot {k} · {a}–{b} s · {who}{to} ({items}): {lb}{words}{rb}",
+   "zh": "{n} · 镜头{k} · {a}–{b}秒 · {who}{to}（{items}）：{lb}{words}{rb}"
+  },
+  "row_to": {
+   "en": " to {to}",
+   "zh": " 对 {to}"
+  },
+  "to_and": {
+   "en": " and ",
+   "zh": " 和 "
+  },
+  "row_vo": {
+   "en": "{n} · over {shots} · {a}–{b} s · {who}, voice-over ({items}), every mouth on screen closed: {lb}{words}{rb}",
+   "zh": "{n} · 画外音，盖在{shots}上 · {a}–{b}秒 · {who}，画外音（{items}），画面里每张嘴都闭着：{lb}{words}{rb}"
+  },
+  "in_lang": {
+   "en": "in {lang}",
+   "zh": "用{lang}"
+  },
+  "anchor": {
+   "en": "{a}–{b} s · {who} says line {n}: {lb}{line}{rb}",
+   "zh": "{a}–{b}秒 · {who}说台词{n}：{lb}{line}{rb}"
+  },
+  "anchor_vo": {
+   "en": "{a}–{b} s · line {n}, the voice-over of {who}, heard over the picture, not spoken on screen: {lb}{line}{rb}; every mouth on screen stays closed.",
+   "zh": "{a}–{b}秒 · 台词{n}，{who}的画外音盖在画面上，画面里没有人开口：{lb}{line}{rb}；画面里每个人的嘴都闭着。"
+  },
+  "item_sep": {
+   "en": ", ",
+   "zh": "，"
+  },
+  "event_sep": {
+   "en": "; ",
+   "zh": "；"
+  },
+  "acts": {
+   "tells": {
+    "en": "tells {obj}",
+    "zh": "告诉对方"
+   },
+   "asks": {
+    "en": "asks {obj}",
+    "zh": "问对方"
+   },
+   "answers": {
+    "en": "answers {obj}",
+    "zh": "回答对方"
+   },
+   "answers_back": {
+    "en": "answers {obj} back",
+    "zh": "顶回去"
+   },
+   "cuts_in": {
+    "en": "cuts in",
+    "zh": "抢着接话"
+   },
+   "warns": {
+    "en": "warns {obj}",
+    "zh": "警告对方"
+   },
+   "teases": {
+    "en": "teases {obj}",
+    "zh": "逗对方"
+   },
+   "offers": {
+    "en": "offers it",
+    "zh": "提出来"
+   },
+   "promises": {
+    "en": "promises {obj}",
+    "zh": "向对方许诺"
+   },
+   "orders": {
+    "en": "orders {obj}",
+    "zh": "命令对方"
+   },
+   "pleads": {
+    "en": "pleads with {obj}",
+    "zh": "恳求对方"
+   },
+   "admits": {
+    "en": "admits it",
+    "zh": "承认"
+   },
+   "denies": {
+    "en": "denies it",
+    "zh": "否认"
+   },
+   "accuses": {
+    "en": "accuses {obj}",
+    "zh": "质问对方"
+   },
+   "reassures": {
+    "en": "reassures {obj}",
+    "zh": "安慰对方"
+   },
+   "mutters": {
+    "en": "mutters it to {self}",
+    "zh": "自言自语地说"
+   },
+   "calls": {
+    "en": "calls out",
+    "zh": "扬声喊"
+   },
+   "reads": {
+    "en": "reads it out",
+    "zh": "照着念出来"
+   },
+   "settles": {
+    "en": "settles it",
+    "zh": "把话说定"
+   },
+   "prompts": {
+    "en": "prompts {obj}",
+    "zh": "像递提词一样提醒对方"
+   },
+   "says_dir": {
+    "en": "says it {dir}",
+    "zh": "{dir}说"
+   },
+   "asks_dir": {
+    "en": "asks it {dir}",
+    "zh": "{dir}问"
+   },
+   "answers_dir": {
+    "en": "answers {dir}",
+    "zh": "{dir}回答"
+   }
+  },
+  "act_order": [
+   "mutters",
+   "calls",
+   "reads",
+   "pleads",
+   "admits",
+   "denies",
+   "accuses",
+   "warns",
+   "teases",
+   "promises",
+   "orders",
+   "prompts",
+   "settles",
+   "cuts_in",
+   "answers_back",
+   "reassures",
+   "offers"
+  ],
+  "events": {
+   "breath": {
+    "en": "still out of breath",
+    "zh": "气还没喘匀"
+   },
+   "laugh": {
+    "en": "a short laugh first",
+    "zh": "先短短笑一声"
+   },
+   "catch": {
+    "en": "the voice catches on the end",
+    "zh": "说到最后声音发紧"
+   },
+   "drops": {
+    "en": "drops off at the end",
+    "zh": "最后几个字落下去"
+   },
+   "louder": {
+    "en": "louder toward the end",
+    "zh": "越说越响"
+   },
+   "noise": {
+    "en": "over the noise of {src}",
+    "zh": "压过{src}声"
+   },
+   "quick": {
+    "en": "quick, tumbling out",
+    "zh": "很快，一口气说出来"
+   }
+  },
+  "event_order": [
+   "breath",
+   "laugh",
+   "catch",
+   "drops",
+   "louder",
+   "noise",
+   "quick"
+  ],
+  "type_default": {
+   "talk": [
+    "tells",
+    null,
+    null
+   ],
+   "listen": [
+    "answers",
+    null,
+    null
+   ],
+   "confront": [
+    "tells",
+    null,
+    null
+   ],
+   "reveal": [
+    "tells",
+    null,
+    null
+   ],
+   "comic": [
+    "tells",
+    "dry",
+    null
+   ],
+   "intimate": [
+    "tells",
+    "close",
+    null
+   ],
+   "walk_talk": [
+    "tells",
+    "walking",
+    null
+   ],
+   "hit": [
+    "tells",
+    null,
+    "breath"
+   ],
+   "chase": [
+    "tells",
+    null,
+    "breath"
+   ],
+   "exit": [
+    "tells",
+    "leaving",
+    null
+   ],
+   "alone": [
+    "mutters",
+    null,
+    null
+   ],
+   "establish": [
+    "tells",
+    null,
+    null
+   ],
+   "hold": [
+    "tells",
+    null,
+    null
+   ],
+   "handover": [
+    "tells",
+    null,
+    null
+   ],
+   "detail": [
+    "tells",
+    null,
+    null
+   ],
+   "default": [
+    "tells",
+    null,
+    null
+   ]
+  },
+  "type_words": {
+   "dry": {
+    "en": "dry",
+    "zh": "干巴巴"
+   },
+   "close": {
+    "en": "close to the other face",
+    "zh": "贴近对方的脸"
+   },
+   "walking": {
+    "en": "in step with the walk",
+    "zh": "边走边说"
+   },
+   "leaving": {
+    "en": "already turning away",
+    "zh": "已经转身要走"
+   }
+  },
+  "self": {
+   "he": "himself",
+   "she": "herself",
+   "they": "themselves",
+   "it": "itself"
+  },
+  "obj": {
+   "he": "him",
+   "she": "her",
+   "they": "them",
+   "it": "it"
+  }
+ },
+ "rx": {
+  "damp_en": "\\b(?:(?:very|a little|a bit|almost|too|so|quite|rather)\\s+)?(?:quiet(?:er|ly)?|low(?:er)?|soft(?:er|ly)?|hushed|flat(?:ter|ly)?|level|even(?:ly)?|monotone|unhurried|slow(?:er|ly)?|steady|steadily|calm(?:ly)?|plain(?:ly)?|neutral|understated|whisper(?:ed|ing)?|muted)\\b|\\b(?:each|every)\\s+(?:word|consonant|number|syllable)(?:\\s+(?:clear|placed|set down|chosen|clipped|weighed))?\\b|\\bthe word placed\\b|\\beach number placed\\b|\\bword by word\\b|\\bno weight on any word\\b|\\bbarely (?:aloud|voiced|audible)\\b|\\bunder (?:the|his|her|their) breath\\b|\\balmost no voice\\b|\\b(?:close to|almost) a whisper\\b|\\bnot loud\\b|\\bnot shouted\\b|\\bnever raised\\b|\\bnot raised\\b[^,;]*|\\b(?:the voice )?held flat\\b|\\bvery clear\\b|\\bas if it were nothing\\b|\\bwithout any edge\\b|\\bwith no edge\\b|\\bunder (?:his|her|their) breath\\b",
+  "damp_zh": "平平(?:的|地)?|很平|压得很?平|声音?更平|平板(?:的|地)?|平稳(?:的|地)?|平淡(?:的|地)?|平静(?:的|地)?|平实|又平又低|又低又平|低而平|平而|又短又平|一字一顿(?:地)?|字字\\S{0,4}|每个字\\S{0,6}|每个数字\\S{0,8}|一个字一个字地?\\S{0,4}|哪个字都不加重|缓慢(?:地)?|慢慢地?说?|慢悠悠(?:的|地)?|说得很慢|不紧不慢(?:地)?|不慌不忙(?:地)?|从不抬高|从不提高\\S{0,3}|从不上扬|没有顶着风提高嗓门|没有喊|不大声|很轻(?:地|的)?|轻声(?:地|的)?|轻轻(?:地|的)?|轻柔(?:地|的)?|轻而|又快又轻|低声(?:地|的)?|很低(?:地|的)?|低低(?:地|的)?|低沉(?:地|的)?|低了一点|又低|低而|压低声音|声音很?低|声音小|小声(?:地)?|几乎没有声音|几乎是耳语|耳语|气声|很清楚|清清楚楚|轻描淡写(?:地)?|若无其事(?:地)?|像没什么|一点锋芒都没有|很稳|稳当|镇定|冷静|直白",
+  "cause_en": "^(?:(?:to|into|at|across|over|toward|towards|through|down|from|on)\\s+(?:the|his|her|their|its|a|an|no one|nobody|one|both|@)|without\\b|with (?:the|his|her|their|one|both|a)\\b|(?:one|both) hands?\\b|(?:his|her|their) (?:hands?|eyes|back)\\b|not (?:to|at|toward) \\w+|(?:not\\s+(?:to|at)\\s+(?:him|her|them)\\b)|while\\b|as (?!if\\b|an?\\b)|still\\s+(?:\\w+(?:ing|ed)\\b(?!-)|to\\b|into\\b|at\\b)|already\\s+\\w+|(?!(?:no|some|any|every)thing\\b)\\w+ing\\b(?!-)|not \\w+ing\\b|eyes on\\b|mid-|in step\\b|muffled\\b)",
+  "cause_zh": "^(?:对着|朝着?|冲着|隔着|顶着|一边|边走|边说边|说的时候|一只手|两只手|双手|还在|正(?=[\\u4e00-\\u9fff]{0,3}着)|手里|眼睛|不看|不抬头|头都不|不从|不转身|不回头|站着|探身|蹲着|还蹲着|已经|仍然对着|贴近|看着)",
+  "person_to_en": "^(?:to|at)\\s+(?:him|her|them|us|me|both(?: of them)?|the two of them|everyone|[A-Z][a-z]+)\\s*$",
+  "both_en": "\\bto (?:both|them both|both of them|the two of them|the pair)\\b",
+  "person_to_zh": "^对(?:\\s*(?:他|她|他们|她们|他们两个人?|她们两个人?|两个人|大家)|\\s*[A-Za-z][A-Za-z ]*)\\s*说?$",
+  "both_zh": "对(?:他们|她们)?两个人?说?|对他们说|对她们说",
+  "dir_en": "^(?:still\\s+)?(?:to|into|at|toward|towards|across)\\s+(?:the|his|her|their|its|a|an|no one|nobody|@)\\b(?!\\s*$)",
+  "dir_zh": "^(?:对着|冲着|仍然对着)|^朝着?[^，,]{1,8}(?:说|问|喊)$",
+  "acts_en": {
+   "mutters": "\\bto (?:himself|herself|themselves)\\b|\\bmutter|\\bmumbl",
+   "calls": "\\bcall(?:s|ing)?\\b(?! the pass)|\\bshout|\\byell|\\bbellow|\\broar(?:s|ing)?\\b|\\bcarrying\\b|\\bacross the distance\\b|\\braised\\b",
+   "reads": "\\bread(?:s|ing)?\\b(?! the room)",
+   "pleads": "\\bplead|\\bbeg(?:s|ging)?\\b|\\bpleading\\b",
+   "admits": "\\badmit|\\bconfess|\\bowning it\\b",
+   "denies": "\\bden(?:y|ies|ying)\\b",
+   "accuses": "\\baccus",
+   "warns": "\\bwarn|(?<!not a )\\bthreat(?:en)?",
+   "teases": "\\bteas|\\bjok(?:e|ing)\\b|\\bamused\\b|\\balmost smiling\\b|\\bmock",
+   "promises": "\\bpromis",
+   "orders": "\\border\\b|\\bcommand|\\bnot a request\\b",
+   "prompts": "\\bas a cue\\b|\\bprompt",
+   "settles": "\\bfinal\\b|\\bnot a threat, a fact\\b|\\ba fact\\b",
+   "cuts_in": "\\bcutting in\\b|\\bcuts in\\b|\\bat once\\b|\\bimmediate\\b",
+   "answers_back": "\\banswers? back\\b|\\bsnaps? back\\b|\\bretort",
+   "reassures": "\\breassur|\\bcomfort|\\bsooth",
+   "offers": "\\boffer|\\binvit",
+   "tells": "\\bnot a question\\b|\\bnot asking\\b"
+  },
+  "acts_zh": {
+   "mutters": "自言自语|念叨|嘀咕",
+   "calls": "喊|吼|嚷|大叫|嗓门响亮|传得很远|传到|隔着距离|大嗓门|提高嗓门",
+   "reads": "照着念|念|看着卡说",
+   "pleads": "求|恳求|哀求",
+   "admits": "认了|承认|坦白",
+   "denies": "否认",
+   "accuses": "质问|指责",
+   "warns": "警告|(?<!不是)威胁",
+   "teases": "玩笑|差点笑|好笑|逗|调侃",
+   "promises": "许诺|保证",
+   "orders": "命令|不是请求",
+   "prompts": "提词",
+   "settles": "不容商量|是事实",
+   "cuts_in": "抢着|马上接话|马上回答|脱口而出",
+   "answers_back": "顶回去|回嘴",
+   "reassures": "安慰|宽慰",
+   "offers": "邀请|提议",
+   "tells": "不是问句|不是在问"
+  },
+  "events_en": {
+   "breath": "breathless|out of breath|gasping|short of breath|breathing hard|panting|winded",
+   "laugh": "\\blaugh|\\bchuckl",
+   "catch": "\\bcrack|\\bbreak(?:s|ing)?\\b|\\bcatch(?:es|ing)?\\b|\\btrembl|\\bwaver|\\bhurt\\b",
+   "drops": "\\bdropp?(?:ing|s)?\\b|\\bfalls? away\\b|\\btrail|\\bthen nothing\\b|\\btails? off\\b",
+   "louder": "\\brising\\b|\\blouder\\b|(?<!too )\\bloud\\b",
+   "noise": "\\bover the (?!top\\b)(?P<src>[a-z]+(?: [a-z]+)?)",
+   "quick": "\\bfast(?:er)?\\b|\\bquick(?:er|ly)?\\b|\\btoo quick|\\brushed\\b|\\bblurt|\\btumbl"
+  },
+  "events_zh": {
+   "breath": "喘|上气不接下气",
+   "laugh": "笑出声|笑着说|一声笑",
+   "catch": "哽|发颤|颤抖|声音一抖",
+   "drops": "沉了下去|落下去|低下去|然后就没了|越说越低",
+   "louder": "越来越高|越说越响",
+   "noise": "(?:压过|盖过|顶着)(?P<src>[一-鿿]{1,3}?)(?:声|大喊|喊|提高|$)",
+   "quick": "很快|太快|又快|更快|快，|一口气"
+  },
+  "manner_en": "\\b(?:easy|easily|warm(?:ly)?|gentle|gently|dry|dryly|light|bright|sweet|gruff|sharp|hard|firm|brisk|mild|smooth|pleasant|polite|courteous|careful|certain|sure|casual|tired|formal|sing-song|cheerful|pleased|kind|reasonable|matter-of-fact|clipped|cocky|friendly|thin|in earnest|tender|correct|rehearsed|warmth)\\b",
+  "manner_zh": "轻松随意|轻松|随意|随口|温和|温暖|温柔|和气|和善|客客气气|客气|有礼|很有礼貌|礼貌|得体|干巴巴|干脆|干涩|利落|粗声粗气|粗声|硬朗|硬邦邦|硬|尖利|甜甜|甜|开朗|高兴|疲惫|笃定|坚决|坚定|肯定|小心翼翼|小心|圆滑|顺滑|从容|松弛|友好|讲道理|正式|唱腔|轻飘飘|公事公办|就事论事|简短|短促|认真|有底气|像是练过的",
+  "manner_noun_zh": "^(?:唱腔)$",
+  "by_time_en": "^\\s*(?:at\\s*)?\\d+(?:\\.\\d+)?\\s*s\\b,?\\s*",
+  "by_time_zh": "^\\s*第?\\d+(?:\\.\\d+)?\\s*秒时?，?\\s*",
+  "by_subj_en": "^(?:he|she|they|it|@[A-Za-z0-9_]+|[A-Z][a-z]+)\\s+",
+  "by_subj_zh": "^(?:他们|她们|他|她|它|@[A-Za-z0-9_]+\\s*)",
+  "by_speech_en": "^(?:(?:\\w+ly)\\s+)?(says|asks|answers|tells|claims|offers|admits|denies|mutters|calls|repeats)\\b(?:\\s+it\\b)?\\s*,?\\s*(.*)$",
+  "by_speech_zh": "说|问|回答|答|认下|提出|喊",
+  "by_verb_act": {
+   "says": "tells",
+   "tells": "tells",
+   "asks": "asks",
+   "answers": "answers",
+   "claims": "admits",
+   "offers": "offers",
+   "admits": "admits",
+   "denies": "denies",
+   "mutters": "mutters",
+   "calls": "calls",
+   "repeats": "tells",
+   "问": "asks",
+   "回答": "answers",
+   "答": "answers",
+   "认下": "admits",
+   "提出": "offers",
+   "喊": "calls",
+   "说": "tells"
+  },
+  "while_en": "while {clause}",
+  "while_zh": "说的时候{clause}",
+  "wants_neg_en": "\\b(?:without|not|never|no|nor)\\s+(?:\\w+\\s+){0,2}$",
+  "wants_neg_zh": "(?:不|没|别|无须|无需)$",
+  "wants_acts_en": {
+   "warns": "\\bwarn|\\bscare|\\bthreat",
+   "reassures": "\\breassur|\\bcomfort|\\bsettle (?:him|her|them)\\b",
+   "pleads": "\\bbeg|\\bplead",
+   "teases": "\\btease|\\bneedle",
+   "denies": "\\bdeny",
+   "admits": "\\badmit (?:it|that)|\\bconfess",
+   "accuses": "\\baccus|\\bcatch (?:him|her|them) (?:out|lying)|\\bexpose"
+  },
+  "wants_acts_zh": {
+   "warns": "警告|吓住|威胁",
+   "reassures": "安慰|宽慰|让.{0,4}安心",
+   "pleads": "求",
+   "teases": "逗",
+   "denies": "否认",
+   "admits": "承认自己|坦白",
+   "accuses": "揭穿|指责|拆穿"
+  },
+  "sep_en": "\\s*[,;]\\s*|\\s+—\\s+",
+  "sep_zh": "\\s*[，、；,;]\\s*",
+  "voice_keep_en": "\\b(?:accent(?:ed)?|English|American|British|Pronunciation|drawl|burr|lilt|brogue|vowels|patter|baritone|tenor|bass|alto|soprano|deep|gravel\\w*|husky|hoarse|rasp\\w*|rough|gruff|thin|reedy|nasal|breathy|smok\\w+|rich|warm|bright|dry|clear|carrying|big|booming|worn|cracked|heavy|sweet|trained|young|old|\\w+-year-old|edge|roll|depth|sing-song|voice|tone)\\b",
+  "voice_generic_en": "^(?:an?\\s+)?(?:voice|tone)$",
+  "voice_drop_en": "\\b(?:that|which|who)\\b[^,;]*|\\bwhen\\b[^,;]*|\\bonly\\b[^,;]*|\\b(?:he|she|they) (?:never|says|does)\\b[^,;]*|\\b(?:never|not)\\s+(?:rais|rise|ris|shout|waver)\\w*\\b[^,;]*|\\bhere\\b|\\bfew words\\b|\\bshort (?:words|sentences)\\b|\\bone word at a time\\b|\\bevery word \\w+\\b|\\bwith careful consonants\\b",
+  "voice_damp_en": "\\b(?:(?:very|a little|a bit|almost|too)\\s+)?(?:quiet(?:ly)?|low|soft(?:ly)?|slow(?:ly)?|flat|level|even|unhurried|steady|calm|plain|precise|quick|fast|brisk|mild|careful|polite|pleasant|courteous|easy|relaxed|controlled|exact|reasonable|anxious|chatty|tired|still|neutral|direct|cool|light|clipped)\\b",
+  "voice_keep_zh": "口音|腔|英语|英音|嗓|男中音|女中音|低沉|沙哑|粗哑|嘶哑|干哑|干涩|烟嗓|清亮|洪亮|响亮|浑厚|尖细|嗓音细|苍老|年轻|岁|拖腔|元音|唱腔|温暖|甜美|硬朗|粗|磁性|有点沙|气声",
+  "voice_damp_zh": "缓慢|很轻|轻声|轻柔|平稳|平平|平淡|平板|很平|压得很平|从不抬高|从不提高\\S{0,3}|从不上扬|不紧不慢|不慌不忙|低而平|又低又平|字字清楚|每个字\\S{0,8}|一个字也不多说|一点不发颤|说话轻|声音很?轻|说得慢|很低|低声|安静|慢而|而慢|慢悠悠|顺滑而轻|又快又低|又快又硬|语速快|快而|很快|轻快|小心翼翼|小心|客气|讲道理",
+  "age_en": "\\b(?:of|aged)\\s+(?P<age>(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:-[a-z]+)?|\\d{2})\\b",
+  "age_zh": "(?P<age>[一二三四五六七八九十]{1,4}岁|\\d{2}岁)",
+  "age_given_en": "\\b(?:year-old|young|old|aged|child|boy's|girl's)\\b",
+  "age_given_zh": "岁|年轻|苍老|小伙子|老派",
+  "ellipsis": "…|\\.\\.\\.",
+  "dash_mid": "\\S\\s*—\\s*\\S",
+  "sentence_end": "[.!?](?=\\s+[A-Z\\\"'])"
+ },
+ "voice": {
+  "age_en": {
+   "en": "aged {age}",
+   "zh": "{age}"
+  },
+  "sep": {
+   "en": ", ",
+   "zh": "，"
+  }
+ },
+ "camera": {
+  "budget_per_30": 30,
+  "min_push_shot": 2.0,
+  "min_follow_steps": 2.0,
+  "step_m": 0.75,
+  "frames": {
+   "wide": {
+    "en": "the whole place",
+    "zh": "整个场景"
+   },
+   "full": {
+    "en": "head to toe",
+    "zh": "全身"
+   },
+   "medium": {
+    "en": "knees-up",
+    "zh": "膝盖以上"
+   },
+   "chest": {
+    "en": "chest-up",
+    "zh": "胸口以上"
+   },
+   "close": {
+    "en": "head and shoulders",
+    "zh": "头和肩膀"
+   },
+   "tight": {
+    "en": "the face",
+    "zh": "整张脸"
+   },
+   "insert": {
+    "en": "the hand and the thing",
+    "zh": "手和物件"
+   }
+  },
+  "tighter": {
+   "wide": "full",
+   "full": "medium",
+   "medium": "chest",
+   "chest": "close",
+   "close": "tight"
+  },
+  "wider": {
+   "tight": "close",
+   "close": "chest",
+   "chest": "medium",
+   "medium": "full",
+   "full": "wide"
+  },
+  "locked": {
+   "handheld": {
+    "en": "locked on {who}: the framing holds on {who} from the first frame to the cut, breathing with the handheld on the shoulder; only the people and the world move inside it.",
+    "zh": "固定，主体{who}：取景从第一帧到剪切点一直落在{who}身上，画面照常随肩上的手持呼吸起伏；只有人物和世界在画面里动。"
+   },
+   "smooth": {
+    "en": "locked on {who}: the framing holds level from the first frame to the cut; only the people and the world move inside it.",
+    "zh": "固定，主体{who}：取景从第一帧到剪切点一直水平不变；只有人物和世界在画面里动。"
+   },
+   "static": {
+    "en": "locked on {who}: the framing holds from the first frame to the cut; only the people and the world move inside it.",
+    "zh": "固定镜头，主体{who}：从第一帧到剪切点画面不动；只有人物和世界在画面里动。"
+   }
+  },
+  "live": {
+   "hands": {
+    "en": "handheld on {who}'s hands: the frame stays close on what the hands do and chases each act in small corrections, breathing with the shoulder to the cut.",
+    "zh": "手持，主体{who}的双手：画面贴近手上在做的事，每个动作都用小幅的修正追上去，随肩上的呼吸起伏，一直到剪切点。"
+   },
+   "thing": {
+    "en": "handheld on {thing}: the frame hovers close over it, breathing with the shoulder to the cut.",
+    "zh": "手持，主体{thing}：画面贴近它，随肩上的呼吸轻轻起伏，一直到剪切点。"
+   },
+   "pov": {
+    "en": "handheld point of view of {who}: the frame rises and falls with {pos} breath and moves with the act, to the cut.",
+    "zh": "手持的主观视角，{who}看出去：画面随{pos}呼吸起伏，跟着手上的动作走，一直到剪切点。"
+   },
+   "wide": {
+    "en": "handheld on {who}: the frame drifts along with the action, breathing with the shoulder to the cut.",
+    "zh": "手持，主体{who}：画面顺着场上的动作缓缓漂移，随肩上的呼吸起伏，一直到剪切点。"
+   },
+   "high": {
+    "en": "handheld from above on {who}: the frame drifts with the action below, breathing with the shoulder to the cut.",
+    "zh": "手持，从高处看{who}：画面随下面的动作缓缓漂移，随肩上的呼吸起伏，一直到剪切点。"
+   },
+   "held": {
+    "en": "handheld on {who}, {f0}: the frame never settles, it drifts slowly in on {pos} face, breathing, to the cut (a held reaction: the change in {pos} face reads while the frame breathes).",
+    "zh": "手持，主体{who}，{f0}：画面一直没有停住，随着呼吸慢慢漂近{pos}脸，一直到剪切点（这是一个停住的反应镜头：画面在呼吸，{pos}脸上的变化照样读得清楚）。"
+   },
+   "face": {
+    "en": "handheld on {who}, {f0}: the frame breathes close on {who} and edges after each move, to the cut.",
+    "zh": "手持，主体{who}，{f0}：画面贴着{who}随呼吸起伏，每个动作都跟上去，一直到剪切点。"
+   }
+  },
+  "push": {
+   "en": "push-in on {who}, from the first frame: starts on {who}, {f0}, the frame moves in toward {pos} face at a clear, steady pace, the framing visibly tighter by mid-shot, ends on {who}, {f1}, at the cut.",
+   "zh": "推镜，主体{who}，从第一帧开始：起幅是{who}{f0}，画面以清楚、稳定的速度明显推向{pos}脸，到这一镜的一半时景别已经明显变紧，落幅是{who}{f1}，剪切点时到位。"
+  },
+  "pull": {
+   "en": "pull-back on {who}, from the first frame: starts on {who}, {f0}, the frame draws back at a clear, steady pace until {other} is in the frame too, ends on {who} and {other}, {f1}, at the cut.",
+   "zh": "拉镜，主体{who}，从第一帧开始：起幅是{who}{f0}，画面以清楚、稳定的速度明显往后拉，直到{other}也进入画面，落幅是{who}和{other}，{f1}，剪切点时到位。"
+  },
+  "follow": {
+   "en": "{move} on {who}, {when}: starts on {who}, {f0}, the frame moves {path} at {pace}, ends on {who}, {f1}{stop}.",
+   "zh": "{move}，主体{who}，{when}：起幅是{who}{f0}，画面{path}，以{pace}移动，落幅是{who}{stop}{f1}{arrive}。"
+  },
+  "follow_turn": {
+   "en": "{move} on {who}, {when}: starts on {who}, {f0}, the frame turns with {who} to keep {obj} in the frame, ends on {who}, {f1}{stop}.",
+   "zh": "{move}，主体{who}，{when}：起幅是{who}{f0}，画面跟着{who}转动，一直把{pos}身体留在画面里，落幅是{who}{stop}{f1}{arrive}。"
+  },
+  "follow_moves": {
+   "behind": {
+    "en": "follow",
+    "zh": "跟镜"
+   },
+   "lead": {
+    "en": "lead",
+    "zh": "跟镜（前跟）"
+   },
+   "along": {
+    "en": "track",
+    "zh": "跟镜（侧跟）"
+   },
+   "turn": {
+    "en": "follow",
+    "zh": "跟镜（摇跟）"
+   }
+  },
+  "follow_paths": {
+   "behind": {
+    "en": "behind {who}",
+    "zh": "跟在{who}身后"
+   },
+   "lead": {
+    "en": "backward ahead of {who}, keeping {pos} face in view",
+    "zh": "在{who}前面倒退着，一直对着{pos}脸"
+   },
+   "along": {
+    "en": "sideways alongside {who}, keeping beside {obj}",
+    "zh": "在{who}身侧平行"
+   },
+   "turn": {
+    "en": "round with {who}, turning to keep {obj} in the frame",
+    "zh": "跟着{who}转动，一直把{pos}身体留在画面里"
+   }
+  },
+  "pace_walk": {
+   "en": "{who}'s pace",
+   "zh": "{who}的步速"
+  },
+  "pace_run": {
+   "en": "{who}'s running pace",
+   "zh": "{who}奔跑的速度"
+  },
+  "pace_ride": {
+   "en": "the pace of the ride",
+   "zh": "骑行的速度"
+  },
+  "when_first": {
+   "en": "from the first frame",
+   "zh": "从第一帧开始"
+  },
+  "when_set_off": {
+   "en": "as {who} sets off",
+   "zh": "从{who}起步时开始"
+  },
+  "when_set_off_t": {
+   "en": "as {who} sets off at {t} s",
+   "zh": "从{t}秒{who}起步时开始"
+  },
+  "stop_stops": {
+   "en": " where {pron} stops, at the cut",
+   "zh": "停下时的"
+  },
+  "stop_moving": {
+   "en": ", still moving, at the cut",
+   "zh": "仍在走时的"
+  },
+  "stop_running": {
+   "en": ", still running, at the cut",
+   "zh": "仍在跑时的"
+  },
+  "arrive_stops": {
+   "en": "",
+   "zh": "，剪切点时到位"
+  },
+  "arrive_moving": {
+   "en": "",
+   "zh": "，一直跟到剪切点"
+  },
+  "carry": {
+   "en": "{move} with {carrier}, at {t} s: starts on {who}, {f0}, the frame {verb} with {carrier} as {motion} at {t} s, ends {end} at the cut.",
+   "zh": "{move}，主体{who}，{t}秒时：起幅是{who}{f0}，{t}秒{motion}时，画面随着{carrier}{verb}，落幅是{end}，剪切点时到位。"
+  },
+  "carry_moves": {
+   "rise": {
+    "en": "rise",
+    "zh": "升镜"
+   },
+   "drop": {
+    "en": "drop",
+    "zh": "降镜"
+   },
+   "swing": {
+    "en": "swing",
+    "zh": "摇镜"
+   }
+  },
+  "carry_verbs": {
+   "rise": {
+    "en": "rises",
+    "zh": "升起"
+   },
+   "drop": {
+    "en": "drops",
+    "zh": "降下"
+   },
+   "swing": {
+    "en": "swings",
+    "zh": "摇过去"
+   }
+  },
+  "carriers": {
+   "body": {
+    "en": "{who}",
+    "zh": "{who}"
+   },
+   "blow": {
+    "en": "{who}'s blow",
+    "zh": "{who}的那一击"
+   },
+   "thing": {
+    "en": "{thing}",
+    "zh": "{thing}"
+   }
+  },
+  "motions": {
+   "stands": {
+    "en": "{who} stands up",
+    "zh": "{who}站起来"
+   },
+   "lifts": {
+    "en": "{who} lifts {thing}",
+    "zh": "{who}举起{thing}"
+   },
+   "sits": {
+    "en": "{who} sits down",
+    "zh": "{who}坐下"
+   },
+   "kneels": {
+    "en": "{who} goes down to one knee",
+    "zh": "{who}跪下"
+   },
+   "falls": {
+    "en": "{who} falls",
+    "zh": "{who}倒下"
+   },
+   "blow": {
+    "en": "it lands on {near}",
+    "zh": "那一击落在{near}身上"
+   },
+   "throw": {
+    "en": "{thing} flies to {near}",
+    "zh": "{thing}飞向{near}"
+   }
+  },
+  "ends": {
+   "rise": {
+    "en": "on {who}, {f0}, standing",
+    "zh": "{who}站起后的{f0}"
+   },
+   "lift": {
+    "en": "on {who}, {f0}, {thing} held up",
+    "zh": "{who}{f0}，{thing}举在高处"
+   },
+   "drop": {
+    "en": "on {who}, {f1}, down low",
+    "zh": "{who}低下去之后的{f1}"
+   },
+   "swing": {
+    "en": "on {near}",
+    "zh": "{near}"
+   }
+  },
+  "pass": {
+   "en": "track past {fg}, from the first frame: starts on {place} with {fg} close to the lens at one edge, the frame slides sideways past it at a clear, steady pace, ends on {place} with everyone at their spot, at the cut.",
+   "zh": "横移，从第一帧开始：起幅是{place}，{fg}是画面里最近的东西，挡在画面一侧边缘，画面以清楚、稳定的速度侧向移过它，落幅是{place}，每个人都在自己的位置上，切点时到位。"
+  },
+  "pass_empty": {
+   "en": "track past {fg}, from the first frame: starts on {place} with {fg} close to the lens at one edge, the frame slides sideways past it at one gentle, constant speed, ends on {place} at the cut.",
+   "zh": "横移，从第一帧开始：起幅是{place}，{fg}是画面里最近的东西，挡在画面一侧边缘，画面以很慢的匀速侧向移过它，落幅是{place}，切点时到位。"
+  },
+  "place_whole": {
+   "en": "the whole place",
+   "zh": "整个场景"
+  },
+  "sides": {
+   "left": {
+    "en": "left",
+    "zh": "左"
+   },
+   "right": {
+    "en": "right",
+    "zh": "右"
+   }
+  },
+  "labels": {
+   "locked": {
+    "en": "locked",
+    "zh": "固定"
+   },
+   "live": {
+    "hands": {"en": "handheld · hands · {f0}", "zh": "手持 · 手 · {f0}"},
+    "thing": {"en": "handheld · {f0}", "zh": "手持 · {f0}"},
+    "pov": {"en": "handheld point of view · {f0}", "zh": "手持主观 · {f0}"},
+    "wide": {"en": "handheld · {f0}", "zh": "手持 · {f0}"},
+    "high": {"en": "handheld from above · {f0}", "zh": "手持 · 俯视 · {f0}"},
+    "held": {"en": "handheld drift-in (reaction) · {f0}", "zh": "手持慢漂近（反应） · {f0}"},
+    "face": {"en": "handheld · {f0}", "zh": "手持 · {f0}"}
+   },
+   "push": {
+    "en": "push-in · {f0} → {f1}",
+    "zh": "推 · {f0}→{f1}"
+   },
+   "pull": {
+    "en": "pull-back · {f0} → {f1}",
+    "zh": "拉 · {f0}→{f1}"
+   },
+   "follow": {
+    "en": "follow {who} · {f0}",
+    "zh": "跟 {who} · {f0}"
+   },
+   "pass": {
+    "en": "track · {f0}",
+    "zh": "移 · {f0}"
+   },
+   "rise": {
+    "en": "rise with {carrier} · {f0}",
+    "zh": "升 · 随{carrier}"
+   },
+   "drop": {
+    "en": "drop with {carrier} · {f0}",
+    "zh": "降 · 随{carrier}"
+   },
+   "swing": {
+    "en": "swing with {carrier} · {f0}",
+    "zh": "摇 · 随{carrier}"
+   },
+   "text": {
+    "en": "the spec's own move",
+    "zh": "spec 自写的运镜"
+   },
+   "arc": {
+    "en": "arc push · {f0} → {f1}",
+    "zh": "弧推 · {f0}→{f1}"
+   },
+   "track_fg": {
+    "en": "push past foreground · {f0} → {f1}",
+    "zh": "前景推 · {f0}→{f1}"
+   },
+   "pull_solo": {
+    "en": "pull-back · {f0} → {f1}",
+    "zh": "拉 · {f0}→{f1}"
+   },
+   "descend": {
+    "en": "descend · {f0} → {f1}",
+    "zh": "降推 · {f0}→{f1}"
+   },
+   "hold": {
+    "en": "held (reaction)",
+    "zh": "定镜（反应）"
+   }
+  },
+  "label_terms_en": [
+   "locked",
+   "push-in",
+   "pull-back",
+   "follow",
+   "track",
+   "rise",
+   "drop",
+   "swing",
+   "the spec's own move"
+  ],
+  "label_terms_zh": [
+   "固定",
+   "推",
+   "拉",
+   "跟",
+   "移",
+   "升",
+   "降",
+   "摇",
+   "spec 自写的运镜"
+  ],
+  "retired": [
+   "step_out",
+   "sidestep",
+   "pushed_back",
+   "lunge_hit",
+   "sway",
+   "dip",
+   "step_back_final",
+   "tilt_up",
+   "shoulder_ride",
+   "orbit_quarter",
+   "whip",
+   "follow_late",
+   "stop_overshoot",
+   "detail_to_face",
+   "long_lens",
+   "blow_rocks",
+   "punch_trade",
+   "pov_lean"
+  ],
+  "preset_map": {
+   "walk_alongside": "follow",
+   "run_with": "follow",
+   "follow_walk": "follow",
+   "back_off": "follow",
+   "glide_side": "follow",
+   "crowd_wipe": "follow",
+   "stop_overshoot": "follow",
+   "rise_with": "carry",
+   "blow_rocks": "carry",
+   "punch_trade": "carry",
+   "lunge_hit": "carry",
+   "whip": "carry",
+   "pass_fg": "pass",
+   "step_in": "push",
+   "pov_lean": "push",
+   "locked": "locked",
+   "glide_along": "locked"
+  },
+  "retired_words_en": "half a beat late|overshoot|carr(?:y|ies|ying) (?:a little )?past|a (?:tenth|sixth|fifth|quarter|third) of the frame|about (?:a |half )?(?:tenth|sixth|fifth|quarter|third|half) of (?:the|its)|a palm'?s|half a step|sidestep|steps? (?:out|sideways)|whips?\\b|sways?\\b|dips?\\b|pushed back|lunges?|tilts? up|rides? (?:just )?behind|orbit|circles a|cranes?\\b|steps? back|steps? in\\b|late,|catching up",
+  "retired_words_zh": "晚半拍|冲过头|过冲|略过头|画面的(?:十|六|五|四|三)分之一|幅度约|一掌高|半步|侧移一步|退开一步|上前一步|甩过去|甩向|猛地甩|向下一沉|向上一抬|向上摇|轻轻晃动|被推后|被逼退|猛地往前抢|绕着|转四分之一圈|紧跟在.{1,8}肩后|结尾退后|退后半步|挤近|仍在移动|仍在滑行",
+  "trigger_en": "\\b(?:as|when) (?:@\\w+ )?(?:speaks|says|starts to speak|hears|the line)|\\bat the (?:line|sound|crow|word)\\b",
+  "trigger_zh": "开口说话时|说话时|听到|台词",
+  "fall_en": "\\b(?:falls?|collapses?|drops? to|sinks? (?:down|to)|kneels?|sits? (?:down|back)|slumps?|goes down)\\b",
+  "fall_zh": "倒下|摔倒|跌倒|跪下|跪倒|坐下|瘫|蹲下",
+  "rise_en": "\\b(?:stands? up|gets? up|rises|rises up|jumps? up|springs? up|lifts?|raises?|hoists?|holds? (?:it |\\w+ )?up)\\b",
+  "rise_zh": "站起来|站起身|起身|站了起来|举起|抬起|高高举着|跳起",
+  "stand_up_en": "\\b(?:stands? up|gets? up|gets? to (?:his|her|their) feet|rises(?! to)|rises up|jumps? up|springs? up)\\b",
+  "stand_up_zh": "站起来|站起身|起身|站了起来|跳起",
+  "kneel_en": "\\bkneels?|one knee\\b",
+  "kneel_zh": "跪",
+  "sit_en": "\\bsits?\\b",
+  "sit_zh": "坐下",
+  "lift_en": "\\b(?:lifts?|raises?|hoists?|holds? (?:it |\\w+ )?up)\\b",
+  "lift_zh": "举起|抬起|高高举着",
+  "ride_en": "\\brid(?:e|es|ing)\\b|\\bsaddle\\b",
+  "ride_zh": "骑",
+  "boost": {
+   "arc": {
+    "en": "arcing push-in on {who}, from the first frame: starts on {who}, {f0}, the frame curves in around {pos} face from the {side} side at a clear, steady pace, the angle on the face turning about 20 degrees, ends on {who}, {f1}, at the cut.",
+    "zh": "弧形推镜，主体{who}，从第一帧开始：起幅是{who}{f0}，画面从{side}侧沿一道弧线以清楚、稳定的速度推近{pos}脸，看脸的角度转过约20度，落幅是{who}{f1}，剪切点时到位。"
+   },
+   "track_fg": {
+    "en": "push-in past {fg} on {who}, from the first frame: starts on {who}, {f0}, with {fg} soft and dark close to the lens at the {side} edge, the frame slides past {fg} and in toward {pos} face at a clear, steady pace, ends on {who}, {f1}, at the cut.",
+    "zh": "贴着前景推镜，主体{who}，从第一帧开始：起幅是{who}{f0}，{fg}虚着、暗着，贴在画面{side}边，是画面里最近的东西；画面以清楚、稳定的速度从{fg}旁边滑过，推向{pos}脸，落幅是{who}{f1}，剪切点时到位。"
+   },
+   "pull_solo": {
+    "en": "pull-back on {who}, from the first frame: starts on {who}, {f0}, the frame draws back at a clear, steady pace, ends on {who}, {f1}, the place opening round {obj}, at the cut.",
+    "zh": "拉镜，主体{who}，从第一帧开始：起幅是{who}{f0}，画面以清楚、稳定的速度明显往后拉，落幅是{who}{f1}，周围的场景在{who}身边打开，剪切点时到位。"
+   },
+   "descend": {
+    "en": "descending push-in on {who}, from the first frame: starts high on {f0}, the frame sinks and moves in toward {who} at a clear, steady pace, ends on {who}, {f1}, at the cut.",
+    "zh": "下压推镜，主体{who}，从第一帧开始：起幅是高处的{f0}，画面以清楚、稳定的速度一边下降一边推向{who}，落幅是{who}{f1}，剪切点时到位。"
+   },
+   "hold": {
+    "en": "held still on {who}, {f0}: the frame stays put from the first frame to the cut (a held reaction: so the change in {pos} face reads in a still frame).",
+    "zh": "定镜，主体{who}，{f0}：从第一帧到剪切点画面稳稳不动（这是一个停住的反应镜头：让{pos}脸上的变化在静止的画面里读清楚）。"
+   },
+   "tense": {
+    "en": " A tense beat: the frame is handheld on the shoulder, breathing and drifting a little to one side all through the shot, each correction a beat late.",
+    "zh": "这是紧张的段落：画面是肩扛手持，整镜像呼吸一样起伏，向一侧轻轻漂移，每次修正都慢半拍。"
+   },
+   "low": {
+    "en": "the viewpoint low, below {pos} waist, tilted up about 15 degrees at {who}",
+    "zh": "视点压低到{who}腰部以下，向上仰拍{who}约15度"
+   },
+   "high": {
+    "en": "the viewpoint high, above {pos} head, looking down about 20 degrees on {who}",
+    "zh": "视点抬高到{who}头顶以上，向下俯看{who}约20度"
+   },
+   "sides": {
+    "left": {
+     "en": "left",
+     "zh": "左"
+    },
+    "right": {
+     "en": "right",
+     "zh": "右"
+    }
+   },
+   "tense_types": [
+    "confront",
+    "reveal",
+    "hit",
+    "chase",
+    "intimate"
+   ],
+   "hold_types": [
+    "listen",
+    "hold"
+   ]
+  }
+ },
+ "checks": {
+  "long": {
+   "en": "line {n} has {w} words: lines over 8 words go flat and mumbled; split it into two lines with a beat between them (a look or an action); the engine keeps your words",
+   "zh": "台词{n}有{w}个词：超过8个词的台词会变平、含糊；拆成两句，中间留一个动作或眼神；引擎不改你的原话"
+  },
+  "ellipsis": {
+   "en": "line {n} has \"…\": lines with \"…\" are often dropped or mumbled; write the hesitation as a vocal event in `how` (\"starts, stops, then says it\"), not in the words",
+   "zh": "台词{n}里有“…”：带省略号的台词常被漏掉或说得含糊；把迟疑写进`how`，不要写进台词"
+  },
+  "sentences": {
+   "en": "line {n} has {k} sentences: two or more sentences in one line are mumbled about three times as often as one; one sentence per line, or two short ones at most",
+   "zh": "台词{n}有{k}句话：一句台词里两句以上时更容易含糊；每句台词一句话，最多两句短句"
+  },
+  "dash": {
+   "en": "line {n} has a dash inside: a dash becomes a pause; use it only for a line cut off by the next speaker",
+   "zh": "台词{n}中间有破折号：破折号会变成停顿；只在被下一个人打断时用"
+  },
+  "damp": {
+   "en": "line {n} `how` \"{how}\": {words} name what the voice lacks and make it flat; the engine dropped them and wrote \"{got}\"; write what the voice does and why (\"says it while dealing the cards\", \"still out of breath\", \"calls across the fire\") and keep restraint in the face and hands",
+   "zh": "台词{n}的`how`“{how}”：{words}说的是声音缺什么，会让声音发平；引擎去掉了它们，写成“{got}”；写声音在做什么、为什么（“一边发牌一边说”“气还没喘匀”“隔着火喊”），克制留给脸和手"
+  },
+  "voice": {
+   "en": "{who} voice \"{voice}\": volume, pace and \"never raised\" words are not the voice's identity; printed once as \"{got}\"",
+   "zh": "{who}的声音“{voice}”：音量、语速和“从不抬高”不是嗓音本身；只印一次：“{got}”"
+  },
+  "room": {
+   "en": "line {n} in shot {k}: the shot ({ts}–{te} s) has no room for the line's {w} s with 1 s of picture before it and 0.7 s after it; {what}; give the shot more seconds, merge a wordless beat, or cut words",
+   "zh": "台词{n}在镜头{k}：这个镜头（{ts}–{te}秒）放不下这句台词的{w}秒，加上前面1秒画面和后面0.7秒；{what}；给这个镜头更多秒数、合并一个无台词的段落，或删词"
+  },
+  "room_some": {
+   "en": "lines {ns} (shots {ks}): their shots have no room for the whole window with 1 s of picture before the line and 0.7 s after it; the windows are shortened by {d0}–{d1} s (the lead and the pause kept); give those shots more seconds, merge a wordless beat, or cut words",
+   "zh": "台词{ns}（镜头{ks}）：这些镜头放不下完整的台词时长加前面1秒画面和后面0.7秒；台词时长缩短了{d0}–{d1}秒（前面的1秒和后面的停顿保留）；给这些镜头更多秒数、合并一个无台词的段落，或删词"
+  },
+  "moved": {
+   "en": "line {n}: from {a0} s to {a1} s, 1 s or more after its cut at {ts} s",
+   "zh": "台词{n}：从{a0}秒移到{a1}秒，在剪切点{ts}秒之后至少1秒"
+  },
+  "cut_moved": {
+   "en": "cut {k1}|{k2}: from {c0} s to {c1} s so line {n} starts 1 s after its cut",
+   "zh": "剪切点{k1}|{k2}：从{c0}秒移到{c1}秒，让台词{n}在剪切点之后1秒开始"
+  },
+  "cam_short": {
+   "en": "shot {k}: a {move} with no carrier on a {d} s shot: a move on a still scene is rarely played; lock it or give the shot a mover",
+   "zh": "镜头{k}：{d}秒的镜头里一个没有带动物的{move}；固定，或给镜头一个运动的主体"
+  },
+  "cam_two": {
+   "en": "shot {k}: two camera moves in one shot (\"{what}\"): one move per shot",
+   "zh": "镜头{k}：一个镜头里两个运镜（“{what}”）：每个镜头一个运镜"
+  },
+  "cam_retired": {
+   "en": "shot {k}: \"{what}\" is a retired micro move; write one carried move or a locked frame",
+   "zh": "镜头{k}：“{what}”是停用的微小运镜；写一个有带动物的运镜，或固定"
+  },
+  "cam_trigger": {
+   "en": "shot {k}: a move triggered by a sound or a line (\"{what}\") is almost never played; start it from the first frame or carry it on a mover",
+   "zh": "镜头{k}：由声音或台词触发的运镜（“{what}”）几乎不会被执行；从第一帧开始，或让运动的主体带着它"
+  },
+  "cam_orbit": {
+   "en": "shot {k}: an orbit over a quarter turn is rarely played; keep it to a quarter turn or lock it",
+   "zh": "镜头{k}：超过四分之一圈的环绕很少被执行；不超过四分之一圈，或固定"
+  },
+  "cam_crane": {
+   "en": "shot {k}: a crane or rise with no carrier is not played on a still scene; rise with a body or a thing that rises, or lock it",
+   "zh": "镜头{k}：没有带动物的升降在静止的戏里不会被执行；随着上升的身体或物件升，或固定"
+  },
+  "preset": {
+   "en": "shot {k}: force.move \"{m}\" is a retired preset in camera v2; built as {got}",
+   "zh": "镜头{k}：force.move “{m}” 在 camera v2 里已停用；改为{got}"
+  },
+  "still_many": {
+   "en": "shots {ks}: {n} shots hold a still frame on request (`force.still` / `force.move: \"locked\"`) while every other shot is handheld and alive; a run of still frames reads as a stopped scene. Advice: keep at most one still insert per scene and drop `still` from the others (they go handheld)",
+   "zh": "镜头{ks}：{n}个镜头按要求定住画面（`force.still` / `force.move: \"locked\"`），其余镜头都是活的手持；定住的画面一多，整场就像停住了。建议：每场最多留一个定住的插入镜头，其余的去掉`still`（改回手持）"
+  },
+  "preset_nogo": {
+   "en": "shot {k}: force.move \"{m}\" asks for the camera-v2 move {want}, which this shot cannot carry (nothing in it moves that way); built as {got}",
+   "zh": "镜头{k}：force.move “{m}” 要的是 camera v2 的{want}，这个镜头里没有能带动它的动作；改为{got}"
+  }
+ }
+}

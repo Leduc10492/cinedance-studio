@@ -1,0 +1,398 @@
+{
+ "id": "confession",
+ "speech": "English",
+ "tone": "quiet",
+ "sound": [
+  "the tap running into the suds, plates knocking softly in the water and the fridge humming",
+  "水龙头的水流进泡沫里，盘子在水里轻轻相碰，冰箱嗡嗡作响"
+ ],
+ "people": {
+  "@owen": {
+   "want": [
+    "to hear her say they will get through it",
+    "想听她说一句，这一关他们过得去"
+   ],
+   "task": {
+    "against": [
+     "her back to him and her hands busy in the suds",
+     "她对着他的后背和在泡沫里忙着的双手"
+    ],
+    "tactic": [
+     "his hands keep drying the one plate round and round, then set it down so that he can say it to her back",
+     "他的双手一圈一圈地擦着同一个盘子，然后把它放下，好对着她的背把话说出口"
+    ],
+    "eyes": [
+     "on her hands in the suds, then her back; on the counter after his last line, and back on her face when she holds out the plate",
+     "看着她在泡沫里的手，再看她的背；说完最后一句，目光落到台面上；她递出盘子时，目光回到她脸上"
+    ],
+    "inner": [
+     "she will ask how much, and the answer is all of it",
+     "她会问有多少，而答案是全部"
+    ]
+   }
+  },
+  "@nadia": {
+   "want": [
+    "to make him say all of it himself",
+    "想让他自己把话全说出来"
+   ],
+   "hides": [
+    "that she found the bank letter on Monday",
+    "她周一就发现了那封银行来信"
+   ],
+   "tell": [
+    14.8,
+    "her eyes go to the folded letter on the windowsill and come back to him",
+    "她的眼睛移向窗台上那封折着的信，又回到他身上"
+   ],
+   "task": {
+    "against": [
+     "his stalling behind her with the same plate",
+     "他拿着同一个盘子在她身后的一拖再拖"
+    ],
+    "tactic": [
+     "her hands wash on in the suds until he has said it to her back himself; at the end they hold a wet plate out to him",
+     "她的双手在泡沫里一直洗，直到他自己对着她的背把话说出来；最后，她把一个湿盘子递向他"
+    ],
+    "eyes": [
+     "on the plates in the suds; on his face once she turns; on the folded letter once",
+     "看着泡沫里的盘子；转过身后看着他的脸；看一次那封折着的信"
+    ],
+    "inner": [
+     "the letter has lain on the windowsill since Monday",
+     "那封信从周一起就放在窗台上"
+    ]
+   }
+  }
+ },
+ "props": {
+  "letter": {
+   "holder": null
+  },
+  "dry_plate": {
+   "name": [
+    "the dry plate",
+    "擦干的盘子"
+   ],
+   "states": [
+    [
+     [
+      "dry, turning in the tea towel",
+      "擦干了，在茶巾里转着"
+     ],
+     0,
+     6.5,
+     [
+      "in @owen's hands",
+      "在 @owen 手里"
+     ]
+    ],
+    [
+     [
+      "dry, set down",
+      "擦干了，放下了"
+     ],
+     6.5,
+     30,
+     [
+      "on the counter",
+      "在台面上"
+     ]
+    ]
+   ]
+  },
+  "wet_plate": {
+   "name": [
+    "the wet plate",
+    "湿盘子"
+   ],
+   "states": [
+    [
+     [
+      "wet, in the suds",
+      "湿的，泡在泡沫里"
+     ],
+     0,
+     22,
+     [
+      "in the sink",
+      "在水槽里"
+     ]
+    ],
+    [
+     [
+      "wet, held out to him",
+      "湿的，递向他"
+     ],
+     22,
+     28,
+     [
+      "between @nadia and @owen",
+      "在 @nadia 和 @owen 之间"
+     ]
+    ],
+    [
+     [
+      "wet, in the tea towel",
+      "湿的，裹在茶巾里"
+     ],
+     28,
+     30,
+     [
+      "in @owen's hands",
+      "在 @owen 手里"
+     ]
+    ]
+   ]
+  }
+ },
+ "beats": [
+  {
+   "type": "establish",
+   "who": "@owen",
+   "to": "@nadia",
+   "t": 5,
+   "thing": "dry_plate",
+   "do": [
+    "@nadia washes plates in the suds at the sink, her back to @owen; @owen stands an arm's length behind her with a striped tea towel, drying one plate round and round",
+    "@nadia 在水槽的泡沫里洗盘子，背对着 @owen ； @owen 拿着一条条纹茶巾站在她身后一臂远的地方，一圈一圈地擦着同一个盘子"
+   ],
+   "by": [
+    3,
+    "he turns the dry plate over and dries it again, his eyes on her hands",
+    "他把擦干的盘子翻过来又擦一遍，眼睛看着她的手"
+   ],
+   "why": [
+    "he is putting off the words",
+    "他在拖延开口"
+   ],
+   "force": {
+    "setup": "D",
+    "size": "medium",
+    "angle": "three_quarter"
+   },
+   "shot": "medium, beside the small table, Owen in profile, Nadia's back at the sink"
+  },
+  {
+   "type": "talk",
+   "who": "@owen",
+   "to": "@nadia",
+   "t": 6,
+   "thing": "dry_plate",
+   "do": [
+    "@nadia keeps washing at the sink, her back to @owen; at 9.9s @owen's hands let go of the counter edge",
+    "@nadia 背对着 @owen ，在水槽边继续洗； 9.9秒时 @owen 的双手松开台面边缘"
+   ],
+   "against": [
+    "she keeps washing, the same as any night",
+    "她照常洗着，和每个晚上一样"
+   ],
+   "by": [
+    6.5,
+    "he sets the dry plate down on the counter and grips the counter edge with both hands",
+    "他把擦干的盘子放到台面上，双手抓住台面边缘"
+   ],
+   "why": [
+    "his hands need to be empty to say it",
+    "他得空出双手才说得出口"
+   ],
+   "face": [
+    "his eyes on her back, his mouth closed after the last word",
+    "他的眼睛看着她的背，说完最后一个词嘴就合上"
+   ],
+   "say": [
+    {
+     "who": "@owen",
+     "line": "I lost the house money.",
+     "t": 7.2,
+     "act": "admits it",
+     "colour": "wearily",
+     "shape": "the last word dropping",
+     "cause": "to her back",
+     "zh": "疲惫地对着她的背承认，最后一个词往下落"
+    }
+   ],
+   "listens": {
+    "who": "@nadia",
+    "wants": [
+     "to let him finish it himself",
+     "想让他自己说完"
+    ],
+    "by": [
+     9.4,
+     "her hands stop in the suds and the plate she holds sinks under the water",
+     "她的手停在泡沫里，手里的盘子沉进水里"
+    ]
+   },
+   "force": {
+    "setup": "B",
+    "size": "medium",
+    "angle": "three_quarter"
+   },
+   "shot": "medium, three-quarter on Owen, his hands in frame, Nadia in profile at the sink"
+  },
+  {
+   "type": "talk",
+   "who": "@nadia",
+   "to": "@owen",
+   "t": 5,
+   "thing": "letter",
+   "do": [
+    "@nadia stands at the sink, the tap running",
+    "@nadia 站在水槽边，水龙头开着"
+   ],
+   "by": [
+    12,
+    "she turns off the tap and turns to face him",
+    "她关上水龙头，转身面对他"
+   ],
+   "why": [
+    "she needs to see his face for the answer",
+    "她要看着他的脸听这个回答"
+   ],
+   "say": [
+    {
+     "who": "@nadia",
+     "line": "All of it?",
+     "t": 12.8,
+     "act": "asks him",
+     "colour": "sharply",
+     "shape": "rising on the last word",
+     "cause": "wet hands on the sink",
+     "zh": "尖锐地问他，湿手撑在水槽上，最后一个词往上扬"
+    }
+   ],
+   "force": {
+    "size": "chest",
+    "angle": "three_quarter"
+   },
+   "shot": "chest-up, three-quarter on Nadia, Owen soft at the edge"
+  },
+  {
+   "type": "talk",
+   "who": "@owen",
+   "to": "@nadia",
+   "t": 4,
+   "do": [
+    "@owen faces her an arm's length away, the tea towel in his fists",
+    "@owen 隔着一臂远面对她，茶巾紧紧握在拳头里"
+   ],
+   "say": [
+    {
+     "who": "@owen",
+     "line": "Every cent, Nadia.",
+     "t": 17,
+     "act": "answers",
+     "colour": "wearily",
+     "shape": "the voice cracking on her name",
+     "cause": "the towel twisting in his hands",
+     "zh": "疲惫地回答，茶巾在手里拧着，在她的名字上嗓音一裂"
+    }
+   ],
+   "by": [
+    18.8,
+    "his eyes leave hers and drop to the counter, and stay there",
+    "他的目光从她眼睛上移开，落到台面上，停在那里"
+   ],
+   "why": [
+    "her look is too much for him",
+    "她的目光太沉，他只能躲开"
+   ],
+   "face": [
+    "his mouth closed after the last word",
+    "说完最后一个词嘴就合上"
+   ],
+   "force": {
+    "size": "chest",
+    "angle": "ots"
+   },
+   "shot": "chest-up, over Nadia's shoulder onto Owen"
+  },
+  {
+   "type": "talk",
+   "who": "@nadia",
+   "to": "@owen",
+   "t": 6,
+   "peak": true,
+   "key": 22,
+   "thing": "wet_plate",
+   "do": [
+    "@nadia stands at the sink facing @owen, her hands back in the suds; after her line her mouth closes and her eyes stay on him",
+    "@nadia 站在水槽边面对 @owen ，双手又放回泡沫里；说完那句话，她的嘴合上，眼睛一直看着他"
+   ],
+   "by": [
+    21,
+    "her shoulders drop as she breathes out once, long, and she stays facing him",
+    "她长长地呼出一口气，肩膀沉下来，仍面对着他"
+   ],
+   "why": [
+    "she decides to keep him",
+    "她决定留下他"
+   ],
+   "turn": {
+    "t": 22,
+    "cause": [
+     "it is the only answer she has tonight",
+     "这是她今晚唯一的回答"
+    ],
+    "by": [
+     "she lifts a wet plate out of the suds and holds it out to him",
+     "她从泡沫里拿起一个湿盘子，递向他"
+    ]
+   },
+   "say": [
+    {
+     "who": "@nadia",
+     "line": "Then dry this one.",
+     "t": 22.6,
+     "act": "tells him",
+     "colour": "warmly",
+     "shape": "leaning hard on the first word",
+     "cause": "the plate held out",
+     "zh": "温暖地告诉他，盘子递在手里，重音压在第一个词上"
+    }
+   ],
+   "force": {
+    "size": "close",
+    "angle": "three_quarter"
+   },
+   "shot": "close-up, three-quarter on Nadia, the wet plate rising into the frame"
+  },
+  {
+   "type": "listen",
+   "who": "@owen",
+   "to": "@nadia",
+   "t": 4,
+   "thing": "wet_plate",
+   "do": [
+    "@owen stands facing @nadia, the tea towel open across his palms",
+    "@owen 面对 @nadia 站着，茶巾摊开在两只手掌上"
+   ],
+   "by": [
+    27,
+    "he takes half a step in to her",
+    "他朝她迈近半步"
+   ],
+   "why": [
+    "he hears what she means",
+    "他听懂了她的意思"
+   ],
+   "turn": {
+    "t": 28,
+    "cause": [
+     "it is her answer",
+     "这就是她的回答"
+    ],
+    "by": [
+     "he takes the plate in the tea towel and dries it",
+     "他用茶巾接过盘子，擦了起来"
+    ]
+   },
+   "force": {
+    "size": "medium",
+    "angle": "ots"
+   },
+   "shot": "medium, over Nadia's shoulder onto Owen"
+  }
+ ]
+}

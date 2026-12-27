@@ -1,0 +1,134 @@
+{
+ "prefix": "MB",
+ "style": "Muay Boran",
+ "entries": [
+  {
+   "code": "MB-H1",
+   "name": "Head-butt",
+   "kind": "strike",
+   "move": "From a clinch, the fighter pulls the opponent in by the neck and drives the forehead forward in a short snap into the opponent's face, the neck stiff and the body behind it.",
+   "contact": "The forehead lands on the nose or brow.",
+   "reaction": "The head snaps back, weight rocking onto the heels."
+  },
+  {
+   "code": "MB-H2",
+   "name": "Straight punch",
+   "kind": "strike",
+   "move": "The fist drives straight out from the guard to the opponent's face, the shoulder and hip turning in behind it.",
+   "contact": "The knuckles land flat on the face or chest.",
+   "reaction": "The head snaps back, weight onto the heels."
+  },
+  {
+   "code": "MB-H3",
+   "name": "Swing punch",
+   "kind": "strike",
+   "move": "The arm swings a wide horizontal arc from the shoulder into the side of the opponent's head, the whole torso turning behind it.",
+   "contact": "The fist lands on the temple or jaw from the side.",
+   "reaction": "The head whips sideways, weight stumbling onto the far leg."
+  },
+  {
+   "code": "MB-H4",
+   "name": "Uppercut",
+   "kind": "strike",
+   "move": "The bent arm drives the fist straight up from the hip into the opponent's chin, the knees extending behind it.",
+   "contact": "The knuckles land upward under the chin.",
+   "reaction": "The head tips back, heels lifting off the floor."
+  },
+  {
+   "code": "MB-H5",
+   "name": "Spinning back punch",
+   "kind": "strike",
+   "move": "The fighter pivots and turns the back, and the rear arm swings around in a wide backward arc to the opponent's head.",
+   "contact": "The back or side of the fist lands across the cheek or temple.",
+   "reaction": "The head is knocked sideways, the receiver spinning off balance."
+  },
+  {
+   "code": "MB-H6",
+   "name": "Forearm strike",
+   "kind": "strike",
+   "move": "The bent forearm swings sideways in a short arc into the opponent's head or neck, the shoulder and hips turning behind it.",
+   "contact": "The flat of the forearm lands across the jaw or side of the neck.",
+   "reaction": "The head is shoved sideways, weight lurching to the far side."
+  },
+  {
+   "code": "MB-H7",
+   "name": "Downward forearm blow",
+   "kind": "strike",
+   "move": "The forearm lifts high and chops straight down onto the opponent, the body dropping with it.",
+   "contact": "The forearm lands across the back of the neck or the collarbone.",
+   "reaction": "The head and shoulders are driven down, the knees bending."
+  },
+  {
+   "code": "MB-H8",
+   "name": "Horizontal elbow (sok dtad)",
+   "kind": "strike",
+   "move": "The elbow swings in a flat horizontal arc across the opponent's face, the hips and shoulders turning sharply behind it.",
+   "contact": "The point of the elbow lands across the cheek or jaw.",
+   "reaction": "The head whips sideways, the knees softening."
+  },
+  {
+   "code": "MB-H9",
+   "name": "Spearing elbow (sok pung)",
+   "kind": "strike",
+   "move": "The forearm folds across the face and the elbow point spears straight forward into the opponent as the whole body steps in behind it.",
+   "contact": "The elbow point lands on the face or sternum.",
+   "reaction": "The receiver is driven straight back, weight onto the heels."
+  },
+  {
+   "code": "MB-H10",
+   "name": "Downward elbow (sok sahb)",
+   "kind": "strike",
+   "move": "The elbow rises above the head and drops straight down onto the opponent, the knees bending to add body weight.",
+   "contact": "The elbow point lands on the top of the head or the collarbone.",
+   "reaction": "The head drops and the knees buckle."
+  },
+  {
+   "code": "MB-H11",
+   "name": "Rising elbow (sok ngad)",
+   "kind": "strike",
+   "move": "The bent arm drives the elbow straight up from below into the opponent's chin, the legs straightening behind it.",
+   "contact": "The point of the elbow lands under the chin.",
+   "reaction": "The head is jolted up and back, heels lifting."
+  },
+  {
+   "code": "MB-H12",
+   "name": "Spinning back elbow (sok glab lang)",
+   "kind": "strike",
+   "move": "The fighter pivots, turns the back, and drives the elbow around and backward into the opponent's head, eyes over the shoulder.",
+   "contact": "The elbow tip lands on the temple or jaw.",
+   "reaction": "The head spins sideways and the receiver staggers away."
+  },
+  {
+   "code": "MB-K1",
+   "name": "Straight knee",
+   "kind": "kick",
+   "move": "The fighter grabs the opponent's neck and drives the knee straight forward into the body, the hips pushing through and the standing heel lifting.",
+   "contact": "The knee point lands on the stomach or chest.",
+   "reaction": "The torso folds forward over the knee, weight sagging."
+  },
+  {
+   "code": "MB-K2",
+   "name": "Round kick (swing kick)",
+   "kind": "kick",
+   "move": "The rear leg swings a wide sideways arc into the opponent's body or legs, the hips turning fully over and the standing foot pivoting.",
+   "contact": "The shin lands across the ribs or thigh.",
+   "reaction": "The body bends sideways or the leg buckles, weight onto the far side."
+  },
+  {
+   "code": "MB-K3",
+   "name": "Straight push kick",
+   "kind": "kick",
+   "move": "The knee lifts and the foot drives straight forward into the opponent's midsection, the hips thrusting behind the sole.",
+   "contact": "The sole lands flat on the stomach or chest.",
+   "reaction": "The receiver is shoved straight back, weight onto the heels."
+  },
+  {
+   "code": "MB-H13",
+   "name": "Double uppercut",
+   "kind": "strike",
+   "move": "Both fists drop low and drive straight up together between the opponent's arms, the knees extending behind them.",
+   "contact": "Both fists land upward under the chin or on the lower ribs.",
+   "reaction": "The head jerks up and back, the body lifted onto the toes."
+  }
+ ]
+}

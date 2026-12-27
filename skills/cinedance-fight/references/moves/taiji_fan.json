@@ -1,0 +1,70 @@
+{
+ "prefix": "FAN",
+ "style": "Tai chi fan",
+ "entries": [
+  {
+   "code": "FAN-W1",
+   "name": "Fan thrust (ci shan)",
+   "kind": "weapon",
+   "move": "The closed fan in the right hand drives straight out from the waist, tip leading, as the rear foot pushes and the hips turn square behind it, aiming at the opponent's wrist or forearm.",
+   "contact": "The closed tip jabs into the opponent's wrist or forearm with a short, sharp tap.",
+   "reaction": "The struck arm jerks back and the opponent's weight rocks onto the rear foot."
+  },
+  {
+   "code": "FAN-W2",
+   "name": "Rising fan sweep (liao shan)",
+   "kind": "weapon",
+   "move": "The fan swings up from low beside the knee in a forward arc, the wrist turning palm-up, the body rising out of a low stance behind it toward the opponent's forearm.",
+   "contact": "The fan's ribs sweep up into the underside of the opponent's forearm.",
+   "reaction": "The opponent's arm is flicked upward and the chest opens, weight lifting onto the toes."
+  },
+  {
+   "code": "FAN-W3",
+   "name": "Pecking fan tap (dian shan)",
+   "kind": "weapon",
+   "move": "The closed fan snaps down from shoulder height in a short pecking flick of the wrist, the elbow staying still and the stance rooted, onto the back of the opponent's hand.",
+   "contact": "The fan tip pecks the back of the opponent's hand or wrist in one quick tap.",
+   "reaction": "The hand drops and opens, the opponent's shoulder flinching back."
+  },
+  {
+   "code": "FAN-W4",
+   "name": "Chopping fan (pi shan)",
+   "kind": "weapon",
+   "move": "The closed fan lifts overhead and chops straight down along the centre line as the body sinks into a bow stance, aimed at the opponent's forearm or shoulder.",
+   "contact": "The fan's edge raps down onto the opponent's forearm or the top of the shoulder.",
+   "reaction": "The struck arm buckles downward and the opponent's knees dip under the weight."
+  },
+  {
+   "code": "FAN-T1",
+   "name": "Hooking deflection (gua shan)",
+   "kind": "defence",
+   "move": "The fan rises in front of the face and hooks outward in a circle, the waist turning with it, sweeping the opponent's incoming arm or weapon off the centre line to the side.",
+   "contact": "The fan's frame catches the attacking forearm or weapon and drags it aside.",
+   "reaction": "The attacker's arm is carried wide and their weight spills forward past the defender's shoulder."
+  },
+  {
+   "code": "FAN-W5",
+   "name": "Snap-open fan (kai shan)",
+   "kind": "weapon",
+   "move": "The fan bursts open with a sharp flick of the wrist at arm's length, the arm extending forward and the chest opening behind it, the spread leaf flashing at the opponent's eye line.",
+   "contact": "",
+   "reaction": "The opponent blinks and jerks the head back, weight shifting onto the heels."
+  },
+  {
+   "code": "FAN-W6",
+   "name": "Snap-closed fan (he shan)",
+   "kind": "weapon",
+   "move": "The open fan snaps shut with a wrist turn as the arm draws back toward the body, the torso coiling in behind it, ready to fire the closed tip again.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "FAN-W7",
+   "name": "Toss and catch fan (pao jie shan)",
+   "kind": "weapon",
+   "move": "The fan spins up out of the open hand to head height and drops back into the same palm, the eyes following it and the stance holding steady beneath.",
+   "contact": "",
+   "reaction": ""
+  }
+ ]
+}

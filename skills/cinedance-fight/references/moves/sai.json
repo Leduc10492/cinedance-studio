@@ -1,0 +1,54 @@
+{
+ "prefix": "SAI",
+ "style": "Kobudo sai",
+ "entries": [
+  {
+   "code": "SAI-W1",
+   "name": "Open high sai strike",
+   "kind": "weapon",
+   "move": "With the sai flipped open along the forearm, the arm swings the shaft forward and up at head height in a backhand arc as the hips turn, aimed at the opponent's raised forearm.",
+   "contact": "The sai's shaft raps the opponent's raised forearm at head height.",
+   "reaction": "The arm is knocked aside and the opponent's head turns away from it."
+  },
+  {
+   "code": "SAI-W2",
+   "name": "Open downward sai strike",
+   "kind": "weapon",
+   "move": "The open sai rises overhead and chops straight down as the body sinks into a forward stance, the shaft leading onto the opponent's forearm or weapon.",
+   "contact": "The shaft clacks down onto the opponent's forearm or weapon.",
+   "reaction": "The struck arm drops and the opponent's shoulders hunch forward."
+  },
+  {
+   "code": "SAI-W3",
+   "name": "Sai thrust (tsuki)",
+   "kind": "weapon",
+   "move": "With the sai reversed so the butt leads, the fist drives straight out from the hip like a punch, the rear foot pushing and the hip turning behind it toward the opponent's solar plexus.",
+   "contact": "The blunt butt end thumps into the opponent's guard or midsection.",
+   "reaction": "The opponent's torso folds forward around the blow, weight rocking back onto the heels."
+  },
+  {
+   "code": "SAI-W4",
+   "name": "Double high sai thrust",
+   "kind": "weapon",
+   "move": "Both sai drive forward together, butts leading, from the hips to chest height, the body lunging in behind both arms toward the opponent's guard.",
+   "contact": "Both butt ends thump into the opponent's crossed forearms or upper chest.",
+   "reaction": "The opponent is shoved back a step, arms pinned to the chest, weight on the heels."
+  },
+  {
+   "code": "SAI-W5",
+   "name": "Around-the-head sai strike",
+   "kind": "weapon",
+   "move": "The open sai circles behind the head, the shoulders turning to load it, then swings out horizontally across the line onto the opponent's weapon.",
+   "contact": "The sai's shaft clangs against the opponent's weapon or guard from the side.",
+   "reaction": "The opponent's weapon is knocked wide and the body twists with it."
+  },
+  {
+   "code": "SAI-W6",
+   "name": "Double open high sai strike",
+   "kind": "weapon",
+   "move": "Both open sai swing outward together at head height in mirrored backhand arcs, the chest opening and the stance widening behind them, into the opponent's guarding arms.",
+   "contact": "Both shafts rap the opponent's forearms on either side at once.",
+   "reaction": "The opponent's arms are knocked outward and the chest is left open, weight settling back."
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "prefix": "ARN",
+ "style": "Filipino martial arts (Arnis)",
+ "entries": [
+  {
+   "code": "ARN-W1",
+   "name": "Fan strike (abaniko)",
+   "kind": "weapon",
+   "move": "The wrist flips the stick back and forth in a short fanning arc in front of the face, striking from one side and then the other without a big wind-up.",
+   "contact": "The stick tip snaps onto the opponent's hand or stick from either side.",
+   "reaction": "the hand jerks away from each tap, weight barely shifting"
+  },
+  {
+   "code": "ARN-W2",
+   "name": "Whip strike (witik)",
+   "kind": "weapon",
+   "move": "The forearm snaps the stick out in a fast whipping strike and pulls it straight back, the tip doing the work.",
+   "contact": "The stick tip flicks onto the opponent's wrist or the back of the hand.",
+   "reaction": "the hand recoils and the weapon dips, weight onto the heels"
+  },
+  {
+   "code": "ARN-W3",
+   "name": "Butt-end strike (punyo)",
+   "kind": "weapon",
+   "move": "The hand drives the short end of the stick forward or downward from close range toward the opponent's forearm or shoulder, the body stepping in tight.",
+   "contact": "The butt end knocks into the opponent's forearm or shoulder.",
+   "reaction": "the shoulder turns away from the blow, weight onto the back foot"
+  },
+  {
+   "code": "ARN-W4",
+   "name": "Whipping strike family (tumbada)",
+   "kind": "weapon",
+   "move": "The stick loops up high and drops in a whipping overhead arc toward the opponent's guard, the wrist snapping it over at the end.",
+   "contact": "The stick lands from above on the opponent's raised stick or forearm.",
+   "reaction": "the guard sags under the hit, weight sinking"
+  },
+  {
+   "code": "ARN-W5",
+   "name": "Side-to-side series (banda y banda)",
+   "kind": "weapon",
+   "move": "The stick strikes flat to one side and immediately back flat to the other, the hips turning each way behind it.",
+   "contact": "The stick hits the opponent's guard from the right and then from the left.",
+   "reaction": "the guard is pushed side to side, weight rocking between the feet"
+  },
+  {
+   "code": "ARN-W6",
+   "name": "Figure-eight strikes",
+   "kind": "weapon",
+   "move": "The stick traces a continuous figure-eight in front of the body, swinging diagonally down from each side in turn, the wrist turning over at each crossing.",
+   "contact": "The diagonal strokes land on the opponent's stick from alternating sides.",
+   "reaction": "the opponent gives ground, weight on the rear foot"
+  },
+  {
+   "code": "ARN-W7",
+   "name": "Mixed thrust-and-swing family (sungketi)",
+   "kind": "weapon",
+   "move": "The stick alternates short thrusts with the tip and swinging strikes, the fighter switching between them in one flowing chain toward the opponent's weapon hand.",
+   "contact": "Thrusts and swings knock into the opponent's stick and forearm in turn.",
+   "reaction": "the opponent is pushed back and off line, weight onto the heels"
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "prefix": "SHA",
+ "style": "Shaolin kung fu",
+ "entries": [
+  {
+   "code": "SHA-H1",
+   "name": "Black Tiger Steals the Heart (straight punch)",
+   "kind": "strike",
+   "move": "From a low horse-riding stance the rear fist screws straight out at chest height to the opponent's breastbone, the waist turning in behind it and the other fist pulling back to the hip.",
+   "contact": "The flat of the fist lands square on the sternum.",
+   "reaction": "The chest caves and the torso folds forward, weight dropping back onto the rear foot."
+  },
+  {
+   "code": "SHA-H2",
+   "name": "White Snake Shoots Venom (high hand strike)",
+   "kind": "strike",
+   "move": "The lead hand shoots out at head height with stiff fingers like a striking snake, the body sinking into a forward bow stance as the arm extends toward the opponent's throat.",
+   "contact": "The fingertips flick into the front of the throat and snap back.",
+   "reaction": "The head jerks back and the chin lifts, weight rocking onto the heels."
+  },
+  {
+   "code": "SHA-H3",
+   "name": "Precious Duck Swims through the Lotus (low punch)",
+   "kind": "strike",
+   "move": "The body drops low over a deep front stance as the fist drives forward and downward to the opponent's lower belly, the free hand covering high above the head.",
+   "contact": "The fist lands in the lower abdomen below the navel.",
+   "reaction": "The hips buckle backward and the upper body folds over the fist."
+  },
+  {
+   "code": "SHA-H4",
+   "name": "Golden Star at the Corner (horn punch)",
+   "kind": "strike",
+   "move": "The bent arm swings the fist on a rising sideways arc like a horn, the waist twisting to carry the knuckles up into the opponent's temple.",
+   "contact": "The knuckles land on the side of the head at the temple.",
+   "reaction": "The head turns away with the blow and the weight spills onto the far foot."
+  },
+  {
+   "code": "SHA-H5",
+   "name": "Fierce Tiger Speeds through the Valley (straight punch)",
+   "kind": "strike",
+   "move": "With the right leg leading in a bow stance the right fist drives straight forward to the midsection, the rear leg straightening to push the whole body behind it.",
+   "contact": "The fist lands flat on the solar plexus.",
+   "reaction": "The breath is knocked out and the torso hunches, sliding back half a step."
+  },
+  {
+   "code": "SHA-H6",
+   "name": "Continuous cannon punches (lin wan pau)",
+   "kind": "strike",
+   "move": "Both fists fire alternately straight down the center line in a fast unbroken stream, each one corkscrewing out as the other retracts to the hip, the stance pressing forward with every punch.",
+   "contact": "A rapid chain of fists lands on the chest and face.",
+   "reaction": "The receiver is driven backward in stumbling steps, hands rising too late to cover."
+  },
+  {
+   "code": "SHA-H7",
+   "name": "Dark Dragon Draws Water (palm strike)",
+   "kind": "strike",
+   "move": "The open palm scoops forward and upward from the waist, heel of the hand leading, as the body sinks and drives into the opponent's lower ribs.",
+   "contact": "The heel of the palm lands under the ribcage.",
+   "reaction": "The torso lifts slightly and folds, weight tipping back onto the heels."
+  },
+  {
+   "code": "SHA-H8",
+   "name": "Chop Mount Hua (diagonal palm chop)",
+   "kind": "strike",
+   "move": "The edge of the open hand chops down on a diagonal from above the shoulder to the opponent's collarbone, the waist dropping to add weight to the blow.",
+   "contact": "The knife edge of the hand lands on the collarbone and neck line.",
+   "reaction": "The struck shoulder drops and the knees dip under the weight."
+  },
+  {
+   "code": "SHA-H9",
+   "name": "Sweep a Thousand Armies (horizontal hand strike)",
+   "kind": "strike",
+   "move": "The straight arm sweeps on a wide flat horizontal arc at head height, the whole torso turning from the hips to whip the forearm across the opponent's face and chest.",
+   "contact": "The forearm and back of the hand slam across the side of the head.",
+   "reaction": "The head and shoulders are thrown sideways, the receiver staggering along the arc."
+  },
+  {
+   "code": "SHA-K1",
+   "name": "Happy Bird Hops onto the Branch (side kick)",
+   "kind": "kick",
+   "move": "The fighter chambers the knee and thrusts the foot out sideways at waist height, heel leading, the torso leaning away to counterbalance as the hips push the kick into the opponent's ribs.",
+   "contact": "The heel lands on the side of the ribs.",
+   "reaction": "The receiver is pushed sideways off his feet, folding over the struck side."
+  },
+  {
+   "code": "SHA-K2",
+   "name": "White Horse Presents its Hoof (front thrust kick)",
+   "kind": "kick",
+   "move": "The knee lifts and the foot thrusts straight forward heel-first to the opponent's belly, the hips driving the leg out like a horse's hoof.",
+   "contact": "The heel and sole land flat in the stomach.",
+   "reaction": "The receiver doubles over and is pushed straight back, feet skidding."
+  },
+  {
+   "code": "SHA-K3",
+   "name": "Yellow Bird Plays with Water (low kick)",
+   "kind": "kick",
+   "move": "While both hands sweep high to draw the eyes, the front foot flicks low and fast to the opponent's shin or knee, the supporting leg bent and firm.",
+   "contact": "The instep or toe lands on the shin just below the knee.",
+   "reaction": "The struck leg buckles and the weight lurches onto the other foot."
+  },
+  {
+   "code": "SHA-K4",
+   "name": "Naughty Monkey Kicks the Tree (whirlwind kick)",
+   "kind": "kick",
+   "move": "The raised bent leg swings on a wide curving arc as the body turns, the foot whipping around at head height toward the side of the opponent's face.",
+   "contact": "The inside edge of the foot lands across the side of the head.",
+   "reaction": "The head is snapped sideways and the receiver spins half around, stumbling."
+  },
+  {
+   "code": "SHA-H10",
+   "name": "Leopard fist punch",
+   "kind": "strike",
+   "move": "The fingers fold at the middle knuckles into a flat leopard fist that jabs short and fast straight forward to the opponent's throat or ribs, the shoulder snapping in behind it.",
+   "contact": "The row of folded knuckles digs into the soft gap between the ribs or at the throat.",
+   "reaction": "The receiver flinches and twists away from the point, shoulders hunching."
+  },
+  {
+   "code": "SHA-H11",
+   "name": "Phoenix-eye fist strike",
+   "kind": "strike",
+   "move": "The fist forms with the index knuckle jutting forward, the thumb pressing it out, and drives in short and straight to a small target on the temple or under the ribs.",
+   "contact": "The single protruding knuckle drills into the target point.",
+   "reaction": "A sharp flinch away from the point, the body curling around it."
+  },
+  {
+   "code": "SHA-H12",
+   "name": "Willow-leaf palm strike",
+   "kind": "strike",
+   "move": "The flat open hand, fingers together like a willow leaf, slices forward edge-first at chest or throat height, the waist turning to send it straight out from the shoulder.",
+   "contact": "The edge and fingers of the flat hand land across the throat or upper chest.",
+   "reaction": "The head pulls back and the receiver steps back off balance."
+  },
+  {
+   "code": "SHA-H13",
+   "name": "Tiger claw strike",
+   "kind": "strike",
+   "move": "The fingers curl into a rigid claw that rakes forward and down from shoulder height across the opponent's face and chest, the stance dropping into the strike.",
+   "contact": "The palm heel and curled fingers land and drag across the face and collar.",
+   "reaction": "The head turns away and the shoulders recoil, weight sliding back."
+  },
+  {
+   "code": "SHA-H14",
+   "name": "Golden Leopard Turns Around (turning leopard punch)",
+   "kind": "strike",
+   "move": "The fighter spins on both feet to face behind, and the rear arm comes around with the turn to fire a leopard fist straight into the opponent's ribs.",
+   "contact": "The folded knuckles land on the side of the ribcage at the end of the turn.",
+   "reaction": "The struck side caves in and the receiver bends sideways away from the punch."
+  },
+  {
+   "code": "SHA-H15",
+   "name": "Crane-beak strike",
+   "kind": "strike",
+   "move": "The fingertips gather together into a beak and the wrist flicks the hand in a short pecking strike down or forward at the opponent's eye line or temple.",
+   "contact": "The bunched fingertips peck at the temple or eye area.",
+   "reaction": "The head snaps away from the peck, eyes closing."
+  },
+  {
+   "code": "SHA-H16",
+   "name": "Dragon palm strike",
+   "kind": "strike",
+   "move": "The open palm with spread, slightly curved fingers drives forward from the hip in a straight push, the stance rooting and the waist turning to put full body weight into the opponent's chest.",
+   "contact": "The whole palm lands flat on the upper chest.",
+   "reaction": "The receiver is shoved backward three steps, arms flung wide."
+  }
+ ]
+}

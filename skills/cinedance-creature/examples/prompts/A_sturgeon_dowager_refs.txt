@@ -1,0 +1,5 @@
+Image 1	sculpt	the grey clay sculpt
+Image 2	face	the face
+Image 3	swatch_1	sturgeon hide with bony scutes
+Image 4	swatch_2	wine-red felt embroidered with gold thread
+Image 5	swatch_3	raw salt crystals

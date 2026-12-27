@@ -1,0 +1,118 @@
+{
+ "prefix": "IA",
+ "style": "Iaido",
+ "entries": [
+  {
+   "code": "IA-W1",
+   "name": "Downward cut (kiri-oroshi)",
+   "kind": "weapon",
+   "move": "Both hands raise the katana overhead and bring it straight down the center line in a vertical cut, the hips settling and the front foot stepping in as the blade drops.",
+   "contact": "The edge meets the opponent's raised blade or cuts through empty air to the solo target line.",
+   "reaction": "The opposing blade is beaten down and the opponent's arms sink."
+  },
+  {
+   "code": "IA-W2",
+   "name": "Drawing cut (nuki-tsuke)",
+   "kind": "weapon",
+   "move": "The right hand draws the katana from the scabbard in one horizontal sweep while the left hand pulls the scabbard back, the blade flashing out flat across the opponent's line.",
+   "contact": "The emerging blade meets the opponent's blade or sweeps through the air at chest level.",
+   "reaction": "The opponent's blade is knocked aside and he steps back."
+  },
+  {
+   "code": "IA-D1",
+   "name": "Front (mae)",
+   "kind": "drill",
+   "move": "Seated in formal kneeling, the swordsman draws with a horizontal cut to the front, raises the sword overhead and finishes with a straight downward cut, then flicks and sheathes the blade.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "IA-D2",
+   "name": "Rear (ushiro)",
+   "kind": "drill",
+   "move": "From kneeling, the swordsman turns on the knees to face behind, draws with a horizontal cut and follows with a vertical downward cut to the rear line.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "IA-D3",
+   "name": "Flowing parry (ukenagashi)",
+   "kind": "defence",
+   "move": "The swordsman draws the blade up overhead at an angle so the opponent's descending sword slides off it, then steps aside and returns a diagonal cut along the same line.",
+   "contact": "The opponent's blade glances down along the raised blade.",
+   "reaction": "The attacker's sword slides off to the side, carrying his weight forward and down."
+  },
+  {
+   "code": "IA-D4",
+   "name": "Hilt strike (tsuka-ate)",
+   "kind": "strike",
+   "move": "Half drawing the sword, the swordsman drives the end of the hilt straight forward into the opponent's face, then completes the draw backward to the rear line.",
+   "contact": "The pommel end of the hilt lands on the opponent's face or solar plexus.",
+   "reaction": "The head snaps back and the opponent reels backward."
+  },
+  {
+   "code": "IA-D5",
+   "name": "Diagonal cut (kesa-giri)",
+   "kind": "drill",
+   "move": "The swordsman draws with a rising diagonal cut, turns the blade overhead and finishes with a descending diagonal cut from the shoulder line down across the target line.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "IA-D6",
+   "name": "Two-handed thrust (morote-zuki)",
+   "kind": "drill",
+   "move": "After the draw the swordsman steps forward and drives the sword straight out with both hands at chest height, the hips pushing the thrust along the center line.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "IA-D7",
+   "name": "Three-direction cuts (sanpo-giri)",
+   "kind": "drill",
+   "move": "The swordsman cuts to the right, turns to cut to the left, then spins to finish with a downward cut to the front, facing three opponents in turn.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "IA-D8",
+   "name": "Face strike (ganmen-ate)",
+   "kind": "strike",
+   "move": "The swordsman thrusts the hilt end straight into the opponent's face in front, then turns to the second opponent behind and drives a thrust and a downward cut into that opponent's raised blade.",
+   "contact": "The end of the hilt lands on the face.",
+   "reaction": "The head snaps back and the opponent sags backward."
+  },
+  {
+   "code": "IA-D9",
+   "name": "Supported thrust (soete-zuki)",
+   "kind": "drill",
+   "move": "The swordsman draws, lays the left hand along the back of the blade to brace it, and drives a short supported thrust forward from the hip.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "IA-D10",
+   "name": "Four-direction cuts (shiho-giri)",
+   "kind": "drill",
+   "move": "The swordsman turns to face four directions in turn, cutting to the front, behind, and to each side with draws and downward cuts.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "IA-D11",
+   "name": "Total cuts (sogiri)",
+   "kind": "drill",
+   "move": "The swordsman advances step by step delivering a continuous chain of cuts, diagonal, horizontal and vertical, without pausing.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "IA-D12",
+   "name": "Sudden draw (nukiuchi)",
+   "kind": "drill",
+   "move": "The swordsman steps back, draws straight up overhead in one movement and cuts directly downward, all in a single unbroken motion.",
+   "contact": "",
+   "reaction": ""
+  }
+ ]
+}

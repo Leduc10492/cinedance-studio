@@ -1,0 +1,1094 @@
+{
+ "meta": {
+  "version": "2.0.0",
+  "about": "the wordings of the prompt writer (writer.py): five parts, film language, positive words"
+ },
+ "budget": 2000,
+ "titles": {
+  "refs": {
+   "en": "Pictures:",
+   "zh": "参考图："
+  },
+  "lines": {
+   "en": "Lines, word for word; each is said once, by its speaker, and the mouth closes after the last word:",
+   "zh": "台词逐字照说；每句只由标明的人说一次，说完嘴就合上："
+  },
+  "shots": {
+   "en": "Shots:",
+   "zh": "镜头："
+  }
+ },
+ "sizes": {
+  "wide": {
+   "en": "a wide shot",
+   "zh": "全景"
+  },
+  "full": {
+   "en": "a full shot",
+   "zh": "全身"
+  },
+  "medium": {
+   "en": "a medium shot",
+   "zh": "中景"
+  },
+  "chest": {
+   "en": "a medium close-up",
+   "zh": "中近景"
+  },
+  "close": {
+   "en": "a close-up",
+   "zh": "近景"
+  },
+  "close_texie": {
+   "en": "a close-up",
+   "zh": "特写"
+  },
+  "tight": {
+   "en": "an extreme close-up",
+   "zh": "大特写"
+  },
+  "insert": {
+   "en": "an insert",
+   "zh": "特写"
+  }
+ },
+ "frames": {
+  "wide": {
+   "en": "the whole place",
+   "zh": "整个场景"
+  },
+  "full": {
+   "en": "head to toe",
+   "zh": "全身"
+  },
+  "medium": {
+   "en": "the knees up",
+   "zh": "膝盖以上"
+  },
+  "chest": {
+   "en": "the chest up",
+   "zh": "胸口以上"
+  },
+  "close": {
+   "en": "head and shoulders",
+   "zh": "头和肩"
+  },
+  "tight": {
+   "en": "the eyes and mouth",
+   "zh": "眼睛和嘴"
+  },
+  "insert": {
+   "en": "the hand and the thing",
+   "zh": "手和物件"
+  }
+ },
+ "angles": {
+  "ots": {
+   "en": "over {near}'s shoulder onto {who}",
+   "zh": "越过{near}的肩头看{who}"
+  },
+  "three_quarter": {
+   "en": "on {who} in three-quarter",
+   "zh": "{who}的四分之三侧脸"
+  },
+  "deep_34": {
+   "en": "on {who}, deep three-quarter",
+   "zh": "{who}的大半个侧脸"
+  },
+  "profile": {
+   "en": "on {who} in profile",
+   "zh": "{who}的侧脸"
+  },
+  "lost_profile": {
+   "en": "from behind {who}, only the line of the cheek",
+   "zh": "从{who}身后偏一侧，只见脸颊的轮廓"
+  },
+  "along_arm": {
+   "en": "along {who}'s arm",
+   "zh": "顺着{who}的手臂"
+  },
+  "two_profile": {
+   "en": "on {who} and {near} face to face, both in profile",
+   "zh": "{who}和{near}面对面，两人都是侧脸"
+  },
+  "depth_two": {
+   "en": "on {who} and {near}, one near, one deeper in",
+   "zh": "{who}和{near}一前一后同在画面里"
+  },
+  "walk_side": {
+   "en": "from the side, travelling with {who}",
+   "zh": "从侧面跟着{who}"
+  },
+  "low_under": {
+   "en": "from low, looking up at {who}",
+   "zh": "从低处仰看{who}"
+  },
+  "high_down": {
+   "en": "from above, looking down on {who}",
+   "zh": "从高处俯看{who}"
+  },
+  "top_down": {
+   "en": "straight down from above on {who}",
+   "zh": "从正上方俯看{who}"
+  },
+  "through_fg": {
+   "en": "through the near things onto {who}",
+   "zh": "穿过近处的东西看{who}"
+  },
+  "frame_in_frame": {
+   "en": "on {who}, framed by an opening",
+   "zh": "{who}被框在一道门洞里"
+  },
+  "glass": {
+   "en": "through glass onto {who}",
+   "zh": "隔着玻璃看{who}"
+  },
+  "reflection": {
+   "en": "on {who}'s reflection",
+   "zh": "{who}的倒影"
+  },
+  "pov": {
+   "en": "through {who}'s eyes",
+   "zh": "{who}眼里看到的"
+  },
+  "wide_small": {
+   "en": "on the whole place, {who} small in it",
+   "zh": "整个场景，{who}在里面很小"
+  },
+  "insert": {
+   "en": "on {who}",
+   "zh": "{who}"
+  },
+  "macro": {
+   "en": "very close on {who}",
+   "zh": "贴近{who}"
+  },
+  "frontal": {
+   "en": "on {who}, square to the face",
+   "zh": "正面看{who}"
+  },
+  "into_lens": {
+   "en": "on {who}, eyes straight out at us",
+   "zh": "{who}的目光正对着我们"
+  },
+  "dutch": {
+   "en": "on {who}, the frame tilted",
+   "zh": "倾斜的画面里的{who}"
+  },
+  "opener": {
+   "en": "on the whole place from high",
+   "zh": "从高处看整个场景"
+  }
+ },
+ "back_angles": [
+  "lost_profile"
+ ],
+ "view": {
+  "en": "from {where}",
+  "zh": "从{where}"
+ },
+ "side": {
+  "en": ", {pos} face on the {side} third",
+  "zh": "，{pron}的脸落在画面{side}三分之一处"
+ },
+ "side_back": {
+  "en": ", {subj} on the {side} third",
+  "zh": "，{pron}在画面{side}三分之一处"
+ },
+ "side_centre": {
+  "en": ", centred and symmetrical",
+  "zh": "，居中，左右对称"
+ },
+ "sides": {
+  "left": {
+   "en": "left",
+   "zh": "左"
+  },
+  "right": {
+   "en": "right",
+   "zh": "右"
+  }
+ },
+ "held_thing": {
+  "en": ", {held} filling the other side",
+  "zh": "，{held}占住另一侧"
+ },
+ "held_person": {
+  "en": ", {held} soft on the other side",
+  "zh": "，{held}虚在另一侧"
+ },
+ "hands_thing": {
+  "en": "{who}'s hands at work on {thing}",
+  "zh": "{who}正在摆弄{thing}的双手"
+ },
+ "hands_only": {
+  "en": "{who}'s hands at work",
+  "zh": "{who}正在干活的双手"
+ },
+ "other": {
+  "en": ", {who} {mode} on the {side}",
+  "zh": "，{who}{mode}在画面{side}边"
+ },
+ "other_nosides": {
+  "en": ", {who} {mode} in the frame",
+  "zh": "，{who}{mode}在画面里"
+ },
+ "other_plain": {
+  "en": ", {who} in the frame too",
+  "zh": "，{who}也在画面里"
+ },
+ "v240_check": {
+  "frame": {
+   "en": "a frame third or side in the prompt (\"%s\"), from the spec's own words; Advice: say where the person is in the place (by the ladder, at the wheel), not in the frame; the plan keeps the thirds (set-ups, B-THIRD); `frame_words: \"full\"` prints the 2.3.2 frame words"
+  },
+  "blk": {
+   "en": "a person placed by a second in the prompt (\"%s\"), from the spec's own words; Advice: write the act and why (`do`, `how`), not where they stop at which second; the blocking keeps the spots"
+  },
+  "mech": {
+   "en": "the same body mechanics printed more than once (\"%s\" in %s); Advice: say the mechanics once (the closing line carries the fight and run physics) and keep only each shot's own end"
+  },
+  "sun": {
+   "en": "a sun in frame or a backlit look in the prompt (\"%s\"); the engine never writes it, so it is the card's or the spec's own light words; Advice: soft light, no sun disc in frame: rewrite the card's light (`light.key.what`) or the field that says it"
+  }
+ },
+ "v240_order": {
+  "then": {
+   "en": "Then {x}",
+   "zh": "然后{x}"
+  },
+  "same": {
+   "en": "At the same time, {x}",
+   "zh": "同时，{x}"
+  }
+ },
+ "v240_body": {
+  "contact": {
+   "en": "Body: {cause}; at {t}s the contact lands on {near} 's {part}; ends {end}.",
+   "zh": "身体：{cause}；{t}秒时接触落在{near}的{part}上；结束时{end}。"
+  },
+  "contact_single": {
+   "en": "Body: {cause}; ends {end}.",
+   "zh": "身体：{cause}；结束时{end}。"
+  }
+ },
+ "modes": {
+  "sharp": {
+   "en": "sharp",
+   "zh": "清楚地"
+  },
+  "soft": {
+   "en": "soft",
+   "zh": "虚着"
+  }
+ },
+ "height": {
+  "low": {
+   "en": "from low, looking up",
+   "zh": "从低处仰看"
+  },
+  "high": {
+   "en": "from above, looking down",
+   "zh": "从高处俯看"
+  }
+ },
+ "moves": {
+  "locked": {
+   "en": "the frame holds still while they play",
+   "zh": "画面稳住，让人去动"
+  },
+  "hold": {
+   "en": "the frame holds still on {who}'s face",
+   "zh": "画面稳稳停在{who}脸上"
+  },
+  "live_hands": {
+   "en": "handheld, chasing what the hands do",
+   "zh": "手持，追着手上的动作"
+  },
+  "live_thing": {
+   "en": "handheld, hovering close over {thing}",
+   "zh": "手持，贴近{thing}随呼吸起伏"
+  },
+  "live_pov": {
+   "en": "a handheld point of view, breathing with the act",
+   "zh": "手持的主观视角，随呼吸起伏"
+  },
+  "live_wide": {
+   "en": "handheld, drifting with the action",
+   "zh": "手持，画面随动作漂移"
+  },
+  "live_high": {
+   "en": "handheld, drifting with the action below",
+   "zh": "手持，随下面的动作漂移"
+  },
+  "live_held": {
+   "en": "handheld, drifting slowly in on {who}'s face",
+   "zh": "手持，慢慢漂近{who}的脸"
+  },
+  "live_face": {
+   "en": "handheld, breathing close on {who}",
+   "zh": "手持，贴着{who}随呼吸起伏"
+  },
+  "push": {
+   "en": "the view eases in to {f1}",
+   "zh": "画面慢慢推近到{f1}"
+  },
+  "arc": {
+   "en": "the view arcs in to {f1}",
+   "zh": "画面沿一道弧线推近到{f1}"
+  },
+  "track_fg": {
+   "en": "the view slides past {fg} and in to {f1}",
+   "zh": "画面贴着{fg}滑过，推近到{f1}"
+  },
+  "descend": {
+   "en": "the view comes down from high to {who} head to toe",
+   "zh": "画面从高处降下来，落到{who}的全身"
+  },
+  "pull_solo": {
+   "en": "the view eases back from the face to head and shoulders",
+   "zh": "画面从脸上微微退开到头和肩"
+  },
+  "pull": {
+   "en": "the view eases back until {other} is in the frame too",
+   "zh": "画面慢慢退开，直到{other}也进入画面"
+  },
+  "follow_behind": {
+   "en": "from {t0} s the view walks behind {who}",
+   "zh": "{t0}秒起画面跟在{who}身后走"
+  },
+  "follow_lead": {
+   "en": "from {t0} s the view backs away ahead of {who}",
+   "zh": "{t0}秒起画面在{who}前面倒着走"
+  },
+  "follow_along": {
+   "en": "from {t0} s the view travels alongside {who}",
+   "zh": "{t0}秒起画面在侧面跟着{who}走"
+  },
+  "follow_turn": {
+   "en": "from {t0} s the view turns to keep {who}",
+   "zh": "{t0}秒起画面转着跟住{who}"
+  },
+  "rise": {
+   "en": "at {t} s the view rises with {carrier}",
+   "zh": "{t}秒画面随{carrier}一起升起"
+  },
+  "drop": {
+   "en": "at {t} s the view drops with {carrier}",
+   "zh": "{t}秒画面随{carrier}一起落下"
+  },
+  "swing": {
+   "en": "at {t} s the view swings with {carrier}",
+   "zh": "{t}秒画面随{carrier}甩过去"
+  },
+  "swing_after": {
+   "en": "at {t} s, just after {carrier} lands, the view swings with it",
+   "zh": "{t}秒时{carrier}刚落下，画面才随着甩过去"
+  },
+  "pass": {
+   "en": "the view slides past {fg}",
+   "zh": "画面从{fg}旁边滑过"
+  },
+  "blow": {
+   "en": "the blow",
+   "zh": "那一击"
+  },
+  "tense": {
+   "en": ", the handheld breath quicker",
+   "zh": "，手持的呼吸更急"
+  },
+  "throw": {
+   "en": "the throw",
+   "zh": "那一摔"
+  }
+ },
+ "cue": {
+  "actor": {
+   "en": "{act}{why}{face}{eyes}.",
+   "zh": "{act}{why}{face}{eyes}。"
+  },
+  "actor_dup": {
+   "en": "{who} aims it at {to}{why}{face}{eyes}.",
+   "zh": "{who}这一下是冲着{to}的{why}{face}{eyes}。"
+  },
+  "actor_dup_noto": {
+   "en": "{who} does it{why}{face}.",
+   "zh": "{who}做这一下{why}{face}。"
+  },
+  "wants": {
+   "en": "{who} wants {wants}.",
+   "zh": "{who}要的是{wants}。"
+  },
+  "feel": {
+   "en": "{who}: {feel}.",
+   "zh": "{who}：{feel}。"
+  },
+  "why": {
+   "en": " — {why}",
+   "zh": "——{why}"
+  },
+  "face": {
+   "en": "; {face}",
+   "zh": "；{face}"
+  },
+  "eyes": {
+   "en": ", eyes on {to}",
+   "zh": "，目光落在{to}身上"
+  },
+  "turn": {
+   "en": "{act}. That is the turn: {cause}.",
+   "zh": "{act}。这是转折：{cause}。"
+  },
+  "turn_nocause": {
+   "en": "{act}. That is the turn.",
+   "zh": "{act}。这是转折。"
+  },
+  "turn_dup": {
+   "en": "This is {who}'s turn: {cause}.",
+   "zh": "这是{who}的转折：{cause}。"
+  },
+  "leak": {
+   "en": "{act}.",
+   "zh": "{act}。"
+  },
+  "lands": {
+   "en": "It lands on {to}: {lands}.",
+   "zh": "{to}接住了这一下：{lands}。"
+  },
+  "listener": {
+   "en": "{who} listens: {act}{wants}.",
+   "zh": "{who}听着：{act}{wants}。"
+  },
+  "listener_wants": {
+   "en": " — {wants}",
+   "zh": "——{wants}"
+  }
+ },
+ "line": {
+  "en": "At {a} s {who} {how}{lang}: {lb}{line}{rb}",
+  "zh": "{a}秒，{who}{lang}{how}：{lb}{line}{rb}"
+ },
+ "line_plain": {
+  "en": "At {a} s {who} says{lang}: {lb}{line}{rb}",
+  "zh": "{a}秒，{who}{lang}说：{lb}{line}{rb}"
+ },
+ "line_vo": {
+  "en": "At {a} s {who}'s voice comes over the picture{lang}: {lb}{line}{rb}",
+  "zh": "{a}秒，画外传来{who}的声音{lang}：{lb}{line}{rb}"
+ },
+ "line_lang": {
+  "en": ", in {lang}",
+  "zh": "用{lang}"
+ },
+ "line_lang_vo": {
+  "en": ", in {lang}",
+  "zh": "，说的是{lang}"
+ },
+ "ledger": {
+  "en": "{a} s · {who}{lang}: {lb}{line}{rb}",
+  "zh": "{a}秒 · {who}{lang}：{lb}{line}{rb}"
+ },
+ "ledger_vo": {
+  "en": "{a} s · {who}, over the picture{lang}: {lb}{line}{rb}",
+  "zh": "{a}秒 · {who}，画外音{lang}：{lb}{line}{rb}"
+ },
+ "ledger_lang": {
+  "en": " (in {lang})",
+  "zh": "（{lang}）"
+ },
+ "start": {
+  "en": "As it opens, {items}.",
+  "zh": "开场时，{items}。"
+ },
+ "move": {
+  "en": "At {t0} s {who} {verb} {how}, stopping {to}.",
+  "zh": "{t0}秒，{who}{how}，停在{to}。"
+ },
+ "move_own": {
+  "en": "At {t0} s {who} {how}, stopping {to}.",
+  "zh": "{t0}秒，{who}{how}，停在{to}。"
+ },
+ "move_nohow": {
+  "en": "At {t0} s {who} {verb} to {to}.",
+  "zh": "{t0}秒，{who}走到{to}。"
+ },
+ "move_enter": {
+  "en": "At {t0} s {who} comes in {how}, stopping {to}.",
+  "zh": "{t0}秒，{who}进来，{how}，停在{to}。"
+ },
+ "move_enter_nohow": {
+  "en": "At {t0} s {who} comes in through {door} to {to}.",
+  "zh": "{t0}秒，{who}从{door}进来，走到{to}。"
+ },
+ "move_exit": {
+  "en": "At {t0} s {who} {verb} out through {to}{how}.",
+  "zh": "{t0}秒，{who}{how}从{to}离开。"
+ },
+ "move_exit_own": {
+  "en": "At {t0} s {who} {pred}, out through {to}.",
+  "zh": "{t0}秒，{who}{pred}，从{to}离开。"
+ },
+ "move_exit_own_by": {
+  "en": "At {t0} s {who} {pred}, leaving by {to}.",
+  "zh": "{t0}秒，{who}{pred}，从{to}离开。"
+ },
+ "move_exit_by": {
+  "en": "At {t0} s {who} {verb}{how}, leaving by {to}.",
+  "zh": "{t0}秒，{who}{how}从{to}离开。"
+ },
+ "verbs": {
+  "walk": {
+   "en": "walks",
+   "zh": "走"
+  },
+  "run": {
+   "en": "runs",
+   "zh": "跑"
+  }
+ },
+ "turn_b": {
+  "en": "At {t} s {who} turns to face {face}.",
+  "zh": "{t}秒，{who}转身面向{face}。"
+ },
+ "peak": {
+  "en": "This is the heaviest moment of the scene.",
+  "zh": "这是全场最重的一刻。"
+ },
+ "sfx": {
+  "en": "Sound: {sfx}.",
+  "zh": "声音：{sfx}。"
+ },
+ "last": {
+  "en": "The last frame: {end}.",
+  "zh": "最后一帧：{end}。"
+ },
+ "looks": {
+  "drama": {
+   "en": "a live-action feature drama on 35 mm colour negative, fine organic grain, soft highlights, deep shadows that keep their texture",
+   "zh": "真人剧情长片，35毫米彩色负片，细腻的颗粒，高光柔和，暗部浓重但保留质感"
+  },
+  "default": {
+   "en": "a live-action feature film on 35 mm colour negative, fine organic grain, soft highlights, deep shadows that keep their texture",
+   "zh": "真人电影长片，35毫米彩色负片，细腻的颗粒，高光柔和，暗部浓重但保留质感"
+  }
+ },
+ "refs": {
+  "person": {
+   "en": "{tag}: {name}, {anchor}{eyes}{voice}.",
+   "zh": "{tag}：{name}，{anchor}{eyes}{voice}。"
+  },
+  "person_noanchor": {
+   "en": "{tag}: {name}{eyes}{voice}.",
+   "zh": "{tag}：{name}{eyes}{voice}。"
+  },
+  "state": {
+   "en": "{tag}: {name}, {state}{anchor}{voice}.",
+   "zh": "{tag}：{name}，{state}{anchor}{voice}。"
+  },
+  "state_anchor": {
+   "en": "; {anchor}",
+   "zh": "；{anchor}"
+  },
+  "eyes": {
+   "en": ", {eyes} eyes",
+   "zh": "，{eyes}的眼睛"
+  },
+  "voice": {
+   "en": "; voice: {voice}",
+   "zh": "；嗓音：{voice}"
+  },
+  "count": {
+   "en": "{tag}: {count} × {name}{anchor}.",
+   "zh": "{tag}：{count}个{name}{anchor}。"
+  },
+  "prop": {
+   "en": "{tag}: {name}.",
+   "zh": "{tag}：{name}。"
+  },
+  "place": {
+   "en": "{tag}: {name} — the space, its things and its light as in this picture{shared}.",
+   "zh": "{tag}：{name}——空间、陈设和光都照这张图{shared}。"
+  },
+  "shared": {
+   "en": "; {things} as drawn here",
+   "zh": "；{things}和图上画的一样"
+  },
+  "design": {
+   "en": "{name}: {design}.",
+   "zh": "{name}：{design}。"
+  },
+  "look": {
+   "en": "{tag}: take only its colour and texture.",
+   "zh": "{tag}：只取它的色调和质感。"
+  },
+  "motion": {
+   "en": "{tag}: take only its motion.",
+   "zh": "{tag}：只取它的动作。"
+  }
+ },
+ "regimes": {
+  "handheld": {
+   "en": "handheld on the shoulder, the frame breathing with the actors to the last frame",
+   "zh": "肩扛手持，画面随人物的呼吸起伏，一直到最后一帧"
+  },
+  "smooth": {
+   "en": "smooth gliding moves",
+   "zh": "画面平稳地滑动"
+  },
+  "static": {
+   "en": "a steady frame",
+   "zh": "画面稳定"
+  }
+ },
+ "close": {
+  "en": "{aspect}, {dur} s, {n} shots, {cuts}; real-time pace; {regime}. Sound: only the live sound of the place — {bed} — with the lines and the sounds of the action. Every face, costume and prop stays the same from first frame to last{change}{lightlock}. The lines live only in the sound; the picture stays a clean film frame.",
+  "zh": "{aspect}，{dur}秒，{n}个镜头，{cuts}；真实速度；{regime}。声音只有现场：{bed}，加上台词和动作的声音。每个人的脸、服装和道具从头到尾保持一致{change}{lightlock}。台词只在声音里，画面始终是干净的电影画面。"
+ },
+ "cuts": {
+  "en": "hard cuts at {list} s",
+  "zh": "在{list}秒硬切"
+ },
+ "cuts_one": {
+  "en": "one unbroken shot",
+  "zh": "一镜到底"
+ },
+ "lightlock": {
+  "en": ", and the light is always the light of {card}",
+  "zh": "，光始终是 {card} 的光"
+ },
+ "bed_default": {
+  "en": "the room tone of the place",
+  "zh": "这个地方本身的环境声"
+ },
+ "centre_rx": {
+  "en": "\\b(?:centre|center|centred|centered|symmetric(?:al)?|dead cent(?:re|er))\\b",
+  "zh": "居中|正中央|画面中央|画面正中|对称"
+ },
+ "stop_en": [
+  "the",
+  "and",
+  "with",
+  "from",
+  "into",
+  "onto",
+  "that",
+  "this",
+  "then",
+  "his",
+  "her",
+  "their",
+  "its",
+  "him",
+  "she",
+  "they",
+  "over",
+  "under",
+  "back",
+  "once",
+  "just",
+  "still",
+  "only",
+  "where",
+  "while",
+  "when",
+  "after",
+  "before",
+  "until",
+  "each",
+  "both",
+  "other",
+  "there",
+  "here",
+  "your",
+  "them",
+  "have",
+  "has",
+  "been",
+  "what",
+  "away",
+  "very",
+  "keeps",
+  "stays",
+  "stands",
+  "standing"
+ ],
+ "speech_rx": {
+  "en": "^(?:asks|says|tells|admits|answers|orders|snaps|whispers|mutters|calls|shouts|repeats|offers|adds|replies|insists|begs|warns|promises|breathes|murmurs|announces|reads|corrects|tries|lies|jokes|teases|pleads|demands|counts|sings|yells|hisses|growls|laughs|cuts|finishes|starts|blurts|confesses|explains|reminds|agrees|admits|concedes|states|declares|whispers|answers|greets|welcomes|thanks|informs|reports|notes|observes|suggests|proposes|protests|objects|argues|accuses|challenges|threatens|assures|reassures|comforts|consoles|soothes|urges|coaxes|persuades|presses|prompts|instructs|commands|directs|invites|introduces|recites|quips|scolds|chides|mocks|taunts|needles|apologi[sz]es|swears|vows|sighs|stammers|stutters|mumbles|drawls|barks|booms|roars|cries|whimpers|croaks|rasps|confirms|denies|refuses|accepts|concludes|recalls|recounts|describes|interrupts|interjects|counters|retorts|responds|ventures|prays|bargains|haggles|negotiates|cheers|toasts|hails|signs off|checks|calls out)\\b",
+  "zh": "[说问答喊叫讲道吼骂嘀念唱嚷]|告诉|承认|命令|低语|回答|宣布|提醒|坦白|嘟囔|追问|反问|打断|嘲弄|嘲讽|讥讽|打趣|呵斥|斥责|责备|安慰|保证|央求|恳求|哀求|请求|警告|纠正|催促|劝|威胁|吩咐|咕哝|嘟哝|抱怨|质问|反驳|辩解|解释|宣告|招呼|叮嘱|嘱咐|道歉|发誓|许诺|坚持|开玩笑|哄|吐出|挤出|报出|说出|祝酒|致辞|求他|求她"
+ },
+ "speech_add": {
+  "en": "says it {how}",
+  "zh": "{how}地说"
+ },
+ "speech_act": {
+  "en": "\\b(?:says|asks|tells|answers|admits|replies|whispers|orders|snaps|calls|shouts|says it|asks it)\\b",
+  "zh": "说|问|回答|承认|告诉|喊"
+ },
+ "shot_head": {
+  "en": "Shot {n} ({a}–{b} s)",
+  "zh": "镜头{n}（{a}–{b}秒）"
+ },
+ "close_music": {
+  "en": "{aspect}, {dur} s, {n} shots, {cuts}; real-time pace; {regime}. Sound: the live sound of the place — {bed} — with the lines and the sounds of the action; {music}. Every face, costume and prop stays the same from first frame to last{change}{lightlock}. The lines live only in the sound; the picture stays a clean film frame.",
+  "zh": "{aspect}，{dur}秒，{n}个镜头，{cuts}；真实速度；{regime}。声音：现场的声音——{bed}，加上台词和动作的声音；{music}。每个人的脸、服装和道具从头到尾保持一致{change}{lightlock}。台词只在声音里，画面始终是干净的电影画面。"
+ },
+ "nosubs": {
+  "en": "The lines live only in the sound; the picture stays a clean film frame.",
+  "zh": "台词只在声音里，画面始终是干净的电影画面。"
+ },
+ "costume_change": {
+  "en": ", apart from what the action itself changes",
+  "zh": "，只有动作本身带来的变化"
+ },
+ "arrive_pose": {
+  "en": "; at {t} s {pron} {act}.",
+  "zh": "；{t}秒时{act}。"
+ },
+ "other_hidden": {
+  "en": ", {who} half hidden behind {mark}",
+  "zh": "，{who}半藏在{mark}后面"
+ },
+ "other_hidden_plain": {
+  "en": ", {who} half hidden",
+  "zh": "，{who}半藏着"
+ },
+ "story": {
+  "fallback": {
+   "en": "{dur} seconds in {place}: {cast}.",
+   "zh": "{dur}秒，{place}：{cast}。"
+  },
+  "want": {
+   "en": "{who} wants {want}",
+   "zh": "{who}{want}"
+  },
+  "want_zh_prefix": "想",
+  "hides": {
+   "en": ", hiding {hides}",
+   "zh": "，心底藏着{hides}"
+  },
+  "plays": {
+   "en": ", playing it {plays}",
+   "zh": "，{plays}"
+  },
+  "mood": {
+   "en": "The mood: {mood}.",
+   "zh": "整场的气氛：{mood}。"
+  },
+  "look": {
+   "en": "The look: {look}.",
+   "zh": "画面质感：{look}。"
+  },
+  "light": {
+   "en": "The light is the light of {card}: {key}, {colour}.",
+   "zh": "光就是 {card} 的光：{key}，{colour}。"
+  },
+  "light_nocard": {
+   "en": "The light: {key}, {colour}.",
+   "zh": "光：{key}，{colour}。"
+  },
+  "palette": {
+   "en": " The colours: {palette}.",
+   "zh": "色调：{palette}。"
+  },
+  "key": {
+   "en": "The image to remember: {key}.",
+   "zh": "要留在观众眼里的画面：{key}。"
+  },
+  "peak": {
+   "en": "The peak: {peak}.",
+   "zh": "高潮：{peak}。"
+  },
+  "subtext": {
+   "en": "Under the words: {subtext}.",
+   "zh": "话底下的东西：{subtext}。"
+  },
+  "direction": {
+   "en": "The direction everyone plays in silence: {direction}.",
+   "zh": "大家心照不宣地演的方向：{direction}。"
+  },
+  "task_want": {
+   "en": "{who} wants {wants}",
+   "zh": "{who}{wants}"
+  },
+  "task_against": {
+   "en": ", with {against} in the way",
+   "zh": "，挡在中间的是{against}"
+  },
+  "task_tactic": {
+   "en": "; {who}'s way of getting it: {tactic}",
+   "zh": "；{who}的办法是{tactic}"
+  },
+  "task_tactic_alone": {
+   "en": "{who}'s way of getting it: {tactic}",
+   "zh": "{who}的办法是{tactic}"
+  },
+  "task_hides": {
+   "en": "; {who} keeps {hides} out of sight",
+   "zh": "；{who}把{hides}藏在心里"
+  },
+  "task_eyes": {
+   "en": "{who}'s eyes have a job: {eyes}.",
+   "zh": "{who}的眼睛有自己的活儿：{eyes}。"
+  },
+  "task_inner": {
+   "en": "Behind {who}'s eyes, one thought that stays unsaid: {inner}.",
+   "zh": "{who}眼睛后面有一句没说出口的念头：{inner}。"
+  },
+  "task_rule": {
+   "en": "Everyone plays their task and their way of getting it; the feelings show only through what they do: small, real behaviour at real human speed, one reaction per moment.",
+   "zh": "每个人只演自己的任务和办法；情绪只从他们做的事里透出来：细小、真实的动作，按真人的速度，一个时刻只有一个反应。"
+  },
+  "task_rule_short": {
+   "en": "Everyone plays their task; the feelings show only in what they do, at real human speed.",
+   "zh": "每个人只演自己的任务；情绪只从做的事里透出来，按真人的速度。"
+  },
+  "life_head": {
+   "en": "The place lives around them on its own: ",
+   "zh": "这个地方在他们周围自己活着："
+  },
+  "life_where": {
+   "near": {
+    "en": "close by",
+    "zh": "近处"
+   },
+   "mid": {
+    "en": "further off",
+    "zh": "稍远处"
+   },
+   "far": {
+    "en": "far back",
+    "zh": "远处"
+   },
+   "all": {
+    "en": "all through the shot",
+    "zh": "整个镜头里"
+   },
+   "edge": {
+    "en": "at the edges of the frame",
+    "zh": "画面边缘"
+   }
+  },
+  "life_item": {
+   "en": "{where}, {who} {does}",
+   "zh": "{where}，{who}{does}"
+  },
+  "life_talk": {
+   "en": ", talking low among themselves",
+   "zh": "，低声说着自己的事"
+  },
+  "life_rule": {
+   "en": "Each of them keeps to their own work at their own pace, out of step with one another, from the first frame to the last, with their eyes on their own business; the farther faces fall soft in the depth.",
+   "zh": "每个人都只顾自己的活儿，各按各的节奏，彼此不同步，从第一帧到最后一帧，眼睛只看自己的事；越远的脸越虚在景深里。"
+  },
+  "life_rule_short": {
+   "en": "Each keeps to their own work at their own pace, out of step with the others.",
+   "zh": "每个人各干各的活，各按各的节奏，彼此不同步。"
+  },
+  "life_dense": {
+   "en": "Bodies fill the edges of the frame.",
+   "zh": "人挤满画面的边缘。"
+  }
+ },
+ "pose_only": {
+  "en": "At {t} s {who} {act}.",
+  "zh": "{t}秒时{who}{act}。"
+ },
+ "pose_up": {
+  "en": "gets to {pos} feet",
+  "zh": "站起身"
+ },
+ "end_spot": {
+  "en": "At {t} s {who} stops {to}.",
+  "zh": "{t}秒时{who}停在{to}。"
+ },
+ "motion_rx": {
+  "en": "\\b(?:walks?|steps?|crosses|cross|goes|comes|moves?|backs away|retreats?|runs?|strides?|wanders?|rounds?|circles?|heads? (?:to|for|back)|leaves?|enters?)\\b",
+  "zh": "走|挪|退|绕|穿过|进来|跑|迈|跨|踱|离开|过去|过来|回到|靠近"
+ },
+ "zh_shape_rx": "词|字|尾音|句尾|声音|嗓音|嗓子|语调|音调|语速|气息|拖长|往下落|往上扬|上扬|断在|停顿|顿一下",
+ "zh_line_note": "2.0.2: a zh line sentence reads act, then 用X语 + colour + speech verb, then the shape: \"@a 手扶着门框，用英语疲惫地说，最后一个词往下落：{line}\"",
+ "nosubs_wordless": {
+  "en": "The picture stays a clean film frame from first to last.",
+  "zh": "画面从头到尾都是干净的电影画面。"
+ },
+ "acting_rx": {
+  "literal": {
+   "en": "\\b(?:eyes\\s+(?:widen|go\\s+wide|fly\\s+open|bulge)\\w*|wide-eyed|jaws?\\s+(?:drop|fall)s?|mouths?\\s+(?:fall|drop)s?\\s+open|gasps?|gasping|brows?\\s+(?:shoot|fly)\\s+up|eyebrows\\s+(?:shoot|fly)\\s+up|face\\s+(?:falls|drops|lights\\s+up)|lights\\s+up\\s+with|beams|bursts?\\s+into\\s+tears|in\\s+shock|shocked|stunned|horrified|terrified|astonished|amazed|surprised\\s+(?:look|face|expression)|furious|enraged|devastated|heartbroken|overjoyed)\\b",
+   "zh": "(?:瞪大(?:了)?(?:双)?眼|睁大(?:了)?(?:双)?眼|目瞪口呆|张大(?:了)?嘴|倒吸一口(?:凉)?气|大吃一惊|震惊|惊恐|惊呆|惊讶地|满脸惊讶|大惊失色|面如死灰|喜出望外|勃然大怒|泣不成声|嚎啕大哭)"
+  },
+  "unison": {
+   "en": "\\b(?:every\\s+(?:head|face|eye|one|body)\\s+(?:turns?|looks?|stops?|freezes?)|everyone\\s+(?:turns?|looks?|stops?|freezes?|gasps?|falls\\s+silent)|all\\s+(?:heads|eyes|faces)\\s+(?:turn|go)|all\\s+of\\s+them\\s+(?:turn|look|stop|freeze)|the\\s+whole\\s+(?:crowd|room|market|hall|table|street|square)\\s+(?:turns?|gasps?|freezes?|falls\\s+silent|goes\\s+quiet|stops)|in\\s+unison|as\\s+one)\\b",
+   "zh": "(?:所有人(?:都)?(?:转头|回头|看向|停下|愣住|安静)|全场(?:都)?(?:安静|愣住|转头)|众人(?:齐刷刷|一齐|同时)|齐刷刷|异口同声|同时转头|一齐转头)"
+  }
+ },
+ "move_slide": {
+  "en": "At {t0} s {who} {pred}, {still}.",
+  "zh": "{t0}秒，{who}{pred}，{still}。"
+ },
+ "move_slide_nohow": {
+  "en": "At {t0} s {who} shifts across, {still}, and ends {to}.",
+  "zh": "{t0}秒，{who}{still}，挪到{to}。"
+ },
+ "lang_line": {
+  "one": {
+   "en": "Every spoken word is in {lang}{accent}: exactly the lines below, written in Latin letters, spoken naturally as spelled.",
+   "zh": "台词全部用{lang}{accent}说：就是下面用拉丁字母拼出的原句，照拼写的读音自然地说出来，一字不改。"
+  },
+  "many": {
+   "en": "Every spoken word is in the speaker's own language ({items}): exactly the lines below, written in Latin letters, spoken naturally as spelled.",
+   "zh": "台词全部用各自的语言说（{items}）：就是下面用拉丁字母拼出的原句，照拼写的读音自然地说出来，一字不改。"
+  },
+  "item": {
+   "en": "{who} in {lang}{accent}",
+   "zh": "{who}说{lang}{accent}"
+  },
+  "accent": {
+   "en": " ({accent} accent)",
+   "zh": "（{accent}口音）"
+  },
+  "accents": {
+   "Kabul": "喀布尔",
+   "Herat": "赫拉特",
+   "Kandahar": "坎大哈",
+   "Mazar-i-Sharif": "马扎里沙里夫",
+   "Mazar": "马扎里沙里夫",
+   "Jalalabad": "贾拉拉巴德",
+   "Tehran": "德黑兰",
+   "Isfahan": "伊斯法罕",
+   "Peshawar": "白沙瓦",
+   "Quetta": "奎达",
+   "Lahore": "拉合尔",
+   "Karachi": "卡拉奇",
+   "Delhi": "德里",
+   "Cairo": "开罗",
+   "Beirut": "贝鲁特",
+   "Baghdad": "巴格达",
+   "Damascus": "大马士革",
+   "Istanbul": "伊斯坦布尔",
+   "Dushanbe": "杜尚别"
+  },
+  "item_accent": {
+   "en": " with a {accent} accent",
+   "zh": "，{accent}口音"
+  },
+  "sep": {
+   "en": "; ",
+   "zh": "；"
+  }
+ },
+ "poetic": {
+  "regime": {
+   "en": "handheld all through, the frame breathing and drifting toward light, hands and faces, finding small details on its way, the sharpness wandering between a face and the things close in front",
+   "zh": "全程手持，画面随着呼吸起伏，朝光、朝手、朝人脸漂过去，一路找到细小的细节，清晰的地方在脸和近处的东西之间游移"
+  },
+  "held": {
+   "en": "the frame never settles: it drifts slowly in on {who}'s face, breathing",
+   "zh": "画面一直没有停住，随着呼吸慢慢漂近{who}的脸"
+  },
+  "held_hands": {
+   "en": "the frame never settles: it drifts down to the hands, breathing, finding what they do",
+   "zh": "画面一直没有停住，随着呼吸往下漂到手上，找到手上在做的事"
+  },
+  "held_hands_thing": {
+   "en": "the frame never settles: it drifts down to the hands, breathing, close over {thing}",
+   "zh": "画面一直没有停住，随着呼吸往下漂到手上，贴近{thing}"
+  },
+  "held_thing": {
+   "en": "the frame never settles: it hovers close over {thing}, breathing",
+   "zh": "画面一直没有停住，随着呼吸贴近{thing}"
+  },
+  "held_pov": {
+   "en": "the frame never settles, breathing with the act",
+   "zh": "画面一直没有停住，随着呼吸起伏"
+  },
+  "toward": {
+   "faces": {
+    "en": ", the frame breathing and drifting toward the faces",
+    "zh": "，画面随着呼吸起伏，朝人脸漂过去"
+   },
+   "light": {
+    "en": ", the frame breathing and drifting toward the light",
+    "zh": "，画面随着呼吸起伏，朝光漂过去"
+   },
+   "hands": {
+    "en": ", the frame breathing and drifting down to the hands, finding what they do",
+    "zh": "，画面随着呼吸起伏，往下漂到手上，找到手上在做的事"
+   }
+  },
+  "sharp": {
+   "en": ", the sharpness wandering from {who}'s face to {fg} close in front and back",
+   "zh": "，清晰的地方从{who}的脸游移到近处的{fg}，又回到脸上"
+  }
+ },
+ "para": {
+  "need_to": {
+   "en": "{who} needs {wants}",
+   "zh": "{who}这会儿一心要{wants}"
+  },
+  "need": {
+   "en": "{who} is after {wants}",
+   "zh": "{who}这会儿一心要{wants}"
+  },
+  "against": {
+   "en": ", with {against} in the way",
+   "zh": "，可挡在中间的是{against}"
+  },
+  "hides": {
+   "en": "; {pron} keeps {hides} out of sight",
+   "zh": "；{pron}心里藏着{hides}"
+  },
+  "how": {
+   "en": "{how}.",
+   "zh": "{how}。"
+  },
+  "moves": {
+   "en": "Through the clip it moves on: {list}.",
+   "zh": "这一段里，{list}。"
+  },
+  "first": {
+   "en": "first {x}",
+   "zh": "先是{x}"
+  },
+  "then": {
+   "en": "then {x}",
+   "zh": "接着{x}"
+  },
+  "last": {
+   "en": "at the end {x}",
+   "zh": "最后{x}"
+  },
+  "eyes": {
+   "en": "{Pos} eyes: {eyes}.",
+   "zh": "{pos}的目光：{eyes}。"
+  },
+  "inner": {
+   "en": "Under it all, never said: {inner}.",
+   "zh": "心里那句始终没说出口的话：{inner}。"
+  },
+  "turn": {
+   "en": "The turn comes at {t} s: {cause}, and {by}.",
+   "zh": "转折在{t}秒：{cause}，于是{by}。"
+  },
+  "turn_nocause": {
+   "en": "The turn comes at {t} s: {by}.",
+   "zh": "转折在{t}秒：{by}。"
+  },
+  "turn_leak": {
+   "en": "The turn shows at {t} s: {leak}.",
+   "zh": "转折在{t}秒露出来：{leak}。"
+  },
+  "rule": {
+   "en": "Each person plays one unbroken line through the whole clip; the feelings show only through what they do: small, real behaviour at real human speed, one reaction per moment.",
+   "zh": "每个人从头到尾顺着一条心思演下去；情绪只从他们做的事里透出来：细小、真实的动作，按真人的速度，一个时刻只有一个反应。"
+  },
+  "rule_short": {
+   "en": "Each person plays one unbroken line; the feelings show only in what they do, at real human speed.",
+   "zh": "每个人顺着一条心思演下去；情绪只从做的事里透出来，按真人的速度。"
+  },
+  "cue_wants": {
+   "en": "{who} sets out {wants}.",
+   "zh": "{who}一心要{wants}。"
+  },
+  "method_en": "\\b(?:wants?|wanting|wanted|tactics?|tasks?|goals?|objectives?|obstacles?|beats?|intentions?)\\b",
+  "method_zh": "想(?!象|像)|办法|任务|目标|策略|眼睛有自己的活儿|眼睛后面"
+ }
+}

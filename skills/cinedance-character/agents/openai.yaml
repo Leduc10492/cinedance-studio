@@ -1,0 +1,4 @@
+interface:
+  display_name: CineDance · 角色设定
+  short_description: 整理角色正背面、面部与服装参考
+  default_prompt: 使用 cinedance-character。根据人物小传写角色设定图提示词，保留已有的名字和服装标签。

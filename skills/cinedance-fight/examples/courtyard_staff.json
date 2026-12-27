@@ -1,0 +1,613 @@
+{
+ "id": "courtyard_staff",
+ "aspect": "21:9",
+ "dur": 18,
+ "genre": "action",
+ "register": "action",
+ "fight": "stunt",
+ "brief": {
+  "en": "EXT. STONE COURTYARD - NIGHT. Kofi swings a stage sword down at Ana; she catches the blade on her staff, drives the butt end into his ribs, flicks the sword out of his hand and sweeps him onto his back.",
+  "zh": "外景 石砌庭院 夜。Kofi 挥起一把道具剑朝 Ana 劈下来；她用长棍架住剑刃，棍尾顶进他的肋部，再一挑把剑从他手里挑飞，最后一扫把他扫倒在地。"
+ },
+ "cast": [
+  "@ana",
+  "@kofi"
+ ],
+ "people": {
+  "@ana": {
+   "name": "Ana",
+   "pronoun": "she",
+   "sheet": "@ana",
+   "age": "about 36",
+   "anchor": {
+    "en": "a tall woman of about thirty-six, dark hair in a low knot, a faded indigo jacket tied at the waist, loose black trousers, cloth shoes",
+    "zh": "一个三十六岁上下的高个女人，深色头发在脑后挽成一个低低的发团，褪色的靛蓝色腰间系带短褂，宽松的黑裤子，布鞋"
+   },
+   "ref": {
+    "en": "a tall woman of about thirty-six, dark hair in a low knot, a long face with a strong nose, wiry arms",
+    "zh": "一个三十六岁上下的高个女人，深色头发在脑后挽成一个低低的发团，长脸，鼻梁有力，手臂精瘦"
+   },
+   "costume": {
+    "en": "a faded indigo jacket tied at the waist, loose black trousers, black cloth shoes",
+    "zh": "褪色的靛蓝色腰间系带短褂，宽松的黑裤子，黑色布鞋"
+   },
+   "eyes": {
+    "en": "dark brown",
+    "zh": "深棕色"
+   },
+   "voice": {
+    "en": "a firm thirty-year-old voice",
+    "zh": "三十多岁，声音结实"
+   }
+  },
+  "@kofi": {
+   "name": "Kofi",
+   "pronoun": "he",
+   "sheet": "@kofi",
+   "age": "about 42",
+   "anchor": {
+    "en": "a broad man of about forty-two, close-cropped hair, a long dark grey coat over a white shirt, dark trousers, boots",
+    "zh": "一个四十二岁上下的宽肩男人，短寸头，白衬衫外穿深灰色长外套，深色长裤，靴子"
+   },
+   "ref": {
+    "en": "a broad man of about forty-two, close-cropped hair, a square face, a short black beard",
+    "zh": "一个四十二岁上下的宽肩男人，短寸头，方脸，黑色短胡子"
+   },
+   "costume": {
+    "en": "a long dark grey coat over a white shirt, dark trousers, black boots",
+    "zh": "白衬衫外穿深灰色长外套，深色长裤，黑色靴子"
+   },
+   "eyes": {
+    "en": "dark brown",
+    "zh": "深棕色"
+   },
+   "voice": {
+    "en": "a deep forty-year-old voice",
+    "zh": "四十岁上下，声音低沉"
+   }
+  }
+ },
+ "things": {
+  "staff": {
+   "name": {
+    "en": "the staff",
+    "zh": "长棍"
+   },
+   "tag": {
+    "en": "the wooden staff",
+    "zh": "木长棍"
+   },
+   "design": {
+    "en": "a plain waxwood staff, pale and smooth, as tall as she is",
+    "zh": "一根素面白蜡木长棍，浅色光滑，和她一样高"
+   },
+   "scale": {
+    "en": "about 1.8 metres long, a thumb's width thick",
+    "zh": "约一米八长，拇指粗细"
+   }
+  },
+  "sword": {
+   "name": {
+    "en": "the sword",
+    "zh": "剑"
+   },
+   "tag": {
+    "en": "the stage sword",
+    "zh": "道具剑"
+   },
+   "design": {
+    "en": "a straight double-edged stage sword with a rounded tip and a dull grey steel blade, a black leather grip",
+    "zh": "一把直身双刃道具剑，剑尖圆钝，灰色钢刃是钝的，黑色皮革剑柄"
+   },
+   "scale": {
+    "en": "about 90 centimetres long",
+    "zh": "约九十厘米长"
+   }
+  }
+ },
+ "props": {
+  "staff": {
+   "holder": "@ana"
+  },
+  "sword": {
+   "holder": "@kofi",
+   "states": [
+    [
+     {
+      "en": "gripped by the handle",
+      "zh": "握着剑柄"
+     },
+     0,
+     8.0,
+     {
+      "en": "in @kofi's right hand",
+      "zh": "在 @kofi 右手里"
+     }
+    ],
+    [
+     {
+      "en": "lying flat",
+      "zh": "平躺着"
+     },
+     8.0,
+     18,
+     {
+      "en": "on the paving stones",
+      "zh": "在石板地上"
+     }
+    ]
+   ]
+  }
+ },
+ "place": {
+  "card": "@courtyard",
+  "name": {
+   "en": "the stone courtyard",
+   "zh": "石砌庭院"
+  },
+  "hour": "night",
+  "map": {
+   "en": "a stone-paved courtyard at night: a low stone wall along the left, a wooden gate in the far wall under one hanging lantern, a stone water trough on the right",
+   "zh": "夜里一个铺着石板的庭院：左边一道矮石墙，远处墙上一扇木门，门上挂着一盏灯笼，右边一个石水槽"
+  },
+  "ground": {
+   "en": "the paving stones",
+   "zh": "石板地"
+  },
+  "sound": {
+   "en": "wind in the lantern's paper, cloth shoes and boots scraping the stones, wood knocking on steel",
+   "zh": "风吹着灯笼纸，布鞋和靴子在石板上摩擦，木头敲在钢上"
+  },
+  "light": {
+   "key": {
+    "type": "lantern",
+    "what": {
+     "en": "the hanging lantern over the gate",
+     "zh": "门上挂着的灯笼"
+    },
+    "az": 0,
+    "el": "high",
+    "colour": {
+     "en": "warm amber",
+     "zh": "暖黄色"
+    }
+   }
+  },
+  "plan": {
+   "card_cam": [
+    0,
+    0
+   ],
+   "card_facing": 0,
+   "marks": {
+    "wall": {
+     "line": [
+      [
+       -3.4,
+       2.0
+      ],
+      [
+       -3.4,
+       9.0
+      ]
+     ],
+     "en": "the low stone wall",
+     "zh": "矮石墙",
+     "low": true
+    },
+    "gate": {
+     "at": [
+      0.0,
+      10.0
+     ],
+     "en": "the wooden gate",
+     "zh": "木门",
+     "exit": true
+    },
+    "trough": {
+     "box": [
+      [
+       2.8,
+       4.5
+      ],
+      [
+       3.6,
+       6.5
+      ]
+     ],
+     "en": "the stone water trough",
+     "zh": "石水槽",
+     "low": true
+    }
+   },
+   "spots": {
+    "ana": {
+     "at": [
+      -0.9,
+      5.8
+     ],
+     "en": "on the paving stones, on the wall side",
+     "zh": "石板地上，靠矮墙的一侧"
+    },
+    "kofi": {
+     "at": [
+      0.9,
+      5.8
+     ],
+     "en": "on the paving stones, on the trough side",
+     "zh": "石板地上，靠水槽的一侧"
+    },
+    "kofi_trough": {
+     "at": [
+      2.1,
+      6.4
+     ],
+     "en": "on the paving stones beside the stone water trough",
+     "zh": "石板地上，石水槽旁边"
+    },
+    "ana_in": {
+     "at": [
+      0.8,
+      6.0
+     ],
+     "en": "on the paving stones, a staff's length from him",
+     "zh": "石板地上，离他一根长棍的距离"
+    }
+   }
+  },
+  "setups": {
+   "A": {
+    "en": "at the near end of the courtyard looking toward the gate",
+    "zh": "在庭院近处望向木门",
+    "card": true,
+    "facing": 0,
+    "at": [
+     0,
+     0.4
+    ]
+   },
+   "B": {
+    "en": "beside the low wall looking across at the trough",
+    "zh": "在矮石墙旁边望向水槽",
+    "facing": 80,
+    "at": [
+     -2.9,
+     4.8
+    ]
+   },
+   "C": {
+    "en": "near the trough looking back across the courtyard",
+    "zh": "在水槽附近望回庭院",
+    "facing": -80,
+    "at": [
+     2.6,
+     4.6
+    ]
+   },
+   "D": {
+    "en": "near the corner of the low wall looking toward the gate",
+    "zh": "在矮石墙拐角附近望向木门",
+    "facing": 40,
+    "at": [
+     -2.6,
+     2.6
+    ]
+   }
+  }
+ },
+ "blocking": {
+  "start": {
+   "@ana": {
+    "at": "ana",
+    "faces": "@kofi"
+   },
+   "@kofi": {
+    "at": "kofi",
+    "faces": "@ana"
+   }
+  },
+  "moves": [
+   {
+    "who": "@kofi",
+    "to": "kofi_trough",
+    "t0": 5.2,
+    "t1": 6.0,
+    "how": {
+     "en": "stumbles back two steps, bent over the ribs",
+     "zh": "弯着腰往后跌撞两步"
+    }
+   },
+   {
+    "who": "@ana",
+    "to": "ana_in",
+    "t0": 7.0,
+    "t1": 7.9,
+    "how": {
+     "en": "two quick steps in after him, the staff held low",
+     "zh": "端着长棍快步跟上两步"
+    }
+   }
+  ]
+ },
+ "want": {
+  "@kofi": {
+   "en": "to drive her out of the gate",
+   "zh": "想把她逼出那扇门"
+  },
+  "@ana": {
+   "en": "to take the sword from him",
+   "zh": "想把他手里的剑夺下来"
+  }
+ },
+ "beats": [
+  {
+   "type": "hit",
+   "who": "@kofi",
+   "to": "@ana",
+   "with": "@ana",
+   "t": 2,
+   "power": "light",
+   "contacts": 1,
+   "do": {
+    "en": "@ana and @kofi face each other on the paving stones, about two steps apart, the staff across her body in both hands; at 1.0s @kofi steps in and cuts down at her shoulder, and the sword lands on the staff held across her body",
+    "zh": "@ana 和 @kofi 在石板地上面对面，相隔约两步，她双手横握长棍挡在身前；1.0秒时 @kofi 上步朝她肩头劈下一剑，剑砍在她横在身前的长棍上"
+   },
+   "by": {
+    "en": "at 0.5s he steps in and cuts down from above his head",
+    "zh": "0.5秒时他上步从头顶劈下一剑"
+   },
+   "why": {
+    "en": "he wants her off the gate",
+    "zh": "他要把她从门口逼开"
+   },
+   "contact": {
+    "t": 1.0,
+    "on": "@ana",
+    "part": {
+     "en": "staff across her body",
+     "zh": "横在身前的长棍"
+    },
+    "cause": {
+     "en": "@kofi cuts down from above his head as he steps in",
+     "zh": "@kofi 上步从头顶劈下"
+    },
+    "end": {
+     "en": "the staff pressed down to her chest, her back foot sliding back half a step",
+     "zh": "长棍被压到她胸前，她后脚往后滑了半步"
+    }
+   },
+   "force": {
+    "size": "medium",
+    "angle": "three_quarter"
+   },
+   "_codes": "BL-W1",
+   "_power": "firm"
+  },
+  {
+   "type": "hit",
+   "who": "@ana",
+   "to": "@kofi",
+   "with": "@kofi",
+   "t": 3,
+   "power": "firm",
+   "contacts": 1,
+   "do": {
+    "en": "at 3.0s @kofi swings the sword down at @ana's head and the blade lands on the staff she holds level above her brow; then she drives the butt end of the staff into @kofi's ribs, her rear hand pushing it through",
+    "zh": "3.0秒时 @kofi 挥剑朝 @ana 的头劈下来，剑刃落在她横举在额前的长棍上；紧接着她把棍尾顶进 @kofi 的肋部，后手把长棍往前推送"
+   },
+   "by": {
+    "en": "at 2.5s her eyes follow the blade down onto the staff",
+    "zh": "2.5秒时她的眼睛跟着剑刃落到长棍上"
+   },
+   "why": {
+    "en": "his swing leaves his ribs open",
+    "zh": "他这一剑把肋部让了出来"
+   },
+   "contact": {
+    "t": 3.7,
+    "on": "@kofi",
+    "part": {
+     "en": "ribs",
+     "zh": "肋部"
+    },
+    "cause": {
+     "en": "@ana steps through and pushes the staff's butt end straight with both arms",
+     "zh": "@ana 上步，双臂把棍尾直直推出去"
+    },
+    "end": {
+     "en": "@kofi bent over the ribs, one step back, the sword still in his hand",
+     "zh": "@kofi 捂着肋部弯下腰，退了一步，剑还在手里"
+    }
+   },
+   "force": {
+    "size": "chest",
+    "angle": "three_quarter"
+   },
+   "_codes": "BL-W1 → GN-T3 → ST-W6"
+  },
+  {
+   "type": "confront",
+   "who": "@ana",
+   "to": "@kofi",
+   "t": 2,
+   "do": {
+    "en": "at 6.0s @kofi stumbles back against the stone water trough and the water slops over its rim",
+    "zh": "6.0秒时 @kofi 跌撞着退到石水槽边，水从槽沿溅了出来"
+   },
+   "force": {
+    "size": "full"
+   }
+  },
+  {
+   "type": "hit",
+   "who": "@ana",
+   "to": "@kofi",
+   "with": "@kofi",
+   "t": 2,
+   "power": "tap",
+   "contacts": 1,
+   "do": {
+    "en": "at 8.0s @ana flicks the front end of the staff up under @kofi's sword hand, and the sword spins out of his fingers and drops flat onto the paving stones",
+    "zh": "8.0秒时 @ana 把长棍前端往上一挑，挑在 @kofi 握剑的手下面，剑从他指间翻出去，平平地落在石板地上"
+   },
+   "by": {
+    "en": "at 7.8s her eyes drop to his sword hand",
+    "zh": "7.8秒时她的眼睛落到他握剑的手上"
+   },
+   "why": {
+    "en": "the hand is the only thing holding the sword",
+    "zh": "那把剑只靠那只手握着"
+   },
+   "contact": {
+    "t": 8.0,
+    "on": "@kofi",
+    "part": {
+     "en": "wrist",
+     "zh": "手腕"
+    },
+    "cause": {
+     "en": "@ana lifts the staff's front end with a snap of both wrists",
+     "zh": "@ana 双腕一抖，把棍前端挑起来"
+    },
+    "end": {
+     "en": "his right hand open and empty, the sword on the paving stones between them",
+     "zh": "他的右手张开，空着，剑落在两人之间的石板地上"
+    }
+   },
+   "force": {
+    "size": "close",
+    "angle": "three_quarter",
+    "on": "@kofi"
+   },
+   "_codes": "GN-W2"
+  },
+  {
+   "type": "hit",
+   "who": "@ana",
+   "to": "@kofi",
+   "with": "@kofi",
+   "t": 2,
+   "power": "light",
+   "contacts": 1,
+   "do": {
+    "en": "at 10.0s @ana sweeps the staff low across @kofi's lead ankle",
+    "zh": "10.0秒时 @ana 把长棍贴地横扫过 @kofi 的前脚脚腕"
+   },
+   "by": {
+    "en": "at 9.6s her eyes drop to his lead foot",
+    "zh": "9.6秒时她的眼睛落到他的前脚上"
+   },
+   "why": {
+    "en": "his weight sits on the lead foot",
+    "zh": "他的重心压在前脚上"
+   },
+   "contact": {
+    "t": 10.0,
+    "on": "@kofi",
+    "part": {
+     "en": "ankle",
+     "zh": "脚腕"
+    },
+    "cause": {
+     "en": "@ana's shaft knocks into @kofi's ribs side-on",
+     "zh": "@ana 把全身的重量送进这一记击打，落在 @kofi 的脚腕 上"
+    },
+    "end": {
+     "en": "@kofi's lead foot lifts off the stones, his weight tipping back",
+     "zh": "@kofi 的前脚被扫得离开石板地，重心往后倒"
+    }
+   },
+   "force": {
+    "size": "full",
+    "angle": "three_quarter"
+   },
+   "_codes": "GN-W4",
+   "_power": "firm"
+  },
+  {
+   "type": "hit",
+   "who": "@ana",
+   "to": "@kofi",
+   "with": "@kofi",
+   "t": 3,
+   "power": "firm",
+   "contacts": 1,
+   "peak": true,
+   "do": {
+    "en": "at 12.0s she pushes the end of the staff into his chest",
+    "zh": "12.0秒时她把棍头推在他胸口"
+   },
+   "by": {
+    "en": "at 11.5s her eyes stay on his chest",
+    "zh": "11.5秒时她的眼睛盯着他的胸口"
+   },
+   "why": {
+    "en": "his weight is already falling back",
+    "zh": "他的重心已经在往后倒"
+   },
+   "contact": {
+    "t": 12.0,
+    "on": "@kofi",
+    "part": {
+     "en": "chest",
+     "zh": "胸口"
+    },
+    "cause": {
+     "en": "@ana pushes the staff straight from her back foot as his foot leaves the ground",
+     "zh": "他的脚一离地，@ana 就从后脚发力把长棍直推出去"
+    },
+    "end": {
+     "en": "@kofi tips over backward, one hand reaching for the stones",
+     "zh": "@kofi 向后翻倒下去，一只手伸向石板地"
+    }
+   },
+   "force": {
+    "size": "close",
+    "angle": "three_quarter",
+    "on": "@kofi"
+   },
+   "_codes": "ST-W5"
+  },
+  {
+   "type": "confront",
+   "who": "@ana",
+   "to": "@kofi",
+   "t": 2,
+   "do": {
+    "en": "at 15.0s @kofi lands on his back on the paving stones and his shoulder thuds against the side of the stone water trough, and the water in it shivers",
+    "zh": "15.0秒时 @kofi 仰面落在石板地上，肩膀撞上石水槽的侧面，槽里的水跟着晃动"
+   },
+   "force": {
+    "size": "full"
+   }
+  },
+  {
+   "type": "listen",
+   "who": "@kofi",
+   "to": "@ana",
+   "t": 2,
+   "do": {
+    "en": "@kofi lies on his back on the paving stones by the stone water trough, his chest heaving, the end of @ana's staff resting on his chest",
+    "zh": "@kofi 仰面躺在石水槽旁的石板地上，胸口剧烈起伏，@ana 的棍头抵在他的胸口"
+   },
+   "by": {
+    "en": "at 17.0s his eyes climb the staff to @ana's face",
+    "zh": "17.0秒时他的眼睛顺着长棍往上，看到 @ana 的脸"
+   },
+   "why": {
+    "en": "the sword lies flat on the stones and the staff is on his chest",
+    "zh": "剑平躺在石板地上，棍头压在他的胸口"
+   },
+   "force": {
+    "size": "close",
+    "angle": "three_quarter"
+   }
+  }
+ ],
+ "end": {
+  "en": "@ana standing over @kofi with the staff's end resting on his chest, the sword flat on the paving stones",
+  "zh": "@ana 站在 @kofi 身前，棍头抵在他的胸口，剑平躺在石板地上"
+ },
+ "regime": "handheld",
+ "close_word": "texie"
+}

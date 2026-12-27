@@ -1,0 +1,4 @@
+interface:
+  display_name: CineDance · 生物设计
+  short_description: 分阶段设计写实生物的形体、面部与材质
+  default_prompt: 使用 cinedance-creature。按我的草图拟一份写实生物的灰模、面部和材质方案，先不生成。

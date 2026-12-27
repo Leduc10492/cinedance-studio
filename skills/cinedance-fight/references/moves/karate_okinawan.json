@@ -1,0 +1,86 @@
+{
+ "prefix": "OKI",
+ "style": "Karate (Okinawan, Goju-ryu open hand)",
+ "entries": [
+  {
+   "code": "OKI-H1",
+   "name": "Palm-heel strike (teisho-uchi)",
+   "kind": "strike",
+   "move": "The open hand, fingers bent back, drives the heel of the palm straight forward from the hip, the hips turning in behind it.",
+   "contact": "The heel of the palm lands under the chin or on the nose.",
+   "reaction": "The head jolts back and up, weight rocking onto the heels."
+  },
+  {
+   "code": "OKI-H2",
+   "name": "Knife-hand strike (shuto-uchi)",
+   "kind": "strike",
+   "move": "The open hand chops in a horizontal or diagonal arc from beside the ear, the outer edge leading, the hips snapping round behind it.",
+   "contact": "The outer edge of the hand lands on the side of the neck or the collarbone.",
+   "reaction": "The head jerks away from the strike, the shoulder sags."
+  },
+  {
+   "code": "OKI-H3",
+   "name": "Ridge-hand strike (haito-uchi)",
+   "kind": "strike",
+   "move": "The open hand swings in a wide horizontal arc from outside, thumb tucked under, the inner edge of the hand leading toward the side of the head.",
+   "contact": "The inner ridge of the hand lands on the temple or the neck.",
+   "reaction": "The head snaps sideways, the knees wobble."
+  },
+  {
+   "code": "OKI-H4",
+   "name": "Back-hand strike (haishu-uchi)",
+   "kind": "strike",
+   "move": "The open hand flicks out sideways from the opposite shoulder, the back of the hand leading as the elbow snaps straight.",
+   "contact": "The back of the hand slaps onto the face or the side of the head.",
+   "reaction": "The head turns sharply away, the eyes close."
+  },
+  {
+   "code": "OKI-H5",
+   "name": "Spear-hand thrust (nukite)",
+   "kind": "strike",
+   "move": "The open hand, fingers straight and pressed together, thrusts forward from the hip, the fingertips leading toward the solar plexus or throat.",
+   "contact": "The fingertips dig into the solar plexus or the base of the throat.",
+   "reaction": "The torso curls forward, the breath driven out, a step back."
+  },
+  {
+   "code": "OKI-H6",
+   "name": "Two-finger thrust (nihon-nukite)",
+   "kind": "strike",
+   "move": "The hand shoots forward from the guard with the index and middle fingers extended in a V, aimed at the eyes.",
+   "contact": "The two fingertips jab toward the eyes.",
+   "reaction": "The head flinches back and turns, both hands rising to cover the face."
+  },
+  {
+   "code": "OKI-H7",
+   "name": "Bent-wrist strike (ko-uchi)",
+   "kind": "strike",
+   "move": "The wrist bends down so the back of the wrist leads, swinging up in a short arc from below like a crane's head.",
+   "contact": "The top of the bent wrist lands under the chin or the armpit.",
+   "reaction": "The chin snaps upward, weight lifts onto the toes."
+  },
+  {
+   "code": "OKI-H8",
+   "name": "Flat-fist strike (hiraken-uchi)",
+   "kind": "strike",
+   "move": "The half-closed fist, fingers folded only at the middle knuckles, thrusts forward from the hip with the flat ridge of the knuckles leading.",
+   "contact": "The ridge of the second knuckles lands on the upper lip or the throat.",
+   "reaction": "The head snaps back, the hands come up."
+  },
+  {
+   "code": "OKI-H9",
+   "name": "Forefinger knuckle punch (ippon-ken)",
+   "kind": "strike",
+   "move": "The fist thrusts straight forward with the index-finger knuckle jutting out, focused onto one small point.",
+   "contact": "The single knuckle digs into the temple, ribs or a nerve point.",
+   "reaction": "The body flinches away from the point, the shoulder hunching."
+  },
+  {
+   "code": "OKI-H10",
+   "name": "Middle-finger knuckle punch (nakadaka-ippon-ken)",
+   "kind": "strike",
+   "move": "The fist drives straight forward with the middle knuckle raised out of the line of knuckles, the hips turning behind it.",
+   "contact": "The raised middle knuckle digs into the sternum or between the ribs.",
+   "reaction": "The torso curls around the point of impact, weight sinking."
+  }
+ ]
+}

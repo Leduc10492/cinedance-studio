@@ -1,0 +1,62 @@
+{
+ "prefix": "ST",
+ "style": "Stick, bo, jo, staff and oar (stage combat)",
+ "entries": [
+  {
+   "code": "ST-W1",
+   "name": "Overhead stick strike",
+   "kind": "weapon",
+   "move": "The stick lifts overhead in both hands and chops straight down the centre line as the front foot steps in and the knees bend, onto the opponent's raised staff or forearm.",
+   "contact": "The stick cracks down onto the opponent's horizontally held staff or guarding forearm.",
+   "reaction": "The opponent's guard is driven down and the knees buckle, weight sinking."
+  },
+  {
+   "code": "ST-W2",
+   "name": "Diagonal stick strike",
+   "kind": "weapon",
+   "move": "The stick swings from high over one shoulder down across the body toward the opponent's opposite knee, the hips turning and the rear foot pivoting behind it.",
+   "contact": "The stick clacks into the opponent's staff, forearm or outer thigh.",
+   "reaction": "The opponent's weight shifts off the struck leg and the body twists away."
+  },
+  {
+   "code": "ST-W3",
+   "name": "Horizontal stick strike",
+   "kind": "weapon",
+   "move": "The stick swings flat across at head or rib height, the hips and shoulders unwinding together, into the opponent's upright blocking staff or raised arm.",
+   "contact": "The stick slaps across the opponent's vertical staff or the outer arm.",
+   "reaction": "The opponent is knocked sideways a half-step, weight onto the outside foot."
+  },
+  {
+   "code": "ST-W4",
+   "name": "Rising stick strike",
+   "kind": "weapon",
+   "move": "The stick swings up from low beside the knee in a rising arc, the legs driving up out of a crouch behind it, into the opponent's lowered staff or forearm.",
+   "contact": "The stick raps up into the underside of the opponent's staff or forearm.",
+   "reaction": "The opponent's arms fly upward, chest opening, weight onto the heels."
+  },
+  {
+   "code": "ST-W5",
+   "name": "Stick-end thrust",
+   "kind": "weapon",
+   "move": "The front hand slides the staff forward through the rear hand as the rear foot pushes, the tip driving straight out at chest height toward the opponent's guard.",
+   "contact": "The blunt tip jabs into the opponent's guard or upper chest.",
+   "reaction": "The opponent's chest caves around the jab and they stumble back a step."
+  },
+  {
+   "code": "ST-W6",
+   "name": "Back-end staff strike",
+   "kind": "weapon",
+   "move": "After a front-end strike, the hands rotate the staff and the rear end swings forward and across in a short arc, the hips turning behind it, into the opponent's flank or forearm.",
+   "contact": "The butt end knocks into the opponent's forearm or ribs from the opposite side.",
+   "reaction": "The opponent bends sideways around the blow, weight dropping onto the near leg."
+  },
+  {
+   "code": "ST-W7",
+   "name": "Alternating two-end staff combination",
+   "kind": "weapon",
+   "move": "The staff spins in the hands so each end strikes in turn, front end high, back end low, front end high again, the feet stepping forward under each beat into the opponent's guard.",
+   "contact": "Each end raps the opponent's staff or forearms in quick succession.",
+   "reaction": "The opponent backpedals, guard flicking high and low, weight on the heels."
+  }
+ ]
+}

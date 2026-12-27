@@ -1,0 +1,158 @@
+{
+ "prefix": "FCS",
+ "style": "Filipino martial arts (stick)",
+ "entries": [
+  {
+   "code": "FCS-W1",
+   "name": "Diagonal stick strike (aldabis)",
+   "kind": "weapon",
+   "move": "The rattan stick swings from high on the shoulder down at a diagonal across the centre line toward the opponent's stick hand, the hips turning in behind it.",
+   "contact": "The stick cracks onto the opponent's stick or forearm at a slant.",
+   "reaction": "the arm is knocked down and across, weight onto the front foot"
+  },
+  {
+   "code": "FCS-W2",
+   "name": "Downward stick strike (bagsak)",
+   "kind": "weapon",
+   "move": "The stick rises above the head and drops straight down toward the opponent's raised stick or hand, the knees bending to drive the weight down with it.",
+   "contact": "The stick lands hard on the opponent's stick or wrist from above.",
+   "reaction": "the guard collapses downward, weight sinking"
+  },
+  {
+   "code": "FCS-W3",
+   "name": "Vertical stick strike (bartikal)",
+   "kind": "weapon",
+   "move": "The stick travels on a strictly vertical line from overhead down the centre toward the opponent's weapon hand, the elbow staying in front of the body.",
+   "contact": "The stick drops onto the opponent's weapon on the centre line.",
+   "reaction": "the weapon is driven down, the head dipping forward"
+  },
+  {
+   "code": "FCS-W4",
+   "name": "Reverse stick strike (ordabis)",
+   "kind": "weapon",
+   "move": "After a forehand swing the wrist turns over and the stick comes back along a backhand line toward the opponent's other side, the shoulder rolling through.",
+   "contact": "The backhand stick strikes the opponent's stick or forearm from the opposite side.",
+   "reaction": "the guard is knocked outward, weight onto the outside foot"
+  },
+  {
+   "code": "FCS-W5",
+   "name": "Short butt jab (kadyot)",
+   "kind": "weapon",
+   "move": "The hand drives the short butt end of the stick forward in a tight jab from chest height toward the opponent's hand or forearm, the body stepping in close.",
+   "contact": "The butt end knocks into the opponent's wrist or forearm.",
+   "reaction": "the arm jolts back, weight onto the heels"
+  },
+  {
+   "code": "FCS-W6",
+   "name": "Downward diagonal strike (pinahandog)",
+   "kind": "weapon",
+   "move": "The stick swings from above the shoulder down a diagonal path toward the opponent's opposite knee line, the hips dropping behind it.",
+   "contact": "The stick lands on the opponent's lowered stick or forearm at a downward slant.",
+   "reaction": "the guard is pushed low and across, weight onto the front leg"
+  },
+  {
+   "code": "FCS-W7",
+   "name": "Upward diagonal strike (pinasaka)",
+   "kind": "weapon",
+   "move": "The stick starts low by the hip and rises on a diagonal toward the opponent's opposite shoulder, the legs lifting the body into it.",
+   "contact": "The stick catches the opponent's weapon arm from below at a slant.",
+   "reaction": "the arm is lifted and turned, weight rising onto the toes"
+  },
+  {
+   "code": "FCS-W8",
+   "name": "Vertical downward strike (pinatindog)",
+   "kind": "weapon",
+   "move": "The stick is raised straight up and brought down vertically toward the opponent's weapon hand, the rear foot pushing the body forward.",
+   "contact": "The stick drops onto the opponent's hand or stick from directly above.",
+   "reaction": "the hand sinks and the shoulders dip, weight onto the front foot"
+  },
+  {
+   "code": "FCS-W9",
+   "name": "Horizontal stick strike (planchada)",
+   "kind": "weapon",
+   "move": "The stick swings flat at shoulder height from one side to the other, the hips turning fully to drive it across.",
+   "contact": "The stick lands flat across the opponent's raised stick or forearm.",
+   "reaction": "the guard is swept sideways, weight onto the far foot"
+  },
+  {
+   "code": "FCS-W10",
+   "name": "Wrist-flick strike (pintok)",
+   "kind": "weapon",
+   "move": "The forearm stays still while the wrist snaps the stick tip out and back in a short whipping arc toward the opponent's hand.",
+   "contact": "The stick tip snaps onto the back of the opponent's hand.",
+   "reaction": "the hand jerks back and the weapon wavers, weight barely shifting"
+  },
+  {
+   "code": "FCS-W11",
+   "name": "Circular strike (redondo)",
+   "kind": "weapon",
+   "move": "The wrist whirls the stick in a full circle beside the head and lets it come around again toward the opponent's guard, the body staying upright and turning slightly.",
+   "contact": "The stick lands at the end of the circle on the opponent's raised stick.",
+   "reaction": "the guard is spun aside, weight onto the back foot"
+  },
+  {
+   "code": "FCS-W12",
+   "name": "Stick thrust (saksak)",
+   "kind": "weapon",
+   "move": "The hand drives the stick tip straight forward from the hip toward the opponent's chest, the rear leg pushing the body behind it like a lunge.",
+   "contact": "The stick tip knocks into the opponent's chest guard or stick.",
+   "reaction": "the torso rocks back, weight onto the heels"
+  },
+  {
+   "code": "FCS-W13",
+   "name": "Rising stick strike (salok)",
+   "kind": "weapon",
+   "move": "The stick drops low and swings upward on a rising arc toward the opponent's stick hand, the knees extending to lift the body behind it.",
+   "contact": "The stick catches the opponent's weapon hand from below.",
+   "reaction": "the arm is flung upward, weight lifting onto the toes"
+  },
+  {
+   "code": "FCS-W14",
+   "name": "Rising butt strike (sikwat)",
+   "kind": "weapon",
+   "move": "The hand drives the short butt end of the stick upward in a short arc toward the opponent's forearm, the elbow lifting from close range.",
+   "contact": "The butt end knocks up into the opponent's forearm.",
+   "reaction": "the arm jolts upward, weight onto the heels"
+  },
+  {
+   "code": "FCS-W15",
+   "name": "Inward high diagonal strike",
+   "kind": "weapon",
+   "move": "The stick swings from high behind the shoulder diagonally downward and inward toward the opponent's opposite side, the hips turning through the strike.",
+   "contact": "The stick lands on the opponent's raised stick or forearm at a downward inward slant.",
+   "reaction": "the guard is driven down and across, weight onto the inside foot"
+  },
+  {
+   "code": "FCS-W16",
+   "name": "Continuous double-stick circling (redonda)",
+   "kind": "weapon",
+   "move": "Two sticks circle alternately beside the head, each one swinging down and through while the other loops back up, the fighter advancing with small steps.",
+   "contact": "The sticks rain down in turn on the opponent's raised weapon.",
+   "reaction": "the opponent backs up under the pressure, weight on the rear foot"
+  },
+  {
+   "code": "FCS-W17",
+   "name": "Up-down stick series (rompida)",
+   "kind": "weapon",
+   "move": "The stick strikes upward and immediately downward on the same line in a fast vertical rhythm, the wrist reversing at the top and bottom.",
+   "contact": "The stick knocks the opponent's weapon from below and then from above.",
+   "reaction": "the guard is shaken up and down, weight unsettled on both feet"
+  },
+  {
+   "code": "FCS-W18",
+   "name": "Double-stick weaving (sinawali)",
+   "kind": "weapon",
+   "move": "Two sticks weave in alternating diagonal and horizontal strikes, the arms crossing and uncrossing in front of the body like a loom.",
+   "contact": "The sticks clack against the partner's sticks in a steady rhythm.",
+   "reaction": "the partner mirrors the pattern, weight shifting side to side"
+  },
+  {
+   "code": "FCS-T1",
+   "name": "Rising stick parry (tagang pasumala)",
+   "kind": "defence",
+   "move": "The stick rises from a low guard upward and outward to meet the incoming stick, the body stepping off the line at the same moment.",
+   "contact": "The stick meets the opponent's incoming stick and deflects it upward.",
+   "reaction": "the attacking arm is lifted wide, weight carried forward past the defender"
+  }
+ ]
+}

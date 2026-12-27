@@ -1,0 +1,46 @@
+{
+ "prefix": "KAT",
+ "style": "Katana (stage combat)",
+ "entries": [
+  {
+   "code": "KAT-W1",
+   "name": "Diagonal cut (kesa-giri)",
+   "kind": "weapon",
+   "move": "Both hands drive the katana down on a diagonal from above the right shoulder toward the opponent's opposite hip line, the hips turning and the rear foot pushing the cut through.",
+   "contact": "The edge meets the opponent's raised blade on the diagonal with a ringing clash.",
+   "reaction": "The opponent's blade is beaten down and his arms jar, weight dropping onto the back foot."
+  },
+  {
+   "code": "KAT-W2",
+   "name": "Rising cut",
+   "kind": "weapon",
+   "move": "The katana sweeps up from low to high on a diagonal from the knee line toward the opposite shoulder, the body rising and turning with the blade.",
+   "contact": "The edge meets and knocks the opponent's blade upward.",
+   "reaction": "The opponent's sword is thrown up and his torso opens, weight rocking back."
+  },
+  {
+   "code": "KAT-W3",
+   "name": "Horizontal cut",
+   "kind": "weapon",
+   "move": "The katana sweeps flat across at chest height from one side to the other, the hips rotating fully to carry the blade through.",
+   "contact": "The flat sweep meets the opponent's vertical guard blade side-on.",
+   "reaction": "The opponent's blade is driven sideways and he steps off the line."
+  },
+  {
+   "code": "KAT-W4",
+   "name": "Thrust",
+   "kind": "weapon",
+   "move": "Both hands drive the katana straight forward point-first along the center line, the front foot lunging in and the rear leg straightening behind it.",
+   "contact": "The point is caught and deflected by the opponent's blade.",
+   "reaction": "The opponent turns his body aside, letting the point slide off his guard."
+  },
+  {
+   "code": "KAT-W5",
+   "name": "Hilt strike",
+   "kind": "strike",
+   "move": "At close range the swordsman drives the end of the katana hilt straight forward into the opponent's face or chest, both hands on the grip, the body stepping in.",
+   "contact": "The pommel of the hilt lands on the face or sternum.",
+   "reaction": "The head snaps back and the opponent stumbles backward, guard opening."
+  }
+ ]
+}

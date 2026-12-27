@@ -1,0 +1,4 @@
+interface:
+  display_name: CineDance · 表演指导
+  short_description: 把人物意图写成视线、动作、停顿与台词节奏
+  default_prompt: 使用 cinedance-acting。把这段对白里的犹豫写成手部动作、视线和停顿，保留每句原文。

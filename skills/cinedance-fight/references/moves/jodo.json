@@ -1,0 +1,102 @@
+{
+ "prefix": "JO",
+ "style": "Jodo",
+ "entries": [
+  {
+   "code": "JO-W1",
+   "name": "Forward-grip strike (Honte uchi)",
+   "kind": "weapon",
+   "move": "Both hands hold the jo palms down, the stick rises over the head and swings down on a straight vertical line toward the opponent's head, the hips settling and the rear foot sliding in behind it.",
+   "contact": "The tip end meets the opponent's raised sword or stops just above the wrist of the sword hand with a firm wooden knock.",
+   "reaction": "The sword arms are driven down and inward, weight sinking onto the front foot; the head ducks back from the line."
+  },
+  {
+   "code": "JO-W2",
+   "name": "Reverse-grip strike (Gyakute uchi)",
+   "kind": "weapon",
+   "move": "With the rear hand turned palm up, the jo swings from low behind the body up and over in a reversed arc and comes down diagonally at the opponent's temple or wrists as the hips turn into it.",
+   "contact": "The far end lands on the sword guard or on the forearms as a blunt diagonal knock.",
+   "reaction": "The arms jolt sideways and the torso twists away from the strike, weight shifting to the far foot."
+  },
+  {
+   "code": "JO-W3",
+   "name": "Turning thrust (Kaeshi zuki)",
+   "kind": "weapon",
+   "move": "The jo flips end over end in both hands so the rear end becomes the tip, and the stick drives straight forward at solar-plexus height as the front foot slides in.",
+   "contact": "The rounded end presses into the opponent's chest or stomach as a blunt push.",
+   "reaction": "The torso folds forward around the stick, weight thrown back onto the heels."
+  },
+  {
+   "code": "JO-W4",
+   "name": "Reverse-grip thrust (Gyakute zuki)",
+   "kind": "weapon",
+   "move": "The rear hand turns palm up and the jo slides through the front hand in a straight thrust to the opponent's face or chest, the body stepping in behind the end of the stick.",
+   "contact": "The rounded end stops at or presses against the chest, a blunt jolt.",
+   "reaction": "The head and chest recoil backward, weight rocking onto the back foot."
+  },
+  {
+   "code": "JO-W5",
+   "name": "Pull-and-drop strike (Hiki otoshi uchi)",
+   "kind": "weapon",
+   "move": "The jo is pulled back along the body and lifted, then drops on a short vertical arc onto the opponent's sword or forearms as the hips sink.",
+   "contact": "The stick lands on the sword's back or the wrists, knocking the blade toward the floor.",
+   "reaction": "The sword tip dips to the ground and the shoulders pitch forward over the front foot."
+  },
+  {
+   "code": "JO-T1",
+   "name": "Winding drop (Maki otoshi)",
+   "kind": "control",
+   "move": "The jo circles around the opponent's blade in a tight spiral from inside to outside, then presses down and out, levering the sword out of the hands.",
+   "contact": "The stick binds on the flat of the sword near the guard and wrenches it downward.",
+   "reaction": "The sword slips from the hands to the floor; the opponent's arms swing out to the side and weight tips forward."
+  },
+  {
+   "code": "JO-T2",
+   "name": "Reeling attach (Kuri tsuke)",
+   "kind": "control",
+   "move": "The jo slides along the opponent's forearms, the hands reeling the stick in a small circle until it pins the wrists against the opponent's own body.",
+   "contact": "The shaft presses across the forearms, trapping them flat against the stomach.",
+   "reaction": "The opponent's arms are locked low, the torso bends forward and weight sags onto the toes."
+  },
+  {
+   "code": "JO-T3",
+   "name": "Reeling release (Kuri hanashi)",
+   "kind": "control",
+   "move": "After pinning the forearms, the jo reels around them and snaps outward, flinging the opponent's arms away and opening the line.",
+   "contact": "The shaft sweeps across the forearms and throws them aside.",
+   "reaction": "The opponent stumbles back and to the side, arms flung wide, weight on the heels."
+  },
+  {
+   "code": "JO-G1",
+   "name": "Body charge (Tai atari)",
+   "kind": "control",
+   "move": "The jo is held across the body in both hands and the whole torso steps in, ramming the shaft against the opponent's chest and arms.",
+   "contact": "The shaft slams flat across the chest and upper arms.",
+   "reaction": "The opponent is shoved straight back, feet skidding, weight thrown onto the heels."
+  },
+  {
+   "code": "JO-W6",
+   "name": "Thrust-evasion strike (Tsuki hazushi uchi)",
+   "kind": "weapon",
+   "move": "The body slips off line from the sword's thrust with a diagonal step as the jo swings up and comes down on the opponent's forearms or head in one motion.",
+   "contact": "The stick knocks onto the sword hands or stops at the top of the head.",
+   "reaction": "The sword drops out of line and the opponent's shoulders pitch forward and down."
+  },
+  {
+   "code": "JO-W7",
+   "name": "Torso sweep strike (Dobarai uchi)",
+   "kind": "weapon",
+   "move": "The jo swings horizontally from the rear shoulder across at waist height, the hips turning fully behind it as the front foot steps to the side.",
+   "contact": "The shaft knocks across the opponent's sword or the side of the ribs as blunt horizontal contact.",
+   "reaction": "The torso bends sideways away from the hit, weight sliding onto the far foot."
+  },
+  {
+   "code": "JO-W8",
+   "name": "Body-evasion strike (Tai hazushi uchi)",
+   "kind": "weapon",
+   "move": "The body steps back and off the line as the sword descends through empty space, then the jo rises and drops onto the opponent's arms as they finish the swing.",
+   "contact": "The stick knocks down on the forearms or the sword's back after the miss.",
+   "reaction": "The opponent's arms are driven toward the floor and they overbalance forward onto the front foot."
+  }
+ ]
+}

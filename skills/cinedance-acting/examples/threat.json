@@ -1,0 +1,308 @@
+{
+ "id": "threat",
+ "speech": "English",
+ "tone": "live",
+ "sound": [
+  "a fridge motor in the kitchen and a car passing in the street",
+  "厨房里冰箱的压缩机在转，街上驶过一辆车"
+ ],
+ "people": {
+  "@vittorio": {
+   "want": [
+    "to make the boy put the money back himself",
+    "想让这孩子自己把钱放回去"
+   ],
+   "task": {
+    "against": [
+     "the boy's years at his tables since the age of fifteen",
+     "这孩子从十五岁起在他店里端盘子的这些年"
+    ],
+    "tactic": [
+     "his hands keep the boy's glass full and turned toward the boy, and leave the money on the table between them",
+     "他的手让这孩子的酒杯一直满着、朝着这孩子，钱就留在两人之间的桌上"
+    ],
+    "eyes": [
+     "steady on the boy; on the banknotes while he counts",
+     "稳稳地看着这孩子；点钱时看着钞票"
+    ],
+    "inner": [
+     "the boy puts it back tonight, and everything stays as it was",
+     "这孩子今晚把钱放回去，一切就照旧"
+    ]
+   }
+  },
+  "@luka": {
+   "want": [
+    "to get out of the door tonight",
+    "想今晚就走出这扇门"
+   ],
+   "hides": [
+    "that he took the money from the till",
+    "钱是他从钱箱里拿的"
+   ],
+   "tell": [
+    14.8,
+    "he wipes his dry palms down the front of his apron, twice",
+    "他在围裙前面擦干燥的手掌，擦两下"
+   ],
+   "task": {
+    "against": [
+     "the glass the old man poured him and the order to sit",
+     "老人给他倒好的酒和那句叫他坐下的话"
+    ],
+    "tactic": [
+     "his hands keep busy with the chairs and his apron, so that the old man sees a waiter with work to finish",
+     "他的手一直忙着椅子和围裙，好让老人看到一个还有活要干的伙计"
+    ],
+    "eyes": [
+     "on the chairs and the front door; on the old man's hands, then the full glass",
+     "看着椅子和前门；看着老人的手，再看那杯满的酒"
+    ],
+    "inner": [
+     "if he sits down, the old man will ask",
+     "他一坐下，老人就会问"
+    ]
+   }
+  }
+ },
+ "props": {
+  "tray": {
+   "holder": null
+  },
+  "glasses": {
+   "name": [
+    "the two glasses",
+    "两只酒杯"
+   ],
+   "states": [
+    [
+     [
+      "empty, side by side",
+      "空的，并排放着"
+     ],
+     0,
+     6.2,
+     [
+      "on the corner table by the bottle",
+      "在角落桌上，酒瓶旁边"
+     ]
+    ],
+    [
+     [
+      "one full in front of each chair",
+      "每把椅子前各有一杯满的"
+     ],
+     6.2,
+     24.4,
+     [
+      "on the corner table",
+      "在角落桌上"
+     ]
+    ],
+    [
+     [
+      "full, lifted to drink",
+      "满的，举起来喝"
+     ],
+     24.4,
+     26,
+     [
+      "in @luka's hands",
+      "在 @luka 手里"
+     ]
+    ]
+   ]
+  }
+ },
+ "beats": [
+  {
+   "type": "establish",
+   "who": "@vittorio",
+   "to": "@luka",
+   "t": 5,
+   "thing": "tray",
+   "do": [
+    "@vittorio sits at the corner table counting banknotes from the steel cash tray into small stacks; across the room @luka lifts chairs onto the tables, one by one",
+    "@vittorio 坐在角落的桌边，把钢制钱盘里的钞票点成一小叠一小叠；屋子另一头， @luka 把椅子一把一把架到桌上"
+   ],
+   "by": [
+    3.5,
+    "he lays the last note on its stack and taps the stack square, twice, his eyes on the notes",
+    "他把最后一张钞票放到那叠上，把那叠敲齐，敲两下，眼睛看着钞票"
+   ],
+   "why": [
+    "the count is done and he knows the number",
+    "钱点完了，数目他心里有数"
+   ],
+   "force": {
+    "setup": "D",
+    "size": "medium",
+    "angle": "three_quarter"
+   },
+   "shot": "medium, three-quarter on Vittorio from behind the guest chair"
+  },
+  {
+   "type": "talk",
+   "who": "@vittorio",
+   "to": "@luka",
+   "t": 5,
+   "thing": "glasses",
+   "do": [
+    "@vittorio sits at the corner table; @luka holds an upturned chair in both hands; at 8.6s @luka sets the chair back down on its legs",
+    "@vittorio 坐在角落的桌边； @luka 双手拿着一把倒过来的椅子； 8.6秒时 @luka 把椅子翻正放回地上"
+   ],
+   "by": [
+    6.2,
+    "he pours red wine into both glasses and slides one across to the empty chair facing him",
+    "他往两只杯子里倒上红酒，把一杯推到对面那把空椅子前"
+   ],
+   "why": [
+    "a guest at his table drinks",
+    "到他桌上的客人就得喝一杯"
+   ],
+   "face": [
+    "his eyes steady on the boy, his mouth closed after the last word",
+    "他的眼睛稳稳地看着这孩子，说完最后一个词嘴就合上"
+   ],
+   "say": [
+    {
+     "who": "@vittorio",
+     "line": "Sit. Drink with me.",
+     "t": 6.8,
+     "act": "invites him",
+     "colour": "warmly",
+     "shape": "the last word dropping",
+     "cause": "while he pours",
+     "zh": "一边倒酒一边温暖地请他，最后一个词往下落"
+    }
+   ],
+   "force": {
+    "setup": "B",
+    "size": "medium"
+   },
+   "shot": "medium, over Luka's shoulder onto Vittorio"
+  },
+  {
+   "type": "talk",
+   "who": "@luka",
+   "to": "@vittorio",
+   "t": 6,
+   "do": [
+    "@luka sits on the front edge of the chair across the corner table from @vittorio, his apron still tied",
+    "@luka 坐在角落桌对面那把椅子的前沿，正对 @vittorio ，围裙还系着"
+   ],
+   "by": [
+    11.2,
+    "he perches on the front edge of the chair, his knees turned toward the front door",
+    "他只坐在椅子前沿，膝盖朝着前门"
+   ],
+   "why": [
+    "he needs to be up and gone at the first chance",
+    "他要一有机会就起身走人"
+   ],
+   "say": [
+    {
+     "who": "@luka",
+     "line": "I should finish the chairs.",
+     "t": 12,
+     "act": "answers",
+     "colour": "briskly",
+     "shape": "a fraction too fast",
+     "cause": "half rising from the chair",
+     "zh": "干脆地回答，从椅子上半站起来，快了半拍"
+    }
+   ],
+   "listens": {
+    "who": "@vittorio",
+    "wants": [
+     "to let the boy hear his own excuse",
+     "想让这孩子听清自己的借口"
+    ],
+    "by": [
+     13.6,
+     "he turns the full glass a quarter turn toward @luka",
+     "他把那杯满的酒朝 @luka 转了四分之一圈"
+    ]
+   },
+   "force": {
+    "size": "chest",
+    "angle": "deep_34"
+   },
+   "shot": "chest-up, deep three-quarter on Luka, Vittorio soft at the edge"
+  },
+  {
+   "type": "talk",
+   "who": "@vittorio",
+   "to": "@luka",
+   "t": 6,
+   "peak": true,
+   "key": 17.5,
+   "do": [
+    "@vittorio sits across the corner table from @luka, the stacks of banknotes between them; after his line his mouth closes; at 20.6s his hand returns to the banknotes",
+    "@vittorio 隔着角落的桌子坐在 @luka 对面，几叠钞票在两人之间；说完那句话他的嘴合上； 20.6秒时他的手回到钞票上"
+   ],
+   "by": [
+    17.5,
+    "he reaches across the table and straightens the collar of @luka's shirt with two fingers, his eyes steady on the boy",
+    "他隔着桌子伸手，用两根手指把 @luka 的衬衫领子抚平，眼睛稳稳地看着这孩子"
+   ],
+   "why": [
+    "he has done it since the boy was fifteen",
+    "这孩子十五岁起他就这么做"
+   ],
+   "say": [
+    {
+     "who": "@vittorio",
+     "line": "The till's short, Luka.",
+     "t": 18.4,
+     "act": "tells him",
+     "colour": "warmly",
+     "shape": "leaning hard on his name",
+     "cause": "two fingers on his collar",
+     "zh": "温暖地告诉他，两根手指搭在他领子上，重音压在他的名字上"
+    }
+   ],
+   "force": {
+    "size": "close",
+    "angle": "ots"
+   },
+   "shot": "close-up, over Luka's shoulder onto Vittorio, his two fingers at the boy's collar"
+  },
+  {
+   "type": "listen",
+   "who": "@luka",
+   "to": "@vittorio",
+   "t": 4,
+   "thing": "glasses",
+   "do": [
+    "@luka sits on the front edge of the chair, his hands around the full glass",
+    "@luka 坐在椅子前沿，双手捧着那杯满的酒"
+   ],
+   "by": [
+    23,
+    "his hands tighten around the full glass and stay there",
+    "他的双手把那杯满的酒握紧，就那样停着"
+   ],
+   "why": [
+    "the old man has known all along",
+    "老人一直都知道"
+   ],
+   "turn": {
+    "t": 24.4,
+    "cause": [
+     "he takes the old man's terms",
+     "他接受了老人的条件"
+    ],
+    "by": [
+     "he lifts the glass in both hands and drinks",
+     "他双手举起酒杯喝下去"
+    ]
+   },
+   "force": {
+    "size": "medium",
+    "angle": "three_quarter"
+   },
+   "shot": "medium, three-quarter on Luka, the glass in his hands"
+  }
+ ]
+}

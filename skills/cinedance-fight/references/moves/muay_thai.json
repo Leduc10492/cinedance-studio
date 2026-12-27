@@ -1,0 +1,326 @@
+{
+ "prefix": "MT",
+ "style": "Muay Thai",
+ "entries": [
+  {
+   "code": "MT-H1",
+   "name": "Jab",
+   "kind": "strike",
+   "move": "The lead fist shoots straight out from the chin to the opponent's face, the lead shoulder rolling forward to cover the jaw, then snaps straight back to the high guard.",
+   "contact": "The front knuckles land flat on the nose or mouth.",
+   "reaction": "The head snaps back, weight rocking onto the heels."
+  },
+  {
+   "code": "MT-H2",
+   "name": "Cross",
+   "kind": "strike",
+   "move": "The rear fist drives straight from the chin to the opponent's face as the rear hip and shoulder turn in and the rear heel pivots out, the lead hand staying high at the cheek.",
+   "contact": "The front knuckles land square on the chin or nose.",
+   "reaction": "The head snaps back and turns, weight dropping onto the back foot."
+  },
+  {
+   "code": "MT-H3",
+   "name": "Hook",
+   "kind": "strike",
+   "move": "The bent arm swings a short horizontal arc at shoulder height into the side of the opponent's head, elbow level with the fist, the hips and lead foot pivoting to drive it.",
+   "contact": "The knuckles land on the jaw hinge or temple from the side.",
+   "reaction": "The head whips sideways away from the punch, weight spilling onto the far leg."
+  },
+  {
+   "code": "MT-H4",
+   "name": "Uppercut",
+   "kind": "strike",
+   "move": "The fist drops slightly and rises vertically between the opponent's arms to the chin, the knees extending and the same-side hip lifting behind it.",
+   "contact": "The knuckles land upward under the chin.",
+   "reaction": "The chin jerks up and the head tips back, heels lifting for an instant."
+  },
+  {
+   "code": "MT-H5",
+   "name": "Body rip (body hook)",
+   "kind": "strike",
+   "move": "The bent arm digs up on a rising diagonal into the opponent's side under the ribs, the knees dipping and the hip turning through the punch.",
+   "contact": "The knuckles sink into the floating ribs or liver at an upward angle.",
+   "reaction": "The body folds sideways around the punch, weight sagging onto the near leg."
+  },
+  {
+   "code": "MT-H6",
+   "name": "Overhand",
+   "kind": "strike",
+   "move": "The rear fist loops up and over the opponent's lead guard on a high descending arc, the torso rolling forward and down behind it.",
+   "contact": "The knuckles land on the side or top of the head from above.",
+   "reaction": "The head drives down and sideways, the knees buckling slightly."
+  },
+  {
+   "code": "MT-H7",
+   "name": "Spinning backfist",
+   "kind": "strike",
+   "move": "The fighter spins on the lead foot, turning the back to the opponent, and the rear arm unfolds in a wide horizontal arc at head height, eyes finding the target over the shoulder.",
+   "contact": "The back of the fist lands across the cheek or temple.",
+   "reaction": "The head is knocked sideways in the direction of the spin, weight stumbling onto the far foot."
+  },
+  {
+   "code": "MT-H8",
+   "name": "Superman punch",
+   "kind": "strike",
+   "move": "The rear leg kicks back as if to knee, then snaps backward while the body leaps forward and the rear fist drives straight over the top to the face, the body stretched in one line.",
+   "contact": "The knuckles land on the face at the end of the leap.",
+   "reaction": "The head snaps back, weight thrown onto the heels."
+  },
+  {
+   "code": "MT-K1",
+   "name": "Inside low kick",
+   "kind": "kick",
+   "move": "The rear shin swings a low arc into the inside of the opponent's lead thigh, the standing foot pivoting and the hips turning over, the same-side arm swinging down for balance.",
+   "contact": "The shin lands across the inner thigh just above the knee.",
+   "reaction": "The lead leg buckles outward, weight shifting onto the rear leg."
+  },
+  {
+   "code": "MT-K2",
+   "name": "Outside low kick",
+   "kind": "kick",
+   "move": "The rear shin swings a low, slightly downward arc into the outside of the opponent's lead thigh, the hips turning fully over as the standing heel pivots toward the target.",
+   "contact": "The shin chops across the outer thigh above the knee.",
+   "reaction": "The struck leg folds inward, weight dropping and the body tilting toward the kick."
+  },
+  {
+   "code": "MT-K3",
+   "name": "Body kick (mid roundhouse)",
+   "kind": "kick",
+   "move": "The rear leg swings up in a straight-legged arc at rib height, the hips turning over and the standing heel pivoting, the same-side arm sweeping back for balance.",
+   "contact": "The shin slams across the ribs below the raised arm.",
+   "reaction": "The torso folds sideways away from the kick, weight sliding onto the far leg."
+  },
+  {
+   "code": "MT-K4",
+   "name": "Head kick (high roundhouse)",
+   "kind": "kick",
+   "move": "The rear leg rises in a high arc to head height, the hips fully turned over and the body leaning back, the standing heel pivoting toward the target.",
+   "contact": "The lower shin lands across the side of the neck or jaw.",
+   "reaction": "The head is knocked sideways, the knees giving way to the far side."
+  },
+  {
+   "code": "MT-K5",
+   "name": "Switch kick",
+   "kind": "kick",
+   "move": "The fighter hops to swap the feet in place, then the new rear leg swings straight up in a roundhouse arc to the body or head, the hips turning over.",
+   "contact": "The shin lands across the ribs or the side of the head.",
+   "reaction": "The body bends sideways away from the kick, weight shifting onto the far leg."
+  },
+  {
+   "code": "MT-K6",
+   "name": "Jumping roundhouse kick",
+   "kind": "kick",
+   "move": "The fighter springs off the ground and, in the air, swings one shin in a high horizontal arc to the head, landing back in guard.",
+   "contact": "The shin lands across the side of the head or the shoulder.",
+   "reaction": "The head and shoulders are knocked sideways, the feet stumbling to the far side."
+  },
+  {
+   "code": "MT-K7",
+   "name": "Question-mark kick",
+   "kind": "kick",
+   "move": "The rear knee rises as if for a low or body kick, then the hips turn over and the shin whips upward and around in a hooking curve to the head.",
+   "contact": "The instep or shin lands on the side of the head over the lowered guard.",
+   "reaction": "The head snaps sideways, weight collapsing onto the far leg."
+  },
+  {
+   "code": "MT-K8",
+   "name": "Spinning back kick",
+   "kind": "kick",
+   "move": "The fighter turns the back to the opponent, looks over the shoulder, and drives the rear heel straight backward into the midsection, the body leaning away in one line behind it.",
+   "contact": "The heel lands flat on the stomach or solar plexus.",
+   "reaction": "The torso folds forward and the receiver is pushed straight back off the feet."
+  },
+  {
+   "code": "MT-K9",
+   "name": "Spinning heel kick",
+   "kind": "kick",
+   "move": "The fighter spins and the straightened rear leg sweeps a wide horizontal arc at head height, the heel leading, the torso leaning away to counterbalance.",
+   "contact": "The heel lands across the jaw or side of the head.",
+   "reaction": "The head whips sideways and the body spins after it, weight falling to the far side."
+  },
+  {
+   "code": "MT-K10",
+   "name": "Cartwheel kick",
+   "kind": "kick",
+   "move": "The fighter plants one hand on the floor and turns the body sideways and upside down, and the top leg chops down in an arc onto the opponent.",
+   "contact": "The heel or shin lands on the head or collarbone from above.",
+   "reaction": "The head and shoulders drop under the blow, the knees bending."
+  },
+  {
+   "code": "MT-K11",
+   "name": "Lead teep (front push kick)",
+   "kind": "kick",
+   "move": "The lead knee lifts high and the lead foot pushes straight out into the opponent's midsection, the hips thrusting forward and the body leaning slightly back behind the sole.",
+   "contact": "The ball or flat of the foot lands on the stomach or chest.",
+   "reaction": "The receiver is shoved straight back, weight onto the heels, torso folding slightly."
+  },
+  {
+   "code": "MT-K12",
+   "name": "Rear teep (rear push kick)",
+   "kind": "kick",
+   "move": "The rear knee chambers up past the lead leg and the rear foot drives straight forward into the midsection, the hips pushing through behind it.",
+   "contact": "The sole lands flat on the stomach or chest.",
+   "reaction": "The receiver is driven back several steps, the arms flying forward."
+  },
+  {
+   "code": "MT-K13",
+   "name": "Side push kick",
+   "kind": "kick",
+   "move": "The hips turn side-on, the knee chambers across the body, and the foot pushes straight out sideways into the opponent's body, the torso leaning away in line with the leg.",
+   "contact": "The heel and outer edge of the foot land on the ribs or hip.",
+   "reaction": "The receiver is pushed sideways and back, weight off the near leg."
+  },
+  {
+   "code": "MT-K14",
+   "name": "Jumping switch teep",
+   "kind": "kick",
+   "move": "The fighter hops and switches legs in the air, and the new lead foot drives straight forward into the midsection as he lands.",
+   "contact": "The sole lands on the stomach or chest.",
+   "reaction": "The receiver is knocked straight back, weight onto the heels."
+  },
+  {
+   "code": "MT-K15",
+   "name": "Slapping teep",
+   "kind": "kick",
+   "move": "The knee lifts high and the foot extends forward and down in a stamping slap onto the opponent's thigh or hip, the body leaning back.",
+   "contact": "The sole slaps down onto the front of the thigh or hip.",
+   "reaction": "The leg is jammed backward, the receiver's posture breaking forward."
+  },
+  {
+   "code": "MT-K16",
+   "name": "Straight knee",
+   "kind": "kick",
+   "move": "Both hands pull the opponent's head or shoulders down while the rear knee drives straight forward and up into the body, the hips thrusting forward and the standing heel lifting.",
+   "contact": "The point of the knee lands on the stomach or chest.",
+   "reaction": "The torso folds forward over the knee, weight sagging onto the receiver's toes."
+  },
+  {
+   "code": "MT-K17",
+   "name": "Curved knee",
+   "kind": "kick",
+   "move": "The knee swings out and around in a short sideways arc into the opponent's ribs, the hip turning over behind it from the clinch.",
+   "contact": "The inside of the knee lands on the side of the ribs.",
+   "reaction": "The body bends sideways away from the knee, weight onto the far leg."
+  },
+  {
+   "code": "MT-K18",
+   "name": "Diagonal knee",
+   "kind": "kick",
+   "move": "From the clinch the rear knee drives on an upward slant across the body into the opponent's side, the hips turning and pushing forward.",
+   "contact": "The knee lands diagonally into the ribs or the side of the stomach.",
+   "reaction": "The torso crumples to the side, the receiver's weight sinking."
+  },
+  {
+   "code": "MT-K19",
+   "name": "Horizontal knee",
+   "kind": "kick",
+   "move": "The knee lifts to hip height and swings across horizontally into the opponent's side, the standing foot pivoting as the hips turn.",
+   "contact": "The inside of the knee lands across the ribs.",
+   "reaction": "The body bends sideways away from the strike, weight sliding to the far foot."
+  },
+  {
+   "code": "MT-K20",
+   "name": "Long knee",
+   "kind": "kick",
+   "move": "The fighter steps or skips forward, the body leaning back, and the rear knee drives a long straight line into the opponent's midsection.",
+   "contact": "The point of the knee lands on the stomach or solar plexus.",
+   "reaction": "The receiver folds forward and is driven back, weight onto the heels."
+  },
+  {
+   "code": "MT-K21",
+   "name": "Small knee",
+   "kind": "kick",
+   "move": "Inside the clinch, the knee lifts in a short sharp jab into the opponent's thigh or stomach without a wind-up.",
+   "contact": "The knee lands on the thigh or lower stomach.",
+   "reaction": "The leg buckles or the body jolts, weight shifting off the struck side."
+  },
+  {
+   "code": "MT-K22",
+   "name": "Flying knee",
+   "kind": "kick",
+   "move": "The fighter runs or springs up off one leg and drives the opposite knee forward and up through the air toward the opponent's chin or chest, the arms pulling down for momentum.",
+   "contact": "The knee lands on the chin or chest in mid-air.",
+   "reaction": "The head snaps back and the receiver drops backward, weight off both feet."
+  },
+  {
+   "code": "MT-H9",
+   "name": "Horizontal elbow",
+   "kind": "strike",
+   "move": "The bent arm swings the elbow tip in a flat horizontal arc across the opponent's face, the hips and shoulders turning sharply behind it.",
+   "contact": "The point of the elbow lands across the cheek, brow or jaw.",
+   "reaction": "The head whips sideways and the knees soften."
+  },
+  {
+   "code": "MT-H10",
+   "name": "Slashing elbow (sok ti)",
+   "kind": "strike",
+   "move": "The elbow rises and cuts down on a diagonal across the opponent's head, the shoulder rolling over and the body dropping into it.",
+   "contact": "The elbow tip lands diagonally across the brow or temple.",
+   "reaction": "The head is knocked down and to the side, weight sagging."
+  },
+  {
+   "code": "MT-H11",
+   "name": "Uppercut elbow (sok ngad)",
+   "kind": "strike",
+   "move": "The bent arm drives the elbow straight upward in front of the body between the opponent's arms into the chin, the legs extending behind it.",
+   "contact": "The point of the elbow lands upward under the chin.",
+   "reaction": "The chin jerks up and the head tips back, heels lifting."
+  },
+  {
+   "code": "MT-H12",
+   "name": "Forward thrust elbow (sok poong)",
+   "kind": "strike",
+   "move": "The forearm folds in front of the face and the elbow point drives straight forward into the opponent's face, the body stepping in behind it.",
+   "contact": "The elbow point lands on the nose or chin.",
+   "reaction": "The head snaps straight back, weight onto the heels."
+  },
+  {
+   "code": "MT-H13",
+   "name": "Downward chopping elbow (sok tong)",
+   "kind": "strike",
+   "move": "The elbow lifts high above the head and chops straight down onto the opponent, the knees bending to drop the body weight behind it.",
+   "contact": "The point of the elbow lands on the top of the head or the collarbone.",
+   "reaction": "The head drops and the knees buckle under the weight."
+  },
+  {
+   "code": "MT-H14",
+   "name": "Backward elbow (sok kratong)",
+   "kind": "strike",
+   "move": "The arm drives the elbow straight back behind the body into an opponent standing to the rear, the torso twisting toward the strike.",
+   "contact": "The elbow point lands on the face or ribs behind.",
+   "reaction": "The head or torso jolts backward, the receiver's grip breaking."
+  },
+  {
+   "code": "MT-H15",
+   "name": "Spinning elbow (sok klap)",
+   "kind": "strike",
+   "move": "The fighter pivots on the lead foot, turns the back, and whips the rear elbow around in a horizontal arc to the opponent's head, eyes leading over the shoulder.",
+   "contact": "The elbow tip lands across the temple or jaw.",
+   "reaction": "The head spins sideways and the receiver staggers to the far side."
+  },
+  {
+   "code": "MT-H16",
+   "name": "Jumping horizontal elbow",
+   "kind": "strike",
+   "move": "The fighter springs up and, in the air, swings one elbow across horizontally into the opponent's head, the torso twisting through it.",
+   "contact": "The elbow point lands across the side of the face.",
+   "reaction": "The head whips sideways, the receiver stumbling to the side."
+  },
+  {
+   "code": "MT-H17",
+   "name": "Jumping downward elbow",
+   "kind": "strike",
+   "move": "The fighter leaps up with the elbow raised high and drives it straight down onto the opponent's head as the body drops.",
+   "contact": "The elbow point lands on the crown of the head or the brow from above.",
+   "reaction": "The head is driven down and the knees fold."
+  },
+  {
+   "code": "MT-H18",
+   "name": "Double elbow chop",
+   "kind": "strike",
+   "move": "Both elbows lift high together and chop straight down at once onto the opponent's head or shoulders, the body dropping behind them.",
+   "contact": "Both elbow points land on the top of the head or the collarbones.",
+   "reaction": "The head and shoulders sink and the knees buckle."
+  }
+ ]
+}

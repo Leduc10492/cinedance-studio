@@ -1,0 +1,4 @@
+interface:
+  display_name: CineDance · 场景引擎
+  short_description: 从规格文件编译镜头表、中文提示词和素材清单
+  default_prompt: 使用 cinedance-scene。用 g40.py 构建这份场景规格，核对对白与素材标签，列出待补的参考图。

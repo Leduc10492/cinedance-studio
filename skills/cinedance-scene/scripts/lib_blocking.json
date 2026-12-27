@@ -1,0 +1,1274 @@
+{
+ "meta": {
+  "module": "blocking.py",
+  "version": "1.0.0"
+ },
+ "hfov": {
+  "107": 107,
+  "84": 84,
+  "63": 63,
+  "47": 47,
+  "29": 29,
+  "18": 18,
+  "10": 10,
+  "ana40": 40,
+  "close": 47,
+  "macro": 30,
+  "default": "63"
+ },
+ "sees_deg": {
+  "front": 30,
+  "three_quarter": 60,
+  "profile": 120
+ },
+ "geometry": {
+  "step_m": 0.75,
+  "body_m": 1.7,
+  "auto_y": 5.0,
+  "auto_gap": 1.5,
+  "auto_setup_dist": 4.0,
+  "camera_spot_m": 1.5,
+  "ots_deg": 25,
+  "ots_min_deg": 3,
+  "depth_two_m": 1.5,
+  "close_m": 0.4,
+  "walk_mps": 2.0,
+  "run_mps": 6.0,
+  "walk_default_mps": 1.4,
+  "auto_cheat_deg": 20,
+  "bearing_slack": 20,
+  "behind_tol_deg": 12,
+  "enter_nudge_m": 0.7,
+  "beside_m": 0.5,
+  "point_r": 0.6,
+  "teleport_m": 0.75,
+  "to_person_m": 0.8,
+  "meet_m": 3.0,
+  "spot_snap_m": 0.5,
+  "lat_deg": 12,
+  "near_mark_m": 1.2,
+  "setup_near_m": 2.5
+ },
+ "presence": {
+  "body_half_m": 0.25,
+  "ots_near_ratio": 0.75,
+  "depth_near_m": 1.5,
+  "depth_near_ratio": 0.75,
+  "lock_away": {
+   "en": "From {a} s to {b} s {who} is outside, beyond {exit}; at {b} s {who} comes back in through {entry}.",
+   "zh": "{a}–{b}秒，{who}在{exit}外面；{b}秒时{who}从{entry}回来。"
+  },
+  "move_exit_back": {
+   "en": "{a}–{b} s: {who} {verb} from {frm} to {to} and goes out through it; from {b} s to {c} s {pron} is outside, beyond it.",
+   "zh": "{a}–{b}秒：{who}从{frm}{verb}到{to}，从那里出去；{b}–{c}秒{who}在那外面。"
+  }
+ },
+ "angle_rules": {
+  "ots": "over",
+  "along_arm": "over",
+  "depth_two": "depth",
+  "profile": "profile",
+  "two_profile": "two_profile",
+  "frame_in_frame": "opening",
+  "three_quarter": "face",
+  "deep_34": "face",
+  "frontal": "face",
+  "into_lens": "face",
+  "dutch": "face",
+  "reflection": "face",
+  "glass": "face",
+  "lost_profile": "back",
+  "pov": "partner"
+ },
+ "hiding_moves": [
+  "pass_fg",
+  "crowd_wipe"
+ ],
+ "hiding_angles": [
+  "through_fg"
+ ],
+ "where_marks": {
+  "insert": 0,
+  "tight": 0,
+  "close": 0,
+  "chest": 1,
+  "medium": 1,
+  "full": 2,
+  "wide": 2
+ },
+ "opener": {
+  "dur": 0.5,
+  "views": [
+   "84",
+   "107"
+  ]
+ },
+ "pronoun_obj": {
+  "he": "him",
+  "she": "her",
+  "it": "it",
+  "they": "them"
+ },
+ "pronoun_subj": {
+  "he": "he",
+  "she": "she",
+  "it": "it",
+  "they": "they"
+ },
+ "setup_zh_verb_rx": "^(?:从|在|低低地|高高地|贴|靠|站|蹲|躲|隔|透|越|顺|沿|紧|远远地)",
+ "own_side": {
+  "en_preps": [
+   "at",
+   "on",
+   "in",
+   "by",
+   "beside",
+   "near",
+   "next",
+   "under",
+   "behind",
+   "inside",
+   "outside",
+   "against",
+   "between",
+   "across",
+   "along",
+   "before",
+   "below",
+   "above",
+   "over",
+   "off",
+   "just",
+   "close",
+   "halfway",
+   "up",
+   "down",
+   "around",
+   "among"
+  ],
+  "stop_words": [
+   "the",
+   "a",
+   "an",
+   "of",
+   "to",
+   "at",
+   "in",
+   "on",
+   "its",
+   "his",
+   "her",
+   "their",
+   "and",
+   "with",
+   "by",
+   "side",
+   "middle",
+   "just",
+   "inside",
+   "outside",
+   "end"
+  ],
+  "numbers": [
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "seven",
+   "eight",
+   "nine",
+   "ten",
+   "eleven",
+   "twelve",
+   "thirteen",
+   "fourteen",
+   "fifteen",
+   "sixteen",
+   "seventeen",
+   "eighteen",
+   "nineteen",
+   "twenty"
+  ],
+  "move_rx_en": "(@[A-Za-z0-9_]+)\\b(?:(?!@)[^.;,])*?\\b(?<!\\bthe )(?<!\\bhis )(?<!\\bher )(?<!\\bits )(?<!\\btheir )(?<!\\ba )(?<!\\bfew )(?<!\\btwo )(?<!\\bthree )(?<!\\bfour )(walks?|cross(?:es)?|goes|go|steps?|runs?|moves?|comes?|heads|backs|strides?|hurries|hurry|edges|limps?|storms?|marches|march|wanders?|drifts?|stalks?|paces|crawls?|slips?)\\b(?:(?!@)[^.;,])*?\\b(?P<prep>back to|over to|up to|out through|out of|across to|towards?|into|to|through)\\s+(?!(?:face|look|watch|see|say|meet|stand|sit|wait|keep|stop|turn|talk|speak|ask|tell|let|make|take|get|put|hold|pick|check)\\b)(?:the\\s+)?(?P<dest>[^,.;]+)",
+  "move_rx_zh": "(@[A-Za-z0-9_]+)[^。；;，,@]*?(走到|走向|走进|走出|走回|跑到|跑向|冲到|冲向|退到|回到|来到|穿过|挪到)([^，。；,;]+)",
+  "out_of_view_rx": "(?:behind the (?:camera|lens)|beyond the (?:left |right )?edge|out of (?:frame|view|shot)|off[- ]screen|in no shot|在画外|在镜头后|在画面之外|边框之外)",
+  "zh_person_nouns": [
+   "国王",
+   "王后",
+   "女王",
+   "王子",
+   "公主",
+   "父亲",
+   "母亲",
+   "爸爸",
+   "妈妈",
+   "老人",
+   "男人",
+   "女人",
+   "孩子",
+   "男孩",
+   "女孩",
+   "爷爷",
+   "奶奶",
+   "哥哥",
+   "姐姐",
+   "弟弟",
+   "妹妹",
+   "丈夫",
+   "妻子",
+   "新娘",
+   "新郎",
+   "客人",
+   "老板"
+  ]
+ },
+ "auto_setup": {
+  "A": {
+   "en": "from the card's own viewpoint, looking into the place as the card shows it",
+   "zh": "在场景卡的视点，按场景卡的样子望进去"
+  },
+  "ots": {
+   "en": "from just behind {a}'s shoulder, looking at {b}",
+   "zh": "在{a}肩后，望向{b}"
+  },
+  "front": {
+   "en": "from in front of {a}, a little to one side",
+   "zh": "在{a}前方，稍稍偏向一边"
+  },
+  "side_one": {
+   "en": "from beside {a}, level with the face, side-on",
+   "zh": "在{a}侧面，与脸齐平"
+  },
+  "side": {
+   "en": "from the side, a little in front of {list}, looking across",
+   "zh": "在侧面，稍稍在{list}前方，横着望过去"
+  }
+ },
+ "words": {
+  "head_title": {
+   "en": "WHERE EVERYONE IS —",
+   "zh": "WHERE EVERYONE IS —"
+  },
+  "sep": {
+   "en": "; ",
+   "zh": "；"
+  },
+  "sent_sep": {
+   "en": " ",
+   "zh": ""
+  },
+  "list_sep": {
+   "en": ", ",
+   "zh": "、"
+  },
+  "wh_sep": {
+   "en": "; ",
+   "zh": "；"
+  },
+  "and": {
+   "en": " and ",
+   "zh": "和"
+  },
+  "the_place": {
+   "en": "the place",
+   "zh": "场景"
+  },
+  "map": {
+   "en": "MAP — seen from the card's viewpoint: {list}.",
+   "zh": "MAP — 从场景卡的视点看：{list}。"
+  },
+  "map_point": {
+   "en": "{name} {lat}, {depth}",
+   "zh": "{name}在{lat}，{depth}"
+  },
+  "map_range": {
+   "en": "{name} {lat}, from {d0} to {d1}",
+   "zh": "{name}在{lat}，从{d0}一直到{d1}"
+  },
+  "map_across": {
+   "en": "{name} across the place, {depth}",
+   "zh": "{name}横在场景的{depth}"
+  },
+  "map_behind": {
+   "en": "{name} behind the card's viewpoint",
+   "zh": "{name}在场景卡视点的后面"
+  },
+  "map_at_cam": {
+   "en": "{name} at the card's viewpoint",
+   "zh": "{name}就在场景卡的视点那里"
+  },
+  "map_across_span": {
+   "en": "{name} across the place {depth}, from the {l0} to the {l1}",
+   "zh": "{name}横在场景的{depth}，从{l0}一直到{l1}"
+  },
+  "map_behind_of": {
+   "en": ", behind {other}",
+   "zh": "，在{other}后面"
+  },
+  "span_left": {
+   "en": "left",
+   "zh": "左边"
+  },
+  "span_ahead": {
+   "en": "middle",
+   "zh": "中间"
+  },
+  "span_right": {
+   "en": "right",
+   "zh": "右边"
+  },
+  "lat_left": {
+   "en": "on the left",
+   "zh": "左边"
+  },
+  "lat_right": {
+   "en": "on the right",
+   "zh": "右边"
+  },
+  "lat_ahead": {
+   "en": "straight ahead",
+   "zh": "正前方"
+  },
+  "depth_near": {
+   "en": "near the card's viewpoint",
+   "zh": "近处"
+  },
+  "depth_mid": {
+   "en": "halfway down",
+   "zh": "中段"
+  },
+  "depth_far": {
+   "en": "at the far end",
+   "zh": "最远处"
+  },
+  "from_near": {
+   "en": "the near end",
+   "zh": "近处"
+  },
+  "from_mid": {
+   "en": "halfway down",
+   "zh": "中段"
+  },
+  "from_far": {
+   "en": "the far end",
+   "zh": "最远处"
+  },
+  "start": {
+   "en": "START — {list}.",
+   "zh": "START — {list}。"
+  },
+  "start_present": {
+   "en": "{tag} {loc}, facing {face}",
+   "zh": "{tag}在{loc}，面向{face}"
+  },
+  "start_off": {
+   "en": "{tag} is not in the place yet: outside, beyond {exit}",
+   "zh": "{tag}还不在场景里：在{exit}外面"
+  },
+  "start_off_plain": {
+   "en": "{tag} is not in the place yet",
+   "zh": "{tag}还不在场景里"
+  },
+  "start_auto": {
+   "en": "START — from the card's view: {list}.",
+   "zh": "START — 从场景卡的视角看：{list}。"
+  },
+  "start_auto_gap": {
+   "en": "START — from the card's view, about {n} steps apart: {list}.",
+   "zh": "START — 从场景卡的视角看，彼此相隔约{n}步：{list}。"
+  },
+  "end_auto": {
+   "en": "END — at {t} s, from the card's view: {list}.",
+   "zh": "END — {t}秒时，从场景卡的视角看：{list}。"
+  },
+  "end_auto_gap": {
+   "en": "END — at {t} s, from the card's view, about {n} steps apart: {list}.",
+   "zh": "END — {t}秒时，从场景卡的视角看，彼此相隔约{n}步：{list}。"
+  },
+  "auto_item": {
+   "en": "{tag} {pos}, facing {face}",
+   "zh": "{tag}在{pos}，面向{face}"
+  },
+  "between": {
+   "en": "between {l} and {r}",
+   "zh": "{l}和{r}之间"
+  },
+  "end": {
+   "en": "END — at {t} s: {list}.",
+   "zh": "END — {t}秒时：{list}。"
+  },
+  "end_present": {
+   "en": "{tag} {loc}, facing {face}",
+   "zh": "{tag}在{loc}，面向{face}"
+  },
+  "end_gone": {
+   "en": "{tag} has gone out through {exit}",
+   "zh": "{tag}已经从{exit}出去了"
+  },
+  "end_absent": {
+   "en": "{tag} is not in the place",
+   "zh": "{tag}不在场景里"
+  },
+  "face_card": {
+   "en": "the card's viewpoint",
+   "zh": "场景卡的视点"
+  },
+  "dir_far": {
+   "en": "the far end of the place",
+   "zh": "场景的远端"
+  },
+  "dir_far_left": {
+   "en": "the far left of the place",
+   "zh": "场景左边的远处"
+  },
+  "dir_far_right": {
+   "en": "the far right of the place",
+   "zh": "场景右边的远处"
+  },
+  "dir_left": {
+   "en": "the left side of the place",
+   "zh": "场景的左边"
+  },
+  "dir_right": {
+   "en": "the right side of the place",
+   "zh": "场景的右边"
+  },
+  "dir_near_left": {
+   "en": "the near left of the place, half toward the card's viewpoint",
+   "zh": "场景左边的近处，半朝着场景卡的视点"
+  },
+  "dir_near_right": {
+   "en": "the near right of the place, half toward the card's viewpoint",
+   "zh": "场景右边的近处，半朝着场景卡的视点"
+  },
+  "dir_near": {
+   "en": "the near end of the place, toward the card's viewpoint",
+   "zh": "场景的近端，朝着场景卡的视点"
+  },
+  "moves": {
+   "en": "MOVES — {list}",
+   "zh": "MOVES — {list}"
+  },
+  "move_label": {
+   "en": "MOVE — ",
+   "zh": "MOVE — "
+  },
+  "move": {
+   "en": "{a}–{b} s: {who} {verb} from {frm} to {to}, {steps}, and stops {rel} at {b} s.",
+   "zh": "{a}–{b}秒：{who}从{frm}{verb}到{to}，{steps}，{b}秒时停下，{rel}。"
+  },
+  "move_enter": {
+   "en": "{a}–{b} s: {who} comes in through {frm} and {verb} to {to}, {steps}, and stops {rel} at {b} s.",
+   "zh": "{a}–{b}秒：{who}从{frm}进来，{verb}到{to}，{steps}，{b}秒时停下，{rel}。"
+  },
+  "move_exit": {
+   "en": "{a}–{b} s: {who} walks from {frm} to {to} and goes out through it; from {b} s {pron} is in no shot.",
+   "zh": "{a}–{b}秒：{who}从{frm}走到{to}，从那里出去；{b}秒起{who}不在任何镜头里。"
+  },
+  "verb_walk": {
+   "en": "walks",
+   "zh": "走"
+  },
+  "verb_run": {
+   "en": "runs",
+   "zh": "跑"
+  },
+  "steps": {
+   "en": "about {n} steps",
+   "zh": "约{n}步"
+  },
+  "steps_how": {
+   "en": "about {n} {how} steps",
+   "zh": "约{n}步"
+  },
+  "stop_across": {
+   "en": "across {mark} from {who}",
+   "zh": "隔着{mark}与{who}相对"
+  },
+  "stop_steps": {
+   "en": "about {n} steps from {who}",
+   "zh": "离{who}约{n}步"
+  },
+  "stop_there": {
+   "en": "there",
+   "zh": "就待在那里"
+  },
+  "turn": {
+   "en": "{t} s: {who} turns to face {face}.",
+   "zh": "{t}秒：{who}转身面向{face}。"
+  },
+  "line_mark": {
+   "en": "LINE — every view stays on the same side of the line between {a} and {b} as {mark}: {order}, in every shot where they are seen together.",
+   "zh": "LINE — 所有视点都在{a}与{b}连线的、{mark}所在的那一侧：{order}，凡同时入画的镜头都是这样。"
+  },
+  "line_card": {
+   "en": "LINE — every view stays on the side of the card's viewpoint of the line between {a} and {b}: {order}, in every shot where they are seen together.",
+   "zh": "LINE — 所有视点都在{a}与{b}连线的、场景卡视点所在的那一侧：{order}，凡同时入画的镜头都是这样。"
+  },
+  "line_far": {
+   "en": "LINE — every view stays on the far side of the line between {a} and {b}, opposite the card's viewpoint: {order}, in every shot where they are seen together.",
+   "zh": "LINE — 所有视点都在{a}与{b}连线的、与场景卡视点相对的那一侧：{order}，凡同时入画的镜头都是这样。"
+  },
+  "line_cross": {
+   "en": " At {t} s the view crosses this line with the move; after that: {order}.",
+   "zh": "{t}秒时视点随着走位越到这条线的另一侧；此后：{order}。"
+  },
+  "line_except_one": {
+   "en": " In shot {k} the two are seen the other way round, left and right swapped.",
+   "zh": "镜头{k}里两人在画面上左右对调。"
+  },
+  "line_except": {
+   "en": " In shots {list} the two are seen the other way round, left and right swapped.",
+   "zh": "镜头{list}里两人在画面上左右对调。"
+  },
+  "order_two": {
+   "en": "{a} on the left of the frame, {b} on the right",
+   "zh": "画面上{a}在左，{b}在右"
+  },
+  "order_many": {
+   "en": "from the left of the frame to the right: {list}",
+   "zh": "画面上从左到右：{list}"
+  },
+  "setups": {
+   "en": "SET-UPS — {list}.",
+   "zh": "SET-UPS — {list}。"
+  },
+  "setup_item": {
+   "en": "{k} — {words}",
+   "zh": "{k}——{words}"
+  },
+  "setup_gen": {
+   "en": "from beside {near}, looking toward {target}",
+   "zh": "视点在{near}旁边，望向{target}"
+  },
+  "setup_gen_free": {
+   "en": "from a spot {lat}, {depth}, looking toward {target}",
+   "zh": "视点在场景{lat}{depth}，望向{target}"
+  },
+  "setup_gen_cam": {
+   "en": "from beside the card's viewpoint, looking toward {target}",
+   "zh": "视点在场景近端，望向{target}"
+  },
+  "lock_enter": {
+   "en": "Before {t} s {who} is not in the place; at {t} s {who} comes in through {exit}.",
+   "zh": "{t}秒以前{who}不在场景里；{t}秒时{who}从{exit}进来。"
+  },
+  "lock_exit": {
+   "en": "From {t} s {who} is gone through {exit} and is in no shot.",
+   "zh": "{t}秒起{who}已经从{exit}出去，不在任何镜头里。"
+  },
+  "loc_at": {
+   "en": "at {name}",
+   "zh": "{name}那里"
+  },
+  "loc_beside": {
+   "en": "beside {name}",
+   "zh": "{name}旁边"
+  },
+  "noun_beside": {
+   "en": "the spot beside {name}",
+   "zh": "{name}旁边"
+  },
+  "loc_free": {
+   "en": "in the open {lat}, {depth}",
+   "zh": "{lat}{depth}的空地上"
+  },
+  "loc_near_cam": {
+   "en": "near the card's viewpoint",
+   "zh": "场景卡的视点附近"
+  },
+  "where": {
+   "en": "WHERE: {setup} — {items}.",
+   "zh": "WHERE：{setup}——{items}。"
+  },
+  "wh_subject": {
+   "en": "{tag} {loc}, {third}, {sees}{behind}",
+   "zh": "{tag}{loc}，{third}，{sees}{behind}"
+  },
+  "wh_behind": {
+   "en": ", {mark} behind {pron}",
+   "zh": "，身后是{mark}"
+  },
+  "wh_sharp": {
+   "en": "{tag} {loc}, sharp, {third}, {sees}{behind}",
+   "zh": "{tag}{loc}，清晰，{third}，{sees}{behind}"
+  },
+  "wh_soft": {
+   "en": "{tag} {loc}, soft at the {side} edge",
+   "zh": "{tag}{loc}，虚着，贴在画面{side}边"
+  },
+  "wh_out": {
+   "en": "{tag} {loc}, out of frame beyond the {side} edge",
+   "zh": "{tag}{loc}，在画外，{side}边框之外"
+  },
+  "wh_out_plain": {
+   "en": "{tag} {loc}, out of frame",
+   "zh": "{tag}{loc}，在画外"
+  },
+  "wh_insert": {
+   "en": "{tag} {loc}",
+   "zh": "{tag}{loc}"
+  },
+  "wh_enter": {
+   "en": "coming in through {exit}, stopping {to}",
+   "zh": "从{exit}进来，停在{to}"
+  },
+  "wh_exit": {
+   "en": "going from {frm} out through {exit}",
+   "zh": "从{frm}走向{exit}，从那里出去"
+  },
+  "wh_move": {
+   "en": "coming from {frm}, stopping {to}",
+   "zh": "从{frm}走过来，停在{to}"
+  },
+  "rel_across": {
+   "en": "across {mark} from {who}",
+   "zh": "隔着{mark}在{who}对面"
+  },
+  "rel_steps": {
+   "en": "about {n} steps from {who}",
+   "zh": "离{who}约{n}步"
+  },
+  "wh_mark_side": {
+   "en": "{mark} toward the {side} edge",
+   "zh": "{mark}靠近画面{side}边"
+  },
+  "wh_mark_deep": {
+   "en": "{mark} deep in the background",
+   "zh": "{mark}在远处纵深里"
+  },
+  "wh_mark_fore": {
+   "en": "{mark} in the foreground",
+   "zh": "{mark}在前景里"
+  },
+  "sees_front": {
+   "en": "face to the frame",
+   "zh": "脸朝着画面"
+  },
+  "sees_three_quarter": {
+   "en": "three-quarter to the frame",
+   "zh": "四分之三侧脸朝着画面"
+  },
+  "sees_profile": {
+   "en": "in profile",
+   "zh": "侧脸朝着画面"
+  },
+  "sees_back": {
+   "en": "back to the frame",
+   "zh": "背朝画面"
+  },
+  "hand_nearer": {
+   "en": "the hand nearer {x}",
+   "zh": "靠近{x}的那只手"
+  },
+  "third_centre": {
+   "en": "between the two thirds, where that spot really is",
+   "zh": "在左右两条三分线之间，就在那个位置本来所在的地方"
+  },
+  "third": {
+   "en": "on the {side} third",
+   "zh": "在画面{side}侧三分线上"
+  },
+  "side_left": {
+   "en": "left",
+   "zh": "左"
+  },
+  "side_right": {
+   "en": "right",
+   "zh": "右"
+  },
+  "where_row": {
+   "en": "WHERE: {items}",
+   "zh": "WHERE：{items}"
+  },
+  "row_enter": {
+   "en": "(comes in)",
+   "zh": "（进来）"
+  },
+  "row_exit": {
+   "en": "(walks out)",
+   "zh": "（走出去）"
+  },
+  "row_move": {
+   "en": "(moves)",
+   "zh": "（走动）"
+  },
+  "row_c_subject": {
+   "en": "{tag} {loc} {side} third",
+   "zh": "{tag}{loc}{side}三分线"
+  },
+  "row_c_sharp": {
+   "en": "{tag} {loc} {side} third, sharp",
+   "zh": "{tag}{loc}{side}三分线，清晰"
+  },
+  "row_c_soft": {
+   "en": "{tag} {loc} soft, {side} edge",
+   "zh": "{tag}{loc}虚，{side}边"
+  },
+  "row_c_out": {
+   "en": "{tag} {loc} out of frame",
+   "zh": "{tag}{loc}画外"
+  },
+  "row_c_sep": {
+   "en": ", ",
+   "zh": "、"
+  },
+  "wh_nobody": {
+   "en": "nobody is in the place yet",
+   "zh": "场景里还没有人"
+  },
+  "wh_hidden": {
+   "en": "{tag} half hidden behind {mark}, {side}",
+   "zh": "{tag}半藏在{mark}后面，{side}"
+  },
+  "row_hidden": {
+   "en": "(hidden)",
+   "zh": "（半掩着）"
+  },
+  "scr_left": {
+   "en": "on the left of the frame",
+   "zh": "在画面左边"
+  },
+  "scr_right": {
+   "en": "on the right of the frame",
+   "zh": "在画面右边"
+  },
+  "scr_centre": {
+   "en": "deep in the frame",
+   "zh": "在画面纵深里"
+  },
+  "ving_run": {
+   "en": "running",
+   "zh": "跑"
+  },
+  "ving_walk": {
+   "en": "walking",
+   "zh": "走"
+  },
+  "dir_away": {
+   "en": "{ving} away from the lens{lean}, {poss} back to the frame",
+   "zh": "背朝画面{ving}向纵深{lean}，越来越小"
+  },
+  "dir_toward": {
+   "en": "{ving} toward the lens{lean}, {poss} face to the frame",
+   "zh": "从纵深朝画面近处{ving}过来{lean}，在画面里越来越大，脸朝着画面"
+  },
+  "dir_away_bare": {
+   "en": "{ving} away from the lens{lean}",
+   "zh": "朝纵深{ving}{lean}"
+  },
+  "dir_toward_bare": {
+   "en": "{ving} toward the lens{lean}",
+   "zh": "朝镜头{ving}过来{lean}"
+  },
+  "dir_ltr": {
+   "en": "{ving} across the frame from left to right",
+   "zh": "从画面左边{ving}向右边"
+  },
+  "dir_rtl": {
+   "en": "{ving} across the frame from right to left",
+   "zh": "从画面右边{ving}向左边"
+  },
+  "lean_left": {
+   "en": " and to the left",
+   "zh": "，略偏向画面左边"
+  },
+  "lean_right": {
+   "en": " and to the right",
+   "zh": "，略偏向画面右边"
+  },
+  "rdir_away": {
+   "en": "away from the lens",
+   "zh": "走向纵深"
+  },
+  "rdir_toward": {
+   "en": "toward the lens",
+   "zh": "朝近处过来"
+  },
+  "rdir_ltr": {
+   "en": "left to right",
+   "zh": "从左到右"
+  },
+  "rdir_rtl": {
+   "en": "right to left",
+   "zh": "从右到左"
+  },
+  "row_enter_dir": {
+   "en": "(comes in, {dir})",
+   "zh": "（进来，{dir}）"
+  },
+  "row_exit_dir": {
+   "en": "(walks out, {dir})",
+   "zh": "（走出去，{dir}）"
+  },
+  "row_move_dir": {
+   "en": "(moves {dir})",
+   "zh": "（走动，{dir}）"
+  },
+  "mv_here": {
+   "en": "In this shot {who} is {dirw}, toward {dest}.",
+   "zh": "这个镜头里{who}{dirw}，朝{dest}去。"
+  },
+  "mv_here_same": {
+   "en": "In this shot {who} is {dirw}, toward {dest}, the same way as in the shot before.",
+   "zh": "这个镜头里{who}{dirw}，朝{dest}去，和上一个镜头同一个方向。"
+  },
+  "mv_rev": {
+   "en": "The view has turned round since the shot before, where {subj} was {prev}: in this shot {who} is {dirw}, toward {dest}.",
+   "zh": "视点和上一个镜头相比掉了个头（上一个镜头里{who}{prev}）：这个镜头里{who}{dirw}，朝{dest}去。"
+  },
+  "mv_mid": {
+   "en": "At {ts} s, as this shot opens, {who} is already {loc}, still {ving}; {subj} {arr} at {t1} s.",
+   "zh": "这个镜头{ts}秒开始时，{who}在{loc}，还在{ving}；{t1}秒时{arr}。"
+  },
+  "mv_cut": {
+   "en": "{who} is still {ving} at the cut; {subj} {arr} only at {t1} s, after this shot.",
+   "zh": "切点时{who}还在{ving}；{t1}秒时才{arr}，那已经是下一个镜头里的事。"
+  },
+  "arr_reach": {
+   "en": "reaches {dest}",
+   "zh": "到{dest}"
+  },
+  "arr_out": {
+   "en": "goes out through {dest}",
+   "zh": "从{dest}出去"
+  },
+  "loc_on_way": {
+   "en": "on the way",
+   "zh": "半路上"
+  },
+  "wh_from": {
+   "en": "coming in through {exit}",
+   "zh": "从{exit}进来"
+  },
+  "wh_from_side": {
+   "en": "coming in through {exit} {side}",
+   "zh": "从{side}的{exit}进来"
+  },
+  "wh_from_lens": {
+   "en": "coming in past the lens through {exit}",
+   "zh": "从最近的前景经过{exit}进来"
+  },
+  "wh_from_place": {
+   "en": "coming from {frm}",
+   "zh": "从{frm}过来"
+  },
+  "wh_emerge": {
+   "en": "stepping out from behind {mark}",
+   "zh": "从{mark}后面走出来"
+  },
+  "wh_emerge_side": {
+   "en": "stepping out from behind {mark} {side}",
+   "zh": "从{side}的{mark}后面走出来"
+  },
+  "wh_enter_dir": {
+   "en": "{frm}, {dir}, stopping {to}",
+   "zh": "{frm}，{dir}，停在{to}"
+  },
+  "wh_enter_go": {
+   "en": "{frm}, {dir}, on the way to {tonoun} (there only at {t1} s)",
+   "zh": "{frm}，{dir}，正往{tonoun}去（{t1}秒才到）"
+  },
+  "wh_move_dir": {
+   "en": "{frm}, {dir}, stopping {to}",
+   "zh": "{frm}，{dir}，停在{to}"
+  },
+  "wh_move_go": {
+   "en": "{frm}, {dir}, on the way to {tonoun} (there only at {t1} s)",
+   "zh": "{frm}，{dir}，正往{tonoun}去（{t1}秒才到）"
+  },
+  "wh_exit_dir": {
+   "en": "going from {frm} out through {exit}, {dir}",
+   "zh": "从{frm}走向{exit}，{dir}，从那里出去"
+  },
+  "scrn_left": {
+   "en": "on the left of the frame",
+   "zh": "画面左边"
+  },
+  "scrn_right": {
+   "en": "on the right of the frame",
+   "zh": "画面右边"
+  },
+  "scrn_centre": {
+   "en": "deep in the frame",
+   "zh": "画面纵深里"
+  }
+ },
+ "pronoun_poss": {
+  "he": "his",
+  "she": "her",
+  "it": "its",
+  "they": "their"
+ },
+ "midmove": {
+  "arrive_en": "\\b(?:stopping|stops|stopped|standing|stands|reaches|reached|arrives|arriving|arrived|already|waits|waiting)\\b",
+  "arrive_zh": "停在|站在|到了|已经在|来到|停下",
+  "go_en": "\\b(?:on the way|only at|still (?:walking|running|moving)|on (?:his|her|their|its) way)\\b",
+  "go_zh": "正往|才到|还在走|还在跑|半路"
+ },
+ "v403": {
+  "opener": {
+   "dur": 1.0,
+   "views": [
+    "29",
+    "47",
+    "63",
+    "84",
+    "107"
+   ],
+   "enter_window": 3.0
+  },
+  "near_fore_m": 3.0,
+  "backs_deg": 60,
+  "still_rx": "\\bstill, for half a second\\b|\\bheld (?:still|for half a second)\\b|\\bhalf a second\\b|静静地停|停半秒|只停半秒",
+  "wide": {
+   "az_min": 30,
+   "az_max": 50,
+   "az_floor": 25,
+   "dist_min": 0.6,
+   "dist_max": 1.0,
+   "dist_synth": 0.8,
+   "az_synth": [
+    40,
+    35,
+    45,
+    30,
+    50
+   ],
+   "high_m": [
+    4,
+    6
+   ],
+   "tilt": [
+    20,
+    35
+   ],
+   "aim_m": 1.2,
+   "min_card_dist": 3.0,
+   "long_views": [
+    "18",
+    "10"
+   ],
+   "box_margin": 2.0,
+   "resynth_m": 1.0,
+   "near_m": 6.0,
+   "max_synth": 3,
+   "ceiling_min": 2.4,
+   "ceiling_gap": 0.3,
+   "corner_m": 2.1
+  },
+  "pose_arrive": {
+   "sits": {
+    "en": "sits down there",
+    "zh": "在那里坐下"
+   },
+   "lies": {
+    "en": "lies down there",
+    "zh": "在那里躺下"
+   },
+   "kneels": {
+    "en": "kneels down there",
+    "zh": "在那里跪下"
+   },
+   "crouches": {
+    "en": "crouches down there",
+    "zh": "在那里蹲下"
+   },
+   "leans": {
+    "en": "leans there",
+    "zh": "在那里靠着"
+   }
+  },
+  "poses": {
+   "sits": {
+    "en": "sits",
+    "zh": "坐在"
+   },
+   "stands": {
+    "en": "stands",
+    "zh": "站在"
+   },
+   "crouches": {
+    "en": "crouches",
+    "zh": "蹲在"
+   },
+   "kneels": {
+    "en": "kneels",
+    "zh": "跪在"
+   },
+   "lies": {
+    "en": "lies",
+    "zh": "躺在"
+   },
+   "leans": {
+    "en": "leans",
+    "zh": "靠在"
+   }
+  },
+  "poses_pl": {
+   "sits": {
+    "en": "sit",
+    "zh": "坐在"
+   },
+   "stands": {
+    "en": "stand",
+    "zh": "站在"
+   },
+   "crouches": {
+    "en": "crouch",
+    "zh": "蹲在"
+   },
+   "kneels": {
+    "en": "kneel",
+    "zh": "跪在"
+   },
+   "lies": {
+    "en": "lie",
+    "zh": "躺在"
+   },
+   "leans": {
+    "en": "lean",
+    "zh": "靠在"
+   }
+  },
+  "words": {
+   "setup_card": {
+    "en": "the card's viewpoint, looking into the place as the card shows it",
+    "zh": "场景卡的视点上，按场景卡的样子望进整个场景"
+   },
+   "setup_high": {
+    "en": "from high up {near}, about {h} metres above the ground, looking down about {tilt} degrees at {target}",
+    "zh": "{near}的高处，离地约{h}米，向下俯看约{tilt}度，望向{target}"
+   },
+   "high_near_mark": {
+    "en": "beside {name}",
+    "zh": "{name}旁边"
+   },
+   "setup_ceiling": {
+    "en": "from up near the ceiling {near}, about {h} metres above the floor, looking down about {tilt} degrees at {target}",
+    "zh": "{near}的天花板附近，离地约{h}米，向下俯看约{tilt}度，望向{target}"
+   },
+   "setup_corner": {
+    "en": "from the corner of the room {near}, about {h} metres above the floor, looking down a little at {target}",
+    "zh": "{near}的房间角落里，离地约{h}米，略微向下望向{target}"
+   },
+   "high_near_free": {
+    "en": "{lat}, {depth}",
+    "zh": "场景{lat}{depth}"
+   },
+   "pose_present": {
+    "en": "{tag} {pose} {loc}, facing {face}",
+    "zh": "{tag}{pose}{loc}，面向{face}"
+   },
+   "pose_where": {
+    "en": "{tag} {pose} {loc}",
+    "zh": "{tag}{pose}{loc}"
+   },
+   "held": {
+    "en": ", {held}",
+    "zh": "，{held}"
+   },
+   "open_enter": {
+    "en": "{tag} at {mark}, just inside the edge of the frame, already in mid-stride coming in",
+    "zh": "{tag}在{mark}，刚进画面边缘，已经迈着步子走进来"
+   },
+   "open_do": {
+    "en": "{items}; everything begins from here, and at {t} s the first cut moves straight on to the next shot",
+    "zh": "{items}；一切从这里开始，{t}秒时第一个剪切点直接切到下一个镜头"
+   },
+   "wh_enter_edge": {
+    "en": "{tag} at {mark}, just inside the {side} edge of the frame, mid-stride coming in",
+    "zh": "{tag}在{mark}，刚进画面{side}边缘，正迈步走进来"
+   },
+   "row_enter": {
+    "en": "{tag} coming in at the edge",
+    "zh": "{tag}正从边上走进来"
+   },
+   "turn_speak": {
+    "en": "{t} s: {who} turns to face {face}, to say the line to {face}.",
+    "zh": "{t}秒：{who}转身面向{face}，要对{face}说话。"
+   },
+   "turn_hear": {
+    "en": "{t} s: {who} turns to face {face}, who speaks to {who}.",
+    "zh": "{t}秒：{face}要对{who}说话，{who}转身面向{face}。"
+   },
+   "exit_door_here": {
+    "en": "{a}–{b} s: {who} opens {door}, steps through it and pulls it shut behind {pron}; from {b} s {who} is outside, beyond {door}.",
+    "zh": "{a}–{b}秒：{who}拉开{door}，迈过门去，随手把门带上；{b}秒起{who}在{door}外面。"
+   },
+   "pose_arrive_line": {
+    "en": "{text}; at {b} s {spron} {act}",
+    "zh": "{text}，{b}秒时{who}{act}"
+   },
+   "exit_door_walk": {
+    "en": "{a}–{b} s: {who} {verb} from {frm} to {door}, opens it, steps through and pulls it shut behind {pron}; from {b} s {who} is outside, beyond {door}.",
+    "zh": "{a}–{b}秒：{who}从{frm}{verb}到{door}前，拉开门迈出去，随手把门带上；{b}秒起{who}在{door}外面。"
+   },
+   "enter_door": {
+    "en": "{a}–{b} s: {who} opens {door} and comes in, pulls it shut behind {pron} and {verb} to {to}, {steps}, and stops {rel} at {b} s.",
+    "zh": "{a}–{b}秒：{who}推开{door}进来，随手把门带上，{verb}到{to}，{steps}，{b}秒时停下，{rel}。"
+   },
+   "enter_door_stay": {
+    "en": "{a}–{b} s: {who} opens {door} and appears in its opening, {how}, and stays there from {b} s.",
+    "zh": "{a}–{b}秒：{who}打开{door}，出现在门口，{how}，{b}秒起就待在那里。"
+   },
+   "mv_cut_dir": {
+    "en": "{who} is still {ving} at the cut, {dirw}; {subj} {arr} only at {t1} s, after this shot.",
+    "zh": "切点时{who}还在{ving}，{dirw}；{t1}秒时才{arr}，那是这个镜头之后。"
+   },
+   "wh_ahead": {
+    "en": ", {mark} ahead of {pron}",
+    "zh": "，面前是{mark}"
+   },
+   "wh_deep": {
+    "en": ", {mark} deep in the frame beyond {pron}",
+    "zh": "，画面纵深里是{mark}"
+   },
+   "wh_fore": {
+    "en": "{tag} {loc}, a soft dark shape close to the lens at the {side} edge",
+    "zh": "{tag}{loc}，离镜头很近，在画面{side}边是一块虚着的暗影"
+   },
+   "move_on": {
+    "en": "{a}–{b} s: {who} {verb} from {frm} to {to}, {steps}, and at {b} s {spron} carries straight on to the next mark.",
+    "zh": "{a}–{b}秒：{who}从{frm}{verb}到{to}，{steps}，{b}秒时接着往前。"
+   },
+   "move_enter_on": {
+    "en": "{a}–{b} s: {who} comes in through {frm} and {verb} to {to}, {steps}, and at {b} s {spron} carries straight on to the next mark.",
+    "zh": "{a}–{b}秒：{who}从{frm}进来，{verb}到{to}，{steps}，{b}秒时接着往前。"
+   },
+   "enter_door_on": {
+    "en": "{a}–{b} s: {who} opens {door} and comes in, pulls it shut behind {pron} and {verb} to {to}, {steps}, and at {b} s {spron} carries straight on to the next mark.",
+    "zh": "{a}–{b}秒：{who}推开{door}进来，随手把门带上，{verb}到{to}，{steps}，{b}秒时接着往前。"
+   },
+   "enter_door_run": {
+    "en": "{a}–{b} s: {who} bursts through {door} and leaves it swinging, {verb} to {to}, {steps}, and stops {rel} at {b} s.",
+    "zh": "{a}–{b}秒：{who}撞开{door}冲过来，门在身后晃着，{verb}到{to}，{steps}，{b}秒时停下，{rel}。"
+   },
+   "enter_door_run_on": {
+    "en": "{a}–{b} s: {who} bursts through {door} and leaves it swinging, {verb} to {to}, {steps}, and at {b} s {spron} carries straight on to the next mark.",
+    "zh": "{a}–{b}秒：{who}撞开{door}冲过来，门在身后晃着，{verb}到{to}，{steps}，{b}秒时接着往前。"
+   }
+  },
+  "pose_still": {
+   "sits": {
+    "en": "still seated",
+    "zh": "仍然坐着"
+   },
+   "kneels": {
+    "en": "still on the knees",
+    "zh": "仍然跪着"
+   },
+   "lies": {
+    "en": "still lying",
+    "zh": "仍然躺着"
+   },
+   "crouches": {
+    "en": "still crouching",
+    "zh": "仍然蹲着"
+   },
+   "leans": {
+    "en": "still leaning",
+    "zh": "仍然靠着"
+   }
+  },
+  "pose_fall": {
+   "lies": {
+    "en": "falls flat on {pos} back there",
+    "zh": "仰面倒在那里"
+   },
+   "kneels": {
+    "en": "drops onto {pos} knees there",
+    "zh": "跪倒在那里"
+   },
+   "sits": {
+    "en": "drops down to sit there",
+    "zh": "跌坐在那里"
+   },
+   "crouches": {
+    "en": "drops into a crouch there",
+    "zh": "猛地蹲倒在那里"
+   },
+   "leans": {
+    "en": "falls against it there",
+    "zh": "倒靠在那里"
+   },
+   "fall_en": "\\b(?:falls?|falling|fell|goes down|going down|went down|thrown|flung|hurled|knocked (?:down|over|flat|back)|topples?|toppling|tips? (?:back|over|backward)|tipping|crash(?:es|ing)? (?:down|to)|collapses?|collapsing|slams? (?:down|into the ground)|lands? (?:flat|on (?:his|her|their) back)|flat on (?:his|her|their) back|sprawl\\w*|swept (?:off|out))\\b",
+   "fall_zh": "倒下|倒在|倒地|摔|跌|栽|仰面|翻倒|扑倒|瘫倒"
+  }
+ },
+ "static": {
+  "_doc": "1.3.0 B-STATIC: a scene whose people stand on their marks and talk. Advice only, the build is unchanged.",
+  "min_dur": 8,
+  "min_story_beats": 2,
+  "turn_pre_s": 1.5,
+  "turn_post_s": 2.0,
+  "dist_change_m": 1.0,
+  "landmark_m": 1.3,
+  "min_landmarks": 1,
+  "min_landmarks_long": 2,
+  "long_s": 20,
+  "skip_genres": [
+   "fight",
+   "action_fight"
+  ],
+  "msg": {
+   "still": "{n} of {of} beats have nobody moving: people stand on their marks and talk. Advice: give each beat one move with a motive in blocking.moves (a cross to a thing of the place, a step in or away as the power shifts, a turn away and back, an entrance or an exit); a listener's move counts; keep a beat still only when the stillness is the point, and say so in the delivery note",
+   "turn": "the turn at {t} s plays on the spot: no move from {a} s to {b} s. Advice: change the staging at the turn: one person crosses, closes in, steps away, or turns their back and comes back, so the new tactic is seen in the space",
+   "dist": "{a} and {b} stay about {d} m apart the whole scene (it changes by {dd} m). Advice: let the distance track the power: the one who presses closes in to arm's length, the one who yields or hides steps away or puts a counter, a table or a door between them; open or close it by a metre or more at least once",
+   "marks": "no move reaches a thing of the place ({names}). Advice: send someone to a landmark with a reason: to the counter to set something down, to the window to turn away, to the door to leave or to block it, to the stairs; a prop picked up or put down there counts",
+   "enter": "nobody enters or leaves through {names}. Advice: when the story allows, start someone off (\"at\": \"off\", \"beyond\": the exit) and play the entrance, or end on an exit",
+   "tip": "B-LIFE: {moves} move{s} in {beats} beats ({still} still); {pair} {d0}→{d1} m apart (range {dmin}–{dmax} m); landmarks reached: {marks}; entrances/exits: {ent}"
+  },
+  "skip_poses": [
+   "sits",
+   "lies",
+   "kneels"
+  ],
+  "vehicle_en": "\\b(?:taxi|cab|car|van|minivan|truck|lorry|limo(?:usine)?|bus|tram|coach|cockpit|compartment|carriage|hatchback|sedan|jeep|pickup)\\b(?!\\s+(?:park|parks|wash|lot|stop|stops|shelter|station|rank|depot|showroom|yard|dealership|garage))",
+  "vehicle_zh": "出租车|的士|车里|车内|车厢|面包车|货车|卡车里|公交车上|公交车里|地铁车厢|卧铺|包厢|驾驶舱|驾驶座|副驾|后座|车的前排|车的后排",
+  "exit_story_en": "\\b(?:enters?|entering|comes? in|coming in|walks? in|steps? in|arrives?|arriving|bursts? in|leaves?|leaving|walks? out|goes out|exits?|exiting|storms? out|slips? out|heads? out|steps? out)\\b",
+  "exit_story_zh": "进来|走进|进门|推门进|闯进|到了|赶到|离开|走出|出去|走了|夺门而出|出门",
+  "_doc_202": "2.0.2: no B-STATIC in a scene where everyone sits, lies or kneels at the start, or inside a vehicle (the place's name); the entrance advice only when the story's words name an arrival or a departure"
+ },
+ "framegeo": {
+  "frame_h_m": {
+   "tight": 0.3,
+   "close": 0.45,
+   "chest": 0.75,
+   "medium": 1.15,
+   "full": 2.3,
+   "insert": 0.3,
+   "wide": 0
+  },
+  "cam_eye_m": {
+   "stands": 1.6,
+   "walks": 1.6,
+   "leans": 1.55,
+   "sits": 1.15,
+   "kneels": 1.0,
+   "crouches": 0.9,
+   "lies": 0.4
+  },
+  "head_top_m": {
+   "stands": 1.75,
+   "walks": 1.75,
+   "leans": 1.7,
+   "sits": 1.3,
+   "kneels": 1.25,
+   "crouches": 1.0,
+   "lies": 0.5
+  },
+  "low_cam_m": 0.7,
+  "high_cam_m": 3.2,
+  "min_hh_deg": 2.5,
+  "free_third_nx": 0.3333,
+  "widen": 1.3,
+  "band_m": 1.5,
+  "band_frac": 0.15,
+  "band_lat_m": 4.0,
+  "band_slack_deg": 6.0,
+  "acts": true
+ }
+}

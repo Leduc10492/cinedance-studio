@@ -1,0 +1,110 @@
+{
+ "prefix": "GN",
+ "style": "Wushu staff (gun / nangun)",
+ "entries": [
+  {
+   "code": "GN-W1",
+   "name": "Downward strike (Pi gun)",
+   "kind": "weapon",
+   "move": "Both hands swing the staff overhead and down on a vertical line toward the opponent's head, the stance dropping into a bow as the end lands.",
+   "contact": "The staff end cracks onto the opponent's raised weapon or shoulder as blunt contact.",
+   "reaction": "The opponent's knees buckle and their shoulders sink under the blow."
+  },
+  {
+   "code": "GN-W2",
+   "name": "Upward flick (Beng gun)",
+   "kind": "weapon",
+   "move": "The rear hand presses down sharply so the front end of the staff snaps upward from level toward the opponent's wrists.",
+   "contact": "The staff end knocks up under the opponent's forearms or weapon.",
+   "reaction": "The opponent's arms jerk upward and their weight rocks back."
+  },
+  {
+   "code": "GN-W3",
+   "name": "Poke (Chuo gun)",
+   "kind": "weapon",
+   "move": "The staff slides forward through the front hand in a short straight jab with its end at the opponent's stomach or chest, the body stepping in behind it.",
+   "contact": "The blunt end jabs into the stomach or chest.",
+   "reaction": "The opponent folds forward around the poke, weight driven onto the heels."
+  },
+  {
+   "code": "GN-W4",
+   "name": "Horizontal strike (Ji)",
+   "kind": "weapon",
+   "move": "The staff swings horizontally at waist to head height, the hips and shoulders turning fully behind it.",
+   "contact": "The shaft knocks into the opponent's ribs, arm or weapon side-on.",
+   "reaction": "The torso bends away from the hit and weight shifts to the far foot."
+  },
+  {
+   "code": "GN-W5",
+   "name": "Rising strike (Pao)",
+   "kind": "weapon",
+   "move": "The staff end swings up from the ground on a vertical arc toward the opponent's groin or chin, the body rising with it.",
+   "contact": "The end knocks up under the opponent's weapon, forearm or chin.",
+   "reaction": "The opponent's head snaps back and their heels lift."
+  },
+  {
+   "code": "GN-W6",
+   "name": "Horizontal wheel (Ping lun gun)",
+   "kind": "weapon",
+   "move": "The staff spins flat in a horizontal circle around the body at waist height, the hands sliding along it and the body turning underneath.",
+   "contact": "The circling shaft sweeps into the side of the opponent's body or weapon.",
+   "reaction": "The opponent is pushed sideways out of the circle, feet stumbling."
+  },
+  {
+   "code": "GN-W7",
+   "name": "Cloud spin (Yun gun)",
+   "kind": "weapon",
+   "move": "The staff circles flat over the head with both hands, sweeping a horizontal disc above the crown as the body turns beneath it.",
+   "contact": "The overhead disc knocks aside a high incoming weapon.",
+   "reaction": "The opponent's high attack is carried around and they lose balance forward."
+  },
+  {
+   "code": "GN-T1",
+   "name": "Wrapping control (Jiao gun)",
+   "kind": "control",
+   "move": "The staff end circles tightly around the opponent's weapon or wrist, winding it in a small ring and dragging it out of line.",
+   "contact": "The shaft binds against the opponent's weapon and twists it.",
+   "reaction": "The opponent's weapon is twisted away and their arms follow the spiral, weight tipping forward."
+  },
+  {
+   "code": "GN-W8",
+   "name": "Vertical figure-eight (Wu hua gun)",
+   "kind": "weapon",
+   "move": "Both hands spin the staff in vertical figure-eight rings on either side of the body, the shaft sweeping past the shoulders while the feet advance.",
+   "contact": "The spinning ends knock aside weapons that enter the rings.",
+   "reaction": "The opponent backs away from the spinning staff, weight on the rear foot."
+  },
+  {
+   "code": "GN-W9",
+   "name": "Rising cycle (Ti liao hua gun)",
+   "kind": "weapon",
+   "move": "The staff wheels in repeated rising arcs at each side, each end sweeping up from the floor toward the opponent as the body steps forward.",
+   "contact": "Each rising end knocks up into the opponent's weapon or forearms.",
+   "reaction": "The opponent retreats step by step, arms lifting to cover."
+  },
+  {
+   "code": "GN-T2",
+   "name": "Rolling press (Gun ya)",
+   "kind": "control",
+   "move": "The staff rolls along the opponent's weapon and presses down with the body weight, pinning it toward the floor.",
+   "contact": "The shaft rolls onto the opponent's weapon and pushes it down.",
+   "reaction": "The opponent's weapon is pinned low and their torso bends forward over it."
+  },
+  {
+   "code": "GN-T3",
+   "name": "Deflection (Ge)",
+   "kind": "defence",
+   "move": "The staff is held vertically or diagonally in front of the body and shifted sideways to knock the incoming weapon off line.",
+   "contact": "The shaft meets the incoming weapon and pushes it to the side.",
+   "reaction": "The attacker's weapon glances away and their weight follows it."
+  },
+  {
+   "code": "GN-W10",
+   "name": "Planting the end (Ding)",
+   "kind": "weapon",
+   "move": "One end of the staff is driven down to the ground in front of the body, the hands sliding to brace it as the body leans its weight onto it.",
+   "contact": "",
+   "reaction": "The opponent halts and pulls back from the planted staff."
+  }
+ ]
+}

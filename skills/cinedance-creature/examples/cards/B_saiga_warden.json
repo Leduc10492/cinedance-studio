@@ -1,0 +1,70 @@
+{
+ "id": "B_saiga_warden",
+ "world": "The Salt Khanate: a nomad empire on the dry bed of a vanished inland sea; rusted ship hulls in the dunes, salt crust, wine-red felt and gold thread",
+ "concept": "a giant gate warden with the head of a saiga antelope, about three metres tall",
+ "framing": "full-length",
+ "angle": "slight three-quarter view",
+ "aspect": "3:4",
+ "body": "a massive upright body with broad sloping shoulders, a deep barrel chest and a heavy belly; two thick legs carry the weight straight down and the centre of mass sits over both feet",
+ "head": "a saiga antelope head on a thick short neck, with two eyes set on the sides of the head, one long drooping bulbous nose that hangs over the mouth, one closed mouth and two short rounded ears",
+ "appendages": [
+  {
+   "count": "Two",
+   "name": "ribbed horns",
+   "root": "the top of the skull just above the eyes",
+   "joint": "thick ringed bases",
+   "end": "in smooth, slightly curved points a forearm's length above the head"
+  }
+ ],
+ "hands": "two huge hands, each with four thick fingers and blunt nails",
+ "feet": "two broad split hooves, each with two hard toes, planted flat on the floor",
+ "forms": [
+  "a shaggy winter coat hanging in long clumps from the head, neck and forearms",
+  "deep rings along both horns",
+  "riveted plate edges and heavy chain links on the costume"
+ ],
+ "costume": [
+  "a long sleeveless lamellar coat of overlapping riveted steel plates laced with rawhide, open at the front over a felt tunic and reaching the knees",
+  "a length of heavy anchor chain looped once across the chest from the right shoulder to the left hip",
+  "a wide felt sash at the waist",
+  "the shaggy forearms, lower legs and hooves left bare"
+ ],
+ "prop": "a ship's anchor as tall as his chest, held by its shank in the right hand, its flukes resting on the floor beside the right hoof",
+ "pose": "standing square, the left hand hanging open at the side, the head turned slightly toward the camera",
+ "expression": "calm eyes and the nose hanging still",
+ "human_face": false,
+ "materials": [
+  {
+   "name": "pale saiga winter fur",
+   "swatch": "Long shaggy winter fur, the hairs as long as a finger, hanging in thick matted clumps and locks, dense woolly underfur at the roots, a few coarse guard hairs",
+   "colour": "Pale sand and cream, greyer at the roots",
+   "where": "the head, neck, forearms and lower legs"
+  },
+  {
+   "name": "rusted riveted ship steel",
+   "swatch": "Overlapping steel plates with round rivet heads along the seams, flaking orange rust and blistered old paint in patches",
+   "colour": "Orange-brown rust with patches of faded green paint",
+   "where": "the plates of the lamellar coat and the anchor"
+  },
+  {
+   "name": "raw salt crystals",
+   "swatch": "A crust of rough white salt crystals, cubic and stepped, with grey grit trapped between them",
+   "colour": "Off-white with grey grit",
+   "where": "the hooves, the hem of the coat and the fur tips on the lower legs"
+  }
+ ],
+ "finish": [
+  "the horns are translucent amber horn, darker in the rings",
+  "the chain is rusted iron",
+  "the tunic and the sash are faded wine-red felt with dull gold stitching"
+ ],
+ "counts": "he has two arms, two four-fingered hands, two legs ending in two split hooves, two eyes, one drooping nose and two ribbed horns",
+ "wear": [
+  "the coat plates are dented and two rivets are missing",
+  "salt crust whitens the hooves and the coat hem",
+  "the fur is matted and dusty around the chain"
+ ],
+ "giant": true,
+ "scale_note": "the seat of the chair reaching just below his knee",
+ "mode": "iphone"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: CineDance · 独立审片与编译
+  short_description: 用独立 Codex 会话编译规格或复核成稿
+  default_prompt: 使用 cinedance-codex。先用 --dry-run 展示这次独立审片的文件范围和命令，暂不启动新会话。

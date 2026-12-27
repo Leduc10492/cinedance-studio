@@ -1,0 +1,132 @@
+{
+ "people": {
+  "@marta": {
+   "want": {
+    "en": "to make him say it himself",
+    "zh": "想让他自己把话说出来"
+   },
+   "hides": {
+    "en": "that she is frightened for him",
+    "zh": "她在替他害怕"
+   },
+   "task": {
+    "against": "",
+    "tactic": "",
+    "eyes": "",
+    "inner": ""
+   }
+  },
+  "@abel": {
+   "want": {
+    "en": "to keep this night ordinary a little longer",
+    "zh": "想让这个夜晚再平常一会儿"
+   },
+   "hides": {
+    "en": "the shame of the debt",
+    "zh": "欠债的羞耻"
+   },
+   "task": {
+    "against": "",
+    "tactic": "",
+    "eyes": "",
+    "inner": ""
+   }
+  }
+ },
+ "beats": [
+  {
+   "by": {
+    "en": "at 2s his hands slow on the cup, still turning it under the water",
+    "zh": "2秒时他转杯子的手慢了下来，杯子还在水流下转着"
+   },
+   "why": {
+    "en": "he hears her steps behind him",
+    "zh": "他听见身后她的脚步声"
+   }
+  },
+  {
+   "by": {
+    "en": "at 4.2s sets the folded letter flat on the yellow oilcloth and slides it toward the sink side of the table",
+    "zh": "4.2秒时把那封折起来的信平放在黄色油布上，推向小桌靠水槽的一边"
+   },
+   "why": {
+    "en": "she wants it to be the first thing he sees when he turns",
+    "zh": "她想让他一转身就先看到它"
+   },
+   "leak": {
+    "who": "@abel",
+    "en": "at 5s his hands stop on the cup for a breath, then go on rinsing it",
+    "zh": "5秒时他的手在杯子上停了一口气，然后又接着冲洗"
+   }
+  },
+  {
+   "by": {
+    "en": "at 7s her eyes go from the letter to the back of his head, and stay",
+    "zh": "7秒时她的目光从信上移到他的后脑勺，停在那里"
+   },
+   "why": {
+    "en": "she wants him to answer it himself",
+    "zh": "她要他自己回答"
+   },
+   "say": {
+    "who": "@marta",
+    "line": "How long?",
+    "how": {
+     "en": "asks his back plainly, her fingertips on the letter",
+     "zh": "对着他的背直白地问，指尖按在信上"
+    }
+   },
+   "leak": {
+    "en": "at 8.9s she swallows once, her eyes still on him",
+    "zh": "8.9秒时她咽了一下，目光还在他身上"
+   }
+  },
+  {
+   "by": {
+    "en": "at 11s his hands hold the cup still under the running water",
+    "zh": "11秒时他的双手把杯子停在流水下"
+   },
+   "why": {
+    "en": "the cup has been clean for a long time",
+    "zh": "杯子早就洗干净了"
+   },
+   "say": {
+    "who": "@abel",
+    "line": "Since spring.",
+    "how": {
+     "en": "admits it wearily to the cup in his hands",
+     "zh": "对着手里的杯子疲惫地承认"
+    }
+   },
+   "turn": {
+    "t": 13,
+    "cause": {
+     "en": "tiredness wins over shame; the cup is clean",
+     "zh": "疲惫压过了羞耻；杯子已经干净了"
+    },
+    "by": {
+     "en": "he sets the cup down in the sink and turns off the tap; both hands come to rest on the edge of the sink",
+     "zh": "他把杯子放进水槽，关上水龙头；双手落在水槽边上"
+    }
+   },
+   "face": {
+    "en": "his eyes on the cup in the sink, his mouth closed after the last word",
+    "zh": "他的目光落在水槽里的杯子上，说完最后一个词后嘴合上"
+   },
+   "sfx": {
+    "en": "the running water stops at 13s; the hum of the fridge stays",
+    "zh": "13秒时流水声停了；冰箱的嗡嗡声还在"
+   }
+  }
+ ],
+ "_plays_was": {
+  "@marta": {
+   "en": "with composure over fear",
+   "zh": "用镇定压住害怕"
+  },
+  "@abel": {
+   "en": "with routine over shame",
+   "zh": "用手上的家务压住羞耻"
+  }
+ }
+}

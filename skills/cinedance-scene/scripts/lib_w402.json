@@ -1,0 +1,2264 @@
+{
+ "meta": {},
+ "lib40": {
+  "v403.opener.angle.en": "the whole place at three-quarters, its lines running off at an angle, one side nearer and larger than the other: every person present small but readable, each at their own spot, at the first moment",
+  "v403.opener.angle.zh": "以四分之三侧的角度拍整个场景，线条斜着伸向远处，一侧近而大、另一侧远而小：在场的每个人都很小，但都看得清，各在自己的位置上，这是开头的那一刻",
+  "v403.opener.view.en": "a three-quarter view of the whole place, from about {d} metres: its lines running off at an angle, everyone small but readable, the place in its true proportions",
+  "v403.opener.view.zh": "以四分之三侧的角度、从大约{d}米外看整个场景：线条斜着伸向远处，每个人都很小但看得清，场景保持真实的比例",
+  "v403.heights.lens.en": "the viewpoint about {m} above the ground",
+  "v403.heights.lens.zh": "视点离地约{m}",
+  "v403.heights.high.en": "the viewpoint about {m} metres above the ground, looking down about {tilt} degrees",
+  "v403.heights.high.zh": "视点离地约{m}米，向下俯看约{tilt}度",
+  "v403.heights.high_in.en": "the viewpoint about {m} metres above the floor, just under the ceiling, looking down about {tilt} degrees",
+  "v403.heights.high_in.zh": "视点离地约{m}米，就在天花板下面，向下俯看约{tilt}度",
+  "v403.heights.corner_in.en": "the viewpoint about {m} metres above the floor in the corner of the room, looking down a little",
+  "fixes.F-DRAW": {
+   "en": [
+    [
+     "\\bfrom the card's own viewpoint, looking into the place as the card shows it\\b",
+     "from the near end of the place, looking into it"
+    ],
+    [
+     "\\bas the card shows it\\b",
+     "as the place shows it"
+    ],
+    [
+     "\\bahead in the card's view(?:point)?\\b",
+     "straight ahead, seen from the near end of the place"
+    ],
+    [
+     "\\bto the (left|right) of the card's view\\b",
+     "to the \\1, seen from the near end of the place"
+    ],
+    [
+     "\\b(?:seen )?from the card's (?:own )?(?:viewpoint|view)\\b",
+     "seen from the near end of the place"
+    ],
+    [
+     "\\b(?:the )?card(?:'s)? (?:camera|frame)\\b",
+     "the near end of the place"
+    ],
+    [
+     "\\bthe card's (?:own )?viewpoint\\b",
+     "the near end of the place"
+    ],
+    [
+     "\\bthe card's view\\b",
+     "the view from the near end of the place"
+    ],
+    [
+     "\\bas on the card\\b",
+     "as in the place"
+    ],
+    [
+     "\\bon the (left|right) of the card\\b",
+     "on the \\1, seen from the near end of the place"
+    ],
+    [
+     "\\b(light|thing|colours?|lights) of the card\\b",
+     "\\1 of the place"
+    ],
+    [
+     "\\bthe card's (lights and materials|lights|day sky|dusk sky|night sky|dawn sky|sky)\\b",
+     "the place's \\1"
+    ],
+    [
+     "\\bsways with the operator's breathing\\b",
+     "breathes and sways, small and slow,"
+    ],
+    [
+     "\\b(?:the )?(?:camera ?)?operator's breathing\\b",
+     "a slow breathing sway"
+    ],
+    [
+     "\\bthe frame travels on a dolly track: ?",
+     "the view glides in, low and steady: "
+    ],
+    [
+     "\\b(?:on|along) (?:a|the) (?:dolly )?track\\b|\\bon (?:a |the )?(?:dolly|rails)\\b",
+     "in one smooth, steady line"
+    ],
+    [
+     "\\bhandheld from far across the place\\b",
+     "breathing and swaying from far across the place"
+    ],
+    [
+     "\\bnothing near the (?:lens|camera) covers anyone\\b",
+     "every face in clear view, the near foreground open"
+    ],
+    [
+     "\\b(?:close|near) to the (?:lens|camera)\\b",
+     "in the near foreground"
+    ],
+    [
+     "\\bpass(es)? close across the (?:lens|camera)\\b",
+     "pass\\1 close through the near foreground"
+    ],
+    [
+     "\\bacross the (?:lens|camera)\\b",
+     "through the near foreground"
+    ],
+    [
+     "\\bcross(es)? the (?:lens|camera)\\b",
+     "cross\\1 the near foreground"
+    ],
+    [
+     "\\bnear the (?:lens|camera)\\b",
+     "in the near foreground"
+    ],
+    [
+     "\\bbetween the (?:lens|camera) and\\b",
+     "in the near foreground, in front of"
+    ],
+    [
+     "\\blooking down toward the (?:lens|camera)\\b",
+     "tipped down toward the low view"
+    ],
+    [
+     "\\b(turned|turning|turns|turn|looking|looks|look|face|faces|facing) (toward|towards|to|into|at) the (?:lens|camera)\\b",
+     "\\1 toward the frame"
+    ],
+    [
+     "\\b(lifting|lifts|lift|raising|raises|raise)(?: straight| directly)? (?:in)?to the (?:lens|camera)\\b",
+     "\\1 to look straight out of the frame"
+    ],
+    [
+     "\\beyes (?:on|at) the (?:lens|camera)\\b",
+     "eyes straight out of the frame"
+    ],
+    [
+     "\\b(?:in)?to the (?:lens|camera)\\b",
+     "toward the foreground"
+    ],
+    [
+     "\\b(turned|turning|turns|turn|face|faces|facing) away from the (?:lens|camera)\\b",
+     "\\1 away from the frame"
+    ],
+    [
+     "\\baway from the (?:lens|camera)\\b",
+     "away into the depth"
+    ],
+    [
+     "\\bfrom behind the (?:lens|camera)\\b",
+     "from the front"
+    ],
+    [
+     "\\b(?:just )?past the (?:lens|camera)\\b",
+     "past the near edge of the frame"
+    ],
+    [
+     "\\bbehind the (?:lens|camera)\\b",
+     "behind the viewpoint"
+    ],
+    [
+     "\\btoward(s)? the (?:lens|camera)\\b",
+     "toward the foreground"
+    ],
+    [
+     "(?#diegetic)\\bthe (?:film |movie |video |static |handheld )?camera(?:man|men)?\\b",
+     "the frame"
+    ],
+    [
+     "(?#diegetic)\\bthe lens\\b",
+     "the view"
+    ],
+    [
+     "\\bAnamorphic glass in every shot\\b",
+     "An anamorphic look in every shot"
+    ],
+    [
+     "\\bVintage spherical glass in every shot\\b",
+     "A vintage look in every shot"
+    ],
+    [
+     ",? through soft old spherical glass\\b",
+     ", soft and gentle"
+    ],
+    [
+     "\\bsoft old glass\\b",
+     "the softness of an old film"
+    ],
+    [
+     "\\bshot on (35 ?mm)",
+     "with the texture of \\1"
+    ],
+    [
+     "\\bthe viewer\\b",
+     "the person watching it"
+    ],
+    [
+     "(?#diegetic)\\b(?:an?|the)\\s+(?:(?:epic|sweeping|aerial|high|fast|smooth|slow|soaring|wide|cinematic|dramatic|long|low|swooping|racing)\\s+)*drone[- ](?:shot|footage|flight|pass|move|fly-?through|flyover|view|sweep)\\b",
+     "a flight at FPV racing speed"
+    ],
+    [
+     "(?#diegetic)\\b(?:(?:epic|sweeping|aerial|high|fast|smooth|slow|soaring|wide|cinematic|dramatic|long|low|swooping|racing)\\s+)*drone[- ](?:shot|footage|flight|pass|move|fly-?through|flyover|view|sweep)s?\\b",
+     "flight at FPV racing speed"
+    ],
+    [
+     "(?#diegetic)\\b(?:the|a|an)\\s+(?:(?:camera|aerial|racing|FPV)\\s+)?drones?\\b(?! of)",
+     "the view, at FPV racing speed,"
+    ]
+   ],
+   "zh": [
+    [
+     "在场景卡的视点，按场景卡的样子望进去",
+     "在场景近端，望向场景深处"
+    ],
+    [
+     "按场景卡的样子|按场景卡所示",
+     "照场景的样子"
+    ],
+    [
+     "从场景卡的(?:视点|视角)看",
+     "从场景近端看"
+    ],
+    [
+     "场景卡(?:的)?视角",
+     "场景近端的视线"
+    ],
+    [
+     "场景卡(?:的)?视点",
+     "场景近端"
+    ],
+    [
+     "和场景卡一样",
+     "和场景里一样"
+    ],
+    [
+     "卡片机位|场景卡机位",
+     "场景近端"
+    ],
+    [
+     "卡片(?:的)?(?:视点|视角)",
+     "场景近端"
+    ],
+    [
+     "场景卡上|卡片上(?=最亮|一处|光源)",
+     "场景里"
+    ],
+    [
+     "场景卡",
+     "场景"
+    ],
+    [
+     "肩上的晃动",
+     "画面的晃动"
+    ],
+    [
+     "画面沿轨道移动：",
+     "画面平稳地匀速滑近："
+    ],
+    [
+     "沿轨道",
+     "沿着一条平稳的直线"
+    ],
+    [
+     "(?<![个每这那一各本上下几此该首末同两])镜头(?=在|低低地|高高地|随着|贴着|从[^前])",
+     "视点"
+    ],
+    [
+     "(?<=WHERE：)镜头|(?<=——)镜头|(?<![个每这那一各本上下几此该首末同两])镜头(?=靠|紧贴|挨着|压在|躲在|藏在|架在|蹲在)",
+     "视点"
+    ],
+    [
+     "背离镜头",
+     "背朝画面"
+    ],
+    [
+     "正对镜头",
+     "正对画面"
+    ],
+    [
+     "离镜头很近的",
+     "最近前景里的"
+    ],
+    [
+     "离镜头(?:很)?近(?:处)?|靠近镜头处",
+     "最近的前景"
+    ],
+    [
+     "镜头这一侧",
+     "视点这一侧"
+    ],
+    [
+     "和镜头(?=[；，。])",
+     "和画面近处"
+    ],
+    [
+     "(?:对着|朝着|朝向|面向|面对)镜头(?:这边)?",
+     "朝着画面"
+    ],
+    [
+     "背对着镜头|背对镜头",
+     "背朝画面"
+    ],
+    [
+     "迎着镜头",
+     "朝着画面近处"
+    ],
+    [
+     "向下看着镜头的脸",
+     "朝下看向低处视点的脸"
+    ],
+    [
+     "(?:直视|看着|看向|盯着)镜头",
+     "直直地看出画面"
+    ],
+    [
+     "直直抬向镜头|抬向镜头",
+     "抬起来，直直地看出画面"
+    ],
+    [
+     "靠近镜头的",
+     "近侧的"
+    ],
+    [
+     "贴近镜头的|贴着镜头的",
+     "前景里的"
+    ],
+    [
+     "贴近镜头|贴着镜头",
+     "在前景里"
+    ],
+    [
+     "吹过镜头前",
+     "吹过前景"
+    ],
+    [
+     "从镜头前",
+     "从前景里"
+    ],
+    [
+     "在镜头前",
+     "在前景里"
+    ],
+    [
+     "镜头前的",
+     "前景里的"
+    ],
+    [
+     "镜头前",
+     "前景里"
+    ],
+    [
+     "(?<![中特])近景(?=里)",
+     "前景"
+    ],
+    [
+     "吹过近景",
+     "吹过前景"
+    ],
+    [
+     "镜头附近",
+     "前景里"
+    ],
+    [
+     "镜头(?:后方|后面|身后|背后)",
+     "视点背后"
+    ],
+    [
+     "镜头和([^，。；：、]{1,20}?)之间",
+     "前景里、\\1前面"
+    ],
+    [
+     "(伸|刺|扫)向镜头",
+     "\\1向前景"
+    ],
+    [
+     "远离镜头",
+     "纵深"
+    ],
+    [
+     "朝镜头",
+     "朝前景"
+    ],
+    [
+     "镜头边上",
+     "前景边上"
+    ],
+    [
+     "摄影机|摄像机|摄影师|摄像师",
+     "画面"
+    ],
+    [
+     "机位",
+     "视点"
+    ],
+    [
+     "、透过柔和的老式球面镜头拍摄",
+     "拍摄"
+    ],
+    [
+     "用(35毫米[^、，：；。]{0,8}?)拍摄",
+     "带\\1质感"
+    ],
+    [
+     "每个镜头都用变形镜头",
+     "每个镜头都是变形宽银幕的质感"
+    ],
+    [
+     "每个镜头都用老式球面镜头",
+     "每个镜头都是老电影的柔和质感"
+    ],
+    [
+     "变形镜头",
+     "变形宽银幕"
+    ],
+    [
+     "柔和的老镜头",
+     "柔和的老电影质感"
+    ],
+    [
+     "(?#diegetic)(?:一个|一段)?(?:史诗般的|壮阔的|宏大的)?无人机(?:航拍)?(?:镜头|画面|拍摄)",
+     "以FPV竞速的速度飞掠的视角"
+    ],
+    [
+     "(?#diegetic)航拍(?:镜头|画面)",
+     "高空飞掠的视角"
+    ],
+    [
+     "(?#diegetic)无人机",
+     "以FPV竞速的速度飞行的视角"
+    ]
+   ]
+  },
+  "moves.long_lens.en": "{F} breathes and sways, small and slow, from far across the place, the long view making every sway visible; {at}when {cause}, the frame jolts with it",
+  "moves.long_lens.zh": "{F}远远隔着场景，一起一伏、轻轻晃动，长焦让每一下晃动都看得见；{at}{cause}时画面跟着一抖",
+  "angles_forced.opener.shows": {
+   "en": "the frame shows the whole place around them and the ground under every foot; every face in clear view, the near foreground open",
+   "zh": "画面里是他们周围的整个场景和每个人脚下的地面；每张脸都完整地露出来，最近的前景空着"
+  },
+  "format.fg_clause": {
+   "en": "; {fg} soft and dark along the {other} edge, the nearest thing in the frame",
+   "zh": "；{fg}虚着、暗着，是画面里最近的东西，占在画面{other}边缘"
+  },
+  "angles.through_fg.en": "past {fg}: its soft dark shape fills the {mass} third in the near foreground; {who} sharp in the open part beyond it",
+  "angles.through_fg.zh": "越过{fg}：它虚焦的暗色形状在最近的前景里，占满画面{mass}侧三分之一；{who}在它后方的开阔处，清晰",
+  "angles.through_fg.shows.en": "the frame shows the soft shape cutting into the frame and the place readable past it",
+  "angles.depth_two.shows.en": "the frame shows the distance between them in one frame",
+  "v401.window.face": {
+   "en": "{who} with {poss} face to the frame, {poss} eyes on {window} just past the edge of the frame, on this side of the view",
+   "zh": "{who}的脸朝着画面，目光越过画面边缘，望向视点这一侧的{window}"
+  },
+  "laws.static": {
+   "en": "STATIC — every shot holds still: its position, height, width and framing stay the same from the first frame to the last; the people walk and stop inside it; all the movement is theirs.",
+   "zh": "固定——每个镜头的视点、高度、景别和构图从第一帧到最后一帧都保持一样；人物在画面里走动、停下；所有的运动都属于人物。"
+  },
+  "format.head": {
+   "en": "FORMAT — {aspect}; {n} shots, hard cuts at {cuts}; each cut lands on a new angle inside the mapped place, on an action or a look. Real-time speed. {lines}",
+   "zh": "FORMAT — {aspect}；{n}个镜头，硬切点在{cuts}；每次切换都换到这个场景里的一个新角度，切点落在一个动作或一个眼神上。按真实速度进行。{lines}"
+  },
+  "format.one_shot": {
+   "en": "FORMAT — {aspect}; one shot for the whole clip. Real-time speed. {lines}",
+   "zh": "FORMAT — {aspect}；整段一个镜头。按真实速度进行。{lines}"
+  },
+  "locks.faces": {
+   "en": "Live-action faces: every person keeps their own age, skin and texture.",
+   "zh": "真人的脸：每个人都保持自己的年龄、皮肤和质感。"
+  },
+  "weather.dirs.lens": {
+   "en": "near foreground",
+   "zh": "前景"
+  },
+  "weather.dirs.depth": {
+   "en": "depth",
+   "zh": "纵深"
+  },
+  "v353.sky.line": {
+   "en": " Hour: {hour}; where the sky shows, it is {sky}.",
+   "zh": "时间：{hour}；天空露出来的地方是{sky}。"
+  },
+  "refs.card_prop": {
+   "en": "The {thing} in the picture of the place is {tag}.",
+   "zh": "场景图片里的{thing}就是{tag}。"
+  },
+  "v40_int.detail_title": {
+   "en": "REFERENCE DETAIL — the full look of each person; where these words and the person's @tag differ, the @tag wins:",
+   "zh": "REFERENCE DETAIL — 每个人完整的外貌；文字和人物的 @标签有出入时，以 @标签为准："
+  },
+  "locks.eye_colour": {
+   "en": "{who} 's eyes: {eyes}, matte.",
+   "zh": "{who}的眼睛：{eyes}，哑光。"
+  },
+  "locks.eyes": {
+   "en": "Each person keeps their own eye colour, matte.",
+   "zh": "每个人都保持自己的眼睛颜色，哑光。"
+  },
+  "locks.eyes_rest": {
+   "en": "Everyone else keeps their own eye colour, matte.",
+   "zh": "其他人都保持自己的眼睛颜色，哑光。"
+  },
+  "fixes.F-SHINE.en": [
+   [
+    "\\b(?:shiny|shining|gleaming|glistening|glossy|glowing|wet-looking)\\s+eyes\\b",
+    "eyes matte, their colour unchanged"
+   ],
+   [
+    "\\beyes (?:are |look )?(?:shiny|shining|gleaming|glistening|glossy|glowing)\\b",
+    "eyes matte, their colour unchanged"
+   ],
+   [
+    "\\b(?:shiny|shining|gleaming|glistening|glossy|glowing|wet-looking)\\s+(scar|swelling|lump|skin|cheeks?|face|bruise|brow|forehead|lids?)\\b",
+    "matte \\1"
+   ],
+   [
+    "\\b(scar|swelling|lump|skin|cheeks?|face|bruise|brow|forehead) (?:is |are |looks? )?(?:shiny|shining|gleaming|glistening|glossy|glowing)\\b",
+    "\\1 matte and dry"
+   ]
+  ],
+  "fixes.F-EYES.en": [
+   [
+    "\\b(?:the |a rim of )?whites? (?:of (?:the|his|her|their) eyes )?(?:showing |visible |shows? )?(?:above|over|around|all round|all around) the iris(?:es)?\\b|\\b(?:the )?eyes open to the whites\\b|\\bwhites showing\\b|\\bthe whites of (?:his|her|their|the) eyes\\b",
+    "the upper lids raised high, the irises round, their own colour, matte"
+   ]
+  ],
+  "v351.animal.eyes": {
+   "en": "Eyes: the animal's own dark eyes, matte, a natural blink, the ears always moving.",
+   "zh": "眼睛：动物自己深色的眼睛，哑光，自然地眨眼，耳朵一直在动。"
+  },
+  "v351.animal.eyes_own": {
+   "en": "Eyes: {eyes}, exactly as on the reference picture, the same size and colour in every frame; the ears always moving.",
+   "zh": "眼睛：{eyes}，和参考图完全一致，每一帧大小和颜色都不变；耳朵一直在动。"
+  },
+  "v351.animal.eyes_ref": {
+   "en": "Eyes: exactly the eyes of the reference picture, the same shape, size, colour and pupils in every frame; the ears always moving.",
+   "zh": "眼睛：和参考图里的眼睛完全一样，形状、大小、颜色和瞳孔每一帧都不变；耳朵一直在动。"
+  },
+  "v351.animal.anatomy_drawn": {
+   "hoofed": {
+    "en": "the {species} keeps the design, proportions and drawing of its reference picture: four legs on hooves, one tail; every move starts in the hindquarters and its weight lands through the hooves into {ground}",
+    "zh": "{species}保持参考图里的造型、比例和画法：四条腿，蹄子着地，一条尾巴；每个动作都从后躯发起，重量通过蹄子落进{ground}"
+   },
+   "pawed": {
+    "en": "the {species} keeps the design, proportions and drawing of its reference picture: four legs, four paws, one tail; it moves on all four paws, its weight shifting low through the shoulders and hips over {ground}",
+    "zh": "{species}保持参考图里的造型、比例和画法：四条腿，四只爪子，一条尾巴；它四只爪子着地移动，重心低低地在肩和胯之间转换，踩在{ground}上"
+   }
+  },
+  "fixes.F-EYELIGHT": {
+   "en": [
+    [
+     "\\b((?:his|her|their|the|@\\w+ 's) )?eyes (?:glint|glints|gleam|gleams|glisten|glistens|shine|shines|glow|glows|sparkle|sparkles|blaze|blazes|burn|burns)(?: (?:in|with|under|against) (?:the |a |an )?[\\w-]+(?: [\\w-]+){0,2}?(?= light\\b| glow\\b|[,;.]|$| and\\b)(?: light| glow)?)?",
+     "\\1eyes hold steady, matte"
+    ],
+    [
+     "\\b((?:his|her|their|the|@\\w+ 's) )?eyes (?:glinting|gleaming|glistening|shining|glowing|sparkling|blazing|burning)(?: (?:in|with|under|against) (?:the |a |an )?[\\w-]+(?: [\\w-]+){0,2}?(?= light\\b| glow\\b|[,;.]|$| and\\b)(?: light| glow)?)?",
+     "\\1eyes steady and matte"
+    ],
+    [
+     "\\b(?:wet|glassy|watery|teary|tear-filled) eyes\\b",
+     "eyes"
+    ],
+    [
+     "\\b((?:his|her|their|the|@\\w+ 's) )?eyes (?:bright|wet|shining|glassy) with tears\\b",
+     "\\1eyes held open, the lids heavy"
+    ],
+    [
+     "\\bthe light in ((?:his|her|their|@\\w+ 's) )eyes\\b",
+     "\\1steady eyes"
+    ],
+    [
+     "\\b(?:a )?catch ?lights? in ((?:his|her|their|@\\w+ 's) )eyes\\b",
+     "\\1eyes matte"
+    ]
+   ],
+   "zh": [
+    [
+     "(眼睛|眼神|目光|双眼)(?:里)?(?:闪着光|闪闪发亮|亮晶晶的?|发亮|闪烁着?|闪亮|放光|燃着火|冒着火)",
+     "\\1定定的，哑光"
+    ],
+    [
+     "(?:眸子|眼睛)里(?:映着|闪着)[^，。；、]{1,10}的?光",
+     "眼睛哑光"
+    ],
+    [
+     "(眼睛|眼神|目光|双眼|眸子|瞳孔)(?:里|中)?(?:发出|发着|泛着|泛起|闪着|透出|透着|亮起|燃起|射出|放出|闪出|冒出|映着)(?:幽幽的|淡淡的|诡异的|妖异的|一抹|一道|一层)?([红蓝绿金黄白紫橙银])(?:色的?)?光(?:芒)?",
+     "\\1是哑光的\\2色，定定的"
+    ],
+    [
+     "(眼睛|眼神|目光|双眼|眸子|瞳孔)(?:里|中)?(?:发出|发着|泛着|泛起|闪着|透出|透着|亮起|燃起|射出|放出|闪出|冒出|映着)[^，。；、]{0,4}?光(?:芒)?",
+     "\\1定定的，哑光"
+    ],
+    [
+     "(眼睛|双眼|眸子|瞳孔)(?:在[^，。；、]{1,6}里)?发(?:光|亮)",
+     "\\1定定的，哑光"
+    ],
+    [
+     "发(?:光|亮)的(眼睛|双眼|眸子)",
+     "定定的\\1"
+    ]
+   ]
+  },
+  "angles.ots.en": "over {near} 's shoulder onto {who} 's face: {near} 's shoulder and the back of the head a soft dark mass along the {mass} edge, about a quarter of the frame width; {who} three-quarter, about {deg} degrees off the face, turned toward {near}",
+  "angles.along_arm.en": "from behind {near} 's shoulder at the {mass} edge, looking along {near} 's outstretched {nhand}arm: the arm runs from the lower {mass} corner toward {who} , who stands three-quarter beyond the hand",
+  "fixes.F-NEG.table_en_w": [
+   [
+    "\\b(?:a |the )?voice that never rises\\b",
+    "a voice that stays low and level"
+   ],
+   [
+    "\\bthat (?:does not|doesn't) rise\\b",
+    "that stays level"
+   ],
+   [
+    "\\b(?:he|she|they) never raises? it\\b",
+    "low and level throughout"
+   ],
+   [
+    "\\bnever raised\\b",
+    "kept low"
+   ],
+   [
+    "\\b(?:he|she|they) never shouts?\\b",
+    "always low"
+   ],
+   [
+    "\\bnot raised(?: against [\\w ]+?)?(?=[,;.]|$)",
+    "kept low"
+   ],
+   [
+    "\\bnot (?:loud|shouted)\\b",
+    "low"
+   ],
+   [
+    "\\bthat (?:does not|doesn't) waver\\b",
+    "that stays steady"
+   ],
+   [
+    "\\bthat (?:does not|doesn't) waste words\\b|\\bno wasted words\\b",
+    "brief and plain"
+   ],
+   [
+    "\\balmost no voice\\b",
+    "barely above a breath"
+   ],
+   [
+    "\\bwithout raising (his|her|their) voice\\b",
+    ", \\1 voice kept low"
+   ],
+   [
+    "\\bwithout any edge\\b",
+    ", soft"
+   ],
+   [
+    "\\bno pause\\b",
+    "in one breath"
+   ],
+   [
+    "\\bno weight on any word\\b",
+    "every word even"
+   ],
+   [
+    "\\bnot a (?:question|request)\\b",
+    "as a plain statement"
+   ],
+   [
+    "\\bnot a threat\\b",
+    "plain and even"
+   ],
+   [
+    "\\bnot asking\\b",
+    "telling"
+   ],
+   [
+    "\\b(?:he |she |they )?says (?:almost )?nothing in this scene\\b",
+    "a voice kept for another scene"
+   ],
+   [
+    "\\b(?:he |she |they )?says almost nothing\\b",
+    "brief"
+   ],
+   [
+    "\\b(?:nobody|no one|no-one)\\s+(?:speaks|talks|says (?:a word|anything)|answers|makes a sound|utters a word)\\b",
+    "every mouth stays closed"
+   ],
+   [
+    "\\bneither of them speaks\\b",
+    "both mouths stay closed"
+   ],
+   [
+    "\\bwithout (?:a word|one word|saying (?:a word|anything)|another word)(?: more)?\\b",
+    "with closed lips"
+   ],
+   [
+    "\\b(?:says|said) nothing\\b",
+    "keeps the lips closed"
+   ],
+   [
+    "\\bhas nothing to say\\b",
+    "keeps the lips closed"
+   ],
+   [
+    "\\b(?:does not|doesn't|did not|didn't) answer\\b",
+    "keeps the lips closed"
+   ],
+   [
+    "\\bwithout a sound\\b",
+    "softly"
+   ],
+   [
+    "\\b(?:with no|without) (?:a )?(?:sound|noise)\\b",
+    "softly"
+   ],
+   [
+    "\\bno (?:sound|noise)\\b",
+    "only the low sound of the place"
+   ],
+   [
+    "\\bwithout saying so\\b",
+    "with a look alone"
+   ],
+   [
+    "\\bwithout explaining\\b",
+    "plainly"
+   ],
+   [
+    "\\bthen nothing\\b",
+    "then the lips close"
+   ],
+   [
+    "\\bwithout (?:once )?(?:looking|glancing) (?:up |down |round |back )?at (?:him|her|them|it|@\\w+|[A-Z][a-z]+)\\b",
+    ", the eyes kept ahead"
+   ],
+   [
+    "\\bwithout (?:once )?(?:looking|glancing) up from ((?:the|his|her|their|a) [\\w-]+(?: [\\w-]+)?)",
+    ", the eyes on \\1"
+   ],
+   [
+    "\\bnot looking up from ((?:the|his|her|their|a) [\\w-]+(?: [\\w-]+)?)",
+    "the eyes on \\1"
+   ],
+   [
+    "\\bwithout (?:once )?(?:looking|glancing) (?:up|down)\\b",
+    ", the eyes kept down"
+   ],
+   [
+    "\\b(?:does not|doesn't|did not|didn't) look up from ((?:the|his|her|their|a) [\\w-]+(?: [\\w-]+)?)",
+    "keeps the eyes on \\1"
+   ],
+   [
+    "\\b(?:does not|doesn't|did not|didn't) look up\\b",
+    "keeps the eyes down"
+   ],
+   [
+    "\\bnot looking up\\b",
+    "the eyes kept down"
+   ],
+   [
+    "\\bwithout (?:lifting|raising) (his|her|their|its) (?:eyes|head)\\b",
+    ", \\1 eyes kept down"
+   ],
+   [
+    "\\bwithout taking (his|her|their|its) eyes off ((?:the|his|her|their|a|@)[\\w@ -]{1,30}?)(?=[,;.]|$)",
+    ", \\1 eyes on \\2"
+   ],
+   [
+    "\\b(?:his|her|their) eyes never leaving ((?:the|his|her|their|a) [\\w-]+(?: [\\w-]+)?)",
+    "the eyes staying on \\1"
+   ],
+   [
+    "\\bwithout (?:a |one |another |even a )?(?:glance|look)\\b(?:\\s+(?:down|back|up|over|across|sideways|round|around))?(?:\\s+(?:at|toward|towards|to)\\s+(?:@\\w+|him|her|them|it|4B|(?:the|his|her|their)\\s+[\\w-]+))?",
+    "with the eyes kept ahead"
+   ],
+   [
+    "\\bwithout (?:once )?looking (?:back|round|around)\\b",
+    ", the eyes kept ahead"
+   ],
+   [
+    "\\bnever looking at (?:him|her|them|@\\w+)\\b",
+    "the eyes kept ahead"
+   ],
+   [
+    "\\b(?:does not|doesn't|did not|didn't) look at (?:him|her|them|it|@\\w+)\\b",
+    "keeps the eyes ahead"
+   ],
+   [
+    "\\bnot looking at (?:him|her|them|it|@\\w+)\\b",
+    "the eyes kept ahead"
+   ],
+   [
+    "\\b(?:does not|doesn't) look away\\b",
+    "holds the look"
+   ],
+   [
+    "\\bwithout looking away\\b",
+    ", the look held"
+   ],
+   [
+    "\\bwithout blinking\\b",
+    ", the eyes steady"
+   ],
+   [
+    "\\b(?:her|his|their) eyes hold (his|her|their) and do not move\\b",
+    "the eyes hold \\1, steady"
+   ],
+   [
+    "\\bwithout turning it\\b",
+    ", keeping it still"
+   ],
+   [
+    "\\bwithout turning (?:round|around)\\b",
+    ", still facing the same way"
+   ],
+   [
+    "\\bwithout turning from ((?:the|his|her|their|a) [\\w-]+(?: [\\w-]+)?)",
+    ", still facing \\1"
+   ],
+   [
+    "\\bwithout turning (his|her|their|its) head(?: toward [\\w@ -]+?)?(?=[,;.]|$)",
+    ", \\1 head held still"
+   ],
+   [
+    "\\bwithout turning (?:to (?:him|her|them|@\\w+)|his|hers|theirs)\\b",
+    ", still facing ahead"
+   ],
+   [
+    "\\bwithout turning\\b",
+    ", still facing ahead"
+   ],
+   [
+    "\\b(?:does not|doesn't|did not|didn't) turn\\b",
+    "keeps facing the same way"
+   ],
+   [
+    "\\bnot turning\\b",
+    "still facing ahead"
+   ],
+   [
+    "\\bneither turns to the other\\b",
+    "both keep facing ahead"
+   ],
+   [
+    "\\b(?:does not|doesn't) move (his|her|their|its) face\\b",
+    "keeps \\1 face still"
+   ],
+   [
+    "\\b(?:does not|doesn't) move at all\\b",
+    "holds completely still"
+   ],
+   [
+    "\\bit (?:does not|doesn't) move\\b",
+    "it stays where it is"
+   ],
+   [
+    "\\b(?:does not|doesn't|did not) move\\b",
+    "holds still"
+   ],
+   [
+    "\\bwithout moving (his|her|their|its) head\\b",
+    ", \\1 head held still"
+   ],
+   [
+    "\\bwithout moving anything but (his|her|their|its) (\\w+)",
+    ", only \\1 \\2 moving"
+   ],
+   [
+    "\\bwithout moving (?:any closer to|closer to|from) ((?:the|his|her|their|a) [\\w-]+(?: [\\w-]+)?)",
+    ", staying where \\1 is"
+   ],
+   [
+    "\\bwithout moving the (\\w+) from the (\\w+)\\b",
+    ", the \\1 kept on the \\2"
+   ],
+   [
+    "\\bwithout moving\\b",
+    ", holding still"
+   ],
+   [
+    "\\bnot moving from ((?:the|his|her|their|a) [\\w-]+(?: [\\w-]+)?)",
+    "staying at \\1"
+   ],
+   [
+    "\\b(?:does not|doesn't) rise\\b",
+    "stays seated"
+   ],
+   [
+    "\\b(?:does not|doesn't) get out(?: yet)?\\b",
+    "stays in the seat"
+   ],
+   [
+    "\\b(?:does not|doesn't) come in\\b",
+    "stays at the doorway"
+   ],
+   [
+    "\\b(?:does not|doesn't) come any closer\\b|\\bcomes no closer\\b",
+    "stays right there"
+   ],
+   [
+    "\\bwithout (?:coming|stepping|moving) (?:any )?closer\\b",
+    ", from that spot"
+   ],
+   [
+    "\\bnot stepping closer\\b",
+    "from that spot"
+   ],
+   [
+    "\\bwithout (?:slowing|breaking (?:his|her|their) pace)\\b",
+    ", at the same pace"
+   ],
+   [
+    "\\bwithout waiting for (him|her|them|@\\w+)\\b",
+    ", ahead of \\1"
+   ],
+   [
+    "\\bnot stopping\\b",
+    "on the move"
+   ],
+   [
+    "\\bthe needles never stopping\\b",
+    "the needles going all the time"
+   ],
+   [
+    "\\bthe blade never leaving the skin\\b",
+    "the blade staying on the skin"
+   ],
+   [
+    "\\b(?:does not|doesn't) let go\\b",
+    "keeps hold"
+   ],
+   [
+    "\\bwithout letting go of ((?:the|his|her|their|a) [\\w-]+)",
+    ", still holding \\1"
+   ],
+   [
+    "\\bwithout pulling\\b",
+    ", holding it ready"
+   ],
+   [
+    "\\b(?:does not|doesn't) touch it\\b",
+    "keeps the hands back"
+   ],
+   [
+    "\\b(?:does not|doesn't) take it\\b",
+    "keeps the hands at the sides"
+   ],
+   [
+    "\\b(?:does not|doesn't) pick it up\\b",
+    "leaves it where it lies"
+   ],
+   [
+    "\\b(her|his|their) hand (?:does not|doesn't) reach for it\\b",
+    "\\1 hand stays at the side"
+   ],
+   [
+    "\\bneither reaches out\\b",
+    "both keep their hands at their sides"
+   ],
+   [
+    "\\bholds out nothing\\b",
+    "holds out an empty hand"
+   ],
+   [
+    "\\bwithout opening it\\b",
+    ", still closed"
+   ],
+   [
+    "\\bwithout eating it\\b",
+    ", keeping it in the fingers"
+   ],
+   [
+    "\\bwithout dialling\\b",
+    ", the finger resting by the dial"
+   ],
+   [
+    "\\b(?:a |the )?(torch|lamp|flashlight|light) (?:he|she|they) (?:does not|doesn't) switch on\\b",
+    "a \\1, switched off"
+   ],
+   [
+    ",\\s*(?:and )?not (?:to|at|on|toward) (?:(?:his|her|their) [\\w-]+(?: [\\w-]+)?|the [\\w-]+(?: [\\w-]+)?|him|her|them|it|@\\w+|[A-Z][a-z]+)(?=[,;.]|$)",
+    ""
+   ],
+   [
+    ",\\s*not (?:him|her|them|his (?:own )?[\\w-]+|her (?:own )?[\\w-]+|@\\w+|[A-Z][a-z]+)(?=[,;.]|$)",
+    ""
+   ],
+   [
+    "\\bnothing written on (the outside|it|the front|the back)\\b",
+    "\\1 blank"
+   ],
+   [
+    "\\s*\\brather than (?:to )?(?:him|her|them|@\\w+|the [\\w-]+|answering|[\\w-]+ing)\\b",
+    ""
+   ],
+   [
+    ",?\\s*\\binstead of (?:at )?(?:an answer|answering|arguing|striking|cutting(?: it)?|landing the fish|the bag|[\\w-]+ing(?: [\\w-]+){0,2})(?=[,;.]|$)",
+    ""
+   ],
+   [
+    "^instead of [\\w-]+ing\\b[^,;.]*",
+    ""
+   ],
+   [
+    ",\\s*(?:nothing (?:more|else)|no higher)(?=[,;.]|$)",
+    ""
+   ],
+   [
+    ",\\s*not sorry\\b",
+    ""
+   ],
+   [
+    "\\bto no one in particular\\b",
+    "to the room"
+   ],
+   [
+    "\\bthere is no one left to hide behind\\b",
+    "the two of them stand in the open now"
+   ],
+   [
+    "\\bwithout being asked\\b",
+    ", unprompted"
+   ],
+   [
+    "\\bnobody hurt\\b",
+    "everyone walking out on their own feet"
+   ],
+   [
+    "\\bno trouble\\b",
+    "an easy, calm night"
+   ],
+   [
+    "\\bwith no bidding against him\\b",
+    "his the only hand raised"
+   ],
+   [
+    "(?:,\\s*)?(?:with |and )?no tie\\b",
+    ", the collar plain"
+   ],
+   [
+    "\\bplain with no badge\\b",
+    "plain stripes end to end"
+   ],
+   [
+    "(?:,\\s*)?(?:with |and )?no (?:readable )?text\\b",
+    ", the print a soft grey blur"
+   ],
+   [
+    "(?:,\\s*)?(?:with |and )?no (?:badges?|logos?|lettering|insignia|numbers?|print|tags?|names?|writing)(?: (?:or|and) (?:badges?|logos?|lettering|insignia|numbers?|print|tags?|names?))?\\b",
+    ", plain, one even colour"
+   ],
+   [
+    "(?:,\\s*)?(?:with |and )?no marks?\\b",
+    ", the skin smooth"
+   ],
+   [
+    "(?:,\\s*)?no make-up\\b",
+    ", bare skin"
+   ],
+   [
+    "(?:,\\s*)?no horns\\b",
+    ", a smooth round poll"
+   ],
+   [
+    "\\bnothing at (her|his|their) throat\\b",
+    "\\1 throat bare"
+   ],
+   [
+    "\\b(?:no|without|with no) (?:helmet|hat|cap)\\b",
+    "bareheaded"
+   ],
+   [
+    "(?:,\\s*)?(?:with |and )?(?:no |without (?:a |any )?)(?:visible )?scars?(?: or marks?)?\\b",
+    ", clear, even skin"
+   ],
+   [
+    "\\bthe same tone as the skin, no redness\\b",
+    "the same tone and matte finish as the skin around it"
+   ],
+   [
+    "(?:,\\s*)?no redness\\b",
+    ", matte and skin-toned"
+   ],
+   [
+    "(?:,\\s*)(?:and )?(?:a |the )?[\\w' -]{1,30}? silent(?=[,;.)]|$)",
+    ""
+   ],
+   [
+    "\\b(a|the) silent\\b",
+    "\\1 still"
+   ],
+   [
+    "^silent(?=,)",
+    "at rest"
+   ],
+   [
+    "(?:,\\s*)?(?:with )?no moon\\b",
+    ", even and dark from edge to edge"
+   ],
+   [
+    "(?:,\\s*)?no sun(?: anywhere)?\\b",
+    ", evenly bright"
+   ],
+   [
+    "(?:,\\s*)?no clouds\\b",
+    ", one clear colour from edge to edge"
+   ],
+   [
+    "^no sky\\b",
+    "a white sky"
+   ],
+   [
+    "(?:,\\s*)?(?:and )?(?:there is )?no white light(?: anywhere)?\\b",
+    ", every light in the place coloured"
+   ],
+   [
+    "\\bnearly shadowless\\b",
+    "evenly lit"
+   ],
+   [
+    "\\bshadowless\\b",
+    "even"
+   ],
+   [
+    "\\bwhat lies beneath is never shown\\b",
+    "what lies beneath stays covered"
+   ],
+   [
+    "\\bthe camera never sees under it\\b",
+    "what lies under it stays covered"
+   ],
+   [
+    "\\bit never splits\\b",
+    "it stays in one piece"
+   ],
+   [
+    "\\bnever fired\\b",
+    "with a cold barrel"
+   ],
+   [
+    "\\bnot (?:turned|dialled)\\b",
+    "still"
+   ],
+   [
+    "\\bin the corridor doorway, not past it\\b",
+    "in the corridor doorway"
+   ],
+   [
+    "\\b(?:has|have) not seen (\\S+(?: \\S+)?) smile\\b",
+    "has seen \\1 keep a level mouth"
+   ],
+   [
+    "\\b(?:no|without|with no) (?:blood|wounds?|cuts?|scratch(?:es)?|injur(?:y|ies))\\b",
+    "the skin whole, smooth and dry"
+   ],
+   [
+    "\\b(?:no|without|with no) tears?\\b",
+    "the eyes dry"
+   ],
+   [
+    "\\b(?:no|without|with no) smile\\b",
+    "the mouth level"
+   ],
+   [
+    "\\bwithout showing the rib\\b",
+    ", the arm kept over the ribs"
+   ],
+   [
+    "\\bwithout breaking\\b",
+    ", steady to the end"
+   ],
+   [
+    "\\bwithout a fight\\b",
+    "peacefully"
+   ],
+   [
+    "\\bwithout a search\\b",
+    "with the bags closed"
+   ],
+   [
+    "\\bwithout having to write it up\\b",
+    ", off the record"
+   ],
+   [
+    "\\bwithout cutting it\\b",
+    ", the cloth whole"
+   ],
+   [
+    "\\bwithout her father seeing it\\b",
+    "behind her father's back"
+   ],
+   [
+    "\\bwithout taking her coffee away\\b",
+    ", the coffee left in her hands"
+   ],
+   [
+    ",?\\s*never on (?:the|his|her|their) [\\w-]+(?=[,;.]|$)",
+    ""
+   ],
+   [
+    "\\bnever looking in\\b",
+    "the eyes on their own work"
+   ],
+   [
+    "\\b(?:does not|doesn't) jump\\b",
+    "stays on the edge"
+   ],
+   [
+    ",\\s*not moving(?=[,;.]|$)",
+    ", still"
+   ],
+   [
+    "\\bno longer\\b",
+    "now"
+   ]
+  ],
+  "fixes.F-NEG.table_zh_w": [
+   [
+    "(?:没有人|没人|谁也不|谁都不)说话",
+    "每个人都闭着嘴"
+   ],
+   [
+    "一言不发地?|一句话(?:也|都)?(?:不说|没说)地?|一个字(?:都|也)?不说地?|多一个字也不说|一个字都不用说",
+    "闭着嘴"
+   ],
+   [
+    "(?:没有|没)回答|不回答|不出声(?!的)|默不作声",
+    "闭着嘴"
+   ],
+   [
+    "悄无声息地",
+    "轻轻地"
+   ],
+   [
+    "无声地念",
+    "只动嘴唇念"
+   ],
+   [
+    "慢而无声的",
+    "慢而轻的"
+   ],
+   [
+    "看[都也]不看\\s?(?:他|她|他们|她们|@\\w+|[^，。；、]{1,6}?)?(?:一眼)?(?=[，。；、]|$)",
+    "目光一直落在前方"
+   ],
+   [
+    "一眼也不抬头看[^，。；、]{0,6}",
+    "头一直低着"
+   ],
+   [
+    "头也不抬地?",
+    "头一直低着"
+   ],
+   [
+    "头还是(?:没有|没)抬",
+    "头还低着"
+   ],
+   [
+    "(?:没有|没)抬头|不抬头|眼睛不抬|眼睛不往下看",
+    "头一直低着"
+   ],
+   [
+    "，?而不看(?:他|她|他们|她们|@\\w+|[A-Z]\\w+)",
+    ""
+   ],
+   [
+    "，(?:不看|没看)\\s?(?:他|她|他们|她们|@\\w+|[A-Z]\\w+)(?=[，。；]|$)",
+    ""
+   ],
+   [
+    "(?:始终|一直)?(?:不看|没看)\\s?(?:他|她|他们|她们|@\\w+)(?!的)",
+    "目光一直落在前方"
+   ],
+   [
+    "眼睛(?:仍|一直)?(?:没有|没)离开([^，。；、]{1,10})",
+    "眼睛一直盯着\\1"
+   ],
+   [
+    "目光(?:从不|没有|不)离开([^，。；、]{1,10})",
+    "目光一直落在\\1上"
+   ],
+   [
+    "从不看([^，。；、]{1,8})",
+    "目光始终避开\\1"
+   ],
+   [
+    "(?:始终|一直)?不看([^，。；、]{1,8})",
+    "目光避开\\1"
+   ],
+   [
+    "眼(?:睛)?都不眨",
+    "眼睛定定地看着"
+   ],
+   [
+    "不把目光移开",
+    "目光一直不移"
+   ],
+   [
+    "头也不回地?",
+    "头一直朝着前方"
+   ],
+   [
+    "(?:不|没有|没)回头地",
+    "面朝前方"
+   ],
+   [
+    "(?:没有|没)回头|不回头",
+    "头一直朝着前方"
+   ],
+   [
+    "(?:没有|没)从([^，。；、]{1,8})转过头来",
+    "一直面朝\\1"
+   ],
+   [
+    "(?:没有|没)转过头来|不转身|(?:没有|没)转身",
+    "一直朝着原来的方向"
+   ],
+   [
+    "(?:一直)?(?:没有|没)离开([^，。；、]{1,8})",
+    "一直贴着\\1"
+   ],
+   [
+    "(?:没有|没)松手",
+    "一直握着"
+   ],
+   [
+    "原封不动地",
+    "整整齐齐地"
+   ],
+   [
+    "不动声色",
+    "神色平静"
+   ],
+   [
+    "一动不动地?|纹丝不动地?",
+    "定在原地"
+   ],
+   [
+    "站住不动|站着不动|坐着不动",
+    "定在原地"
+   ],
+   [
+    "(?:待|站)在([^，。；、]{1,8})(?:没动|不动)",
+    "一直待在\\1"
+   ],
+   [
+    "(?:就|再也?)不动了?",
+    "就静止下来"
+   ],
+   [
+    "不动的",
+    "静止的"
+   ],
+   [
+    "什么都没动",
+    "其余都静止着"
+   ],
+   [
+    "不再往前走|没有再往[^，。；、]{1,8}靠近一步|不再靠近",
+    "停在原地"
+   ],
+   [
+    "(?:没有|没)起身",
+    "一直坐着"
+   ],
+   [
+    "不再挣扎",
+    "松了劲"
+   ],
+   [
+    "不紧不慢的",
+    "从容的"
+   ],
+   [
+    "不紧不慢地",
+    "从容地"
+   ],
+   [
+    "不紧不慢",
+    "从容"
+   ],
+   [
+    "步子一点没乱|脚步不变",
+    "步子始终一样稳"
+   ],
+   [
+    "停下不拉了",
+    "停下了弓"
+   ],
+   [
+    "(?:没|没有)提高嗓门地",
+    "压低声音"
+   ],
+   [
+    "从不(?:抬高|提高嗓门|提高|大声|喊叫|上扬)(?:声音)?|(?:没|没有)提高嗓门",
+    "声音一直低而平"
+   ],
+   [
+    "不是吼",
+    "声音压得低"
+   ],
+   [
+    "从容不迫",
+    "从容"
+   ],
+   [
+    "上气不接下气",
+    "喘着粗气"
+   ],
+   [
+    "气还没喘匀",
+    "还喘着气"
+   ],
+   [
+    "不是(?:问句|请求)",
+    "平平地陈述"
+   ],
+   [
+    "不是威胁",
+    "平静而直白"
+   ],
+   [
+    "，?而不是(?:对着|看着)?[^，。；、]{1,12}",
+    ""
+   ],
+   [
+    "，?不(?:是)?对着?(?:他|她|他们|她们|@\\w+)(?:说)?(?=[，。；、]|$)",
+    ""
+   ],
+   [
+    "(?:不打|没系|没打|不系)领带",
+    "衬衫领口素净"
+   ],
+   [
+    "(?:不戴|没戴)帽子|没戴头盔|不戴头盔",
+    "露着头"
+   ],
+   [
+    "没有(?:任何)?(?:徽标字样|徽标|徽章|标志|字样|号码和队徽|号码|字|牌子|印字)的",
+    "素面的"
+   ],
+   [
+    "，?没有(?:任何)?(?:徽标字样|徽标|徽章|标志|字样|号码和队徽|号码|字|牌子)",
+    "，素面，通体一个颜色"
+   ],
+   [
+    "无字的",
+    "表面磨得光滑的"
+   ],
+   [
+    "(外面|上面|正面|背面)一个字也没有",
+    "\\1是空白的"
+   ],
+   [
+    "看不清任何字",
+    "上面的印字是一片模糊的灰"
+   ],
+   [
+    "盒上什么都没印",
+    "盒子是素净的哑光白"
+   ],
+   [
+    "没化妆",
+    "素颜"
+   ],
+   [
+    "没有角",
+    "头顶圆圆的"
+   ],
+   [
+    "没有窗的",
+    "四面是墙的"
+   ],
+   [
+    "(?:皮肤上|脸上|身上)?(?:没有|没|无|不见)(?:任何)?(?:伤)?疤(?:痕)?",
+    "皮肤光滑平整"
+   ],
+   [
+    "没有月亮的",
+    "一整片均匀的"
+   ],
+   [
+    "没有月亮",
+    "一整片均匀的黑"
+   ],
+   [
+    "看不见太阳|哪里都没有阳光",
+    "亮度均匀"
+   ],
+   [
+    "没有云",
+    "一整片晴空"
+   ],
+   [
+    "看不见天空",
+    "天空是一片白"
+   ],
+   [
+    "哪里都没有白光",
+    "所有的光都带着颜色"
+   ],
+   [
+    "几乎没有影子|没有影子的|没有阴影的",
+    "均匀的"
+   ],
+   [
+    "下面是什么从不露出来|下面的东西看不见|镜头始终看不到下面",
+    "下面一直盖得严严实实"
+   ],
+   [
+    "没点着的",
+    "冷着的"
+   ],
+   [
+    "没点着",
+    "冷着"
+   ],
+   [
+    "(?:没有|没)拆的",
+    "封口还封着的"
+   ],
+   [
+    "(?:没有|没)拆",
+    "封口还封着"
+   ],
+   [
+    "没开的",
+    "关着的"
+   ],
+   [
+    "(?:没有|没)打开的",
+    "合着的"
+   ],
+   [
+    "(?:没有|没)打开",
+    "合着"
+   ],
+   [
+    "(?:没有|没)吃",
+    "一直捏在手里"
+   ],
+   [
+    "(?:没有|没)接",
+    "双手垂在身侧"
+   ],
+   [
+    "手(?:没有|没)伸过去",
+    "手停在身侧"
+   ],
+   [
+    "手里没有杯子",
+    "两手空空垂在身侧"
+   ],
+   [
+    "不碰它",
+    "两手缩在身侧"
+   ],
+   [
+    "不在手里",
+    "放在一边"
+   ],
+   [
+    "没人叫她",
+    "她自己主动"
+   ],
+   [
+    "再没有人可以躲在后面了",
+    "现在只能站在空地上了"
+   ],
+   [
+    "谁都别受伤",
+    "每个人都自己走着离开"
+   ],
+   [
+    "没人跟他抬价",
+    "只有他一个人举手"
+   ],
+   [
+    "(?:她|他)?就?(?:没见|没看见)([^，。；、]{1,6})笑过",
+    "\\1的嘴角就一直平平的"
+   ],
+   [
+    "把一个笑藏着不让[^，。；、]{1,6}看见",
+    "嘴角平平地压着"
+   ],
+   [
+    "没有(?:伤口|血|血迹|伤)|无伤|不流血",
+    "皮肤完好、光滑、干燥"
+   ],
+   [
+    "没有眼泪|不哭",
+    "眼睛是干的"
+   ],
+   [
+    "没有笑|不笑",
+    "嘴角平平的"
+   ],
+   [
+    "([一二两三四五六七八九十几]+天|一周)没刮的",
+    "\\1长出的"
+   ],
+   [
+    "头都不从([^，。；、]{1,8})上抬起来",
+    "头一直低在\\1上"
+   ],
+   [
+    "(?:不从|没从)([^，。；、]{1,8})上抬头",
+    "头一直低在\\1上"
+   ],
+   [
+    "头[也都]不转向[^，。；、]{1,8}地",
+    "头一直定着"
+   ],
+   [
+    "头都不抬|头都不转|头也不转",
+    "头一直定着"
+   ],
+   [
+    "(?:没有|没)看(?:他|她|他们|她们)",
+    "目光一直落在前方"
+   ],
+   [
+    "没看(?!见|到)([^，。；、]{1,8})",
+    "目光避开\\1"
+   ],
+   [
+    "不再看([^，。；、]{1,8})",
+    "目光从\\1上移开"
+   ],
+   [
+    "(?:没有|没)抬眼",
+    "眼睛一直低着"
+   ],
+   [
+    "目光没有移开",
+    "目光一直定在那里"
+   ],
+   [
+    "不放慢脚步地",
+    "保持原来的步子"
+   ],
+   [
+    "一刻没停",
+    "一直在动"
+   ],
+   [
+    "(?:没有|没)走近|一步也不往前|不再往里走|不再多抬",
+    "停在原地"
+   ],
+   [
+    "没亮的",
+    "熄着的"
+   ],
+   [
+    "没有路灯的",
+    "只有车灯照亮的"
+   ],
+   [
+    "没有星星的",
+    "一整片均匀的"
+   ],
+   [
+    "(\\S{0,4}衬衫)没穿外套",
+    "只穿\\1"
+   ],
+   [
+    "扣子没扣",
+    "扣子开着"
+   ],
+   [
+    "嘴唇还没上色",
+    "嘴唇素着"
+   ],
+   [
+    "喉咙处什么也没别",
+    "喉咙处空着"
+   ],
+   [
+    "颜色和皮肤一样，没有发红",
+    "颜色和质感都和周围的皮肤一样"
+   ],
+   [
+    "(?:没有|不)发红",
+    "颜色和周围的皮肤一样"
+   ],
+   [
+    "，?[^，。；、]{1,12}(?:寂静无声|没有声音|没了声音|悄无声息|没响)(?=[，。；）]|$)",
+    ""
+   ],
+   [
+    "谁也没有转头看对方",
+    "都面朝前方"
+   ],
+   [
+    "谁都没有伸手",
+    "手都垂在身侧"
+   ],
+   [
+    "(?:没有|没)拿起来",
+    "让它留在原处"
+   ],
+   [
+    "(?:没有|没)进来",
+    "停在门口"
+   ],
+   [
+    "几乎没有声音",
+    "几乎只有气声"
+   ],
+   [
+    "一点锋芒都没有",
+    "很温和"
+   ],
+   [
+    "没有歉意",
+    "平平的"
+   ],
+   [
+    "没有(?:顶着风)?提高嗓门|没有喊",
+    "压着声音"
+   ],
+   [
+    "一个字[也都]不多说|话不多|几乎不说话|不说话",
+    "话很少"
+   ],
+   [
+    "哪个字都不加重",
+    "每个字都一样平"
+   ],
+   [
+    "不是在问",
+    "平平地陈述"
+   ],
+   [
+    "(?:没有|没)回身",
+    "一直背着身"
+   ],
+   [
+    "不再(?:争|绕圈)",
+    "停了下来"
+   ],
+   [
+    "(?:却)?(?:不拨号|没有拨号)",
+    "手指停在拨号盘旁"
+   ],
+   [
+    "始终没开枪",
+    "枪口始终冷着"
+   ],
+   [
+    "(?:没有|没)剪",
+    "剪刀停着"
+   ],
+   [
+    "没有打下去",
+    "手停在半空"
+   ],
+   [
+    "却?没有拉",
+    "手停在那里"
+   ],
+   [
+    "没有跳",
+    "停在边上"
+   ],
+   [
+    "一点不发颤",
+    "稳稳的"
+   ],
+   [
+    "从不散开",
+    "始终聚在一起"
+   ],
+   [
+    "几乎不动",
+    "几乎静止"
+   ],
+   [
+    "不知哪里的?",
+    "远处某处的"
+   ],
+   [
+    "标签上什么都没印",
+    "标签是素的"
+   ],
+   [
+    "网罩上什么都没有",
+    "网罩上空空的"
+   ],
+   [
+    "没晒到的白线",
+    "浅浅的白线"
+   ],
+   [
+    "最不出声的人",
+    "话最少的人"
+   ],
+   [
+    "脚下不稳",
+    "脚下一晃"
+   ],
+   [
+    "不让他再说下去",
+    "打断他"
+   ],
+   [
+    "不等(?:他|她)",
+    "径直往前"
+   ],
+   [
+    "让沙发不动",
+    "按住沙发"
+   ],
+   [
+    "一盆没碰",
+    "一盆盆都好好地留在原处"
+   ],
+   [
+    "小到看不清",
+    "小得只剩一个点"
+   ],
+   [
+    "不容商量",
+    "斩钉截铁"
+   ],
+   [
+    "低沉不急",
+    "低沉从容"
+   ],
+   [
+    "没有眉毛的(小)?缺口",
+    "\\1缺口"
+   ]
+  ],
+  "angles.low_under.shows.en": "the frame shows the undersides of the chin and forearms, the view tipped up so {over} fills the top two-thirds, the near hand large against the smaller head",
+  "angles.low_under.shows.zh": "画面里是下巴和前臂的下侧，视线向上仰，{over}占满上方三分之二，近处的手比远处的头显得大",
+  "v40_auto.blow.single.en": "One {noun}, one contact: at {t}s {who} lands a single {noun} on {near} 's {part}; that one contact is the whole exchange.",
+  "v40_auto.blow.physics_single": {
+   "en": "One blow: a single contact with real weight; the struck body gives with it and comes back; every body stays on its feet.",
+   "zh": "只有一下：一次带着真实重量的接触；挨打的身体顺着让一下，又回来；每个人都稳稳站着。"
+  },
+  "v40_auto.crowd.edit": "Keep everything exactly as it is in the reference image: the geometry, the viewpoint and the framing, the light and its colours, every material and every object in its place. Change only one thing: {crowd} now fill the space, people of this place at their own business in everyday clothes{era}, spread through the middle and the back of the space, the near foreground open floor, every face turned to their own business, each face and hand natural, lit only by the light that is already there.",
+  "v40_auto.nobody.who": {
+   "en": "the place and its things",
+   "zh": "只有这个地方和里面的东西"
+  },
+  "v40_int.presence_none": {
+   "en": "In shots {shots} the place stands empty.",
+   "zh": "镜头{shots}里场景空着。"
+  },
+  "v40_auto.nobody.lock_far.en": "In every shot the near part of the place stays open; only {list}, small and far, each at their own task.",
+  "v40_auto.nobody.lock_far.zh": "每个镜头里场景的近处都空着；只有远处小小的{list}，各自做着自己的事。",
+  "v40_auto.physics.float_line": {
+   "en": "Floating: {who} hangs at one fixed height above {ground}, a hand's width of clear air between the soles and {ground}; the body drifts slowly and settles at that same height.",
+   "zh": "悬浮：{who}停在{ground}上方一个固定的高度，脚底和{ground}之间隔着一掌宽的空气；身体慢慢飘一下，再停在同一个高度。"
+  },
+  "v351.pad.tap_line": {
+   "en": "A light touch: at {t}s {who} taps {near} 's {part}, quick and light, a touch that marks the opening.",
+   "zh": "轻轻一碰：{t}秒时{who}在{near}的{part}上轻轻一点，又快又轻，只是点出那个空当。"
+  },
+  "v351.pad.physics": {
+   "en": "Pad work, a drill: each punch lands on the pad with a sharp slap and a visible give of about a hand's width, and the pad comes straight back to its place; the holder's feet stay planted; the pace is fast and repeated; every body stays on its feet.",
+   "zh": "手靶训练，一组练习：每一拳都带着清脆的响声打在手靶上，手靶明显后让约一掌，又马上回到原位；拿靶的人双脚钉在原地；节奏快，一组接一组；每个人都稳稳站着。"
+  },
+  "v40_auto.vo.action": {
+   "en": "{a}–{b} s · A voice-over, {who} 's own voice heard over the picture ({lang}{how}): {lb}{line}{rb}; every mouth on screen stays closed.",
+   "zh": "{a}–{b}秒 · 画外音：{who}自己的声音盖在画面上（{lang}{how}）：{lb}{line}{rb}；画面里每个人的嘴都闭着。"
+  },
+  "v40_auto.vo.lock": {
+   "en": "The voice-over plays over the picture; every mouth on screen stays closed while it plays.",
+   "zh": "画外音盖在画面上；它响起时画面里每个人的嘴都闭着。"
+  },
+  "v40_auto.vo.format": {
+   "en": " {k} voice-over line(s) heard over the picture (shots {shots}), every mouth on screen closed.",
+   "zh": "共{k}句画外音盖在画面上（镜头{shots}），这时画面里每个人的嘴都闭着。"
+  },
+  "v401.opener.row_none": {
+   "en": "opener: the empty place",
+   "zh": "开场：空着的场景"
+  },
+  "v401.opener.row_off": {
+   "en": "{who} outside the place",
+   "zh": "{who}在场景外面"
+  },
+  "v401.opener.angle_none.zh": "从轴线的这一侧拍整个场景的大全景，只停半秒，这时场景空着",
+  "v401.opener.shows_none.zh": "画面里是整个场景和地面，空空荡荡",
+  "placements.open_none": {
+   "en": "the whole place, empty and still for half a second, {held_by} and the open space of the place filling the frame",
+   "zh": "整个场景空着、静止半秒，{held_by}和场景的开阔空间占满画面"
+  },
+  "placements.open.zh": "{left}偏左，{right}偏右，在整个场景里很小，但每个人都看得清，这半秒里一直保持这样；两人之间是{held_by}",
+  "fixes.F-SCAR.en": [
+   [
+    "(?:\\b(?:a|an|the|his|her|their|one)\\s+)?(?:(?:(?:fresh|new|old|long|short|thin|thick|deep|jagged|white|pale|pink|red|raw|livid|faint|small|big|large|ugly|vertical|diagonal|horizontal|knife|puckered|raised|healed|healing|silvery|ragged|crooked|neat|visible|prominent|nasty|wicked|angry|ropy|deep-cut)|(?P<n>\\d+(?:\\.\\d+)?)\\s*(?:cm|centimet(?:re|er)s?)(?:[ -]long)?)[ ,-]+)*scar\\b(?P<at> (?:across|through|over|on|along|down|crossing|cutting through|running (?:down|across|through|along)) (?:(?:the|his|her|their|one|a) )?(?:(?:left|right|upper|lower|outer|inner) )?(?:brow|eyebrow|eye|lip|lips|cheek|cheekbone|chin|jaw|jawline|forehead|nose|temple|neck|throat|hand|wrist|arm|forearm|face|knuckles?|scalp|shoulder|chest)\\b)?",
+    "an old flat pale line {n} cm long{at}, the same tone and matte finish as the skin around it"
+   ],
+   [
+    "(?:\\b(?:a|the|his|her|their)\\s+)?nose (?:that (?:was|had been) )?(?:once |twice |badly )?broken(?: (?:once|twice|long ago|years ago|in a fight))?\\b|(?:\\b(?:a|the|his|her|their)\\s+)?(?:once[ -]|twice[ -]|badly )?broken nose\\b",
+    "a slightly crooked nose"
+   ]
+  ],
+  "fixes.F-POS": {
+   "en": [
+    [
+     "; there is no second blow\\.",
+     "; that one contact is the whole exchange."
+    ],
+    [
+     "\\bWhere neither reaches, ",
+     "In the dark beyond both lights, "
+    ],
+    [
+     "\\beverywhere the lamps do not reach\\b",
+     "everywhere beyond the lamps' reach"
+    ],
+    [
+     "; nobody else is in these shots\\.",
+     "; these are the only people in these shots."
+    ],
+    [
+     "; none of them leaves or doubles\\.",
+     "; the same faces stay together from the first frame to the last."
+    ],
+    [
+     "\\bQuiet scene: ",
+     "Calm scene: "
+    ]
+   ],
+   "zh": [
+    [
+     "；没有第二下。",
+     "；这一下就是全部。"
+    ],
+    [
+     "(?:两者|主光和补光)都照不到的地方，",
+     "两道光之外的暗处，"
+    ],
+    [
+     "(?:每次剪切光都|每次切镜，光都)保持不变",
+     "每次切镜，光都和上一个镜头一样"
+    ],
+    [
+     "灯照不到的地方",
+     "灯光之外的地方"
+    ],
+    [
+     "雾里看不见的太阳",
+     "雾后的太阳"
+    ],
+    [
+     "；这些镜头里没有别人。",
+     "；这些镜头里只有他们。"
+    ],
+    [
+     "；一个不少，一个不多。",
+     "；从头到尾都是这同样的几个人。"
+    ],
+    [
+     "地面不在画面里，",
+     ""
+    ],
+    [
+     "(这场戏|这一段)没有台词",
+     "\\1只有动作和声响"
+    ],
+    [
+     "画框不动",
+     "画框稳稳定住"
+    ],
+    [
+     "定住不动",
+     "稳稳定住"
+    ],
+    [
+     "速度不变",
+     "速度恒定"
+    ],
+    [
+     "距离不变",
+     "距离始终保持一样"
+    ],
+    [
+     "种类和大小不变",
+     "种类和大小保持一样"
+    ],
+    [
+     "整镜不变",
+     "整镜保持这样"
+    ],
+    [
+     "一直不变",
+     "一直保持这样"
+    ],
+    [
+     "都不变",
+     "都保持一样"
+    ],
+    [
+     "头几乎不动",
+     "头几乎定着"
+    ],
+    [
+     "头不动",
+     "头稳稳地定着"
+    ],
+    [
+     "双脚不动",
+     "双脚钉在原地"
+    ],
+    [
+     "眼皮不动",
+     "眼皮静止"
+    ],
+    [
+     "胸口不起伏",
+     "胸口平静"
+    ],
+    [
+     "一动不动",
+     "定定地停着"
+    ],
+    [
+     "不在这个距离上的一切",
+     "这个距离之外的一切"
+    ],
+    [
+     "毫无起伏地",
+     "平平地"
+    ],
+    [
+     "上气不接下气地",
+     "喘着粗气，一阵一阵地"
+    ],
+    [
+     "不到一臂",
+     "一臂之内"
+    ],
+    [
+     "不翻转，平平地飞",
+     "平平地飞，始终同一面朝上"
+    ],
+    [
+     "安静的(?:戏|段落)：",
+     "平静的段落："
+    ],
+    [
+     "静静地停半秒",
+     "定在原处半秒"
+    ],
+    [
+     "越过(\\s?[^，。；：、]{1,24}?\\s?)的[左右]肩看向",
+     "越过\\1的肩膀看向"
+    ],
+    [
+     "从(\\s?[^，。；：、]{1,24}?\\s?)的[左右]肩后面，顺着",
+     "从\\1的肩膀后面，顺着"
+    ]
+   ]
+  },
+  "w402.sound.bed": {
+   "en": "SOUND — the live sound of {place} runs under this shot, steady and clearly heard: {ambience}{sfx}; it carries straight across the cut.",
+   "zh": "SOUND — 这个镜头里一直是{place}现场的声音，持续而清楚：{ambience}{sfx}；声音直接延续过切点。"
+  },
+  "w402.sound.bed_last": {
+   "en": "SOUND — the live sound of {place} runs under this last shot, steady and clearly heard to the last frame: {ambience}{sfx}.",
+   "zh": "SOUND — 最后这个镜头里一直是{place}现场的声音，持续而清楚，一直响到最后一帧：{ambience}{sfx}。"
+  },
+  "w402.sound.sfx": {
+   "en": ", with {sfx}",
+   "zh": "，还有{sfx}"
+  },
+  "w402.sound.sfx_sep": {
+   "en": "; ",
+   "zh": "；"
+  },
+  "audio.ambience_default": {
+   "en": "the place's own steady background sound",
+   "zh": "场景本身持续的背景声"
+  },
+  "audio.wordless": {
+   "swaps": {
+    "en": [
+     [
+      "only the spoken lines, the ambience",
+      "only the ambience"
+     ],
+     [
+      "Mix: dialogue clean and close; the ambience low under it, dipping when someone speaks. ",
+      "Mix: the ambience and the sounds of the action clean and close. "
+     ],
+     [
+      "The lines live only in the sound; the picture stays a clean film frame.",
+      "The picture stays a clean film frame from first to last."
+     ]
+    ],
+    "zh": [
+     [
+      "只有台词、",
+      "只有"
+     ],
+     [
+      "混音：对白干净、贴近；环境声低低地垫在下面，有人说话时再降低。",
+      "混音：环境声和动作的声音干净、贴近。"
+     ],
+     [
+      "台词只在声音里，画面始终是干净的电影画面。",
+      "画面从头到尾都是干净的电影画面。"
+     ]
+    ]
+   }
+  },
+  "v403.opener.angle_high.en": "the whole place from high up at an angle, looking down across it, its lines running off toward the far side: every person present small but readable, each at their own spot, at the first moment",
+  "v403.opener.angle_high.zh": "从高处斜着俯拍整个场景，线条斜着伸向远处：在场的每个人都很小，但都看得清，各在自己的位置上，这是开头的那一刻",
+  "v403.opener.view_high.en": "a high wide view of the whole place from about {d} metres, looking down across it: everyone small but readable, the place in its true proportions",
+  "v403.opener.view_high.zh": "从高处、大约{d}米外俯看整个场景的广角视角：每个人都很小但看得清，场景保持真实的比例"
+ },
+ "lib_blocking": {
+  "auto_setup.A.en": "from the near end of the place, looking into it",
+  "auto_setup.A.zh": "在场景近端，望向场景深处",
+  "words.map.en": "MAP — seen from the near end of the place: {list}.",
+  "words.map.zh": "MAP — 从场景近端看：{list}。",
+  "words.map_behind.en": "{name} behind the near end of the place",
+  "words.map_behind.zh": "{name}在场景近端的后面",
+  "words.map_at_cam.en": "{name} at the near end of the place",
+  "words.map_at_cam.zh": "{name}就在场景近端",
+  "words.start_auto.en": "START — seen from the near end of the place: {list}.",
+  "words.start_auto.zh": "START — 从场景近端看：{list}。",
+  "words.start_auto_gap.en": "START — seen from the near end of the place, about {n} steps apart: {list}.",
+  "words.start_auto_gap.zh": "START — 从场景近端看，彼此相隔约{n}步：{list}。",
+  "words.end_auto.en": "END — at {t} s, seen from the near end of the place: {list}.",
+  "words.end_auto.zh": "END — {t}秒时，从场景近端看：{list}。",
+  "words.end_auto_gap.en": "END — at {t} s, seen from the near end of the place, about {n} steps apart: {list}.",
+  "words.end_auto_gap.zh": "END — {t}秒时，从场景近端看，彼此相隔约{n}步：{list}。",
+  "words.face_card.en": "the near end of the place",
+  "words.face_card.zh": "场景近端",
+  "words.dir_near_left.en": "the near left of the place, half toward the near end of the place",
+  "words.dir_near_left.zh": "场景左边的近处，半朝着场景近端",
+  "words.dir_near_right.en": "the near right of the place, half toward the near end of the place",
+  "words.dir_near_right.zh": "场景右边的近处，半朝着场景近端",
+  "words.line_card.zh": "LINE — 所有视点都在{a}与{b}连线的、场景近端所在的那一侧：{order}，凡同时入画的镜头都是这样。",
+  "words.line_far.zh": "LINE — 所有视点都在{a}与{b}连线的、与场景近端相对的那一侧：{order}，凡同时入画的镜头都是这样。",
+  "words.setup_gen_cam.en": "from beside the near end of the place, looking toward {target}",
+  "words.loc_near_cam.zh": "场景近端附近",
+  "words.dir_away.en": "{ving} away into the depth{lean}, {poss} back to the frame",
+  "words.dir_toward.en": "{ving} toward the foreground{lean}, {poss} face to the frame",
+  "words.rdir_away.en": "away into the depth",
+  "words.rdir_toward.en": "toward the foreground",
+  "words.wh_from_lens.en": "coming in past the near edge of the frame through {exit}",
+  "v403.words.setup_card.en": "the near corner of the place, looking across the whole place at three-quarters",
+  "v403.words.setup_card.zh": "场景的近角，以四分之三侧的角度望过整个场景",
+  "v403.words.wh_fore.en": "{tag} {loc}, a soft dark shape in the near foreground at the {side} edge",
+  "v403.words.wh_fore.zh": "{tag}{loc}，在最近的前景里，是画面{side}边一块虚着的暗影",
+  "words.dir_near.en": "the near end of the place",
+  "words.dir_near.zh": "场景的近端",
+  "words.depth_near.en": "at the near end of the place",
+  "words.loc_near_cam.en": "at the near end of the place",
+  "words.line_card.en": "LINE — every view stays on the near side of the line between {a} and {b}, the side of the near end of the place: {order}, in every shot where they are seen together.",
+  "words.line_far.en": "LINE — every view stays on the far side of the line between {a} and {b}, away from the near end of the place: {order}, in every shot where they are seen together.",
+  "words.dir_away_bare": {
+   "en": "{ving} away into the depth{lean}",
+   "zh": "朝纵深{ving}远{lean}"
+  },
+  "words.dir_toward_bare": {
+   "en": "{ving} out of the depth toward the foreground{lean}",
+   "zh": "从纵深朝前景{ving}过来{lean}"
+  },
+  "words.start_off": {
+   "en": "{tag} outside, beyond {exit}",
+   "zh": "{tag}在{exit}外面"
+  },
+  "words.start_off_plain": {
+   "en": "{tag} outside the place",
+   "zh": "{tag}在场景外面"
+  },
+  "words.end_absent": {
+   "en": "{tag} outside the place",
+   "zh": "{tag}在场景外面"
+  },
+  "words.wh_nobody": {
+   "en": "the place stands empty",
+   "zh": "场景空着"
+  },
+  "words.lock_enter": {
+   "en": "Until {t} s {who} is outside, beyond {exit}; at {t} s {who} comes in through {exit}.",
+   "zh": "{t}秒以前{who}在{exit}外面；{t}秒时{who}从{exit}进来。"
+  },
+  "words.lock_exit": {
+   "en": "From {t} s {who} is outside, beyond {exit}.",
+   "zh": "{t}秒起{who}一直在{exit}外面。"
+  },
+  "words.move_exit": {
+   "en": "{a}–{b} s: {who} {verb} from {frm} to {to} and goes out through it at {b} s.",
+   "zh": "{a}–{b}秒：{who}从{frm}{verb}到{to}，{b}秒时从那里出去。"
+  },
+  "words.wh_out": {
+   "en": "{tag} {loc}, past the {side} edge of the frame",
+   "zh": "{tag}{loc}，在画面{side}边以外"
+  },
+  "words.wh_out_plain": {
+   "en": "{tag} {loc}, behind the viewpoint",
+   "zh": "{tag}{loc}，在视点背后"
+  },
+  "words.row_c_out": {
+   "en": "{tag} {loc} past the {side} edge",
+   "zh": "{tag}{loc}在画面{side}边以外"
+  }
+ },
+ "lib_acting": {},
+ "lib_lint": {
+  "words.delete_ok": [
+   "F-SIMILE",
+   "F-DRAW",
+   "F-NEG-DROP"
+  ],
+  "rx.sub_head": "^(ACTION|FRAME|VIEW|CAMERA|LIGHT|WEATHER|FOCUS|MOVE|WHERE|LINE|SOUND)\\s*(?:—|——)\\s?",
+  "codes.L37": {
+   "title": "drawable nouns: a device, crew or production noun the model may draw",
+   "severity": "check",
+   "data": "prompt (+ resolved plan marks, REFERENCES for the diegetic pass)"
+  },
+  "codes.L38": {
+   "title": "silence words: a silence word in an action or a sound line invites music",
+   "severity": "check",
+   "data": "prompt"
+  },
+  "msgs.L37": {
+   "en": "{block}: \"{what}\" names a device, a crew member or a production word the model may draw; change: that field, to the motion or what is seen (\"FPV racing speed\", never \"drone\"), or name it in the bible as a thing of the place if it really stands there.",
+   "zh": "{block}：“{what}”是器材、剧组人员或制作术语，模型可能把它画出来；改写成运动或看得见的结果（写“FPV竞速的速度”，不写“无人机”）；如果它真的是场景里的东西，就在圣经里把它写成场景里的物件。"
+  },
+  "msgs.L38": {
+   "en": "{block}: \"{what}\" is a silence word, and a silent stretch invites a music score under the shot; change: `do` or `sfx`, to the sound that is there (the room's hum, a breath against the rain, a chair creak).",
+   "zh": "{block}：“{what}”是写安静的词；安静的段落会引来配乐。把那里真正的声音写进 `do` 或 `sfx`（房间的嗡嗡声、雨里的一口气、椅子吱呀一声）。"
+  },
+  "rx.L37_device": {
+   "en": "\\b(?:cameras?|camera ?(?:man|men|woman|women|operators?|crew|car|dolly|track|rig)|operators?|operator's|film crew|camera crew|cinematographers?|filmmakers?|focus pullers?|gaffers?|tripods?|doll(?:y|ies)|camera rails?|on rails|cranes?|jib|(?:a|the) drones?(?! of)|FPV(?! racing speed)|quadcopters?|steadicam|gimbals?|camera sliders?|boom (?:mic|pole)|microphones?|clapper(?:board)?s?|viewfinders?|matte box|light stands?|softbox(?:es)?|reflector boards?|bounce boards?|lens(?:es)?)\\b",
+   "zh": "摄影机|摄像机|机位|摄影师|摄像师|跟焦员|掌机|剧组|工作人员|无人机|航拍|穿越机|轨道车|滑轨|摄影车|沿轨道|摇臂|稳定器|斯坦尼康|云台|三脚架|监视器|话筒|麦克风|收音杆|场记板|打板|反光板|柔光箱|灯架|(?<![个每这那一各本上下几此该首末同两])镜头(?=在|从|低低地|高高地|前|后|边|旁|附近|身后|方向|这一侧|那一侧|这边|随着)|(?:贴近|贴着|对着|背对|朝着|朝向|面向|面对|迎着|远离|靠近|看向|看着|直视|抬向|伸向|刺向|扫向)镜头"
+  },
+  "rx.L37_prod": {
+   "en": "\\bthe card(?:'s)? (?:view(?:point)?|camera)\\b|\\bas on the card\\b|\\battached pictures?\\b|\\btheir references\\b|\\bstill window\\b|\\bthe viewer\\b|\\banamorphic glass\\b|\\bspherical glass\\b|\\bshot on 35 ?mm\\b",
+   "zh": "场景卡|卡片机位|附上的图片|一扇静止的窗|肩上的晃动|变形镜头|球面镜头"
+  },
+  "rx.L38_silence": {
+   "en": "\\b(?:silence|silent(?:ly)?|hushed|soundless(?:ly)?|noiseless(?:ly)?|(?:goes|falls|is|was) quiet|quiet at first|all quiet|only (?:the sound of )?(?:his |her |their |a )?breath(?:ing)?|nothing but (?:the )?breath(?:ing)?|the room quiet)\\b",
+   "zh": "寂静|沉默|无声|静默|鸦雀无声|静悄悄|悄无声息|悄然无声|一片安静|安静下来|安静了|只有呼吸|只剩呼吸|只听得见呼吸|(?:先|起初)(?:是)?(?:很)?安静|默不作声|静静地|安静的(?:戏|段落)"
+  },
+  "replace.L26b": {
+   "en": "the eyes natural and matte, the iris its own colour",
+   "zh": "眼睛自然、哑光，虹膜保持它自己的颜色"
+  },
+  "/replace/L26d.scar": {
+   "en": "an old flat line the colour of the skin, matte, about 2 cm",
+   "zh": "一道和皮肤同色的旧的平线，哑光，约2厘米"
+  },
+  "/replace/L26d.bruise": {
+   "en": "a patch of skin a shade darker, matte and dry",
+   "zh": "一小块颜色深一点的皮肤，哑光，干的"
+  },
+  "hints.word": "the word or phrase a check names (L37 DRAWABLE, L38 SILENCE); advice for the writer, the engine changes nothing",
+  "codes.L40": {
+   "title": "empty start: a block opens on a lone sentence end (\"ACTION — 。\", \"ACTION — .\")",
+   "severity": "error",
+   "data": "prompt"
+  },
+  "rx.L40_empty": "(?m)^([A-Z][A-Z0-9]*(?: [A-Z0-9]+)*(?: \\([^)\\n]*\\))?) ?—+ *[。．.，,；;：:、]",
+  "msgs.L40": {
+   "en": "{block}: \"{what}\" opens on a lone sentence end; engine: a part of the block (the do or action words) was empty and its full stop stayed; writer: nothing to change.",
+   "zh": "{block}：“{what}”一开头就是一个孤零零的句末标点；引擎：这个块里有一部分（动作文字）是空的，它的句号留了下来；写作者无需改动。"
+  }
+ },
+ "lib_r6": {
+  "speech.anchor_vo.en": "{a}–{b} s · line {n}, the voice-over of {who}, heard over the picture: {lb}{line}{rb}; every mouth on screen stays closed.",
+  "speech.anchor_vo.zh": "{a}–{b}秒 · 台词{n}，{who}的画外音盖在画面上：{lb}{line}{rb}；画面里每个人的嘴都闭着。",
+  "speech.events.breath.zh": "还喘着气",
+  "camera.locked.smooth.zh": "固定，主体{who}：取景从第一帧到剪切点一直保持水平、保持一样；只有人物和世界在画面里动。",
+  "camera.retired_words_en": "half a beat late|overshoot|carr(?:y|ies|ying) (?:a little )?past|a (?:tenth|sixth|fifth|quarter|third) of the frame|about (?:a |half )?(?:tenth|sixth|fifth|quarter|third|half) of (?:the|its)|a palm'?s|half a step|sidestep|steps? (?:out|sideways)|whips?\\b|sways?\\b|dips?\\b|pushed back|lunges?|tilts? up|rides? (?:just )?behind|orbit|circles a|cranes?\\b|steps? back|steps? in\\b(?! the near foreground)|late,|catching up",
+  "camera.locked.static.zh": "固定镜头，主体{who}：从第一帧到剪切点画面稳稳定住；只有人物和世界在画面里动。"
+ }
+}

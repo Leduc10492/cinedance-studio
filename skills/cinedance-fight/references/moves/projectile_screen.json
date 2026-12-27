@@ -1,0 +1,62 @@
+{
+ "prefix": "PRJ",
+ "style": "Thrown weapons (stage combat)",
+ "entries": [
+  {
+   "code": "PRJ-W1",
+   "name": "Bow shot",
+   "kind": "weapon",
+   "move": "The archer draws the string back to the cheek with the bow arm locked out, holds a breath, and releases, the string hand flying back past the ear.",
+   "contact": "The arrow thuds into a wooden post, door or shield.",
+   "reaction": "the person beside the target flinches away, weight onto the back foot"
+  },
+  {
+   "code": "PRJ-W2",
+   "name": "Crossbow shot",
+   "kind": "weapon",
+   "move": "The shooter shoulders the crossbow, sights down the stock and squeezes the trigger, the body absorbing a small recoil.",
+   "contact": "The bolt thunks into a wooden beam or shield.",
+   "reaction": "the person beside the impact jerks back from it, weight onto the heels"
+  },
+  {
+   "code": "PRJ-W3",
+   "name": "Sling throw",
+   "kind": "weapon",
+   "move": "The hand whirls the sling in a circle beside the body and releases one cord at the top of the swing, the stone flying out as the body follows through.",
+   "contact": "The stone cracks against a shield, wall or wooden target.",
+   "reaction": "the shield arm jolts back, weight rocking onto the rear foot"
+  },
+  {
+   "code": "PRJ-W4",
+   "name": "Throwing-star throw (shuriken)",
+   "kind": "weapon",
+   "move": "The hand snaps forward from beside the ear or across the body and releases the throwing star flat, the wrist flicking and the front foot stepping into the throw.",
+   "contact": "The star thuds into a wooden post or doorframe beside the opponent.",
+   "reaction": "the opponent flinches sideways from the impact, weight onto the far foot"
+  },
+  {
+   "code": "PRJ-W5",
+   "name": "Knife throw",
+   "kind": "weapon",
+   "move": "The hand draws back beside the ear and whips forward to release the throwing knife, the body stepping in behind it.",
+   "contact": "The knife thuds point-first into a wooden board or doorframe.",
+   "reaction": "the opponent freezes and pulls the head away, weight onto the heels"
+  },
+  {
+   "code": "PRJ-W6",
+   "name": "Throwing-ring throw (chakram)",
+   "kind": "weapon",
+   "move": "The hand swings back across the body and flings the ring flat with a snap of the wrist so it spins outward on a curving path.",
+   "contact": "The ring clangs off a raised blade or thuds into a wooden pillar.",
+   "reaction": "the opponent ducks under its path, weight sinking low"
+  },
+  {
+   "code": "PRJ-W7",
+   "name": "Spear throw",
+   "kind": "weapon",
+   "move": "The throwing arm draws the spear back at shoulder height, the free arm pointing ahead, and the body turns and steps through to hurl it forward on a rising line.",
+   "contact": "The spear thuds into a wooden shield or the ground beside the opponent.",
+   "reaction": "the shield arm is driven back, weight onto the rear foot"
+  }
+ ]
+}

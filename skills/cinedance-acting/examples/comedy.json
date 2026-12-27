@@ -1,0 +1,337 @@
+{
+ "id": "comedy",
+ "speech": "English",
+ "tone": "live",
+ "sound": [
+  "the air vent hums and a phone rings in another room",
+  "通风口嗡嗡作响，另一个房间里有电话在响"
+ ],
+ "note": [
+  "Both play it completely seriously.",
+  "两个人都演得一本正经。"
+ ],
+ "people": {
+  "@priya": {
+   "want": [
+    "to get the job",
+    "想拿下这份工作"
+   ],
+   "task": {
+    "against": [
+     "the chair sinking under her",
+     "在她身下一次次往下沉的椅子"
+    ],
+    "tactic": [
+     "her hands keep the folder squared on her knees, and each time the seat drops she pushes herself back up to his eye level",
+     "她的双手把文件夹在膝上摆得端端正正，座椅每沉一次，她就把自己撑回到和他平视的高度"
+    ],
+    "eyes": [
+     "on his face, steady, through every drop of the seat",
+     "稳稳地看着他的脸，座椅每沉一次也一样"
+    ],
+    "inner": [
+     "one good answer and the job is hers",
+     "一个好回答，这份工作就是她的"
+    ]
+   }
+  },
+  "@hale": {
+   "want": [
+    "to keep the interview by the book",
+    "想让面试按规矩走完"
+   ],
+   "hides": [
+    "that he saw her seat drop both times",
+    "她的座椅两次往下沉，他都看见了"
+   ],
+   "tell": [
+    17.6,
+    "one snort of a laugh escapes through his nose, his shoulders jumping once",
+    "他的鼻子里漏出一声笑的哼声，肩膀跳了一下"
+   ],
+   "task": {
+    "against": [
+     "her chair sinking in the middle of his question",
+     "他问到一半就往下沉的她的椅子"
+    ],
+    "tactic": [
+     "his hands stay on her CV, turning its pages and running a finger down them, so that the interview stays on paper",
+     "他的双手一直在她的简历上，翻页，手指顺着往下划，好让面试一直照着纸上走"
+    ],
+    "eyes": [
+     "on the page; on her sunken seat once",
+     "看着纸面；看一次她沉下去的座椅"
+    ],
+    "inner": [
+     "the interview runs to the end of the page, whatever the chair does",
+     "面试要照着这一页走到底，椅子怎样都一样"
+    ]
+   }
+  }
+ },
+ "props": {
+  "chair": {
+   "name": [
+    "her chair",
+    "她的椅子"
+   ],
+   "states": [
+    [
+     [
+      "the seat at full height",
+      "座椅升到最高"
+     ],
+     0,
+     7.5,
+     [
+      "in front of the desk",
+      "在办公桌前"
+     ]
+    ],
+    [
+     [
+      "the seat a hand's width lower",
+      "座椅低了一掌宽"
+     ],
+     7.5,
+     11.6,
+     [
+      "in front of the desk",
+      "在办公桌前"
+     ]
+    ],
+    [
+     [
+      "the seat sunk low on its column",
+      "座椅沿气杆沉得很低"
+     ],
+     11.6,
+     24,
+     [
+      "in front of the desk",
+      "在办公桌前"
+     ]
+    ]
+   ]
+  },
+  "cv": {
+   "name": [
+    "her CV",
+    "她的简历"
+   ],
+   "states": [
+    [
+     [
+      "two pages being read",
+      "两页纸，正被翻看"
+     ],
+     0,
+     18.6,
+     [
+      "in @hale's hands",
+      "在 @hale 手里"
+     ]
+    ],
+    [
+     [
+      "held up over his mouth",
+      "举起来挡在他嘴前"
+     ],
+     18.6,
+     20,
+     [
+      "in @hale's hands",
+      "在 @hale 手里"
+     ]
+    ],
+    [
+     [
+      "lowered to the desk edge",
+      "放低到桌沿"
+     ],
+     20,
+     24,
+     [
+      "in @hale's hands",
+      "在 @hale 手里"
+     ]
+    ]
+   ]
+  }
+ },
+ "beats": [
+  {
+   "type": "establish",
+   "who": "@priya",
+   "to": "@hale",
+   "t": 4,
+   "do": [
+    "@priya sits upright on the black office chair in front of the desk, a folder on her knees; @hale reads her CV behind the desk",
+    "@priya 挺直地坐在办公桌前的黑色办公椅上，膝上放着一个文件夹； @hale 坐在桌后看她的简历"
+   ],
+   "by": [
+    2.8,
+    "she squares the folder on her knees and straightens her back",
+    "她把膝上的文件夹摆正，挺直后背"
+   ],
+   "why": [
+    "she has practised sitting this way",
+    "这个坐姿她练过"
+   ],
+   "force": {
+    "size": "medium",
+    "angle": "three_quarter"
+   },
+   "shot": "medium, three-quarter on Priya"
+  },
+  {
+   "type": "talk",
+   "who": "@hale",
+   "to": "@priya",
+   "t": 6,
+   "thing": "chair",
+   "do": [
+    "@hale reads from her CV; at 7.5s @priya's chair sinks a hand's width on its column with a soft hiss",
+    "@hale 照着她的简历念； 7.5秒时 @priya 的椅子沿气杆沉下一掌宽，发出轻轻的嘶声"
+   ],
+   "by": [
+    5,
+    "he turns the page of her CV and runs a finger down it, his eyes on the page",
+    "他翻过她简历的一页，一根手指顺着往下划，眼睛看着纸面"
+   ],
+   "why": [
+    "it is his twentieth interview this week",
+    "这是他这周的第二十场面试"
+   ],
+   "say": [
+    {
+     "who": "@hale",
+     "line": "Where do you see yourself in five years?",
+     "t": 5.2,
+     "act": "asks her",
+     "colour": "briskly",
+     "shape": "the last word rising",
+     "cause": "reading it off the page",
+     "zh": "干脆地问她，照着纸上念，最后一个词往上扬"
+    }
+   ],
+   "sfx": [
+    "the soft hiss of the chair's gas lift at 7.5s",
+    "7.5秒时椅子气杆轻轻的嘶声"
+   ],
+   "force": {
+    "setup": "B",
+    "size": "medium"
+   },
+   "shot": "medium, over Priya's shoulder onto Hale, her chair in frame"
+  },
+  {
+   "type": "talk",
+   "who": "@priya",
+   "to": "@hale",
+   "t": 5,
+   "thing": "chair",
+   "do": [
+    "at 11.6s @priya's chair sinks again, lower; after her line her mouth stays closed and her eyes stay on him to the cut",
+    "11.6秒时 @priya 的椅子又沉了一下，更低了；说完那句话，她的嘴一直闭着，眼睛一直看着他，直到切走"
+   ],
+   "by": [
+    11,
+    "she pushes herself up straight on the seat, the folder flat on her knees",
+    "她撑着自己在座位上坐直，文件夹平放在膝上"
+   ],
+   "why": [
+    "she will finish this interview at eye level",
+    "她要平视着把这场面试走完"
+   ],
+   "face": [
+    "her eyes steady on him",
+    "她的眼睛稳稳地看着他"
+   ],
+   "say": [
+    {
+     "who": "@priya",
+     "line": "Higher up, ideally.",
+     "t": 12,
+     "act": "answers him",
+     "colour": "briskly",
+     "shape": "leaning hard on the first word",
+     "cause": "as the seat drops again",
+     "zh": "座椅又往下掉时，干脆地回答他，重音压在第一个词上"
+    }
+   ],
+   "force": {
+    "size": "medium",
+    "angle": "three_quarter"
+   },
+   "shot": "medium, three-quarter on Priya, the chair in frame, Hale soft at the edge"
+  },
+  {
+   "type": "comic",
+   "who": "@hale",
+   "to": "@priya",
+   "t": 5,
+   "peak": true,
+   "key": 16.8,
+   "thing": "cv",
+   "do": [
+    "@hale sits behind the desk with her CV; at 18.6s he brings her CV up over his mouth and clears his throat behind it",
+    "@hale 拿着她的简历坐在桌后； 18.6秒时他把简历举到嘴前，在纸后清了清嗓子"
+   ],
+   "by": [
+    16,
+    "his eyes drop to her sunken seat and come back to her face, and stay",
+    "他的目光落到她沉下去的座椅上，又回到她脸上，停住"
+   ],
+   "why": [
+    "the answer lands",
+    "这个回答击中了他"
+   ],
+   "turn": {
+    "t": 16.8,
+    "cause": [
+     "the laugh is coming and he is the one in charge",
+     "笑快要冒出来了，而主持面试的是他"
+    ],
+    "by": [
+     "his eyes break first, the lower lids rising and the outer corners creasing, his lips still held",
+     "他的眼睛先松动了，下眼皮往上抬，眼角挤出细纹，嘴唇还抿着"
+    ]
+   },
+   "sfx": [
+    "one snort through the nose at 17.6s, a dry throat-clear at 18.6s",
+    "17.6秒时鼻子里一声哼，18.6秒时一声干咳清嗓"
+   ],
+   "force": {
+    "setup": "E",
+    "size": "close",
+    "angle": "three_quarter"
+   },
+   "shot": "close-up, three-quarter on Hale alone"
+  },
+  {
+   "type": "listen",
+   "who": "@priya",
+   "to": "@hale",
+   "t": 4,
+   "do": [
+    "@priya sits upright on the lowered chair, the folder on her knees, her mouth closed",
+    "@priya 挺直地坐在降低的椅子上，文件夹放在膝上，嘴闭着"
+   ],
+   "by": [
+    21,
+    "she straightens her back once more, her eyes steady on him",
+    "她又一次挺直后背，眼睛稳稳地看着他"
+   ],
+   "why": [
+    "her dignity is all the chair has left her",
+    "椅子只给她留下了尊严"
+   ],
+   "force": {
+    "size": "chest",
+    "angle": "three_quarter"
+   },
+   "shot": "chest-up, three-quarter on Priya"
+  }
+ ]
+}

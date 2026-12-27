@@ -1,0 +1,62 @@
+{
+ "prefix": "IW",
+ "style": "Axe, mace, club, hammer and shield (stage combat)",
+ "entries": [
+  {
+   "code": "IW-W1",
+   "name": "Overhead heavy weapon strike",
+   "kind": "weapon",
+   "move": "The heavy weapon lifts high overhead in both hands and comes straight down as the front foot steps in and the whole body drops behind it, onto the opponent's raised shield or haft.",
+   "contact": "The head crashes down onto the opponent's raised shield or horizontally held haft.",
+   "reaction": "The opponent's knees buckle under the weight and the shield arm sinks."
+  },
+  {
+   "code": "IW-W2",
+   "name": "Diagonal heavy weapon strike",
+   "kind": "weapon",
+   "move": "The heavy weapon swings from over one shoulder diagonally down across the body, the hips and shoulders turning behind its weight, into the opponent's shield or guard.",
+   "contact": "The head slams diagonally into the opponent's shield or haft.",
+   "reaction": "The opponent is twisted around by the impact, weight lurching onto the far foot."
+  },
+  {
+   "code": "IW-W3",
+   "name": "Horizontal heavy weapon strike",
+   "kind": "weapon",
+   "move": "The heavy weapon swings flat across at chest height in a wide arc, the whole torso unwinding and the rear foot pivoting behind it, into the opponent's shield.",
+   "contact": "The head smashes sideways into the opponent's shield.",
+   "reaction": "The opponent is shoved sideways a full step, weight onto the outside foot."
+  },
+  {
+   "code": "IW-W4",
+   "name": "Rising heavy weapon strike",
+   "kind": "weapon",
+   "move": "The heavy weapon swings up from low beside the knee in a rising arc, the legs driving up out of a crouch behind it, into the bottom edge of the opponent's shield or guard.",
+   "contact": "The head strikes up into the shield's lower rim or the underside of the haft.",
+   "reaction": "The shield is lifted and the opponent rocks back onto the heels, chest exposed."
+  },
+  {
+   "code": "IW-W5",
+   "name": "Haft butt strike",
+   "kind": "weapon",
+   "move": "The hands reverse the grip and drive the butt of the haft straight forward in a short jab, the hips turning in behind it, into the opponent's shield or upper arm.",
+   "contact": "The butt end thumps into the opponent's shield rim or upper arm.",
+   "reaction": "The opponent's shoulder jolts back, weight onto the rear foot."
+  },
+  {
+   "code": "IW-W6",
+   "name": "Shield face bash",
+   "kind": "weapon",
+   "move": "The shield arm drives the flat face of the shield straight forward as the front foot steps in and the shoulder and hips lunge behind it, into the opponent's body.",
+   "contact": "The shield face slams flat into the opponent's chest and raised arms.",
+   "reaction": "The opponent is knocked back off the feet or stumbles back two steps, arms flung wide."
+  },
+  {
+   "code": "IW-W7",
+   "name": "Shield rim strike",
+   "kind": "weapon",
+   "move": "The shield arm swings the edge of the shield in a short hooking arc, the hips turning behind it, into the opponent's weapon arm or shoulder.",
+   "contact": "The shield rim knocks into the opponent's forearm or shoulder.",
+   "reaction": "The opponent's weapon arm is jarred aside and the body turns away from the blow."
+  }
+ ]
+}

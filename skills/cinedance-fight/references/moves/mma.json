@@ -1,0 +1,230 @@
+{
+ "prefix": "MMA",
+ "style": "Mixed martial arts",
+ "entries": [
+  {
+   "code": "MMA-H1",
+   "name": "Jab",
+   "kind": "strike",
+   "move": "The lead fist snaps straight out from the chin to the opponent's face, lead shoulder rolling up over the jaw, then snaps straight back to guard.",
+   "contact": "The front knuckles land on the nose or forehead.",
+   "reaction": "The head snaps back a few centimeters, weight onto the heels."
+  },
+  {
+   "code": "MMA-H2",
+   "name": "Cross",
+   "kind": "strike",
+   "move": "The rear fist drives straight across from the chin to the opponent's jaw as the rear hip and shoulder turn through and the rear heel lifts.",
+   "contact": "The knuckles land flush on the jaw or nose.",
+   "reaction": "The head snaps back and turns, knees dipping as the weight drops."
+  },
+  {
+   "code": "MMA-H3",
+   "name": "Lead hook",
+   "kind": "strike",
+   "move": "The lead arm bends at ninety degrees and swings a short horizontal arc to the side of the opponent's jaw as the lead hip and foot pivot in.",
+   "contact": "The knuckles land on the side of the jaw or the temple.",
+   "reaction": "The head whips sideways and the body stumbles toward the far side."
+  },
+  {
+   "code": "MMA-H4",
+   "name": "Rear hook",
+   "kind": "strike",
+   "move": "The rear arm bends and swings a horizontal arc across to the side of the opponent's head, the rear hip turning hard and the rear heel spinning out.",
+   "contact": "The knuckles land on the side of the jaw or behind the ear.",
+   "reaction": "The head is jerked sideways and the weight lurches onto one leg."
+  },
+  {
+   "code": "MMA-H5",
+   "name": "Lead uppercut",
+   "kind": "strike",
+   "move": "The lead knee dips and the lead fist drives up a short vertical path from the waist under the opponent's chin, palm facing the puncher.",
+   "contact": "The knuckles land under the chin or into the solar plexus.",
+   "reaction": "The chin is lifted and the head tips back, heels rising."
+  },
+  {
+   "code": "MMA-H6",
+   "name": "Rear uppercut",
+   "kind": "strike",
+   "move": "The rear shoulder dips and the rear fist rises in a tight upward path under the opponent's chin, the hip lifting through behind it.",
+   "contact": "The knuckles drive up under the chin.",
+   "reaction": "The head jolts up and back, the body rising onto the toes then sagging."
+  },
+  {
+   "code": "MMA-H7",
+   "name": "Overhand",
+   "kind": "strike",
+   "move": "The rear fist loops up over the opponent's lead guard in a high diagonal arc and comes down onto the side of the head, the body dipping and rolling behind it.",
+   "contact": "The knuckles land on the temple or behind the ear, over the top of the guard.",
+   "reaction": "The head is driven down and sideways, knees folding."
+  },
+  {
+   "code": "MMA-H8",
+   "name": "Spinning backfist",
+   "kind": "strike",
+   "move": "The fighter spins on the lead foot, turning the back for an instant, and the rear arm swings around flat at head height with the back of the fist leading into the opponent's jaw.",
+   "contact": "The back of the fist or forearm lands on the jaw or temple.",
+   "reaction": "The head whips sideways with the swing and the body staggers toward the far side."
+  },
+  {
+   "code": "MMA-H9",
+   "name": "Superman punch",
+   "kind": "strike",
+   "move": "The rear leg chambers back as if to kick, then snaps down and launches the body forward through a short flight as the rear fist drives straight to the opponent's face.",
+   "contact": "The knuckles land on the face at the end of the leap.",
+   "reaction": "The head snaps back and the opponent backpedals."
+  },
+  {
+   "code": "MMA-K1",
+   "name": "Outside low kick",
+   "kind": "kick",
+   "move": "The rear leg swings a low diagonal arc with the shin leading into the outside of the opponent's lead thigh as the support foot pivots and the hips turn over.",
+   "contact": "The shin chops into the outer thigh above the knee.",
+   "reaction": "The kicked leg buckles sideways and the weight lurches onto the rear leg."
+  },
+  {
+   "code": "MMA-K2",
+   "name": "Inside low kick",
+   "kind": "kick",
+   "move": "The lead or rear leg swings a short low arc into the inner thigh of the opponent's lead leg, the shin leading and the hips turning in.",
+   "contact": "The shin or instep chops into the inner thigh.",
+   "reaction": "The kicked leg is knocked outward and the stance spreads wide."
+  },
+  {
+   "code": "MMA-K3",
+   "name": "Calf kick",
+   "kind": "kick",
+   "move": "The rear leg swings a low tight arc, shin angled down, into the outer calf of the opponent's lead leg below the knee.",
+   "contact": "The shin chops the outer calf.",
+   "reaction": "The calf gives and the leg folds, the weight stumbling onto the other foot."
+  },
+  {
+   "code": "MMA-K4",
+   "name": "Body roundhouse kick",
+   "kind": "kick",
+   "move": "The rear leg swings a horizontal arc at waist height, shin leading, into the opponent's ribs as the support foot pivots and the same-side arm swings down for balance.",
+   "contact": "The shin thuds into the ribs or the liver.",
+   "reaction": "The body bends sideways around the kick and the elbow clamps down."
+  },
+  {
+   "code": "MMA-K5",
+   "name": "Head roundhouse kick",
+   "kind": "kick",
+   "move": "The rear leg rises in a high arc, hips fully turned over, and the shin or instep sweeps into the side of the opponent's head.",
+   "contact": "The shin or instep lands on the side of the head or neck.",
+   "reaction": "The head whips sideways and the body crumples toward the floor."
+  },
+  {
+   "code": "MMA-K6",
+   "name": "Front push kick (teep)",
+   "kind": "kick",
+   "move": "The lead knee lifts to the chest and the foot pushes straight forward, sole flat, into the opponent's belly as the hips push in behind it.",
+   "contact": "The sole pushes into the stomach or the chest.",
+   "reaction": "The body is shoved backward and folds slightly, feet scrambling back."
+  },
+  {
+   "code": "MMA-K7",
+   "name": "Side kick",
+   "kind": "kick",
+   "move": "The lead knee chambers across the body and the heel thrusts straight out side-on into the opponent's body or front knee.",
+   "contact": "The heel drives into the midsection or the front of the knee.",
+   "reaction": "The opponent is pushed straight back, the knee jolted backward."
+  },
+  {
+   "code": "MMA-K8",
+   "name": "Spinning back kick",
+   "kind": "kick",
+   "move": "The fighter spins on the lead foot, glances over the shoulder, and drives the rear heel straight backward into the opponent's midsection.",
+   "contact": "The heel lands in the solar plexus or the liver.",
+   "reaction": "The body folds forward around the heel and drops to one knee."
+  },
+  {
+   "code": "MMA-K9",
+   "name": "Straight knee",
+   "kind": "kick",
+   "move": "The rear knee drives straight forward and up into the opponent's body as the hips thrust in and both hands pull the opponent's head or shoulders down.",
+   "contact": "The kneecap drives into the stomach or the chest.",
+   "reaction": "The torso folds over the knee and the opponent sags forward."
+  },
+  {
+   "code": "MMA-K10",
+   "name": "Clinch knee",
+   "kind": "kick",
+   "move": "Holding the opponent's neck in a clinch, the fighter steps back to make room and drives a knee up into the body or the ducking face.",
+   "contact": "The knee drives into the ribs, thigh or face.",
+   "reaction": "The opponent folds forward into the clinch, hands dropping to protect."
+  },
+  {
+   "code": "MMA-K11",
+   "name": "Flying knee",
+   "kind": "kick",
+   "move": "The fighter runs or steps in, leaps off the lead leg and drives the rear knee up and forward through the air into the opponent's head or chest.",
+   "contact": "The knee lands on the chin or the chest in mid-air.",
+   "reaction": "The head snaps back and the body falls backward."
+  },
+  {
+   "code": "MMA-H10",
+   "name": "Horizontal elbow",
+   "kind": "strike",
+   "move": "The arm folds tight and the elbow swings flat across in front of the chest into the side of the opponent's face, the shoulders turning through it.",
+   "contact": "The point or forearm edge of the elbow lands on the cheek or brow.",
+   "reaction": "The head turns sharply sideways and the opponent covers up."
+  },
+  {
+   "code": "MMA-H11",
+   "name": "Upward elbow",
+   "kind": "strike",
+   "move": "The elbow rises straight up from the waist in a tight vertical path under the opponent's chin, the knees extending behind it.",
+   "contact": "The point of the elbow drives up under the chin.",
+   "reaction": "The head is lifted and tips back, heels coming off the floor."
+  },
+  {
+   "code": "MMA-H12",
+   "name": "Diagonal elbow",
+   "kind": "strike",
+   "move": "The elbow lifts high and chops down on a diagonal line into the opponent's brow or temple, the body sinking behind it.",
+   "contact": "The point of the elbow chops the brow or the temple.",
+   "reaction": "The head is driven down and sideways, knees bending."
+  },
+  {
+   "code": "MMA-H13",
+   "name": "Spinning elbow",
+   "kind": "strike",
+   "move": "The fighter steps across and spins backward, the elbow swinging around flat at head height into the opponent's jaw.",
+   "contact": "The back of the elbow lands on the jaw or temple.",
+   "reaction": "The head whips sideways and the body drops."
+  },
+  {
+   "code": "MMA-H14",
+   "name": "Ground-and-pound punch",
+   "kind": "strike",
+   "move": "From the mount or the guard the top fighter posts one hand on the opponent's chest and drives the other fist down at the face, hips sinking behind it.",
+   "contact": "The fist lands on the face or the guarding forearms of the fighter below.",
+   "reaction": "The head bounces against the mat and the bottom fighter covers the face with the arms."
+  },
+  {
+   "code": "MMA-H15",
+   "name": "Ground hammerfist",
+   "kind": "strike",
+   "move": "The top fighter raises the fist high and brings the bottom of it down like a hammer onto the head of the fighter below.",
+   "contact": "The bottom of the fist lands on the side of the head or the guarding forearms.",
+   "reaction": "The head turns away into the mat and the arms cover up."
+  },
+  {
+   "code": "MMA-H16",
+   "name": "Ground elbow",
+   "kind": "strike",
+   "move": "The top fighter leans over the opponent and slices the elbow down in a short arc onto the brow, the hips staying heavy.",
+   "contact": "The point of the elbow lands on the brow or the guarding arm.",
+   "reaction": "The head presses into the mat and the arms rise to cover the face."
+  },
+  {
+   "code": "MMA-K12",
+   "name": "Upkick",
+   "kind": "kick",
+   "move": "Lying on the back with one foot planted, the fighter below drives the other heel straight up at the face of the opponent leaning in from above.",
+   "contact": "The heel or sole lands on the chin or the chest.",
+   "reaction": "The standing opponent's head snaps back and the body rocks away from the legs."
+  }
+ ]
+}

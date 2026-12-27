@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "what": "CineDance rules on top of the scene engine (1.2.0): the style anchor at the top of the prompt, the field-of-view lens blocks, the weak position words and the dialogue timing. Read by cd_rules.py; the `overlay` section is merged into the words overlay by lib_overlay.py. Every string the model reads lives here, as in the engine's own libraries.",
+    "source": "cinedance-compiler/references: style-prefix.md, camera-optics.md (field-of-view library), spatial-blocking-continuity.md (weak position words), legacy/audio-dialogue.md (timing)",
+    "version": "1.2.2"
+  },
+  "style": {
+    "label": {
+      "zh": "风格：",
+      "en": "Style: "
+    },
+    "labels_ok": [
+      "Style",
+      "Cinematography",
+      "Lighting",
+      "Color",
+      "Camera",
+      "Surface realism",
+      "Performance",
+      "Physics",
+      "Composition",
+      "Continuity",
+      "Technical"
+    ],
+    "label_rx": "(?:^|[。.；;]\\s*)([A-Z][A-Za-z ]{2,20})[：:]",
+    "vague_rx": "自然的?(?:照片|画面)?质感|真实感|真实的质感|有质感|电影感|高级感?|氛围感|克制|只用(?:画面中)?(?:真实存在的|自然)?光源|只用自然光|(?i:\\bcinematic\\b|\\bfilmic\\b|realistic look)",
+    "quality_rx": "(?i)\\b(?:8k|4k|uhd|masterpiece|best quality|ultra[- ]?hd)\\b|超高清|超清|杰作|顶级画质",
+    "source_rx": "灯泡|台灯|路灯|吊灯|顶灯|蜡烛|烛光|火光|篝火|窗外的?光|窗光|太阳|夕阳|斜阳|朝阳|月光|霓虹灯|车灯|手电|屏幕光|(?i:\\b(?:lamp|bulb|candle|sunset|moonlight|street ?light|window light)s?\\b)",
+    "neg_rx": "不要|禁止|避免|不出现|不能有|(?i:\\bno\\b|\\bnever\\b|\\bwithout\\b|\\bavoid\\b)",
+  "drawn_rx": "手绘|水彩|水墨|彩铅|蜡笔|油画|版画|剪纸|二维|三维动画|动画|卡通|漫画|插画|绘本|赛璐璐|定格|黏土|粘土|像素风|(?i:\\b2d\\b|hand[- ]?drawn|watercolou?r|\\banime\\b|cartoon|illustrat|\\bcel\\b|stop[- ]motion|claymation|pixel art|gouache|\\bink\\b)"
+  },
+  "lens": {
+    "print": "a block on the first shot and on every shot whose view differs from the shot before; never squeezed",
+    "skip": [
+      "macro",
+      "close",
+      "ana40"
+    ],
+    "blocks": {
+      "107": {
+        "zh": "约 107° 对角视场，直线透视的超广角镜头，机位距前景主体 0.5 到 0.8 米。最近的前景显得很大，周围环境向画面四边铺开，前后景都清晰，直线保持笔直，画面边缘有轻微色差，四角亮度均匀，画面不鼓成球面。",
+        "zh_short": "约 107° 对角视场，直线透视的超广角视角，最近的前景显得很大。",
+        "en": "About 107° diagonal field of view, a rectilinear ultra-wide lens, the camera 0.5 to 0.8 m from the nearest subject. The nearest foreground looms large, the surroundings spread to all four edges, near and far both sharp, straight lines stay straight, slight colour fringing at the edges, even corners, the picture never bulges into a sphere.",
+        "en_short": "About 107° diagonal field of view, a rectilinear ultra-wide view, the nearest foreground looming large."
+      },
+      "84": {
+        "zh": "约 84° 对角视场，经典广角镜头的视角，机位距主体 1 到 1.5 米，需要时略微仰拍。透视明显但自然地拉开，前景的身体显得更大、更近，环境一直延伸到画面边缘，空间纵深清楚可读，建筑直线保持笔直，画面边缘不弯曲。",
+        "zh_short": "约 84° 对角视场，经典广角的视角，环境一直延伸到画面边缘。",
+        "en": "About 84° diagonal field of view, a classic wide lens, the camera 1 to 1.5 m from the subject, slightly low when needed. The perspective opens clearly but naturally, the body in the foreground reads bigger and nearer, the place runs to the frame edges, the depth reads clearly, architectural lines stay straight, the edges never bend.",
+        "en_short": "About 84° diagonal field of view, a classic wide view, the place running to the frame edges."
+      },
+      "63": {
+        "zh": "约 63° 对角视场，略广的标准视角，机位距主体两三步。人和环境比例真实，背景看得清，透视只比人眼略开。",
+        "zh_short": "约 63° 对角视场，略广的标准视角。",
+        "en": "About 63° diagonal field of view, a slightly wide normal view, the camera two or three steps from the subject. People and place in true proportion, the background readable, the perspective only a little wider than the eye.",
+        "en_short": "About 63° diagonal field of view, a slightly wide normal view.",
+        "added": "1.2.0: the engine's 63 view had no block in the CineDance library; written in the same form"
+      },
+      "47": {
+        "zh": "约 47° 对角视场，标准镜头的视角，机位距主体 3 到 5 米，接近人眼的透视。画面没有明显畸变，脸和身体比例自然，景深适中，背景看得清但不夸张，扎实、经典的电影构图。",
+        "zh_short": "约 47° 对角视场，标准镜头的视角，接近人眼的透视。",
+        "en": "About 47° diagonal field of view, a normal lens, the camera 3 to 5 m from the subject, close to the eye's perspective. No visible distortion, natural proportions of face and body, moderate depth of field, the background readable but not exaggerated, solid classic composition.",
+        "en_short": "About 47° diagonal field of view, a normal lens, close to the eye's perspective."
+      },
+      "29": {
+        "zh": "约 29° 对角视场，短长焦人像镜头的视角，机位距主体 4 到 6 米，近景是靠焦距拉近的，不是机位贴近。主体非常清晰，背景开始向主体身后压缩，脸部比例好看且稳定，背景化成柔滑的虚焦，主体从环境里清楚地跳出来。",
+        "zh_short": "约 29° 对角视场，短长焦人像的视角，背景化成柔滑的虚焦。",
+        "en": "About 29° diagonal field of view, a short telephoto portrait lens, the camera 4 to 6 m from the subject: the close framing comes from the focal length, not from moving in. The subject very sharp, the background starting to compress behind them, flattering, stable facial proportions, the background melting into smooth soft focus, the subject standing clearly out of the place.",
+        "en_short": "About 29° diagonal field of view, a short telephoto portrait view, the background melting into soft focus."
+      },
+      "18": {
+        "zh": "约 18° 对角视场，经典长焦镜头的视角，机位距主体 6 到 8 米。背景被强烈压缩，远处的东西像叠在主体身后很近的地方，极薄的焦平面只让眼睛和关键五官清晰，前景和背景都化成柔和的虚焦，画面像是从远处看过去。",
+        "zh_short": "约 18° 对角视场，经典长焦的视角，背景被强烈压缩。",
+        "en": "About 18° diagonal field of view, a classic telephoto lens, the camera 6 to 8 m from the subject. The background strongly compressed, distant things seeming stacked just behind the subject, a very thin plane of focus holding only the eyes and the key features, foreground and background melting into soft focus, the picture seen from afar.",
+        "en_short": "About 18° diagonal field of view, a classic telephoto view, the background strongly compressed."
+      },
+      "10": {
+        "zh": "约 8° 对角视场，超长焦观察镜头的视角，机位距主体 20 到 25 米。背景被极度压缩成一片柔和的色块，只有主体是清晰的，其余全部化成柔滑的虚焦，画面像远处偷拍、野生动物纪录片或体育转播。前景必须有遮挡：画面下方三到四成被虚化的前景物体占据，成为大块深色的虚焦形状，从远处框住主体。",
+        "zh_short": "约 8° 对角视场，超长焦观察的视角，前景有大块虚焦的遮挡。",
+        "en": "About 8° diagonal field of view, an extreme telephoto observation lens, the camera 20 to 25 m from the subject. The background crushed into a soft wash of colour, only the subject sharp, everything else melting into smooth soft focus, like a long-lens candid, a wildlife film or a sports broadcast. The foreground must occlude: soft foreground objects fill the lower third to two fifths of the frame as large dark blurred shapes, framing the subject from far away.",
+        "en_short": "About 8° diagonal field of view, an extreme telephoto observation view, large soft foreground shapes in front."
+      }
+    }
+  },
+  "weak": {
+    "zh": [
+      {
+        "rx": "附近|一带|不远处|某处|那边",
+        "instead": "接触、地标或大概的距离：「1 米以内」「离招牌两步远」「就站在招牌正下方」"
+      },
+      {
+        "rx": "旁边",
+        "instead": "接触或哪一侧：「紧贴着车门的左侧」「肩膀抵着墙」「手握着门把」"
+      },
+      {
+        "rx": "(?<=[在到从往向])周围|周围(?=[站坐走跑])",
+        "instead": "「1 米以内」「围着桌子站成半圈」"
+      },
+      {
+        "rx": "门内|(?<=[在到从往向])里面",
+        "instead": "「店里靠门的伞架上」「门背后的墙边」"
+      },
+      {
+        "rx": "(?<=[在到从往向])(?:前面|后面)",
+        "instead": "「在镜头和她之间」「在她身后一步」"
+      }
+    ],
+    "en": [
+      {
+        "rx": "(?i)\\b(?:near(?:by)?|around|somewhere|over there|not far)\\b",
+        "instead": "contact, a landmark or a rough distance: \"within a metre\", \"two steps from the sign\""
+      },
+      {
+        "rx": "(?i)\\b(?:beside|next to)\\b",
+        "instead": "contact or which side: \"pressed against the left side of the car door\""
+      }
+    ],
+    "skip_keys": [
+      "say",
+      "line",
+      "lines",
+      "id",
+      "card",
+      "bible",
+      "voice",
+      "speech",
+      "lang",
+      "elements",
+      "image",
+      "images",
+      "refs",
+      "treatment"
+    ]
+  },
+  "lines": {
+    "clean": {
+      "zh": "有人说话时，环境声退到人声后面，人声近而干净。",
+      "en": "While anyone speaks, the ambience sits behind the voice, which stays close and clean."
+    },
+    "gap": {
+      "zh": "每句台词前后各留至少 1 秒安静。",
+      "en": "Leave at least one second of quiet before and after every line."
+    },
+    "rate": {
+      "han_per_s": 4.5,
+      "kana_per_s": 7.0,
+      "kanji_ja_morae": 2.0,
+      "hangul_per_s": 6.0,
+      "words_per_s": 2.6,
+      "pause_long": 0.3,
+      "pause_short": 0.15
+    },
+    "gap_s": 1.0
+  },
+  "overlay": {
+    "lib_blocking": {
+      "words.setup_gen.zh": "视点紧挨着{near}，望向{target}",
+      "words.loc_beside.zh": "紧挨着{name}的地方",
+      "words.noun_beside.zh": "紧挨着{name}的地方",
+      "v403.words.high_near_mark.zh": "紧挨着{name}的地方",
+      "words.loc_near_cam.zh": "场景近端一两步内",
+      "v403.words.setup_ceiling.zh": "{near}上方贴着天花板，离地约{h}米，向下俯看约{tilt}度，望向{target}"
+    },
+    "lib_writer": {
+      "moves.pass.zh": "画面贴着{fg}滑过"
+    },
+    "lib_r6": {
+      "camera.boost.track_fg.zh": "贴着前景推镜，主体{who}，从第一帧开始：起幅是{who}{f0}，{fg}虚着、暗着，贴在画面{side}边，是画面里最近的东西；画面以清楚、稳定的速度贴着{fg}滑过，推向{pos}脸，落幅是{who}{f1}，剪切点时到位。"
+    }
+  },
+  "budget": {
+    "over": 400,
+    "what": "By default (`engine_defaults.json` \"budget\": \"none\") there is no hard token cap and the squeeze ladder does not run, so the engine never trims a design silently. Set a positive `budget` (tokens) in the spec (or `SCENE_BUDGET`) to opt into the squeeze ladder; the style anchor and the lens blocks are never squeezed."
+  }
+}

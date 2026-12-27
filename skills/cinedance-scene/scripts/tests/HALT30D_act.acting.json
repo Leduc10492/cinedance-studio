@@ -1,0 +1,133 @@
+{
+ "people": {
+  "@jo": {
+   "want": {
+    "en": "to get the wheel on before the clock runs out",
+    "zh": "想在表走完之前把轮子装上"
+   },
+   "task": {
+    "against": "",
+    "tactic": "",
+    "eyes": "",
+    "inner": ""
+   }
+  },
+  "@tomas": {
+   "want": {
+    "en": "to keep the car up and be where she needs him",
+    "zh": "想把车稳稳顶住，她要什么就递什么"
+   },
+   "task": {
+    "against": "",
+    "tactic": "",
+    "eyes": "",
+    "inner": ""
+   }
+  },
+  "@ines": {
+   "want": {
+    "en": "to send the car out inside forty seconds",
+    "zh": "想在四十秒之内把车送出去"
+   },
+   "task": {
+    "against": "",
+    "tactic": "",
+    "eyes": "",
+    "inner": ""
+   }
+  }
+ },
+ "beats": [
+  {
+   "why": {
+    "en": "the leader is two minutes up the road",
+    "zh": "领先的车就在前面两分钟"
+   }
+  },
+  {
+   "by": {
+    "en": "at 7.4s @ines bangs the roof once with her flat hand and leans to see the front wheel",
+    "zh": "7.4秒时 @ines 用手掌在车顶上拍了一下，探身去看前轮"
+   },
+   "why": {
+    "en": "the leader is two minutes up the road",
+    "zh": "领先的车就在前面两分钟"
+   },
+   "say": [
+    {
+     "who": "@ines",
+     "line": "Forty seconds!",
+     "how": {
+      "en": "calls the time sharply, stopwatch held up, leaning on the first word",
+      "zh": "举着秒表，尖锐地报时，重音压在第一个词上"
+     },
+     "t": 5.2
+    }
+   ]
+  },
+  {},
+  {},
+  {
+   "by": {
+    "en": "at 16.8s she holds her open palm out toward him, her other hand keeping the wheel gun on the hub",
+    "zh": "16.8秒时她朝他摊开一只手掌，另一只手把风炮稳稳抵在车轮上"
+   },
+   "why": {
+    "en": "one lost nut and the stage is over",
+    "zh": "丢一颗螺母，这一程就完了"
+   },
+   "say": [
+    {
+     "who": "@jo",
+     "line": "Nut! Get the nut!",
+     "how": {
+      "en": "orders him urgently, eyes on the hub, a fraction too fast",
+      "zh": "眼睛盯着车轮，急切地命令他，快了半拍"
+     },
+     "t": 14.2
+    }
+   ],
+   "lands": {
+    "en": "at 15s the word 'nut': @tomas's hands leave the jack handle, his whole body turns toward the puddle; half a second of stillness; then at 15.6 s he lunges on his knees, plunges his hand into the puddle and at 16.4 s fishes out the nut; that stop is the whole reaction",
+    "zh": "15秒时听到“nut”这个词：@tomas 的双手离开千斤顶的手柄，他整个身子转向水坑，停住半秒；然后15.6秒时他跪着扑过去，把手插进水坑，16.4秒时捞出螺母；这一停就是全部反应"
+   }
+  },
+  {},
+  {},
+  {
+   "by": {
+    "en": "at 24.6s @ines steps back with the stopwatch held up as the car launches out of the bay toward the road, its rear wheels throwing a sheet of gravel and water straight back over the near gravel, @jo and @tomas",
+    "zh": "24.6秒时 @ines 举着秒表往后退开，赛车从空地里冲向山路，后轮把一片碎石和泥水直直往后甩过近处的碎石地，甩了 @jo 和 @tomas 一身"
+   },
+   "why": {
+    "en": "the clock stops when the car moves",
+    "zh": "车一动，表就停"
+   },
+   "say": [
+    {
+     "who": "@ines",
+     "line": "Go! Go!",
+     "how": {
+      "en": "sends the car off urgently, slapping the roof, the last word rising",
+      "zh": "拍着车顶，急切地放车出发，最后一个词往上扬"
+     },
+     "t": 23.3
+    }
+   ],
+   "lands": {
+    "en": "at 25.2s the spray of gravel and water hitting her: @jo throws her forearm across her face, her shoulders hunch against the spray; half a second of stillness; then at 25.9 s she lowers her arm, water streaming off her cap; that stop is the whole reaction",
+    "zh": "25.2秒时被碎石和泥水甩了一身：@jo 抬起小臂挡住脸，她缩起肩膀顶住泥水，停住半秒；然后25.9秒时她放下胳膊，水从毛线帽上往下淌；这一停就是全部反应"
+   }
+  },
+  {
+   "by": {
+    "en": "at 28.2s @jo wipes the water from her eyes with the back of her wrist and nods once at @ines",
+    "zh": "28.2秒时 @jo 用手腕背擦掉眼睛上的水，朝 @ines 点了一下头"
+   },
+   "why": {
+    "en": "forty seconds, give or take",
+    "zh": "四十秒左右"
+   }
+  }
+ ]
+}

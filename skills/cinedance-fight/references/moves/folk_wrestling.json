@@ -1,0 +1,86 @@
+{
+ "prefix": "FW",
+ "style": "Folk wrestling (jacket and belt)",
+ "entries": [
+  {
+   "code": "FW-F1",
+   "name": "Circle and slap for the grip",
+   "kind": "footwork",
+   "move": "The two circle each other with short sidesteps, shoulders low, open palms slapping at each other's hands and wrists to win the first grip.",
+   "contact": "Open palms slap the forearms and wrists.",
+   "reaction": "The slapped hand jerks back and comes in again at once."
+  },
+  {
+   "code": "FW-G1",
+   "name": "Collar-and-sash grip",
+   "kind": "grapple",
+   "move": "One hand closes on the opponent's collar at the back of the neck, the other on his sash or the waist of his shirt; heads close, the wrestler pushes and pulls in short jerks, feet shuffling in the dust.",
+   "contact": "Fists close on the collar and the sash, the cloth twisting in them.",
+   "reaction": "The opponent's head is pulled down and forward and his weight rocks onto his toes."
+  },
+  {
+   "code": "FW-G2",
+   "name": "Underhook drive",
+   "kind": "grapple",
+   "move": "One arm drives under the opponent's armpit and lifts his shoulder, the head pressed into the side of his neck, the legs driving him backward step by step.",
+   "contact": "The forearm under the armpit lifts the shoulder high.",
+   "reaction": "The opponent's shoulder rises and his heels slide back through the dust."
+  },
+  {
+   "code": "FW-S1",
+   "name": "Snap down",
+   "kind": "grapple",
+   "move": "Both hands jerk the opponent's head down by the back of the neck while the wrestler steps back, pulling him off balance.",
+   "contact": "Both hands snap down on the back of the neck.",
+   "reaction": "The opponent pitches forward onto his hands and knees in the dust."
+  },
+  {
+   "code": "FW-L1",
+   "name": "Waist lift and turn",
+   "kind": "throw",
+   "move": "The wrestler steps in chest to chest, locks both arms round the opponent's waist, bends his knees and lifts him clear of the ground, turning half round with him.",
+   "contact": "The arms lock round the waist and the hips drive up under him.",
+   "reaction": "The opponent's feet leave the ground and kick in the air, his hands clutching the shoulders."
+  },
+  {
+   "code": "FW-T1",
+   "name": "Outside heel hook",
+   "kind": "throw",
+   "move": "Pulling the opponent forward by the collar, the wrestler hooks his own heel behind the opponent's heel from the outside and drives his chest back over it.",
+   "contact": "The heel hooks behind the heel and the shoulder drives the chest.",
+   "reaction": "The hooked leg is swept out and the body tips backward over it, arms flung wide, landing flat on the back in a burst of dust."
+  },
+  {
+   "code": "FW-T2",
+   "name": "Hip throw",
+   "kind": "throw",
+   "move": "The wrestler turns in with his hip under the opponent's belly, pulls the arm over his own shoulder and bends forward, rolling the opponent over his hip.",
+   "contact": "The hip loads under the belly and the pull on the arm turns him over.",
+   "reaction": "The body rolls over the hip in a high arc and lands flat on the back in the dust."
+  },
+  {
+   "code": "FW-T3",
+   "name": "Leg pick",
+   "kind": "throw",
+   "move": "The wrestler drops low, scoops one of the opponent's legs behind the knee with both hands and lifts it while driving his shoulder into the hip.",
+   "contact": "Both hands cup behind the knee and the shoulder drives the hip.",
+   "reaction": "Standing on one leg the opponent hops back once and topples sideways onto his back."
+  },
+  {
+   "code": "FW-D1",
+   "name": "Sprawl",
+   "kind": "defence",
+   "move": "As the opponent dives for his legs, the wrestler shoots both feet back, drops his hips onto the opponent's shoulders and presses the head down with both hands.",
+   "contact": "The hips land on the shoulders and both palms press the head down.",
+   "reaction": "The diving opponent is flattened face down in the dust under the weight."
+  },
+  {
+   "code": "FW-C1",
+   "name": "Turn onto the back",
+   "kind": "control",
+   "move": "On the ground the wrestler pins the opponent's near shoulder with one hand and draws the far arm across with the other, turning him flat onto both shoulder blades.",
+   "contact": "One palm presses the shoulder into the dust while the other hand draws the arm across.",
+   "reaction": "Both shoulder blades press flat into the dust, the legs still kicking."
+  }
+ ]
+}

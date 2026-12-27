@@ -1,0 +1,574 @@
+{
+ "prefix": "JKD",
+ "style": "Jeet Kune Do",
+ "entries": [
+  {
+   "code": "S1",
+   "name": "On-guard (bai-jong)",
+   "kind": "stance",
+   "move": "The fighter stands side-on with the strong side forward, lead foot pointing at the opponent and rear heel raised, knees soft, lead hand held loosely at shoulder height covering the centre line, rear hand at the chin, elbows tucked in, chin behind the lead shoulder, the whole frame riding a light constant bounce on the balls of the feet.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "S2",
+   "name": "Hidden stance (peace-maker guard)",
+   "kind": "stance",
+   "move": "Both palms hover half-raised in front of the chest as if calming the other man down, while the body has already bladed half-sideways, lead foot slid ahead, knees soft and weight on the balls of the feet.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "S3",
+   "name": "Stop-still (broken rhythm)",
+   "kind": "stance",
+   "move": "In the middle of the exchange the fighter freezes in the working on-guard for a deliberate beat, hands and feet still, breathing steady and eyes locked on the opponent, before exploding into the next action.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "S4",
+   "name": "Early classical stance",
+   "kind": "stance",
+   "move": "The fighter sinks back onto the rear leg with about seventy percent of the weight on it, torso nearly square, one vertical fist held at the centre of the chest with the thumb up and the forearm riding the line down the middle of the body.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "F1",
+   "name": "Push shuffle",
+   "kind": "footwork",
+   "move": "The rear foot shoves the ground and the whole stance glides forward one short step, front foot skimming the floor, feet keeping their spacing and the side-on shape unchanged.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "F2",
+   "name": "Step and slide",
+   "kind": "footwork",
+   "move": "The front foot steps forward and the rear foot slides up behind it, closing distance patiently with the stance intact.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "F3",
+   "name": "Pendulum step",
+   "kind": "footwork",
+   "move": "The lead leg whips back beside the rear foot so the opponent's low kick sweeps through empty air, then in the same breath the lead leg swings forward again and carries the fighter straight into the counter.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "F4",
+   "name": "Burst entry",
+   "kind": "footwork",
+   "move": "From complete stillness the fighter covers a full metre in one explosive gliding step like a fencer's lunge, both feet travelling, torso level, arriving inside striking range within a single beat.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "F5",
+   "name": "Circling and sidestep",
+   "kind": "footwork",
+   "move": "On small quick fencing steps the fighter drifts along a curve around the opponent, always facing him, or takes a half-step off the attack line at the last instant so the punch slips by a palm's width from the cheek.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "F6",
+   "name": "Hovering",
+   "kind": "footwork",
+   "move": "The fighter hovers on the balls of the feet with a light constant spring in the knees, head gliding at one steady height, coiled and almost motionless.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "H1",
+   "name": "Straight lead",
+   "kind": "strike",
+   "move": "The lead fist fires from where it hovers at guard along one straight line to the opponent's chin, knuckles vertical and thumb up, elbow unfolding behind the fist, a short glide-step feeding body weight into it, then snaps straight back to guard.",
+   "contact": "Vertical lead fist lands square on the chin.",
+   "reaction": "The head snaps back, weight rocks onto the heels."
+  },
+  {
+   "code": "H2",
+   "name": "Finger jab (bil jee)",
+   "kind": "strike",
+   "move": "The open lead hand shoots straight out from guard with the fingers extended and slightly flexed, the arm reaching past fist range toward the opponent's eyes as the lead foot glides in, then recoils to guard.",
+   "contact": "Fingertips flick at the eyes.",
+   "reaction": "The head jerks back and turns away, hands rising to the face."
+  },
+  {
+   "code": "H3",
+   "name": "Lead hook",
+   "kind": "strike",
+   "move": "The bent lead arm swings a short horizontal arc from guard to the side of the opponent's jaw, the lead hip and foot pivoting inward to drive the shoulder through, then returns along the same arc.",
+   "contact": "Knuckles land on the side of the jaw.",
+   "reaction": "The head turns sharply sideways, weight spills onto the far leg."
+  },
+  {
+   "code": "H4",
+   "name": "Backfist",
+   "kind": "strike",
+   "move": "The lead arm whips out and across in a backhand arc with a closed fist, palm turned down, and recoils along the same arc.",
+   "contact": "The back of the knuckles cracks across the temple.",
+   "reaction": "The head jerks sideways with the blow."
+  },
+  {
+   "code": "H5",
+   "name": "Snapping backfist",
+   "kind": "strike",
+   "move": "From guard the lead hand whips across in a short backhand snap, knuckle side leading and palm down, like flicking water off the fingertips, back at guard inside the same beat.",
+   "contact": "The back of the knuckles flicks across the nose.",
+   "reaction": "The head flicks aside, eyes squeezing shut."
+  },
+  {
+   "code": "H6",
+   "name": "Heavy backfist",
+   "kind": "strike",
+   "move": "The whole torso torques into a wide backhand swing, like a tennis backhand thrown with a closed fist, the arm following through across the body.",
+   "contact": "The back of the knuckles arrives across the jaw like a club.",
+   "reaction": "The head whips sideways and the body spins a quarter turn, dropping to the floor."
+  },
+  {
+   "code": "H7",
+   "name": "Straight blast",
+   "kind": "strike",
+   "move": "Both vertical fists take turns pistoning down one straight rail at the centre of the opponent's chest and face, elbows brushing the ribs, hands cycling like bicycle pedals about three hits a second, while the feet chew forward in tiny steps.",
+   "contact": "A rapid chain of vertical fists lands down the centre of the face and chest.",
+   "reaction": "The opponent back-pedals with arms flailing and topples onto the back."
+  },
+  {
+   "code": "H8",
+   "name": "One-inch punch",
+   "kind": "strike",
+   "move": "With the lead fist resting a few centimetres from the opponent's chest, the fighter drives from the feet through a sharp hip twist and a snap of the wrist so the fist travels only that short gap.",
+   "contact": "The fist lands flat on the centre of the chest.",
+   "reaction": "The torso is shoved backward, the opponent stumbling back several steps."
+  },
+  {
+   "code": "H9",
+   "name": "Shovel hook",
+   "kind": "strike",
+   "move": "A short scooping hook digs upward from a palm's width away, knuckles half-turned up, the same-side hip dropping and turning behind it, into the floating ribs.",
+   "contact": "Knuckles dig under the floating ribs.",
+   "reaction": "The opponent folds sideways around the spot, weight sagging onto the near leg."
+  },
+  {
+   "code": "H10",
+   "name": "Cross",
+   "kind": "strike",
+   "move": "The rear fist drives straight through behind the lead punch, hips snapping over and rear heel turning out, landing on the line the lead hand just opened.",
+   "contact": "Rear fist lands on the chin or nose.",
+   "reaction": "The head snaps back and turns, weight falls onto the rear foot."
+  },
+  {
+   "code": "H11",
+   "name": "Hammer fist",
+   "kind": "strike",
+   "move": "The clenched fist rises and drops like a hammer driving a nail, the body sinking behind it.",
+   "contact": "The pinky-side bottom edge of the fist lands on the back of the bowed neck.",
+   "reaction": "The head and shoulders drop sharply, knees buckling."
+  },
+  {
+   "code": "H12",
+   "name": "Close-range elbow",
+   "kind": "strike",
+   "move": "Chest to chest, the arm folds and the point of the elbow sweeps a short flat arc across the opponent's jaw, the hips turning into it.",
+   "contact": "The point of the elbow lands across the jaw.",
+   "reaction": "The head snaps aside and the opponent reels sideways into the wall."
+  },
+  {
+   "code": "K1",
+   "name": "Side stop-kick to the knee (jeet tek)",
+   "kind": "kick",
+   "move": "The lead leg lifts and pistons out sideways with the heel and sole leading, torso tilted away, driving straight into the opponent's lead knee while the rear leg supports.",
+   "contact": "The sole lands flat on the front of the knee or upper shin.",
+   "reaction": "The knee is jammed back, the opponent loses balance in the direction they were moving."
+  },
+  {
+   "code": "K2",
+   "name": "Side kick to the body",
+   "kind": "kick",
+   "move": "The fighter glides in, chambers the lead knee to the chest and drives the heel straight out sideways into the opponent's midsection, hip turned over and torso leaning away to put the whole body behind it.",
+   "contact": "The heel lands on the stomach or chest.",
+   "reaction": "The torso folds and is launched backward, feet leaving the ground or stumbling far back."
+  },
+  {
+   "code": "K3",
+   "name": "Oblique kick",
+   "kind": "kick",
+   "move": "The lead leg rises and stamps down at an angle with the sole turned outward into the opponent's shin, the body leaning away behind the push.",
+   "contact": "The sole lands on the front of the shin.",
+   "reaction": "The lead leg is driven back, weight jolting onto the rear foot."
+  },
+  {
+   "code": "K4",
+   "name": "Hook kick (low)",
+   "kind": "kick",
+   "move": "The lead leg swings a short circular arc from the guard without a wind-up, instep or shin travelling across to the opponent's lower leg, then the foot returns to stance.",
+   "contact": "Instep or shin lands on the outer thigh or calf.",
+   "reaction": "The struck leg buckles sideways, weight shifts off it."
+  },
+  {
+   "code": "K5",
+   "name": "Intercepting stop-kick (jeet juk tek)",
+   "kind": "kick",
+   "move": "As the attacker's front foot leaves the ground, the fighter's lead leg pistons out sideways, heel leading and torso tilted away, meeting the advancing knee mid-step.",
+   "contact": "The sole meets the advancing knee mid-step.",
+   "reaction": "The attack collapses, the attacker's own momentum driving the knee back and stalling the step."
+  },
+  {
+   "code": "K6",
+   "name": "Leg cut (counter low kick)",
+   "kind": "kick",
+   "move": "As the opponent throws a round kick, the fighter fires a low counter kick into the opponent's kicking or supporting leg, both legs crossing for a moment before both fighters re-plant.",
+   "contact": "Shin meets the opponent's leg below the knee.",
+   "reaction": "The kick is broken off, the opponent stumbles to re-plant the foot."
+  },
+  {
+   "code": "K7",
+   "name": "Knee from the clinch",
+   "kind": "kick",
+   "move": "With both hands controlling the opponent's head or upper body, the fighter drives the rear knee straight up into the midsection while the supporting leg stays planted.",
+   "contact": "The knee lands in the stomach.",
+   "reaction": "The opponent folds forward over the knee, weight dropping onto the toes."
+  },
+  {
+   "code": "K8",
+   "name": "Spinning back kick",
+   "kind": "kick",
+   "move": "The fighter pivots on the lead foot, back turning to the opponent for half a beat, and the rear heel drives straight back like a mule kick, one clean rotation, the foot landing already facing the opponent again.",
+   "contact": "The heel lands in the midsection.",
+   "reaction": "The opponent doubles over and is pushed straight back."
+  },
+  {
+   "code": "T1",
+   "name": "Slapping hand (pak sao)",
+   "kind": "trap",
+   "move": "The rear palm slaps the attacker's guarding arm down and inward, pinning it, while in the same beat the lead fist shoots through the opened line into the jaw.",
+   "contact": "The fist lands on the jaw while the pinned arm stays trapped.",
+   "reaction": "The head snaps back, the trapped arm still held low."
+  },
+  {
+   "code": "T2",
+   "name": "Pulling hand (lop sao)",
+   "kind": "trap",
+   "move": "The hand closes on the attacker's wrist and yanks it down past the fighter's own hip, elbow driving to the ribs and hips turning into the pull, while the other fist punches the other way.",
+   "contact": "The short punch lands on the face as the opponent is pulled into it.",
+   "reaction": "The opponent lurches forward face-first, weight tipping onto the front foot."
+  },
+  {
+   "code": "T3",
+   "name": "Circling hand (jao sao)",
+   "kind": "trap",
+   "move": "The striking hand meets the block, stays glued forward and slides around it in a small tight circle, continuing into the face along the new open line in one unbroken path.",
+   "contact": "The fist slips around the block onto the face.",
+   "reaction": "The head jerks back off the hit."
+  },
+  {
+   "code": "T4",
+   "name": "Jerking hand (jut sao)",
+   "kind": "trap",
+   "move": "The fingers hook the top of the opponent's forearm and jerk it down a hand's width, and the other fist drives through the opened space to the face.",
+   "contact": "The free fist lands on the face.",
+   "reaction": "The head snaps back, the guard arm dragged low."
+  },
+  {
+   "code": "T5",
+   "name": "Stop-hit",
+   "kind": "strike",
+   "move": "As the attacker's shoulder begins to load a swing, the lead fist shoots straight out and lands first, the straight line beating the curve.",
+   "contact": "Lead fist lands on the chin as the attacker moves in.",
+   "reaction": "The swing dies halfway, the attacker's head snapping back against the forward momentum."
+  },
+  {
+   "code": "T6",
+   "name": "Parry and hit",
+   "kind": "defence",
+   "move": "The rear palm pushes the incoming punch a hand's width off line while the lead fist travels the shorter straight path to the face, deflection and strike inside one beat.",
+   "contact": "The lead fist lands on the face as the punch slides by.",
+   "reaction": "The head snaps back, the parried arm carried off line."
+  },
+  {
+   "code": "T7",
+   "name": "Sticking hands (chi sao)",
+   "kind": "trap",
+   "move": "Both fighters' forearms stay glued at the wrists, rolling in tight circles with weight trading back and forth, until one explodes through the contact with a vertical fist bursting from inside the roll.",
+   "contact": "A vertical fist lands on the chest.",
+   "reaction": "The chest is driven back, the opponent stepping back to recover balance."
+  },
+  {
+   "code": "T8",
+   "name": "Trapping series",
+   "kind": "trap",
+   "move": "Three hand moves inside two beats: one palm slaps the guard down, the other hand snatches the wrist and yanks, and the freed fist cracks across the temple, each move opening the line for the next.",
+   "contact": "The fist lands on the temple with the guard trapped.",
+   "reaction": "The head whips sideways, the trapped arm pulled across the body."
+  },
+  {
+   "code": "T9",
+   "name": "Dispersing hand (tan sao)",
+   "kind": "defence",
+   "move": "The forearm rotates palm-up along the centre line, wedging the incoming punch outward off the chest, while the rear hand fires through the same window in the same beat.",
+   "contact": "The deflected punch slides off the forearm; the counter lands on the face.",
+   "reaction": "The attacking arm is carried outward and the head snaps back."
+  },
+  {
+   "code": "T10",
+   "name": "Wing arm (bong sao)",
+   "kind": "defence",
+   "move": "Under the pressure of the blow the arm folds into a high wing, elbow above the wrist and forearm sloping down, so the strike rolls off it while the body pivots and the free hand answers along the centre.",
+   "contact": "The strike rolls off the forearm; the counter lands on the centre line.",
+   "reaction": "The attacker overbalances forward along the deflected line."
+  },
+  {
+   "code": "T11",
+   "name": "Covering hand (fook sao)",
+   "kind": "control",
+   "move": "The hand rides on top of the opponent's forearm, wrist hooked over it and elbow sunk, reading every movement through the contact and controlling the line from above.",
+   "contact": "Wrist rests on top of the opponent's forearm.",
+   "reaction": "The controlled arm stays pinned low, the opponent's shoulder tense."
+  },
+  {
+   "code": "G1",
+   "name": "Pulling-hand takedown",
+   "kind": "throw",
+   "move": "The fighter yanks the opponent's wrist down and across while the foot sweeps the lead ankle, so the opponent stumbles past and falls with the arm still held for a beat.",
+   "contact": "The foot sweeps the lead ankle while the wrist is pulled.",
+   "reaction": "The opponent pitches forward face-down onto the ground, arm trailing in the grip."
+  },
+  {
+   "code": "G2",
+   "name": "Standing armbar",
+   "kind": "grapple",
+   "move": "The fighter feeds the punching arm across the own forearm and levers it straight, locking the elbow against the joint while stepping in to drive the opponent down.",
+   "contact": "Forearm presses against the back of the straightened elbow.",
+   "reaction": "The opponent folds down to the knees, arm held rigid."
+  },
+  {
+   "code": "G3",
+   "name": "Grab release",
+   "kind": "defence",
+   "move": "The fighter checks what is gripped and at what height, then twists the trapped limb out toward the gripping thumb while the free hand strikes an exposed target such as the face or groin.",
+   "contact": "A short strike to an exposed target as the grip is broken.",
+   "reaction": "The grip opens and the attacker flinches back."
+  },
+  {
+   "code": "W1",
+   "name": "Knife defence (disarm)",
+   "kind": "weapon",
+   "move": "The fighter angles off the knife line, both hands catching and controlling the knife wrist, then turns the wrist outward against the joint so the blade drops free.",
+   "contact": "Both hands lock onto the knife wrist.",
+   "reaction": "The attacker's arm is twisted outward and the knife clatters to the floor."
+  },
+  {
+   "code": "W2",
+   "name": "Defence against a stick or bat",
+   "kind": "defence",
+   "move": "The fighter steps inside the swing before it gathers speed, forearm jamming the attacker's arm at the biceps, and the fist lands in the same motion while the club's arc dies behind the shoulder.",
+   "contact": "Forearm jams the biceps; the fist lands on the face.",
+   "reaction": "The swing stalls and the attacker's head snaps back."
+  },
+  {
+   "code": "D1",
+   "name": "Focus mitts",
+   "kind": "drill",
+   "move": "Focus mitts crack in fast pairs as the holder feeds angles, vertical-fist punches snapping in and recoiling, feet gliding between combinations.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "D2",
+   "name": "Wooden dummy",
+   "kind": "drill",
+   "move": "The forearms clatter in circles around the wooden dummy's three arms, palms slapping, wrists hooking and a low kick thudding into the leg, in a fast rhythmic drum of wood on skin.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "D3",
+   "name": "Isometric training",
+   "kind": "drill",
+   "move": "The fighter strains against a fixed leather strap with the punch frozen at half extension, arms trembling and tendons standing out along the forearms, holds for three long seconds, then releases with a long exhale.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "D4",
+   "name": "Clap drill",
+   "kind": "drill",
+   "move": "The fighter stands loose with soft eyes, and at the clap of hands detonates forward with a single punch, then is still again before the echo fades.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "D5",
+   "name": "Knuckle and finger push-ups",
+   "kind": "drill",
+   "move": "The fighter holds a straight plank on the knuckles, or on two fingers of one hand, and lowers the chest close to the floor and presses back up in a smooth, controlled rhythm.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "D6",
+   "name": "Shadowboxing",
+   "kind": "drill",
+   "move": "The fighter shadowboxes in bursts, three blurred strikes, a frozen half-second, a glide sideways, one more strike, the rhythm broken and unpredictable, breath hissing with each hit.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "H13",
+   "name": "Rear hook",
+   "kind": "strike",
+   "move": "The bent rear arm swings a short horizontal arc to the side of the opponent's head, rear hip and heel turning to drive the shoulder through.",
+   "contact": "Knuckles land on the side of the jaw or temple.",
+   "reaction": "The head turns hard sideways, weight spilling onto the far leg."
+  },
+  {
+   "code": "H14",
+   "name": "Lead uppercut",
+   "kind": "strike",
+   "move": "The lead fist dips and drives up a short rising arc under the opponent's chin, knees lifting and lead hip turning behind it.",
+   "contact": "Knuckles land under the chin.",
+   "reaction": "The chin is jolted upward, weight rocking onto the heels."
+  },
+  {
+   "code": "H15",
+   "name": "Rear uppercut",
+   "kind": "strike",
+   "move": "The rear fist drops slightly and drives up a rising arc into the chin or solar plexus, rear hip turning and legs extending behind it.",
+   "contact": "Knuckles land under the chin or in the solar plexus.",
+   "reaction": "The head snaps upward or the torso folds, weight rocking back."
+  },
+  {
+   "code": "H16",
+   "name": "Finger fan",
+   "kind": "strike",
+   "move": "The open lead hand whips a short fanning sweep across the opponent's eye line, fingers loose, then snaps back to guard.",
+   "contact": "Loose fingertips flick across the eyes.",
+   "reaction": "The head flinches back and turns, eyes closing."
+  },
+  {
+   "code": "H17",
+   "name": "Straight palm (jik jern)",
+   "kind": "strike",
+   "move": "The heel of the open palm drives straight forward from guard into the opponent's chin or nose, fingers pointing up and the body gliding in behind it.",
+   "contact": "The heel of the palm lands on the chin or nose.",
+   "reaction": "The head is shoved straight back, weight onto the heels."
+  },
+  {
+   "code": "H18",
+   "name": "Side palm (woang jern)",
+   "kind": "strike",
+   "move": "The open palm swings in from the side along a flat arc to the side of the opponent's head, hips turning into it.",
+   "contact": "The open palm lands on the ear or cheek.",
+   "reaction": "The head is knocked sideways, the opponent staggering a step."
+  },
+  {
+   "code": "H19",
+   "name": "Knife-hand strike (sut sao)",
+   "kind": "strike",
+   "move": "The edge of the open hand chops along a short arc from the shoulder to the side of the opponent's neck, the body turning behind it.",
+   "contact": "The edge of the hand lands on the side of the neck.",
+   "reaction": "The head tilts away from the blow, knees sagging."
+  },
+  {
+   "code": "H20",
+   "name": "Snap elbow",
+   "kind": "strike",
+   "move": "The bent arm shoots the point of the elbow out in a short sharp burst toward the opponent's face, then pulls it straight back.",
+   "contact": "The point of the elbow lands on the cheek or chin.",
+   "reaction": "The head snaps aside."
+  },
+  {
+   "code": "H21",
+   "name": "Downward elbow (kwai jarn)",
+   "kind": "strike",
+   "move": "The elbow rises and drops along a short downward arc onto the opponent's collarbone or bowed head, the body sinking behind it.",
+   "contact": "The point of the elbow lands on the collarbone or top of the head.",
+   "reaction": "The opponent buckles downward, knees bending."
+  },
+  {
+   "code": "K9",
+   "name": "Straight knee",
+   "kind": "kick",
+   "move": "The rear knee drives straight forward and up into the opponent's midsection or thigh, hips pushing through behind it.",
+   "contact": "The kneecap lands in the stomach or thigh.",
+   "reaction": "The torso folds forward over the knee."
+  },
+  {
+   "code": "H22",
+   "name": "Head butt",
+   "kind": "strike",
+   "move": "At clinch range the fighter tucks the chin and snaps the forehead forward in a short driving motion into the opponent's face, the neck and upper back behind it.",
+   "contact": "The forehead lands on the nose or cheekbone.",
+   "reaction": "The head snaps back, the opponent staggering away."
+  },
+  {
+   "code": "K10",
+   "name": "Straight front kick (jik tek)",
+   "kind": "kick",
+   "move": "The lead knee lifts and the foot snaps straight forward along the centre line into the opponent's stomach or groin, then retracts.",
+   "contact": "The ball or sole of the foot lands on the stomach or groin.",
+   "reaction": "The torso folds and the opponent is pushed back a step."
+  },
+  {
+   "code": "K11",
+   "name": "Forward heel kick",
+   "kind": "kick",
+   "move": "The knee chambers high and the heel drives straight forward into the opponent's midsection, hips pushing behind it.",
+   "contact": "The heel lands in the midsection.",
+   "reaction": "The opponent is shoved straight back, folding at the waist."
+  },
+  {
+   "code": "K12",
+   "name": "Shovel kick (scoop kick)",
+   "kind": "kick",
+   "move": "The lead foot swings up from below along a scooping arc into the opponent's groin or under the lead knee.",
+   "contact": "The instep scoops up into the groin or behind the knee.",
+   "reaction": "The opponent folds forward and the knees buckle."
+  },
+  {
+   "code": "K13",
+   "name": "Low toe kick (jit tek)",
+   "kind": "kick",
+   "move": "The lead foot snaps straight forward on a low line into the opponent's shin or knee, then returns to stance.",
+   "contact": "The tip of the shoe lands on the shin.",
+   "reaction": "The struck leg jerks back, weight shifting onto the other foot."
+  },
+  {
+   "code": "K14",
+   "name": "Side kick (juk tek)",
+   "kind": "kick",
+   "move": "With the body side-on, the lead knee chambers and the foot drives straight out sideways, heel leading, into the opponent's knee, body or head.",
+   "contact": "The heel and sole land on the target.",
+   "reaction": "The opponent is driven straight back, weight thrown onto the heels."
+  },
+  {
+   "code": "K15",
+   "name": "Hook kick (o'ou tek)",
+   "kind": "kick",
+   "move": "The lead leg swings a circular arc from the outside in, instep or shin travelling across into the opponent's thigh, ribs or head, hips turning over behind it.",
+   "contact": "Instep or shin lands on the side of the target.",
+   "reaction": "The body jolts sideways away from the kick."
+  },
+  {
+   "code": "K16",
+   "name": "Inverted hook kick (gua tek)",
+   "kind": "kick",
+   "move": "The lead leg rises and swings in a reverse arc from the inside out, the heel or sole sweeping across to the side of the opponent's head or body.",
+   "contact": "The heel or sole lands on the side of the head or ribs.",
+   "reaction": "The head or torso is knocked sideways."
+  },
+  {
+   "code": "K17",
+   "name": "Spinning back hook kick",
+   "kind": "kick",
+   "move": "The fighter spins on the lead foot, back turning briefly, and the rear leg whips around in a reverse circular arc, heel leading, to the side of the opponent's head.",
+   "contact": "The heel lands on the side of the head.",
+   "reaction": "The head whips sideways and the opponent staggers off balance."
+  }
+ ]
+}

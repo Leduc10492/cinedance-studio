@@ -1,0 +1,86 @@
+{
+ "prefix": "DAO",
+ "style": "Wushu broadsword (dao / nandao)",
+ "entries": [
+  {
+   "code": "DAO-W1",
+   "name": "Downward chop (Pi dao)",
+   "kind": "weapon",
+   "move": "The dao rises over the head and falls on a vertical line toward the opponent's head, the edge leading and the rear hand bracing the back of the blade as the stance drops.",
+   "contact": "The heavy edge crashes onto the opponent's raised blade or staff.",
+   "reaction": "The opponent's arms buckle and their knees bend under the weight."
+  },
+  {
+   "code": "DAO-W2",
+   "name": "Thrust (Zha dao)",
+   "kind": "weapon",
+   "move": "The dao's point drives straight forward at chest height, the arm extending and the front foot stepping into a bow stance.",
+   "contact": "The point meets the opponent's blade and is deflected along it.",
+   "reaction": "The opponent's torso pulls back and weight shifts onto the rear foot."
+  },
+  {
+   "code": "DAO-W3",
+   "name": "Slashing chop (Zhan dao)",
+   "kind": "weapon",
+   "move": "The dao swings horizontally across at neck to shoulder height, the waist turning behind it as the body steps to the side.",
+   "contact": "The edge strikes the opponent's blade or shaft with a heavy horizontal knock.",
+   "reaction": "The opponent's weapon is carried sideways and their torso twists away."
+  },
+  {
+   "code": "DAO-W4",
+   "name": "Drawing slice (Mo dao)",
+   "kind": "weapon",
+   "move": "The dao is laid level and drawn in a horizontal circle at waist height, the body turning with it so the edge sweeps around in front.",
+   "contact": "The edge slides along the opponent's blade, pushing it out of line.",
+   "reaction": "The opponent backs away from the sweep, weight on the heels."
+  },
+  {
+   "code": "DAO-W5",
+   "name": "Low sweep (Sao dao)",
+   "kind": "weapon",
+   "move": "The dao sweeps in a low horizontal arc at ankle height as the body drops into a deep crouching stance.",
+   "contact": "The blade sweeps into the opponent's lowered weapon, or they hop over it.",
+   "reaction": "The opponent jumps or steps back to clear the sweep."
+  },
+  {
+   "code": "DAO-W6",
+   "name": "Wrapping the head (Chantou dao)",
+   "kind": "defence",
+   "move": "The dao's tip drops behind the body and the blade circles around the back of the head from the front shoulder to the rear, the spine of the blade covering the back.",
+   "contact": "The spine of the blade knocks aside an incoming weapon behind the head.",
+   "reaction": "The opponent's weapon is deflected off line and they overshoot forward."
+  },
+  {
+   "code": "DAO-W7",
+   "name": "Over-the-head wrap (Guonao dao)",
+   "kind": "defence",
+   "move": "The dao circles around the head in the opposite direction, from the rear shoulder over the back to the front, the blade lying flat close behind the neck.",
+   "contact": "The flat of the blade knocks aside an incoming weapon above the shoulders.",
+   "reaction": "The opponent's weapon glances away and their weight tips forward."
+  },
+  {
+   "code": "DAO-T1",
+   "name": "Hanging parry (Gua dao)",
+   "kind": "defence",
+   "move": "The dao turns tip down and swings back beside the body, the flat sweeping the attacking weapon past the shoulder as the waist turns.",
+   "contact": "The flat catches the incoming blade or shaft and carries it aside.",
+   "reaction": "The attacker's weapon slides off line and their weight follows it past."
+  },
+  {
+   "code": "DAO-W8",
+   "name": "Cloud spin (Yun dao)",
+   "kind": "weapon",
+   "move": "The dao circles flat over the head with the wrist and forearm, the blade sweeping a horizontal disc above the crown while the body turns underneath.",
+   "contact": "The flat circle knocks aside a high weapon passing over the head.",
+   "reaction": "The opponent's high attack is carried around and they stumble sideways."
+  },
+  {
+   "code": "DAO-W9",
+   "name": "Behind-the-back flower (Beihua dao)",
+   "kind": "weapon",
+   "move": "The dao spins in figure-eight rings behind the back, the hand passing it close to the spine while the body turns and steps.",
+   "contact": "",
+   "reaction": "The opponent hesitates and keeps distance, weight back."
+  }
+ ]
+}

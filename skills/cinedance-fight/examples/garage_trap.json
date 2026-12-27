@@ -1,0 +1,476 @@
+{
+ "id": "garage_trap",
+ "title": "Worked example 2: a trapping counter, a wrist grab and struggle, and a palm-heel that breaks the grip",
+ "aspect": "9:16",
+ "dur": 18,
+ "genre": "action",
+ "register": "action",
+ "fight": "stunt",
+ "brief": {
+  "en": "INT. PARKING GARAGE - NIGHT. Tomas swings at Mei between two parked cars; she pins his arm and answers with a straight punch. He grabs her wrist and they struggle until her palm heel under his chin breaks the grip.",
+  "zh": "内景 地下停车场 夜。Tomas 在两辆停着的车之间朝 Mei 挥拳；她压住他的手臂，用一记直拳回敬。他抓住她的手腕，两人僵持拉扯，直到她一记掌根顶在他下巴下面，挣开了他的手。"
+ },
+ "cast": [
+  "@mei",
+  "@tomas"
+ ],
+ "people": {
+  "@mei": {
+   "name": "Mei",
+   "pronoun": "she",
+   "sheet": "@mei",
+   "age": "about 31",
+   "anchor": {
+    "en": "a compact woman of about thirty-one, short black hair, a charcoal bomber jacket over a white T-shirt, black jeans, white sneakers",
+    "zh": "一个三十一岁上下、身材紧凑的女人，黑色短发，白T恤外穿炭灰色飞行夹克，黑色牛仔裤，白色运动鞋"
+   },
+   "ref": {
+    "en": "a compact woman of about thirty-one, short black hair, a round face with a straight nose and heavy brows",
+    "zh": "一个三十一岁上下、身材紧凑的女人，黑色短发，圆脸，鼻梁挺直，眉毛浓"
+   },
+   "costume": {
+    "en": "a charcoal bomber jacket over a white T-shirt, black jeans, white sneakers",
+    "zh": "白T恤外穿炭灰色飞行夹克，黑色牛仔裤，白色运动鞋"
+   },
+   "eyes": {
+    "en": "dark brown",
+    "zh": "深棕色"
+   },
+   "voice": {
+    "en": "a clear thirty-year-old voice",
+    "zh": "三十岁上下，声音清亮"
+   }
+  },
+  "@tomas": {
+   "name": "Tomas",
+   "pronoun": "he",
+   "sheet": "@tomas",
+   "age": "about 40",
+   "anchor": {
+    "en": "a heavy man of about forty, a short grey beard, a navy work jacket over a black sweater, dark trousers, brown boots",
+    "zh": "一个四十岁上下的壮汉，灰色短胡子，黑毛衣外穿藏青色工装夹克，深色长裤，棕色靴子"
+   },
+   "ref": {
+    "en": "a heavy man of about forty, a short grey beard, a broad face, thick neck and big hands",
+    "zh": "一个四十岁上下的壮汉，灰色短胡子，宽脸，脖子粗，手很大"
+   },
+   "costume": {
+    "en": "a navy work jacket over a black sweater, dark trousers, brown boots",
+    "zh": "黑毛衣外穿藏青色工装夹克，深色长裤，棕色靴子"
+   },
+   "eyes": {
+    "en": "grey",
+    "zh": "灰色"
+   },
+   "voice": {
+    "en": "a deep forty-year-old voice",
+    "zh": "四十岁上下，声音低沉"
+   }
+  }
+ },
+ "place": {
+  "card": "@garage",
+  "name": {
+   "en": "the parking garage",
+   "zh": "地下停车场"
+  },
+  "hour": "night",
+  "map": {
+   "en": "a low concrete parking garage at night: a white car parked on the left, a grey van parked on the right, a concrete pillar behind them, a steel stair door in the far wall under a fluorescent tube",
+   "zh": "夜里低矮的水泥地下停车场：左边停着一辆白色轿车，右边停着一辆灰色面包车，后面一根水泥柱，远处墙上一扇钢制楼梯门，门上一根日光灯管"
+  },
+  "ground": {
+   "en": "the grey concrete floor",
+   "zh": "灰色水泥地面"
+  },
+  "sound": {
+   "en": "the buzz of the fluorescent tube, a ventilation fan, sneakers and boots scuffing the concrete",
+   "zh": "日光灯管的嗡嗡声，通风扇的声音，运动鞋和靴子在水泥地上摩擦"
+  },
+  "light": {
+   "key": {
+    "type": "fluorescent",
+    "what": {
+     "en": "the fluorescent tube over the stair door",
+     "zh": "楼梯门上方的日光灯管"
+    },
+    "az": 0,
+    "el": "high",
+    "colour": {
+     "en": "pale green-white",
+     "zh": "淡绿白色"
+    }
+   }
+  },
+  "plan": {
+   "card_cam": [
+    0,
+    0
+   ],
+   "card_facing": 0,
+   "marks": {
+    "car": {
+     "box": [
+      [
+       -2.8,
+       3.0
+      ],
+      [
+       -1.2,
+       7.5
+      ]
+     ],
+     "en": "the white car",
+     "zh": "白色轿车"
+    },
+    "van": {
+     "box": [
+      [
+       1.2,
+       3.0
+      ],
+      [
+       2.9,
+       8.0
+      ]
+     ],
+     "en": "the grey van",
+     "zh": "灰色面包车"
+    },
+    "pillar": {
+     "at": [
+      0.0,
+      9.5
+     ],
+     "r": 0.4,
+     "en": "the concrete pillar",
+     "zh": "水泥柱"
+    },
+    "door": {
+     "at": [
+      1.5,
+      11.5
+     ],
+     "en": "the steel stair door",
+     "zh": "钢制楼梯门",
+     "exit": true
+    }
+   },
+   "spots": {
+    "mei": {
+     "at": [
+      -0.45,
+      5.6
+     ],
+     "en": "between the two cars, on the car side",
+     "zh": "两辆车之间，靠轿车的一侧"
+    },
+    "tomas": {
+     "at": [
+      0.45,
+      5.6
+     ],
+     "en": "between the two cars, on the van side",
+     "zh": "两辆车之间，靠面包车的一侧"
+    }
+   }
+  },
+  "setups": {
+   "A": {
+    "en": "at the open end of the row looking toward the pillar",
+    "zh": "在车道开口处望向水泥柱",
+    "card": true,
+    "facing": 0,
+    "at": [
+     0,
+     0.4
+    ]
+   },
+   "B": {
+    "en": "by the boot of the white car looking across at the van",
+    "zh": "在白色轿车的车尾旁望向面包车",
+    "facing": 70,
+    "at": [
+     -1.0,
+     3.6
+    ]
+   },
+   "C": {
+    "en": "by the back of the grey van looking across at the car",
+    "zh": "在灰色面包车的车尾旁望向轿车",
+    "facing": -70,
+    "at": [
+     1.0,
+     3.6
+    ]
+   }
+  }
+ },
+ "blocking": {
+  "start": {
+   "@mei": {
+    "at": "mei",
+    "faces": "@tomas"
+   },
+   "@tomas": {
+    "at": "tomas",
+    "faces": "@mei"
+   }
+  }
+ },
+ "want": {
+  "@mei": {
+   "en": "to get past him to the stair door",
+   "zh": "想从他身边过去，走到楼梯门"
+  },
+  "@tomas": {
+   "en": "to keep her here between the cars",
+   "zh": "想把她堵在两辆车之间"
+  }
+ },
+ "beats": [
+  {
+   "type": "hit",
+   "who": "@tomas",
+   "to": "@mei",
+   "with": "@mei",
+   "t": 2,
+   "power": "light",
+   "contacts": 1,
+   "do": {
+    "en": "@tomas and @mei stand facing each other between the two cars, an arm's length apart, her open hands at her chest; at 1.0s @tomas swings his right fist at her head and @mei's left palm meets his forearm and pushes it past her ear",
+    "zh": "@tomas 和 @mei 在两辆车之间面对面站着，相隔一臂远，她张开的双手护在胸前；1.0秒时 @tomas 抡起右拳打向她的头，@mei 的左掌迎上他的前臂，把它推过她的耳边"
+   },
+   "by": {
+    "en": "at 0.5s he swings the big right hand from the shoulder",
+    "zh": "0.5秒时他从肩上抡出那记右手重拳"
+   },
+   "why": {
+    "en": "he wants it over in one punch",
+    "zh": "他想一拳了事"
+   },
+   "contact": {
+    "t": 1.0,
+    "on": "@mei",
+    "part": {
+     "en": "left palm",
+     "zh": "左掌"
+    },
+    "cause": {
+     "en": "@tomas swings his right fist from the shoulder",
+     "zh": "@tomas 从肩上抡出右拳"
+    },
+    "end": {
+     "en": "his arm pushed off line past her ear, his weight carried forward onto his front foot",
+     "zh": "他的手臂被推偏、从她耳边擦过，重心冲到前脚"
+    }
+   },
+   "force": {
+    "size": "chest",
+    "angle": "three_quarter"
+   },
+   "_codes": "BOX-H6",
+   "_power": "firm"
+  },
+  {
+   "type": "hit",
+   "who": "@mei",
+   "to": "@tomas",
+   "with": "@tomas",
+   "t": 3,
+   "power": "firm",
+   "contacts": 1,
+   "do": {
+    "en": "at 3.0s @tomas drives a rear straight punch at @mei's face and her rear palm presses his punching forearm down across his body, and then her lead fist goes straight through the opened line into @tomas's chin, knuckles vertical",
+    "zh": "3.0秒时 @tomas 一记后手直拳打向 @mei 的脸，她的后手掌把他出拳的前臂往下按到他身前，紧接着她的前手拳从让开的空当直直打在 @tomas 的下巴上，拳眼朝上"
+   },
+   "by": {
+    "en": "at 2.5s her eyes stay on his chest as his shoulder turns",
+    "zh": "2.5秒时他的肩膀一转，她的眼睛还盯着他的胸口"
+   },
+   "why": {
+    "en": "his shoulder tells her the punch is coming",
+    "zh": "他的肩膀告诉她拳要来了"
+   },
+   "contact": {
+    "t": 3.6,
+    "on": "@tomas",
+    "part": {
+     "en": "chin",
+     "zh": "下巴"
+    },
+    "cause": {
+     "en": "@mei's lead fist travels the short straight line while her rear palm holds his arm down",
+     "zh": "@mei 的前手拳走最短的直线，后手掌同时按住他的手臂"
+    },
+    "end": {
+     "en": "his head snapped back, his pinned arm still low across his belly",
+     "zh": "他的头猛地往后一仰，被按住的手臂还横在肚子前"
+    }
+   },
+   "force": {
+    "size": "close",
+    "angle": "three_quarter",
+    "on": "@tomas"
+   },
+   "_codes": "BOX-H3 → T1 → H1"
+  },
+  {
+   "type": "confront",
+   "who": "@tomas",
+   "to": "@mei",
+   "with": "@mei",
+   "t": 2,
+   "do": {
+    "en": "at 6.0s @tomas's right hand clamps around @mei's lead wrist; the grip takes the whole weight at once: the held arm strains against it, bending and locking",
+    "zh": "6.0秒时 @tomas 的右手一把钳住 @mei 的前手手腕；抓住的那一下就吃住了全部重量：被抓住的手臂顶着这股劲使劲挣，一弯一锁"
+   },
+   "by": {
+    "en": "at 5.6s his eyes fix on her face",
+    "zh": "5.6秒时他的眼睛死死盯住她的脸"
+   },
+   "why": {
+    "en": "he has her now",
+    "zh": "他觉得这下抓住她了"
+   },
+   "force": {
+    "size": "chest",
+    "angle": "three_quarter"
+   },
+   "_codes": "(no code)"
+  },
+  {
+   "type": "confront",
+   "who": "@tomas",
+   "to": "@mei",
+   "with": "@mei",
+   "t": 2,
+   "do": {
+    "en": "at 8.0s she wrenches her arm back toward the white car; the grip takes the whole weight at once: the held arm strains against it, bending and locking; then @mei's shoulder thuds against the door of the white car behind her and the car rocks on its springs",
+    "zh": "8.0秒时她把手臂往白色轿车那边猛地往回拽；抓住的那一下就吃住了全部重量：被抓住的手臂顶着这股劲使劲挣，一弯一锁；紧接着 @mei 的肩膀撞上身后白色轿车的车门，轿车在弹簧上晃了晃"
+   },
+   "by": {
+    "en": "at 7.6s his eyes stay on her face",
+    "zh": "7.6秒时他的眼睛还盯着她的脸"
+   },
+   "why": {
+    "en": "he keeps her wrist",
+    "zh": "他死死攥着她的手腕"
+   },
+   "force": {
+    "size": "chest",
+    "angle": "three_quarter"
+   },
+   "_codes": "(no code)"
+  },
+  {
+   "type": "confront",
+   "who": "@tomas",
+   "to": "@mei",
+   "with": "@mei",
+   "t": 2,
+   "do": {
+    "en": "at 10.0s he leans back, his weight on his heels, his boots skidding on the concrete; the grip takes the whole weight at once: the held arm strains against it, bending and locking",
+    "zh": "10.0秒时他身体往后倒，重心压在脚跟上，靴子在水泥地上打滑；抓住的那一下就吃住了全部重量：被抓住的手臂顶着这股劲使劲挣，一弯一锁"
+   },
+   "by": {
+    "en": "at 9.6s his eyes fix on her face",
+    "zh": "9.6秒时他的眼睛死死盯住她的脸"
+   },
+   "why": {
+    "en": "he will drag her in",
+    "zh": "他要把她拽过来"
+   },
+   "force": {
+    "size": "chest",
+    "angle": "three_quarter"
+   },
+   "_codes": "(no code)"
+  },
+  {
+   "type": "hit",
+   "who": "@mei",
+   "to": "@tomas",
+   "with": "@tomas",
+   "t": 3,
+   "power": "full",
+   "contacts": 1,
+   "peak": true,
+   "do": {
+    "en": "at 12.2s @mei steps in with his pull and the heel of her free palm drives up under @tomas's chin, fingers up, her whole arm straight behind it",
+    "zh": "12.2秒时 @mei 顺着他的拉力上一步，空着的那只手用掌根往上顶在 @tomas 的下巴下面，手指朝上，整条手臂在后面撑直"
+   },
+   "by": {
+    "en": "at 11.5s her eyes drop to his chin",
+    "zh": "11.5秒时她的眼睛落到他的下巴上"
+   },
+   "why": {
+    "en": "his own pull brings his chin to her hand",
+    "zh": "他自己的拉力把下巴送到她手上"
+   },
+   "contact": {
+    "t": 12.2,
+    "on": "@tomas",
+    "part": {
+     "en": "chin",
+     "zh": "下巴"
+    },
+    "cause": {
+     "en": "@mei drives the palm heel up from her legs as he pulls her in",
+     "zh": "他把她往里拉的时候，@mei 从腿上发力把掌根往上送"
+    },
+    "end": {
+     "en": "his hand opens, her wrist free, his head snapping back",
+     "zh": "他的手松开了，她的手腕挣脱出来，他的头猛地往后一仰"
+    }
+   },
+   "force": {
+    "size": "close",
+    "angle": "three_quarter",
+    "on": "@tomas"
+   },
+   "_codes": "WC-H2"
+  },
+  {
+   "type": "confront",
+   "who": "@mei",
+   "to": "@tomas",
+   "t": 2,
+   "do": {
+    "en": "at 15.0s @tomas staggers two steps back and his back thuds into the side of the grey van, and its wing mirror shakes",
+    "zh": "15.0秒时 @tomas 往后跌撞两步，后背撞上灰色面包车的侧面，后视镜跟着晃动"
+   },
+   "force": {
+    "size": "full"
+   }
+  },
+  {
+   "type": "listen",
+   "who": "@tomas",
+   "to": "@mei",
+   "t": 2,
+   "do": {
+    "en": "@tomas leans back against the side of the grey van, one hand on his chin, his chest heaving",
+    "zh": "@tomas 背靠着灰色面包车的侧面，一只手捂着下巴，胸口剧烈起伏"
+   },
+   "by": {
+    "en": "at 17.0s his eyes find @mei's face and hold there, his jaw set",
+    "zh": "17.0秒时他的眼睛找到 @mei 的脸，定在那里，下巴绷紧"
+   },
+   "why": {
+    "en": "she is free and he is the one against the van",
+    "zh": "她挣脱了，靠在车上的是他"
+   },
+   "force": {
+    "size": "close",
+    "angle": "three_quarter"
+   }
+  }
+ ],
+ "end": {
+  "en": "@mei in guard between the cars, @tomas leaning on the grey van, a hand on his chin",
+  "zh": "@mei 在两辆车之间摆着架势，@tomas 靠在灰色面包车上，一只手捂着下巴"
+ },
+ "regime": "handheld",
+ "close_word": "texie"
+}

@@ -1,0 +1,130 @@
+{
+ "people": {
+  "@teo": {
+   "want": {
+    "en": "to leave with her blessing",
+    "zh": "想得到她的同意再走"
+   },
+   "task": {
+    "against": "",
+    "tactic": "",
+    "eyes": "",
+    "inner": ""
+   }
+  },
+  "@ines": {
+   "want": {
+    "en": "to keep him one more night",
+    "zh": "想再留他一个晚上"
+   },
+   "hides": {
+    "en": "that she knew he would go",
+    "zh": "她早就知道他会走"
+   },
+   "task": {
+    "against": "",
+    "tactic": "",
+    "eyes": "",
+    "inner": ""
+   }
+  }
+ },
+ "beats": [
+  {
+   "by": {
+    "en": "at 2s her hands slow on the dough, still folding it",
+    "zh": "2秒时她揉面的手慢下来，手里还折着面"
+   },
+   "why": {
+    "en": "she knows he has come to say something",
+    "zh": "她知道他是来说事的"
+   },
+   "wants": {
+    "en": "to finish the dough before he speaks",
+    "zh": "想在他开口之前把这团面揉完"
+   }
+  },
+  {
+   "by": {
+    "en": "at 5s sets the ring of shop keys down on the flour beside her hands",
+    "zh": "5秒时把那串店铺钥匙放在她手边的面粉上"
+   },
+   "why": {
+    "en": "it has to be said before she looks up",
+    "zh": "这话得在她抬头之前说完"
+   },
+   "say": {
+    "who": "@teo",
+    "line": "I'm taking the morning train.",
+    "how": {
+     "en": "tells her warmly, eyes on her hands",
+     "zh": "看着她的手，温暖地告诉她"
+    }
+   },
+   "listens": {
+    "who": "@ines",
+    "wants": {
+     "en": "to take it with a still face",
+     "zh": "想稳稳地接住这句话，脸色平静"
+    },
+    "by": {
+     "en": "her hands keep folding the dough, slower",
+     "zh": "她的手继续折面，慢了下来"
+    }
+   }
+  },
+  {
+   "by": {
+    "en": "at 10s lifts her floury hands off the dough and rests them flat on the steel",
+    "zh": "10秒时把沾着面粉的双手从面团上抬起来，平放在钢台上"
+   },
+   "why": {
+    "en": "the keys say it is already decided",
+    "zh": "钥匙说明这事已经定了"
+   },
+   "leak": {
+    "en": "at 11s her thumb presses deep into the dough, once",
+    "zh": "11秒时她的拇指深深按进面团，按了一下"
+   }
+  },
+  {
+   "by": {
+    "en": "at 14s pushes half the dough across the steel to him",
+    "zh": "14秒时把一半面团从钢台上推给他"
+   },
+   "why": {
+    "en": "it is the only goodbye she knows how to give",
+    "zh": "这是她唯一会的告别"
+   },
+   "say": {
+    "who": "@ines",
+    "line": "Then you'll knead tonight.",
+    "how": {
+     "en": "orders it briskly while she pushes the dough",
+     "zh": "一边推面团一边干脆地吩咐"
+    }
+   },
+   "listens": {
+    "who": "@teo",
+    "wants": {
+     "en": "to see if she will stop him",
+     "zh": "想看她会不会留他"
+    },
+    "by": {
+     "en": "his eyes stay on her hands",
+     "zh": "他的目光一直落在她的手上"
+    }
+   }
+  },
+  {
+   "by": {
+    "en": "at 18s matches her rhythm, fold for fold",
+    "zh": "18秒时跟上她的节奏，她折一下他也折一下"
+   },
+   "why": {
+    "en": "it is the answer his hands can give",
+    "zh": "这是他用双手给出的回答"
+   }
+  }
+ ]
+}

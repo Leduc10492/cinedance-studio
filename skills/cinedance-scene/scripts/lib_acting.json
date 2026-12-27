@@ -1,0 +1,646 @@
+{
+ "meta": {
+  "name": "scene engine acting strings",
+  "version": "1.0.0",
+  "rules": "third person only; the task and the cause never after a quote; no mood adjective when `by` exists; no eye-light, breath-vapour, teeth, hands-at-the-sides or last-look words; tags written as @tag with \" 's\" for the possessive (3.5.6 convention)"
+ },
+ "house": {
+  "en": "Acting (everyone): truthful and specific, big where the moment is big; each person plays what they want from the other with the whole body: a lean, a step, a touch, the hands, the eyes; every listener reacts visibly to what lands; at the turn and at the peak the feeling breaks through in the face: the eyes and the mouth or jaw together, the breath catching, the voice breaking or rising; the faces stay true and serious.",
+  "zh": "所有人物：真实、具体；时刻大的地方，情绪就给得大；每个人都用整个身体去争取自己想从对方那里得到的东西：身体前倾、迈出一步、一次触碰、手上的动作、眼神；每个听的人都对落到自己身上的话有看得见的反应；到了转折和高潮，情绪冲破到脸上：眼睛和嘴或下巴一起动，呼吸一下卡住，声音发颤或扬起来；表情真实而认真。"
+ },
+ "lock_mouths": {
+  "en": "Only the person named for a line speaks it; every other mouth stays closed.",
+  "zh": "每句台词只由为它标明的那个人说；其他人的嘴一直闭着。"
+ },
+ "who": {
+  "want": {
+   "en": "{who} wants {want}",
+   "zh": "{who}想要{want}"
+  },
+  "want_hides": {
+   "en": "{who} wants {want}; {pron} hides {hides}",
+   "zh": "{who}想要{want}；{pron}心里藏着一件事：{hides}"
+  },
+  "hides": {
+   "en": "{who} hides {hides}",
+   "zh": "{who}心里藏着一件事：{hides}"
+  },
+  "leak": {
+   "en": "; it shows once: {leak}",
+   "zh": "，只漏出一次：{leak}"
+  },
+  "plays": {
+   "en": "{Pron} plays it to {to}: {act}.",
+   "zh": "{pron}冲着{to}的做法：{act}。"
+  },
+  "plays_label": {
+   "en": "{Pron} plays it to {to} {label}: {act}.",
+   "zh": "{pron}冲着{to}的做法是{label}：{act}。"
+  },
+  "plays_noto": {
+   "en": "{Pron} plays it: {act}.",
+   "zh": "{pron}的做法：{act}。"
+  },
+  "turn": {
+   "en": "{Pos} turn: {items}.",
+   "zh": "{pron}的转折：{items}。"
+  },
+  "turns": {
+   "en": "{Pos} turns: {items}.",
+   "zh": "{pron}的转折：{items}。"
+  },
+  "turn_item": {
+   "en": "{act} ({cause})",
+   "zh": "{act}（{cause}）"
+  },
+  "item_sep": {
+   "en": "; ",
+   "zh": "；"
+  },
+  "voice": {
+   "en": "Voice: {voice}.",
+   "zh": "声音：{voice}。"
+  },
+  "eyes": {
+   "en": "Eyes: {eyes}.",
+   "zh": "眼睛：{eyes}。"
+  }
+ },
+ "lines": {
+  "line": {
+   "en": "{n} · shot {k} · from {a} s · {who}{paren}: {lb}{words}{rb}",
+   "zh": "{n} · 镜头{k} · {a}秒起 · {who}{paren}：{lb}{words}{rb}"
+  },
+  "paren": {
+   "en": " ({items})",
+   "zh": "（{items}）"
+  },
+  "item_sep": {
+   "en": ", ",
+   "zh": "，"
+  },
+  "in_lang": {
+   "en": "in {lang}",
+   "zh": "用{lang}"
+  },
+  "to": {
+   "en": "to {to}",
+   "zh": "对{to}说"
+  },
+  "vo": {
+   "en": "{n} · over {shots} · from {a} s · {who}, voice-over{how}, every mouth on screen closed: {lb}{words}{rb}",
+   "zh": "{n} · 画外音，盖在{shots}上 · {a}秒起 · {who}，画外音{how}，画面里每张嘴都闭着：{lb}{words}{rb}"
+  },
+  "vo_how": {
+   "en": ", {how}",
+   "zh": "，{how}"
+  },
+  "shot_one": {
+   "en": "shot {k}",
+   "zh": "镜头{k}"
+  },
+  "shot_span": {
+   "en": "shots {k1}–{k2}",
+   "zh": "镜头{k1}–{k2}"
+  },
+  "shot_list": {
+   "en": "shots {list}",
+   "zh": "镜头{list}"
+  },
+  "list_sep": {
+   "en": ", ",
+   "zh": "、"
+  }
+ },
+ "cue": {
+  "actor": {
+   "en": "{who} plays to {to}: {act}{why}{face}{eyes}.",
+   "zh": "{who}冲着{to}：{act}{why}{face}{eyes}。"
+  },
+  "actor_noto": {
+   "en": "{who} — {act}{why}{face}.",
+   "zh": "{who} — {act}{why}{face}。"
+  },
+  "actor_dup": {
+   "en": "{who} aims this at {to}{why}{face}{eyes}.",
+   "zh": "{who}这一下是冲着{to}的{why}{face}{eyes}。"
+  },
+  "actor_dup_noto": {
+   "en": "{who} does this{why}{face}.",
+   "zh": "{who}做的就是这一下{why}{face}。"
+  },
+  "actor_wants": {
+   "en": "{who} plays to {to}; {pron} wants {wants}.",
+   "zh": "{who}冲着{to}；{pron}想要{wants}。"
+  },
+  "actor_wants_noto": {
+   "en": "{who} wants {wants}.",
+   "zh": "{who}想要{wants}。"
+  },
+  "why": {
+   "en": " ({why})",
+   "zh": "（{why}）"
+  },
+  "face": {
+   "en": "; {face}",
+   "zh": "；{face}"
+  },
+  "eyes": {
+   "en": "; the eyes on {to}",
+   "zh": "；目光落在{to}身上"
+  },
+  "feel": {
+   "en": "{who} — {feel}.",
+   "zh": "{who} — {feel}。"
+  },
+  "turn": {
+   "en": "{act} ({cause}).",
+   "zh": "{act}（{cause}）。"
+  },
+  "turn_nocause": {
+   "en": "{act}.",
+   "zh": "{act}。"
+  },
+  "turn_dup": {
+   "en": "This is {pos} turn ({cause}).",
+   "zh": "这是{pron}的转折（{cause}）。"
+  },
+  "leak": {
+   "en": "{act}.",
+   "zh": "{act}。"
+  },
+  "lands": {
+   "en": "It lands on {to}: {lands}.",
+   "zh": "{to}的反应：{lands}。"
+  },
+  "listener": {
+   "en": "{who} — {act}{wants}; the change lands in the last half second of {speaker} 's line.",
+   "zh": "{who} — {act}{wants}；变化落在{speaker}那句话的最后半秒。"
+  },
+  "listener_wants": {
+   "en": " ({wants})",
+   "zh": "（{wants}）"
+  }
+ },
+ "channels": {
+  "order": [
+   "eyes",
+   "touch",
+   "hands_stop",
+   "breath",
+   "weight",
+   "chin"
+  ],
+  "moving_types": [
+   "walk_talk",
+   "chase",
+   "exit",
+   "hit"
+  ],
+  "moving_order": [
+   "eyes",
+   "breath",
+   "chin"
+  ],
+  "eyes": {
+   "en": "{pos} eyes stay on {speaker}",
+   "zh": "{pron}的目光一直落在{speaker}身上"
+  },
+  "touch": {
+   "en": "{pos} fingertips press once into the nearest surface",
+   "zh": "{pron}的指尖在自己腿侧轻轻按了一下"
+  },
+  "hands_stop": {
+   "en": "{pos} hands stop what they are doing",
+   "zh": "{pron}手上的动作停住了"
+  },
+  "breath": {
+   "en": "{pos} breath stops for a moment, then goes on",
+   "zh": "{pron}的呼吸停了一拍，又接上"
+  },
+  "weight": {
+   "en": "{pos} weight settles back a little",
+   "zh": "{pron}身体的重心微微往后一沉"
+  },
+  "chin": {
+   "en": "{pos} chin lifts a little",
+   "zh": "{pron}的下巴微微抬起"
+  },
+  "names": {
+   "en": "eyes, touch, hands stop, breath, weight, chin",
+   "zh": "眼神、触碰、手停住、呼吸、重心、下巴"
+  }
+ },
+ "row": {
+  "plays": {
+   "en": "plays: {who} → {to}: {act}{why}",
+   "zh": "{who} → {to} 的做法：{act}{why}"
+  },
+  "plays_noto": {
+   "en": "plays: {who}: {act}{why}",
+   "zh": "{who}的做法：{act}{why}"
+  },
+  "plays_wants": {
+   "en": "plays: {who} → {to}: {pron} wants {wants}",
+   "zh": "{who} → {to} 的做法：{pron}想要{wants}"
+  },
+  "turn": {
+   "en": "turn at {t} s: {item}",
+   "zh": "{t}秒转折：{item}"
+  },
+  "leak": {
+   "en": "it shows at {t} s: {act}",
+   "zh": "{t}秒露出：{act}"
+  },
+  "leak_untimed": {
+   "en": "it shows: {act}",
+   "zh": "露出：{act}"
+  },
+  "sep": {
+   "en": " · ",
+   "zh": " · "
+  }
+ },
+ "words": {
+  "at": {
+   "en": "at {t} s",
+   "zh": "{t}秒时"
+  },
+  "pron": {
+   "he": {
+    "subj": "he",
+    "pos": "his",
+    "obj": "him",
+    "zh": "他"
+   },
+   "she": {
+    "subj": "she",
+    "pos": "her",
+    "obj": "her",
+    "zh": "她"
+   },
+   "they": {
+    "subj": "they",
+    "pos": "their",
+    "obj": "them",
+    "zh": "他们"
+   },
+   "it": {
+    "subj": "it",
+    "pos": "its",
+    "obj": "it",
+    "zh": "它"
+   }
+  },
+  "own_lang": {
+   "en": [
+    "English"
+   ],
+   "zh": [
+    "中文",
+    "汉语",
+    "普通话",
+    "Mandarin",
+    "Chinese"
+   ]
+  },
+  "languages_zh": {
+   "English": "英语",
+   "Mandarin": "普通话",
+   "Russian": "俄语",
+   "Spanish": "西班牙语",
+   "Japanese": "日语",
+   "French": "法语",
+   "Korean": "韩语",
+   "German": "德语"
+  }
+ },
+ "held": {
+  "act_t": {
+   "en": "at {t} s {pron} presses the back of {pos} wrist under one eye, once, and looks back{back}",
+   "zh": "{t}秒时{pron}用手腕背面在一只眼睛下面按了一下，只按一下，然后{back}"
+  },
+  "act": {
+   "en": "{pron} presses the back of {pos} wrist under one eye, once, and looks back{back}",
+   "zh": "{pron}用手腕背面在一只眼睛下面按了一下，只按一下，然后{back}"
+  },
+  "back_to": {
+   "en": " at {target}",
+   "zh": "重新看向{target}"
+  },
+  "back_none": {
+   "en": "",
+   "zh": "重新抬起目光"
+  }
+ },
+ "checks": {
+  "F-TASK": {
+   "en": "shot {shot}: {who} plays no task toward a partner ({n} people present); add `by` (one act aimed at `to`, with its second, e.g. \"at 5s slaps the ticket flat on the shirt\") and `why`.",
+   "zh": "镜头{shot}：{who}没有对任何人的表演任务（在场{n}人）；加上 `by`（一个对着 `to` 的动作，带秒数，比如\"5秒时把当票拍在衬衫上\"）和 `why`。"
+  },
+  "F-TASK-time": {
+   "en": "shot {shot}: the act in `by` has no second (\"{words}\"); start it with \"at Ns\" inside {a}–{b} s.",
+   "zh": "镜头{shot}：`by` 里的动作没有秒数（\"{words}\"）；在开头写上 {a}–{b}秒之间的\"N秒时\"。"
+  },
+  "F-TASK-window": {
+   "en": "shot {shot}: the act's second ({t} s) is outside the shot ({a}–{b} s); this shot prints the want instead. Move the second inside the shot or the act into the beat that holds it.",
+   "zh": "镜头{shot}：动作的秒数（{t}秒）不在这个镜头里（{a}–{b}秒）；这个镜头只写目标。把秒数挪进镜头，或者把动作写进包含它的那一拍。"
+  },
+  "F-TASK-item": {
+   "en": "shot {shot}: `{key}` names {t} s, outside its beat ({a}–{b} s), so no shot prints it; move the second inside the beat.",
+   "zh": "镜头{shot}：`{key}` 写的是{t}秒，不在它那一拍里（{a}–{b}秒），所以哪个镜头都不会写它；把秒数挪进这一拍。"
+  },
+  "F-TASK-person": {
+   "en": "shot {shot}: `{key}` is written in the first person (\"{words}\"); write it in the third person.",
+   "zh": "镜头{shot}：`{key}` 用了第一人称（\"{words}\"）；改成第三人称。"
+  },
+  "F-TASK-turn": {
+   "en": "shot {shot}: `turn` has no second; give `turn.t`.",
+   "zh": "镜头{shot}：`turn` 没有秒数；写上 `turn.t`。"
+  },
+  "F-TO": {
+   "en": "shot {shot}: toward whom does {who} play? Set `to` (present: {list}).",
+   "zh": "镜头{shot}：{who}是对着谁演的？写上 `to`（在场：{list}）。"
+  },
+  "F-TO-absent": {
+   "en": "shot {shot}: `{key}` names {tag}, who is not present at {a}–{b} s; the target came from the next source ({target}).",
+   "zh": "镜头{shot}：`{key}` 写的是 {tag}，但{a}–{b}秒时这个人不在场；对象改用了下一个来源（{target}）。"
+  },
+  "F-LISTEN-frame": {
+   "en": "shot {shot}: `listens.who` {tag} is not in this shot's frame; the listener task is not printed. Put {tag} in the frame or drop `listens`.",
+   "zh": "镜头{shot}：`listens.who` {tag} 不在这个镜头的画面里；听的人的任务没有写进去。让 {tag} 进画面，或者去掉 `listens`。"
+  },
+  "F-LISTEN-present": {
+   "en": "shot {shot}: `listens.who` {tag} is not present at {a}–{b} s; no listener task.",
+   "zh": "镜头{shot}：`listens.who` {tag} 在{a}–{b}秒时不在场；没有听的人的任务。"
+  },
+  "F-LISTEN-noline": {
+   "en": "shot {shot}: a listen beat with no partner line in its shot; give {who} an act in `by`, or move the line into this beat.",
+   "zh": "镜头{shot}：这是听的一拍，但这个镜头里没有对方的台词；给{who}在 `by` 里写一个动作，或者把台词挪进这一拍。"
+  },
+  "F-LISTEN-speaker": {
+   "en": "shot {shot}: `listens.who` {tag} speaks in this shot; a speaker gets no listener task.",
+   "zh": "镜头{shot}：`listens.who` {tag} 在这个镜头里说话；说话的人没有听的任务。"
+  },
+  "F-LISTEN-repeat": {
+   "en": "shots {s1} and {s2}: {tag} listens through the same channel ({channel}) twice in a row; move one `listens.by` to another channel ({names}).",
+   "zh": "镜头{s1}和{s2}：{tag}连着两次用同一种方式听（{channel}）；把其中一个 `listens.by` 换成别的方式（{names}）。"
+  },
+  "F-STACK": {
+   "en": "shot {shot} (the peak): {n} intensity markers ({words}); keep at most three, one per channel (the eyes, the mouth or jaw, the breath or voice), and drop the rest.",
+   "zh": "镜头{shot}（高点）：有{n}个加强情绪的词（{words}）；只留 `by` 里那一个动作，其他的去掉。"
+  },
+  "F-WETEYE": {
+   "en": "shot {shot}: `{key}` has eye-wetness or tear words ({words}) on a beat that asks for no tears; they draw tears. Delete them, or ask for a timed tear in `by`.",
+   "zh": "镜头{shot}：`{key}` 里有眼睛湿、眼泪一类的词（{words}），而这一拍并不要眼泪；这些词会引出眼泪。删掉，或者在 `by` 里写一个带秒数的眼泪。"
+  },
+  "F-WETEYE-held": {
+   "en": "shot {shot}: `{key}` holds back a tear (\"{words}\"); a negated tear falls. Write it as a timed act: \"{suggest}\".",
+   "zh": "镜头{shot}：`{key}` 写的是忍住眼泪（\"{words}\"）；否定的眼泪反而会掉下来。改成一个带秒数的动作：\"{suggest}\"。"
+  },
+  "F-IRIS": {
+   "en": "`{field}`: a light word next to the eyes ({words}) lights the irises; put the light on a thing of the place.",
+   "zh": "`{field}`：眼睛旁边有光一类的词（{words}），会让瞳孔发亮；把光放到场景里的一样东西上。"
+  },
+  "F-SCAR": {
+   "en": "`{field}`: \"{words}\" has no age and size; write it as an old flat line the colour of the skin, with its length in cm.",
+   "zh": "`{field}`：\"{words}\"没有写多旧、多大；写成一道旧的、平的、和皮肤同色的线，并写上几厘米长。"
+  },
+  "F-HIDE": {
+   "en": "{tag} hides {what}, but no beat gives {tag} a `leak`; hiding with no tell renders as nothing. Add one timed `leak`.",
+   "zh": "{tag}藏着{what}，但没有哪一拍给{tag}写 `leak`；没有破绽的隐藏在画面上什么也没有。加一个带秒数的 `leak`。"
+  },
+  "F-SMILE": {
+   "en": "shot {shot}: `{key}` has a smile word ({words}); in any field it renders as a grin. Write the face event in a close-up (\"the outer corners of her eyes crease\") or an act of welcome with the hands.",
+   "zh": "镜头{shot}：`{key}` 里有笑一类的词（{words}）；写在任何字段里，画面上都会变成咧嘴大笑。改成特写里的脸部动作（“她的眼角挤出细纹”），或者用手做一个欢迎的动作。"
+  },
+  "F-SMILE-laugh": {
+   "en": "shot {shot}: `{key}` has a laugh word ({words}) outside the laugh beat; it renders as a grin. A laugh the scene asks for is a ladder in the beat whose act (`by`, `leak` or `turn.by`) is the laugh, in a close-up; elsewhere write the act.",
+   "zh": "镜头{shot}：`{key}` 里有笑的词（{words}），但这一拍不是笑的那一拍；画面上会变成咧嘴大笑。场景要的笑写成一级一级的笑，放在动作（`by`、`leak` 或 `turn.by`）就是笑的那一拍里，用特写；别处写动作。"
+  },
+  "F-SMILE-after": {
+   "en": "shot {shot}: a laugh written after the line inside `do` plays before the line; put it in `leak` or `lands` with a second after {b} s (a smile word renders as a grin anywhere).",
+   "zh": "镜头{shot}：`do` 里写在台词之后的笑，会在台词之前出现；把它写进 `leak` 或 `lands`，秒数放在{b}秒之后（微笑一类的词写在哪里都会变成咧嘴大笑）。"
+  },
+  "F-RELEASE": {
+   "en": "shot {shot}: an effort ({w1}) followed by a release of the mouth ({w2}) reads as a smile; end the effort on the next act.",
+   "zh": "镜头{shot}：用力（{w1}）之后嘴又松开（{w2}），看起来像在笑；让用力在下一个动作上结束。"
+  }
+ },
+ "notes": {
+  "q_who": {
+   "en": "shot {shot}: who acts in this beat? {n} people are present ({list}); set `who`.",
+   "zh": "镜头{shot}：这一拍是谁在演？在场{n}人（{list}）；写上 `who`。"
+  },
+  "q_line": {
+   "en": "shot {shot}: who says line {n} (\"{words}\")? Set the line's `who`.",
+   "zh": "镜头{shot}：第{n}句台词（\"{words}\"）是谁说的？给这句写上 `who`。"
+  },
+  "n_actor_speaker": {
+   "en": "shot {shot}: no `who`; the actor is the only speaker of the beat, {tag}.",
+   "zh": "镜头{shot}：没有 `who`；这一拍唯一说话的人 {tag} 就是演的人。"
+  },
+  "n_retype": {
+   "en": "shot {shot}: a listen beat whose {tag} speaks is played as talk.",
+   "zh": "镜头{shot}：这是听的一拍，但 {tag} 在说话，按说话的一拍来演。"
+  },
+  "n_channel": {
+   "en": "shot {shot}: {tag} listens with no `listens` task; the script gave the {channel} channel.",
+   "zh": "镜头{shot}：{tag}在听，但没有 `listens` 任务；脚本给了\"{channel}\"这种方式。"
+  },
+  "n_dup": {
+   "en": "shot {shot}: `by` repeats the act already in `do`; the cue names the target and the cause only, so the act is written once.",
+   "zh": "镜头{shot}：`by` 重复了 `do` 里已有的动作；提示里只写对象和原因，动作只写一次。"
+  }
+ },
+ "rx": {
+  "lead_time_en": "^(?:at\\s+)?(\\d+(?:\\.\\d+)?)\\s*(?:s|secs?|seconds?)\\b[,:]?\\s*",
+  "lead_time_zh": "^(?:在)?(\\d+(?:\\.\\d+)?)\\s*秒(?:钟)?(?:时|的时候)?[，,：:]?\\s*",
+  "time_en": "\\b(?:at\\s+)?(\\d+(?:\\.\\d+)?)\\s*(?:s|secs?|seconds?)\\b",
+  "time_zh": "(\\d+(?:\\.\\d+)?)\\s*秒",
+  "at_norm_en": "\\bat (\\d+(?:\\.\\d+)?)\\s?(?:s|secs?|seconds?)\\b",
+  "subj_en": "^(?:@\\w+|he|she|they|it|his|her|their|its|the|a|an|both|one|each|everyone|nobody|someone|this|that)\\b",
+  "subj_zh": "^(?:@|他|她|它|两人|两个人|对方|大家|所有人|那|这|一)",
+  "body_zh": "^(?:双手|左手|右手|手指|手腕|手|拇指|指尖|眼睛|目光|下巴|肩膀|肩|头|嘴|脚|身体|胸口|膝盖)",
+  "own_subject_zh": "^(?:在[^，。；]{1,12}(?:下面|上面|里|外|旁|边|后面|前面|底下)|(?:船尾|船头|船|车厢|车门|车|门|窗|风|雨|浪|灯|钢缆|缆绳|绳子|铃|电话|手机|火|水|球|绞车|天|太阳|雪|烟|雾|狗|马(?!上)|牛|羊)|[一-鿿]{0,3}(?:农夫|农妇|男人|女人|老人|老头|孩子|小伙子|姑娘|妇人|士兵|仆人|牧人|商人|胖子|瘦子)(?=[一-鿿])|(?:其中一个人|其中一人|另一个人|另一人|领头的))",
+  "gaze_en": "\\b(?:look(?:s|ing|ed)?|stares?|staring|stared|gazes?|gazing|glances?|glancing|peers?|watch(?:es|ing)?|eyes?|eyeline|gaze|sees?|seeing|saw)\\b|\\bon the phone\\b|\\binto the phone\\b|\\bon a call\\b|\\b(?:his|her|their)\\s+back\\s+(?:turned\\s+)?(?:to|on)\\b|\\bwithout turning\\b|\\b(?:says?|speaks?|talks?|whispers?|mutters?)\\s+(?:it\\s+|this\\s+|that\\s+)?(?:to|into|toward|towards)\\s+the\\b",
+  "gaze_zh": "看|望|盯|瞥|瞧|目光|眼睛|视线|眼神|注视|打电话|接电话|电话里|对着电话|背对|背着|对着(?!\\s*@)",
+  "smile_en": "\\b(?:smil\\w*|grin\\w*|laugh\\w*|smirk\\w*|chuckl\\w*|giggl\\w*)",
+  "smile_zh": "笑|咧嘴",
+  "smile_word_en": "\\b(?:smil\\w*|grin(?:s|ned|ning)?|smirk\\w*|mugg\\w*)\\b",
+  "smile_word_zh": "微笑|笑容|咧嘴|坏笑|冷笑|笑意|笑着|笑了笑|一笑|逗(?!留|号)",
+  "laugh_en": "\\b(?:laugh\\w*|chuckl\\w*|giggl\\w*)\\b",
+  "laugh_zh": "(?<!玩)(?<!可)(?<!取)(?<!嘲)(?<!见)笑(?!话|柄)",
+  "speech_en": "\\b(?:says?|said|saying|speaks?|spoke|asks?|asked|answers?|answered|repl(?:y|ies|ied)|whispers?|mutters?|the line|the words)\\b",
+  "speech_zh": "说|问|答|台词|开口",
+  "intensity_en": "\\btears?\\b(?!\\s+(?:the|it|off|open|apart|through|into|at|away|up|down|out)\\b)|\\btearful\\b|\\bteary\\b|\\bcr(?:y|ies|ying)\\b|\\bsob(?:s|bing|bed)?\\b|\\bweep\\w*|\\bwail\\w*|\\bshout\\w*|\\bscream\\w*|\\byell\\w*|\\broar\\w*|\\bhowl\\w*|\\bsnarl\\w*|\\bred-rimmed\\b|\\btrembl\\w*|\\bquiver\\w*|\\bvoice (?:catches|cracks|breaks|breaking)\\b|\\bbreaks? down\\b|\\bgasp\\w*|\\bclench\\w*|\\bgritt?\\w*|\\bfury\\b|\\bfurious\\b|\\brage\\b|\\braging\\b",
+  "intensity_zh": "泪|哭|哽咽|抽泣|喊|吼|尖叫|嘶|颤抖|发抖|发颤|红了眼|眼眶发红|崩溃|怒|咬牙|咬紧|咆哮",
+  "wet_en": "\\b(?:wet|moist|glassy|glisten\\w*|watery|misty|shin(?:y|ing|e|es)|brimm?\\w*|welling|wells? up|red-rimmed)\\b",
+  "eye_en": "\\b(?:eyes?|lids?|eyelids?|lashes|iris(?:es)?|pupils?)\\b",
+  "wet_zh": "湿润|泪光|含泪|水汪汪|眼眶湿|眼睛湿|湿湿的眼|眼眶发红",
+  "tear_en": "\\btears?\\b(?!\\s+(?:the|it|off|open|apart|through|into|at|away|up|down|out|a|his|her|its)\\b)|\\btearful\\b|\\bteary\\b|\\bcr(?:y|ies|ying)\\b|\\bweep\\w*",
+  "tear_zh": "泪|哭|哽咽",
+  "tear_ask_en": "\\b(?:a|one|the|single)\\s+tear\\b|\\btears?\\s+(?:run|runs|roll|rolls|fall|falls|slide|slides|spill|spills)\\b|\\bcries\\b",
+  "tear_ask_zh": "流泪|一滴泪|一滴眼泪|眼泪(?:流|滑|掉|落)|泪水(?:流|滑|掉|落)",
+  "neg_en": "\\b(?:not|no|never|without|does\\s*n\\'t|doesn\\'t|don\\'t|won\\'t|holds? back|held back|fights? back)\\b",
+  "held_en": [
+   "\\b(?:the )?tears? (?:that )?(?:she|he|they) (?:does|do|did|will|would)(?: not|n\\'t) let (?:fall|run|go|come)\\b",
+   "\\b(?:holds?|holding|held|fights?|fighting|fought|chokes?|choking|choked|blinks?|blinking|blinked|forces?|forcing|forced) (?:back|down) (?:her |his |their |the )?tears?\\b",
+   "\\b(?:held[- ]back|unshed|withheld|restrained|swallowed) tears?\\b",
+   "\\btears? (?:held|kept|fought|pushed) (?:back|down)\\b",
+   "\\b(?:on the verge of|close to|near|fighting) tears\\b",
+   "\\b(?:her|his|their|the) eyes? (?:well|wells|welling|fill|fills|filling|brim|brims|brimming) (?:up )?with tears\\b",
+   "\\btears? (?:well|wells|welling|brim|brims|brimming|gather|gathers|gathering)(?: up)?(?: in (?:her|his|their|the) eyes)?\\b"
+  ],
+  "held_zh": [
+   "(?:忍住|忍着|强忍着?|压住|憋住|憋着)(?:的)?(?:眼泪|泪水|泪)",
+   "(?:眼泪|泪水)(?:没有|没|不)(?:掉|流|落)(?:下来|出来)?",
+   "不让(?:眼泪|泪水)(?:掉|流|落)(?:下来|出来)?",
+   "(?:含着|噙着|含|噙)(?:泪水|眼泪|泪)",
+   "(?:眼泪|泪水)在眼眶里打转",
+   "热泪盈眶"
+  ],
+  "light_en": "\\b(?:light|lights|lit|glow\\w*|gleam\\w*|glint\\w*|glitter\\w*|shin(?:e|es|y|ing)|sparkl\\w*|catch\\s?lights?|reflect\\w*|highlights?|bright\\w*|luminous|flames?|fire|blaz\\w*|burn\\w*|glare)\\b",
+  "iris_en": "\\b(?:eyes?|iris(?:es)?|pupils?)\\b",
+  "light_zh": "光|亮|闪|映|火苗|火光|反射|燃|耀",
+  "iris_zh": "眼|瞳|虹膜|眸",
+  "iris_skip_zh": "目光|眼光",
+  "scar_en": "\\b(?:scars?|scarred|wounds?|wounded|gash(?:es)?|stitches|stitched)\\b|\\b(?:a|the|his|her|their) (?:fresh |thin |small |long |deep |red )?cut (?:on|across|over|above|below|under|along)\\b",
+  "age_en": "\\b(?:old|healed|long-healed|faded|years?|ago|childhood|decades?)\\b",
+  "size_en": "\\b\\d+(?:\\.\\d+)?\\s*(?:cm|mm|centimet(?:re|er)s?|millimet(?:re|er)s?|inch(?:es)?)\\b|\\b(?:one|two|three|four|five|six|seven|eight|nine|ten|a)[- ](?:centimet(?:re|er)s?|millimet(?:re|er)s?|inch(?:es)?)\\b|\\bfinger\\'?s? (?:width|breadth|length)\\b",
+  "scar_zh": "疤|伤口|刀口|划伤|缝针|伤痕",
+  "age_zh": "旧|多年|早年|小时候|愈合|年前|陈年",
+  "size_zh": "\\d+(?:\\.\\d+)?\\s*(?:厘米|毫米|公分)|[一二三四五六七八九十两半]\\s*(?:厘米|毫米|公分)",
+  "hide_en": "\\bwithout (?:showing|letting)\\b|\\bdoes(?:n\\'t| not) (?:let|show)\\b|\\bhides?\\b|\\bhiding\\b|\\bconceal\\w*|\\bpretend\\w*|\\bunder (?:a|her|his|their|the) (?:steady|calm|level|flat) (?:voice|face|tone)\\b",
+  "hide_zh": "不让[^。；，]{0,8}(?:看出|发现|知道|察觉|看见)|藏住|藏着|掩饰|假装|装作|不露声色|压在[^。；]{0,8}底下",
+  "effort_en": "\\b(?:clench\\w*|grit\\w*|teeth|strain\\w*|brac(?:e|es|ed|ing)|jaw (?:sets?|tight\\w*)|knott?ed|tens(?:e|es|ed|ing))\\b",
+  "release_en": "\\b(?:unclench\\w*|relax\\w*|soften\\w*|loosen\\w*|eas(?:e|es|ed|ing)|slacken\\w*|goes slack|lets? go)\\b",
+  "mouth_en": "\\b(?:jaw|mouth|lips?|teeth|face)\\b",
+  "effort_zh": "咬牙|咬紧|咬着牙|绷紧|绷着|用力|咧开|攥紧",
+  "release_zh": "松开|放软|放松|松下来|舒展|软下来",
+  "mouth_zh": "嘴|唇|牙|下巴|脸",
+  "first_en": "(?<![\\w@])(?:I|I\\'m|I\\'ll|I\\'ve|I\\'d|[Mm]e|[Mm]y|[Mm]ine|[Mm]yself|[Ww]e|[Oo]ur|[Uu]s)(?![\\w\\'])",
+  "first_zh": "我",
+  "quote_strip": "\"[^\"]*\"|“[^”]*”|\\{[^{}]*\\}|\\'[A-Z][^\\']*\\'",
+  "channel_en": {
+   "hands_stop": "\\b(?:hands?|fingers?)\\b[^.;]{0,30}\\b(?:stops?|stopped|freezes?|froze|still|stays? still)\\b|\\bstops? (?:folding|working|writing|moving|wiping|cutting)\\b",
+   "eyes": "\\b(?:eyes?|look(?:s|ing)?|gaze|glances?|stares?|watch(?:es)?|blinks?)\\b",
+   "touch": "\\b(?:fingertips?|touch(?:es)?|press(?:es)?|strokes?|rubs?|grips?|holds?|squeezes?|thumb)\\b",
+   "breath": "\\b(?:breath|breathes?|exhales?|inhales?|swallows?|sighs?)\\b",
+   "weight": "\\b(?:weight|leans?|shifts?|steps? back|rocks?|settles?|sways?)\\b",
+   "chin": "\\b(?:chin|jaw|head (?:tilts?|drops?|lifts?)|nods?)\\b"
+  },
+  "channel_zh": {
+   "hands_stop": "手[^。；]{0,6}停|停住手|手上的动作停",
+   "eyes": "目光|眼睛|眼神|看|盯|望|眨眼",
+   "touch": "指尖|手指|摸|按|碰|攥|捏|握|拇指",
+   "breath": "呼吸|喘|咽|叹",
+   "weight": "重心|靠|往后|退|晃|沉",
+   "chin": "下巴|点头|头一"
+  },
+  "forbidden_en": "catch\\s?lights?|eye[- ]?light|light (?:in|of) (?:each|the|her|his|their) (?:wet )?eyes?|in each (?:wet )?eye|visible breath|breath (?:vapou?r|clouds?|plumes?|steam|smoke|glows?)|\\bteeth\\b|hands? (?:still |hanging |loose )?at (?:the|his|her|their) sides|last look|wet (?:living )?eyes|\\beyes? (?:are |stay |look )?wet\\b|wet and (?:alive|bright|dark)",
+  "forbidden_zh": "眼神光|眼睛湿润|湿润的眼|呼吸可见|白气|呼出的气|牙|垂在身侧|最后看|眼睛里[^，。；]{0,6}光|眼里[^，。；]{0,6}光"
+ },
+ "sizes": {
+  "far": [
+   "wide",
+   "full",
+   "wide_small",
+   "extreme_wide",
+   "establishing"
+  ],
+  "insert": [
+   "insert",
+   "macro",
+   "detail"
+  ]
+ },
+ "unread": {
+  "note": "2.3.2 ERROR A-UNREAD: a field of the acting skill (higgsfield-acting-director-skill: its compact spec, or a Form A field put one level off) where this engine reads nothing; before, it was one more unknown field (CHECK F-SCHEMA) and its acting never reached the prompt. Per context, each field maps to the path this engine reads it at ({i}, {j}: the beat and the line; {who}: the beat's person or the record's tag; <@tag> when none is known; @react and @tell are placed in code, as acting_build.py --form a places them). A bible path reads \"the spec's\" before its target. Read by type in code: a person's `task` only as an object (the acting task; a text `task` is a background person's work, which the engine reads), a top-level `peak` only as true or false (a text there is the treatment's peak). A field missing here stays CHECK F-SCHEMA (`pair` and `shot` are the acting skill's own notes, never printed by it either; a line's `to` is the beat's `to`; a person's `plays` is read where it stands).",
+  "msg": "{path}: acting-skill field read by nothing here, lost from the prompt; this engine reads it at {target}{how}: move it there",
+  "how": {
+   "react": ", the stop as one timed act",
+   "tell": ", one timed tell",
+   "say": ", one delivery (act, colour, cause, shape)"
+  },
+  "top": {
+   "react": "@react",
+   "tell": "@tell",
+   "leak": "beats[N].leak",
+   "by": "beats[N].by",
+   "why": "beats[N].why",
+   "turn": "beats[N].turn",
+   "lands": "beats[N].lands",
+   "listens": "beats[N].listens",
+   "face": "beats[N].face",
+   "peak": "beats[N].peak",
+   "wants": "want",
+   "task": "tasks",
+   "tactic": "tasks.<@tag>.tactic",
+   "eyes": "tasks.<@tag>.eyes",
+   "inner": "tasks.<@tag>.inner",
+   "against": "tasks.<@tag>.against"
+  },
+  "bible_top": {
+   "want": "want",
+   "hides": "hides",
+   "tasks": "tasks",
+   "direction": "direction",
+   "plays": "plays"
+  },
+  "beat": {
+   "react": "@react",
+   "tell": "@tell",
+   "want": "beats[{i}].wants",
+   "tactic": "tasks.{who}.tactic",
+   "eyes": "tasks.{who}.eyes",
+   "inner": "tasks.{who}.inner",
+   "hides": "hides.{who}",
+   "task": "tasks.{who}",
+   "tasks": "tasks.{who}",
+   "plays": "plays.{who}",
+   "direction": "direction"
+  },
+  "say": {
+   "act": "beats[{i}].say{j}.how",
+   "colour": "beats[{i}].say{j}.how",
+   "color": "beats[{i}].say{j}.how",
+   "cause": "beats[{i}].say{j}.how",
+   "shape": "beats[{i}].say{j}.how",
+   "zh": "beats[{i}].say{j}.how"
+  },
+  "listens": {
+   "want": "beats[{i}].listens.wants",
+   "eyes": "beats[{i}].listens.by",
+   "face": "beats[{i}].listens.by",
+   "react": "beats[{i}].listens.by"
+  },
+  "turn": {
+   "why": "beats[{i}].turn.cause",
+   "act": "beats[{i}].turn.by",
+   "lands": "beats[{i}].lands",
+   "face": "beats[{i}].face",
+   "leak": "beats[{i}].leak"
+  },
+  "person": {
+   "want": "want.{who}",
+   "wants": "want.{who}",
+   "hides": "hides.{who}",
+   "task": "tasks.{who}",
+   "tasks": "tasks.{who}",
+   "tactic": "tasks.{who}.tactic",
+   "against": "tasks.{who}.against",
+   "inner": "tasks.{who}.inner",
+   "tell": "@tell",
+   "leak": "@tell",
+   "direction": "direction"
+  },
+  "task": {
+   "want": "tasks.{who}.wants",
+   "tell": "@tell",
+   "leak": "@tell",
+   "plays": "plays.{who}",
+   "direction": "direction"
+  }
+ }
+}

@@ -1,0 +1,4 @@
+Image 1	sculpt	the grey clay sculpt
+Image 2	swatch_1	camel-spider cuticle
+Image 3	swatch_2	wine-red felt embroidered with gold thread
+Image 4	swatch_3	raw salt crystals

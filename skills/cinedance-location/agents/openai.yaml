@@ -1,0 +1,4 @@
+interface:
+  display_name: CineDance · 场景卡
+  short_description: 制作场景参考图提示词和空间平面图
+  default_prompt: 使用 cinedance-location。按这张参考图整理场景卡和平面图，标出门窗、主光和可用机位。

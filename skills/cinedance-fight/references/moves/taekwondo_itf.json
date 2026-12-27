@@ -1,0 +1,310 @@
+{
+ "prefix": "ITF",
+ "style": "Taekwondo (ITF)",
+ "entries": [
+  {
+   "code": "ITF-K1",
+   "name": "Snap front kick (Ap Cha Busigi)",
+   "kind": "kick",
+   "move": "The front knee lifts to the chest and the lower leg snaps forward from the knee, ball of the foot driving to the opponent's stomach, then folds straight back and sets down in stance.",
+   "contact": "The ball of the foot snaps into the stomach or solar plexus.",
+   "reaction": "the torso folds forward around the stomach, weight dropping back onto the heels"
+  },
+  {
+   "code": "ITF-K2",
+   "name": "Side piercing kick (Yop Cha Jirugi)",
+   "kind": "kick",
+   "move": "The kicking knee chambers across the body, the hip turns over and the leg drives straight out sideways, outer edge of the foot leading to the opponent's ribs, the supporting heel pivoting toward the target.",
+   "contact": "The outer edge of the foot drives flat into the ribs or chest.",
+   "reaction": "the whole body is shoved back in a straight line, feet skidding, weight onto the heels"
+  },
+  {
+   "code": "ITF-K3",
+   "name": "Side thrusting kick with the ball of the foot (Yop Cha Tulgi)",
+   "kind": "kick",
+   "move": "The knee chambers high, the hip rolls over and the leg thrusts out sideways in a straight line, toes pulled back so the ball of the foot leads to the opponent's midsection.",
+   "contact": "The ball of the foot pierces into the midsection.",
+   "reaction": "the torso caves around the stomach and the body stumbles back a step"
+  },
+  {
+   "code": "ITF-K4",
+   "name": "Back piercing kick (Dwit Cha Jirugi)",
+   "kind": "kick",
+   "move": "With the back turned to the opponent and the head looking over the shoulder, the kicking knee tucks and the leg drives straight back like a piston, heel leading to the opponent's stomach.",
+   "contact": "The heel slams straight into the stomach or chest.",
+   "reaction": "the body folds and is launched backward, weight thrown onto the heels"
+  },
+  {
+   "code": "ITF-K5",
+   "name": "Turning kick (Dollyo Chagi)",
+   "kind": "kick",
+   "move": "The rear knee lifts sideways, the supporting foot pivots and the hip turns over as the lower leg whips around in a horizontal arc, ball of the foot or instep landing on the side of the opponent's head or ribs.",
+   "contact": "The ball of the foot or instep slaps into the side of the head or ribs.",
+   "reaction": "the head and torso jerk sideways away from the kick, weight spilling onto the far leg"
+  },
+  {
+   "code": "ITF-K6",
+   "name": "Reverse turning kick (Bandae Dollyo Chagi)",
+   "kind": "kick",
+   "move": "The body spins backward on the lead foot, the head turning first to find the target, and the straightened leg sweeps around in a reverse horizontal arc, heel leading into the side of the opponent's head.",
+   "contact": "The heel cracks into the side of the head or jaw.",
+   "reaction": "the head whips sideways and the body spins after it, weight collapsing onto one leg"
+  },
+  {
+   "code": "ITF-K7",
+   "name": "Hooking kick (Golcha Chagi)",
+   "kind": "kick",
+   "move": "The leg extends past the side of the opponent's head, then the knee bends sharply so the heel hooks back in a short arc into the side of the head.",
+   "contact": "The back of the heel hooks into the side or back of the head.",
+   "reaction": "the head is yanked sideways toward the kicker, weight tipping forward and off balance"
+  },
+  {
+   "code": "ITF-K8",
+   "name": "Reverse hooking kick (Bandae Golcha Chagi)",
+   "kind": "kick",
+   "move": "The body spins backward on the supporting foot, the leg reaches out past the opponent's head and the knee snaps so the heel hooks back across the jaw at the end of the turn.",
+   "contact": "The heel hooks across the jaw or temple.",
+   "reaction": "the head is wrenched sideways and the body follows it into a stagger"
+  },
+  {
+   "code": "ITF-K9",
+   "name": "Twisting kick (Bituro Chagi)",
+   "kind": "kick",
+   "move": "The knee lifts across the centerline, then the lower leg flicks outward and upward in a twisting arc, hip turning in, ball of the foot landing on the opponent's ribs or chin.",
+   "contact": "The ball of the foot flicks into the ribs or under the chin.",
+   "reaction": "the torso jerks away from the kicking side, weight shifting onto the far foot"
+  },
+  {
+   "code": "ITF-K10",
+   "name": "Vertical kick (Sewo Chagi)",
+   "kind": "kick",
+   "move": "The leg rises with the foot turned vertical, sole facing sideways, and travels straight up the centerline so the edge of the foot meets the opponent's chin or guarding arms.",
+   "contact": "The vertical edge of the foot strikes up under the chin or into the forearms.",
+   "reaction": "the head tips back and the arms are knocked apart, weight onto the heels"
+  },
+  {
+   "code": "ITF-K11",
+   "name": "Downward heel kick (Naeryo Chagi)",
+   "kind": "kick",
+   "move": "The straight leg swings high above the opponent's head and drops like an axe, heel driving straight down onto the collarbone or crown.",
+   "contact": "The heel chops down onto the collarbone or top of the head.",
+   "reaction": "the shoulders buckle and the knees bend under the downward force, head dipping"
+  },
+  {
+   "code": "ITF-K12",
+   "name": "Pick-shape kick (Gokgaeng-i Chagi)",
+   "kind": "kick",
+   "move": "The knee lifts high and the foot drops in a short, steep downward line like a pickaxe, ball of the foot or heel striking down onto the opponent's thigh or collarbone.",
+   "contact": "The foot chops down onto the collarbone or thigh.",
+   "reaction": "the struck side sags downward and the knees dip, weight sinking"
+  },
+  {
+   "code": "ITF-K13",
+   "name": "Knee strike (Moorup Chagi)",
+   "kind": "kick",
+   "move": "At close range both hands pull the opponent's head or shoulders down as the rear knee drives straight up into the opponent's stomach or face, hips thrusting forward behind it.",
+   "contact": "The point of the knee drives into the stomach or face.",
+   "reaction": "the body folds over the knee and rises onto the toes, then sags forward"
+  },
+  {
+   "code": "ITF-K14",
+   "name": "Flying front kick (Twimyo Ap Chagi)",
+   "kind": "kick",
+   "move": "The kicker springs off both feet, tucks the trailing knee and snaps the leading leg forward at full height in the air, ball of the foot driving to the opponent's chest or chin.",
+   "contact": "The ball of the foot strikes the chest or chin in mid-air.",
+   "reaction": "the head or chest is knocked back, the body stumbling backward onto the heels"
+  },
+  {
+   "code": "ITF-K15",
+   "name": "Flying side piercing kick (Twimyo Yop Cha Jirugi)",
+   "kind": "kick",
+   "move": "The kicker runs in, leaps sideways off the rear foot, tucks the other knee and fires the leading leg straight out sideways in the air, foot edge first into the opponent's chest.",
+   "contact": "The outer edge of the foot drives into the chest at full flight.",
+   "reaction": "the opponent is launched backward off the feet, arms flung forward"
+  },
+  {
+   "code": "ITF-K16",
+   "name": "Flying side thrusting kick (Twimyo Yop Cha Tulgi)",
+   "kind": "kick",
+   "move": "In mid-leap the body turns side-on and the leading leg thrusts straight out sideways, toes pulled back so the ball of the foot spears into the opponent's midsection.",
+   "contact": "The ball of the foot thrusts into the midsection in mid-air.",
+   "reaction": "the torso folds and the body is shoved back, feet skidding"
+  },
+  {
+   "code": "ITF-K17",
+   "name": "Flying turning kick (Twimyo Dollyo Chagi)",
+   "kind": "kick",
+   "move": "The kicker jumps, turning the hips over in the air, and the kicking leg whips around in a horizontal arc so the ball of the foot or instep strikes the side of the opponent's head before landing.",
+   "contact": "The instep or ball of the foot slaps the side of the head.",
+   "reaction": "the head snaps sideways, weight thrown onto the far leg"
+  },
+  {
+   "code": "ITF-K18",
+   "name": "Flying reverse turning kick (Twimyo Bandae Dollyo Chagi)",
+   "kind": "kick",
+   "move": "The kicker leaps and spins backward in the air, head turning first, the straight leg sweeping around in a reverse arc so the heel meets the side of the opponent's head.",
+   "contact": "The heel cracks into the side of the head in mid-spin.",
+   "reaction": "the head whips sideways and the body spins down toward the floor"
+  },
+  {
+   "code": "ITF-K19",
+   "name": "Flying high kick (Twimyo Nopi Chagi)",
+   "kind": "kick",
+   "move": "The kicker runs, springs high off one foot and snaps the leading leg straight up overhead at the peak of the jump, foot reaching a target held far above head height.",
+   "contact": "The foot snaps against a high target held overhead.",
+   "reaction": "the target is knocked up and away; the kicker lands on both feet, knees bent to absorb the drop"
+  },
+  {
+   "code": "ITF-K20",
+   "name": "Flying twisting kick (Twimyo Bituro Chagi)",
+   "kind": "kick",
+   "move": "In mid-jump the knee crosses the body and the lower leg flicks outward and upward in a twisting arc, ball of the foot striking the opponent's jaw before the kicker lands.",
+   "contact": "The ball of the foot flicks into the jaw or ribs.",
+   "reaction": "the head jerks away from the kicking side, weight shifting off balance"
+  },
+  {
+   "code": "ITF-K21",
+   "name": "Flying two-direction kick (Twimyo Sangbang Chagi)",
+   "kind": "kick",
+   "move": "The kicker leaps between two opponents and in mid-air both legs shoot out in opposite directions at once, one foot to each opponent's chest.",
+   "contact": "Each foot drives into a separate opponent's chest.",
+   "reaction": "both opponents are knocked back away from the center, weight onto their heels"
+  },
+  {
+   "code": "ITF-K22",
+   "name": "Dodging reverse turning kick (Pihamyo Bandae Dollyo Chagi)",
+   "kind": "kick",
+   "move": "The body shifts back and off the line of the incoming attack, then spins backward so the straight leg sweeps around in a reverse arc, heel landing on the side of the opponent's head.",
+   "contact": "The heel strikes the side of the head as the opponent overreaches.",
+   "reaction": "the head snaps sideways and the overextended body stumbles forward past the kicker"
+  },
+  {
+   "code": "ITF-K23",
+   "name": "Consecutive mixed kick combination (Yonsok Chagi)",
+   "kind": "kick",
+   "move": "One leg fires two or three different kicks in a row without setting down, for example a low turning kick to the thigh rising into a side kick to the ribs and a hooking kick to the head, the supporting foot pivoting under each.",
+   "contact": "Each kick lands on a different level: thigh, ribs, head.",
+   "reaction": "the opponent is driven back step by step, guard pulled down and then up"
+  },
+  {
+   "code": "ITF-H1",
+   "name": "Front punch",
+   "kind": "strike",
+   "move": "The fist drives straight forward from the hip in a straight line, twisting palm-down at the end as the shoulder and hip push in behind it, to the opponent's solar plexus or face.",
+   "contact": "The two front knuckles drive straight into the solar plexus or face.",
+   "reaction": "the torso or head jolts straight back, weight onto the heels"
+  },
+  {
+   "code": "ITF-H2",
+   "name": "Obverse punch",
+   "kind": "strike",
+   "move": "The fist on the same side as the forward leg drives straight out from the hip, shoulder and hip turning in together behind it, to the opponent's face or chest.",
+   "contact": "The knuckles land straight into the face or chest.",
+   "reaction": "the head or chest jolts back, weight onto the heels"
+  },
+  {
+   "code": "ITF-H3",
+   "name": "Reverse punch",
+   "kind": "strike",
+   "move": "The fist opposite the forward leg drives straight out from the hip as the rear hip twists forward, the rear heel pressing down, knuckles leading to the opponent's solar plexus.",
+   "contact": "The knuckles drive deep into the solar plexus or chest.",
+   "reaction": "the torso folds around the punch and the body steps back, weight on the heels"
+  },
+  {
+   "code": "ITF-H4",
+   "name": "Upward punch",
+   "kind": "strike",
+   "move": "The fist rises from below in a tight upward line, the knees straightening behind it, to the underside of the opponent's chin.",
+   "contact": "The knuckles drive up under the chin.",
+   "reaction": "the chin lifts and the head tips back, weight rising onto the toes then falling back"
+  },
+  {
+   "code": "ITF-H5",
+   "name": "Twin vertical punch",
+   "kind": "strike",
+   "move": "Both fists, thumbs up, drive straight forward together from the chest, shoulders level and the stance sinking behind them, to the opponent's chest or face.",
+   "contact": "Both vertical fists land side by side on the chest or face.",
+   "reaction": "the body is shoved straight back, weight onto the heels"
+  },
+  {
+   "code": "ITF-H6",
+   "name": "Twin fist upset punch",
+   "kind": "strike",
+   "move": "Both fists, palms up, drive forward and slightly upward together from the hips, the body sinking behind them, into the opponent's lower abdomen.",
+   "contact": "Both fists dig upward into the lower abdomen.",
+   "reaction": "the torso folds over the fists, weight tipping forward onto the toes"
+  },
+  {
+   "code": "ITF-H7",
+   "name": "Inward knife-hand strike",
+   "kind": "strike",
+   "move": "The open hand chambers back by the opposite ear and swings inward in a flat arc, little-finger edge leading, the hips turning behind it, into the side of the opponent's neck.",
+   "contact": "The knife edge of the hand chops into the side of the neck.",
+   "reaction": "the head jerks sideways away from the chop, weight sagging onto one leg"
+  },
+  {
+   "code": "ITF-H8",
+   "name": "Side knife-hand strike",
+   "kind": "strike",
+   "move": "The open hand starts across the chest and slices straight out to the side, little-finger edge leading, the stance turning side-on behind it, to the opponent's neck or ribs.",
+   "contact": "The knife edge cracks into the neck or ribs.",
+   "reaction": "the head or torso jerks away sideways, weight onto the far foot"
+  },
+  {
+   "code": "ITF-H9",
+   "name": "Downward knife-hand strike",
+   "kind": "strike",
+   "move": "The open hand lifts above the shoulder and chops straight down, little-finger edge leading, the knees dipping behind it, onto the opponent's collarbone or wrist.",
+   "contact": "The knife edge chops down onto the collarbone or forearm.",
+   "reaction": "the shoulder drops and the knees buckle slightly, weight sinking"
+  },
+  {
+   "code": "ITF-H10",
+   "name": "Front elbow strike",
+   "kind": "strike",
+   "move": "The bent arm swings forward and across at chest height, the point of the elbow leading, the hips turning in hard behind it, into the opponent's jaw or ribs.",
+   "contact": "The tip of the elbow drives into the jaw or ribs.",
+   "reaction": "the head twists sideways, weight spilling onto the far leg"
+  },
+  {
+   "code": "ITF-H11",
+   "name": "Upper elbow strike",
+   "kind": "strike",
+   "move": "The bent arm drives straight up close to the body, point of the elbow rising under the opponent's chin, the legs straightening behind it.",
+   "contact": "The elbow point drives up under the chin.",
+   "reaction": "the head snaps up and back, weight rising onto the toes"
+  },
+  {
+   "code": "ITF-H12",
+   "name": "Back elbow thrust",
+   "kind": "strike",
+   "move": "With the opponent behind, the elbow drives straight back along the ribs in a short line, the rear hip stepping back behind it, into the opponent's stomach.",
+   "contact": "The point of the elbow rams back into the stomach or ribs.",
+   "reaction": "the torso folds forward over the elbow, the grip behind loosening"
+  },
+  {
+   "code": "ITF-H13",
+   "name": "Straight fingertip thrust",
+   "kind": "strike",
+   "move": "The flat hand, fingers together and thumb tucked, spears straight forward edge-on from the chest, the shoulder reaching behind it, into the opponent's solar plexus.",
+   "contact": "The fingertips spear into the solar plexus.",
+   "reaction": "the torso jerks back and hunches, breath knocked out"
+  },
+  {
+   "code": "ITF-H14",
+   "name": "Flat fingertip thrust",
+   "kind": "strike",
+   "move": "The hand, palm down and fingers together, spears horizontally forward at eye level, the shoulder extending behind it, toward the opponent's eyes or throat.",
+   "contact": "The fingertips jab at the eyes or throat.",
+   "reaction": "the head flinches back and away, hands rising to the face"
+  },
+  {
+   "code": "ITF-H15",
+   "name": "Upset fingertip thrust",
+   "kind": "strike",
+   "move": "The hand, palm up and fingers together, thrusts forward and slightly upward from the hip, the stance sinking behind it, into the opponent's lower abdomen.",
+   "contact": "The fingertips dig upward into the lower abdomen.",
+   "reaction": "the torso curls forward, weight tipping onto the toes"
+  }
+ ]
+}

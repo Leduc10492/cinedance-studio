@@ -1,0 +1,135 @@
+{
+ "people": {
+  "@xiaoman": {
+   "want": {
+    "en": "to end it cleanly",
+    "zh": "想干干净净地了结"
+   },
+   "hides": {
+    "en": "that it still costs her",
+    "zh": "她其实还在乎"
+   },
+   "task": {
+    "against": "",
+    "tactic": "",
+    "eyes": "",
+    "inner": ""
+   }
+  },
+  "@ayuan": {
+   "want": {
+    "en": "to be asked to stay",
+    "zh": "想等她开口留他"
+   },
+   "hides": {
+    "en": "that he came hoping",
+    "zh": "他是抱着希望来的"
+   },
+   "task": {
+    "against": "",
+    "tactic": "",
+    "eyes": "",
+    "inner": ""
+   }
+  }
+ },
+ "beats": [
+  {
+   "by": {
+    "en": "at 2.2s her hands keep folding, her eyes stay on the shirt",
+    "zh": "2.2秒时她手上继续叠，目光停在衬衫上"
+   },
+   "why": {
+    "en": "she knows his steps",
+    "zh": "她听得出他的脚步"
+   }
+  },
+  {
+   "by": {
+    "en": "at 3.6s sets the paper bag on the counter and slides it toward her",
+    "zh": "3.6秒时把纸袋放在桌上，往她那边推过去"
+   },
+   "why": {
+    "en": "he wants her to look up",
+    "zh": "他想让她抬头"
+   },
+   "say": {
+    "who": "@ayuan",
+    "line": "你的东西，都在这儿了。",
+    "t": 4.6,
+    "how": {
+     "en": "offers it briskly, his hand still on the bag",
+     "zh": "说得很快，像在交差，手还搭在纸袋上"
+    }
+   },
+   "leak": {
+    "who": "@ayuan",
+    "en": "at 6.2s his thumb rubs the paper handle of the bag",
+    "zh": "6.2秒时他的拇指在纸袋的纸绳提手上蹭了一下"
+   }
+  },
+  {
+   "by": {
+    "en": "at 9.2s her eyes go to the open paper bag on the counter",
+    "zh": "9.2秒时她的目光移到桌上敞开的纸袋里"
+   },
+   "why": {
+    "en": "something orange shows at its top",
+    "zh": "袋口露出一点橙色"
+   },
+   "say": {
+    "who": "@xiaoman",
+    "line": "嗯，放着吧。",
+    "t": 8.0,
+    "how": {
+     "en": "answers flatly to the shirt, her hands not stopping",
+     "zh": "对着衬衫随口应了一句，手上没停"
+    }
+   },
+   "leak": {
+    "en": "at 8.6s her hands stop on the shirt collar for a breath",
+    "zh": "8.6秒时她的手在衬衫领口上停了一口气"
+   }
+  },
+  {},
+  {
+   "by": {
+    "en": "at 13s lays the folded grey shirt on top of the bag and pushes the bag back across the counter to him",
+    "zh": "13秒时把叠好的灰衬衫放在纸袋上，隔着桌子把纸袋推回给他"
+   },
+   "why": {
+    "en": "she will not keep anything of his either",
+    "zh": "他的东西她也一样不留"
+   },
+   "turn": {
+    "t": 14,
+    "cause": {
+     "en": "the key tells her he is done",
+     "zh": "那把钥匙告诉她，他是真的要走了"
+    },
+    "by": {
+     "en": "her hands come to rest flat on the counter",
+     "zh": "她的双手平放回桌面上"
+    }
+   },
+   "face": {
+    "en": "her eyes on the counter, not on him",
+    "zh": "她的目光落在桌面上，没有看他"
+   },
+   "sfx": {
+    "en": "the dryers keep rumbling",
+    "zh": "烘干机照样轰隆隆地转"
+   }
+  }
+ ],
+ "_plays_was": {
+  "@xiaoman": {
+   "en": "with chores over hurt",
+   "zh": "用手上的活压住难过"
+  },
+  "@ayuan": {
+   "en": "with politeness over hope",
+   "zh": "用客气压住期待"
+  }
+ }
+}

@@ -1,0 +1,519 @@
+{
+ "id": "dock_fight",
+ "title": "Worked example 1: a boxer against a kicker on a loading dock, five blows, each with its contact second",
+ "aspect": "16:9",
+ "dur": 21,
+ "genre": "action",
+ "register": "action",
+ "stunt": true,
+ "brief": {
+  "en": "EXT. LOADING DOCK - NIGHT. Rui, a boxer, and Dana, a kickboxer, square off on the wet concrete between the pallets. She chops his thigh with a low kick, he answers with a hook, she drops him to one knee with a round kick to the ribs.",
+  "zh": "外景 装卸码头 夜。拳手 Rui 和踢拳手 Dana 在托盘之间湿的水泥地上对峙。她一记低扫踢砍在他大腿上，他用一记勾拳回敬，她再一记扫踢踢中他的肋部，把他踢得单膝跪地。"
+ },
+ "cast": [
+  "@rui",
+  "@dana"
+ ],
+ "people": {
+  "@rui": {
+   "name": "Rui",
+   "pronoun": "he",
+   "sheet": "@rui",
+   "age": "about 34",
+   "anchor": {
+    "en": "a stocky man of about thirty-four, a shaved head, a grey hooded sweatshirt with the sleeves cut off, black training shorts over grey leggings",
+    "zh": "一个三十四岁上下的敦实男人，光头，剪掉袖子的灰色连帽卫衣，灰色紧身裤外套黑色训练短裤"
+   },
+   "ref": {
+    "en": "a stocky man of about thirty-four, a shaved head, a broad flat nose, thick forearms, hands wrapped in white cloth wraps",
+    "zh": "一个三十四岁上下的敦实男人，光头，宽而扁的鼻子，粗壮的前臂，双手缠着白色布绷带"
+   },
+   "costume": {
+    "en": "a grey hooded sweatshirt with the sleeves cut off, black training shorts over grey leggings, black boxing shoes, white cloth hand wraps",
+    "zh": "剪掉袖子的灰色连帽卫衣，灰色紧身裤外套黑色训练短裤，黑色拳击鞋，白色布手绷带"
+   },
+   "eyes": {
+    "en": "dark brown",
+    "zh": "深棕色"
+   },
+   "voice": {
+    "en": "a husky thirty-year-old voice",
+    "zh": "三十岁上下，声音沙哑"
+   }
+  },
+  "@dana": {
+   "name": "Dana",
+   "pronoun": "she",
+   "sheet": "@dana",
+   "age": "about 29",
+   "anchor": {
+    "en": "a long-limbed woman of about twenty-nine, black hair in a tight braid, a dark green tank top and black kickboxing shorts, barefoot",
+    "zh": "一个二十九岁上下、四肢修长的女人，黑发编成紧紧的辫子，墨绿色背心，黑色泰拳短裤，赤脚"
+   },
+   "ref": {
+    "en": "a long-limbed woman of about twenty-nine, black hair in a tight braid, a narrow face with high cheekbones, lean muscled shoulders",
+    "zh": "一个二十九岁上下、四肢修长的女人，黑发编成紧紧的辫子，窄脸，高颧骨，肩膀精瘦结实"
+   },
+   "costume": {
+    "en": "a dark green tank top, black kickboxing shorts, white cloth wraps on both hands, barefoot",
+    "zh": "墨绿色背心，黑色泰拳短裤，双手缠着白色布绷带，赤脚"
+   },
+   "eyes": {
+    "en": "hazel",
+    "zh": "榛色"
+   },
+   "voice": {
+    "en": "a clear, slightly hoarse thirty-year-old voice",
+    "zh": "三十岁上下，声音清亮，略带沙哑"
+   }
+  }
+ },
+ "place": {
+  "card": "@dock",
+  "name": {
+   "en": "the loading dock",
+   "zh": "装卸码头"
+  },
+  "hour": "night",
+  "map": {
+   "en": "an open concrete loading dock at night: stacked wooden pallets along the left, a closed steel roller door in the back wall under one caged lamp, a parked forklift on the right",
+   "zh": "夜里一片露天的水泥装卸码头：左边堆着木托盘，后墙一扇关着的钢卷帘门，上方一盏带护罩的灯，右边停着一辆叉车"
+  },
+  "ground": {
+   "en": "the wet concrete",
+   "zh": "湿的水泥地"
+  },
+  "sound": {
+   "en": "rain dripping off the roller door, the hum of the caged lamp, bare feet and shoes slapping the wet concrete",
+   "zh": "雨水从卷帘门上滴落，护罩灯嗡嗡作响，赤脚和鞋子拍在湿水泥地上"
+  },
+  "light": {
+   "key": {
+    "type": "bare_bulb",
+    "what": {
+     "en": "the caged lamp over the roller door",
+     "zh": "卷帘门上方那盏带护罩的灯"
+    },
+    "az": 10,
+    "el": "high",
+    "colour": {
+     "en": "sodium orange",
+     "zh": "钠灯橙色"
+    }
+   }
+  },
+  "plan": {
+   "card_cam": [
+    0,
+    0
+   ],
+   "card_facing": 0,
+   "marks": {
+    "pallets": {
+     "line": [
+      [
+       -3.2,
+       2.0
+      ],
+      [
+       -3.2,
+       8.0
+      ]
+     ],
+     "en": "the stacked wooden pallets",
+     "zh": "堆起来的木托盘"
+    },
+    "door": {
+     "line": [
+      [
+       -2.5,
+       9.0
+      ],
+      [
+       2.5,
+       9.0
+      ]
+     ],
+     "en": "the steel roller door",
+     "zh": "钢卷帘门"
+    },
+    "forklift": {
+     "box": [
+      [
+       2.6,
+       4.0
+      ],
+      [
+       3.8,
+       6.2
+      ]
+     ],
+     "en": "the parked forklift",
+     "zh": "停着的叉车"
+    }
+   },
+   "spots": {
+    "west": {
+     "at": [
+      -0.7,
+      5.5
+     ],
+     "en": "on the wet concrete, on the pallet side",
+     "zh": "湿水泥地上，靠托盘的一侧"
+    },
+    "east": {
+     "at": [
+      0.7,
+      5.5
+     ],
+     "en": "on the wet concrete, on the forklift side",
+     "zh": "湿水泥地上，靠叉车的一侧"
+    },
+    "west_in": {
+     "at": [
+      -0.35,
+      5.5
+     ],
+     "en": "on the wet concrete, close in front of her",
+     "zh": "湿水泥地上，贴到她身前"
+    }
+   }
+  },
+  "setups": {
+   "A": {
+    "en": "at the near edge of the dock looking toward the roller door",
+    "zh": "在码头近处的边缘望向卷帘门",
+    "card": true,
+    "facing": 0,
+    "at": [
+     0,
+     0.3
+    ]
+   },
+   "B": {
+    "en": "beside the pallets looking across at the forklift",
+    "zh": "在木托盘旁边望向叉车",
+    "facing": 80,
+    "at": [
+     -2.6,
+     4.6
+    ]
+   },
+   "C": {
+    "en": "low beside the forklift looking back across the dock",
+    "zh": "在叉车旁边低处望回码头",
+    "facing": -100,
+    "at": [
+     2.4,
+     6.6
+    ]
+   },
+   "D": {
+    "en": "near the pallets looking toward the forklift and the door",
+    "zh": "在木托盘附近望向叉车和卷帘门",
+    "facing": 45,
+    "at": [
+     -2.4,
+     3.2
+    ]
+   }
+  }
+ },
+ "blocking": {
+  "start": {
+   "@rui": {
+    "at": "west",
+    "faces": "@dana"
+   },
+   "@dana": {
+    "at": "east",
+    "faces": "@rui"
+   }
+  },
+  "moves": [
+   {
+    "who": "@rui",
+    "to": "west_in",
+    "t0": 4.4,
+    "t1": 4.9,
+    "how": {
+     "en": "one short step in off the back foot",
+     "zh": "后脚蹬地往前一小步"
+    }
+   }
+  ]
+ },
+ "want": {
+  "@rui": {
+   "en": "to get inside her kicks and end it with his hands",
+   "zh": "想钻进她的腿法里面，用拳头结束这一场"
+  },
+  "@dana": {
+   "en": "to keep him at the end of her leg",
+   "zh": "想把他挡在自己腿的距离之外"
+  }
+ },
+ "exchanges": [
+  {
+   "attacker": "@rui",
+   "receiver": "@dana",
+   "t": 2,
+   "open": [
+    "@rui and @dana stand in guard two steps apart on the wet concrete, his fists high at his cheeks, her hands open at her brow",
+    "@rui 和 @dana 在湿水泥地上相隔两步摆好架势，他双拳高举护在脸颊边，她双手张开护在眉前"
+   ],
+   "read": [
+    0.5,
+    "he snaps the jab in from a half step",
+    "他半步上前打出刺拳"
+   ],
+   "why": [
+    "he wants her to show her kick",
+    "他想逼她先出腿"
+   ],
+   "code": "BOX-H1",
+   "contact": 1.0,
+   "target": [
+    "raised forearms",
+    "抬起的前臂"
+   ],
+   "do": [
+    "@rui steps in and snaps his lead fist straight at her face, and it lands on her raised forearms",
+    "@rui 上步，前手直拳直打她的脸，打在她抬起的前臂上"
+   ],
+   "body": [
+    "@rui drives his lead fist from a short step in",
+    "@rui 借着上步把前手拳打出去"
+   ],
+   "reaction": [
+    "her forearms knocked back to her brow, her weight rocked onto the back foot",
+    "她的前臂被打回眉前，重心晃到后脚"
+   ],
+   "angle": "three_quarter"
+  },
+  {
+   "attacker": "@dana",
+   "receiver": "@rui",
+   "t": 2,
+   "angle": "three_quarter",
+   "read": [
+    2.6,
+    "her eyes drop to his front knee and come back to his face",
+    "她的眼睛落到他的前膝上，又回到他脸上"
+   ],
+   "why": [
+    "his weight sits on that leg",
+    "他的重心压在那条腿上"
+   ],
+   "code": "MT-K2",
+   "contact": 3.0,
+   "target": [
+    "outside of the front thigh",
+    "前腿大腿外侧"
+   ],
+   "do": [
+    "@dana pivots on her front foot and chops her rear shin into the outside of @rui's front thigh, her hips turning over behind it, her arm swinging down past her hip",
+    "@dana 以前脚为轴转身，后腿的小腿横砍在 @rui 前腿大腿外侧，胯跟着转过去，手臂顺势甩到胯边"
+   ],
+   "body": [
+    "@dana swings her rear shin through his thigh from the turn of her hips",
+    "@dana 靠转胯把后腿小腿砍过他的大腿"
+   ],
+   "reaction": [
+    "his front knee dipped, his weight on the back foot, his guard still up",
+    "他的前膝一软，重心压在后脚上，护架还举着"
+   ]
+  },
+  {
+   "attacker": "@rui",
+   "receiver": "@dana",
+   "t": 3,
+   "read": [
+    4.6,
+    "he rolls his head under her lead hand, his eyes on her jaw",
+    "他把头从她的前手下面绕过去，眼睛盯着她的下巴"
+   ],
+   "why": [
+    "the kick left her hands low",
+    "那一脚让她的手放低了"
+   ],
+   "code": "BOX-H5",
+   "contact": 5.0,
+   "target": [
+    "jaw",
+    "下巴"
+   ],
+   "do": [
+    "@rui steps in off his back foot and whips his lead hook around her guard into the side of @dana's jaw, his lead elbow level with his fist, his front heel turning out",
+    "@rui 从后脚蹬地上步，前手勾拳绕过她的护架打在 @dana 的下巴侧面，前手肘和拳头一样高，前脚跟向外转"
+   ],
+   "body": [
+    "@rui turns his lead hip and shoulder through the hook",
+    "@rui 把前胯和前肩一起拧过去送出这一记勾拳"
+   ],
+   "reaction": [
+    "her head turned toward the forklift, one step back, both hands back up at her brow",
+    "她的头偏向叉车那边，退了一步，双手又举回眉前"
+   ],
+   "angle": "three_quarter"
+  },
+  {
+   "attacker": "@rui",
+   "receiver": "@dana",
+   "t": 2,
+   "type": "confront",
+   "env": [
+    8.0,
+    "@dana stumbles back two steps and her back thuds into the side of the parked forklift, the forklift rocking on its wheels",
+    "@dana 往后跌撞两步，后背撞上停着的叉车侧面，叉车在轮子上晃了晃"
+   ]
+  },
+  {
+   "attacker": "@dana",
+   "receiver": "@rui",
+   "t": 3,
+   "power": "firm",
+   "read": [
+    9.6,
+    "her eyes go to his raised elbow",
+    "她的眼睛盯住他抬起的手肘"
+   ],
+   "why": [
+    "his elbow comes up to cover the head",
+    "他把手肘抬起来护住头"
+   ],
+   "blows": [
+    {
+     "code": "MT-H1",
+     "t": 10.0,
+     "on": [
+      "guard",
+      "护架"
+     ],
+     "do": [
+      "@dana jabs her lead fist into @rui's raised guard",
+      "@dana 前手一拳打在 @rui 举起的护架上"
+     ],
+     "reaction": [
+      "@rui's guard knocks back, his weight rocking onto his back foot",
+      "@rui 的护架被打得往后一缩，重心晃到后脚"
+     ]
+    },
+    {
+     "code": "MT-H2",
+     "t": 10.7,
+     "on": [
+      "guard",
+      "护架"
+     ],
+     "do": [
+      "she drives her rear fist straight into his guard, her rear hip turning over behind it",
+      "她后手直拳直打在他的护架上，后胯跟着拧过去"
+     ]
+    }
+   ],
+   "body": [
+    "@dana turns her rear hip and shoulder through the cross",
+    "@dana 拧过后胯和后肩送出这一记直拳"
+   ],
+   "reaction": [
+    "@rui's raised elbow lifts higher, his ribs open under it",
+    "@rui 抬起的手肘抬得更高，下面的肋部露了出来"
+   ]
+  },
+  {
+   "attacker": "@dana",
+   "receiver": "@rui",
+   "t": 3,
+   "peak": true,
+   "power": "full",
+   "read": [
+    12.6,
+    "her eyes go to his raised elbow",
+    "她的眼睛盯住他抬起的手肘"
+   ],
+   "why": [
+    "his ribs are open under that elbow",
+    "他那只手肘下面的肋部露出来了"
+   ],
+   "code": "MT-K3",
+   "contact": 13.0,
+   "target": [
+    "ribs",
+    "肋部"
+   ],
+   "do": [
+    "she kicks her rear shin across @rui's ribs under his raised elbow in a round kick, her standing heel turning toward him",
+    "她后腿一记扫踢，小腿横踢在 @rui 举起的手肘下方的肋部，支撑脚的脚跟转向他"
+   ],
+   "body": [
+    "@dana turns her whole body over her standing foot behind the shin",
+    "@dana 以支撑脚为轴，整个身体压在小腿后面转过去"
+   ],
+   "reaction": [
+    "@rui folds around the shin, his elbow clamped to his ribs, his weight tipping toward the stacked pallets",
+    "@rui 被这一腿踢得身子一折，手肘紧紧夹住肋部，重心往堆起来的木托盘那边倒"
+   ],
+   "angle": "three_quarter"
+  },
+  {
+   "attacker": "@dana",
+   "receiver": "@rui",
+   "t": 2,
+   "type": "confront",
+   "env": [
+    16.0,
+    "@rui's shoulder thuds against the stacked wooden pallets as he goes down to one knee, his palm flat on the wet concrete, and the top pallet slides off onto the concrete and stays there",
+    "@rui 单膝跪下时肩膀撞上堆起来的木托盘，一只手掌平按在湿水泥地上，最上面的托盘滑落到水泥地上，停在那里"
+   ]
+  },
+  {
+   "type": "listen",
+   "attacker": "@rui",
+   "receiver": "@dana",
+   "t": 2,
+   "frame": "close",
+   "angle": "three_quarter",
+   "do": [
+    "@rui kneels on the wet concrete by the stacked pallets, one palm flat on the ground, his elbow clamped to his ribs, his breath coming hard",
+    "@rui 单膝跪在堆起来的木托盘旁的湿水泥地上，一只手掌平按在地上，手肘紧紧夹住肋部，大口喘着气"
+   ],
+   "read": [
+    18.0,
+    "his eyes lift to @dana standing over him",
+    "他的眼睛抬起来，看向站在他身前的 @dana"
+   ],
+   "why": [
+    "the round kick took the fight out of his legs",
+    "那一记扫踢把他腿上的劲全踢散了"
+   ]
+  },
+  {
+   "attacker": "@dana",
+   "receiver": "@rui",
+   "t": 2,
+   "type": "confront",
+   "frame": "close",
+   "angle": "three_quarter",
+   "setup": "B",
+   "open": [
+    "@dana stands over @rui in guard, her chest heaving; @rui kneels on the wet concrete, one palm on the ground",
+    "@dana 摆着架势站在 @rui 身前，胸口起伏；@rui 单膝跪在湿水泥地上，一只手掌撑着地"
+   ],
+   "read": [
+    20.0,
+    "she lowers her hands to her chest and steps back once",
+    "她把双手放低到胸前，往后退了一步"
+   ],
+   "why": [
+    "the fight is hers",
+    "这一场她赢了"
+   ],
+   "code": "S3"
+  }
+ ],
+ "end": {
+  "en": "@dana in guard over @rui, who kneels on the wet concrete with one palm on the ground",
+  "zh": "@dana 摆着架势站在 @rui 身前，@rui 单膝跪在湿水泥地上，一只手掌撑着地"
+ }
+}

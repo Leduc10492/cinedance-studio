@@ -1,0 +1,62 @@
+{
+ "prefix": "DR",
+ "style": "Screen drunken boxing",
+ "entries": [
+  {
+   "code": "DR-F1",
+   "name": "Swaying entry with sudden burst",
+   "kind": "footwork",
+   "move": "The fighter staggers forward on loose rolling steps, torso swaying side to side, then snaps into one short explosive step that lands him inside the opponent's reach.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "DR-H1",
+   "name": "Off-axis punch from a leaning body",
+   "kind": "strike",
+   "move": "The torso tips far off its axis as if falling, and from that lean a short punch shoots out from under the opponent's guard to the ribs or jaw.",
+   "contact": "The fist lands on the ribs or jaw from an unexpected low angle.",
+   "reaction": "The receiver is jolted sideways, caught leaning the wrong way."
+  },
+  {
+   "code": "DR-H2",
+   "name": "Cup-hand feint",
+   "kind": "strike",
+   "move": "The hand curls as if holding a small wine cup and lifts toward the mouth, then the same hand flicks open and changes into a quick strike at the opponent's face.",
+   "contact": "The fingers or knuckles snap against the face.",
+   "reaction": "The head flinches back, eyes blinking."
+  },
+  {
+   "code": "DR-F2",
+   "name": "Feigned stumble and recovery",
+   "kind": "footwork",
+   "move": "One foot appears to trip and the body lurches forward and down, then the feet catch the weight in a solid low stance just out of the opponent's reach.",
+   "contact": "",
+   "reaction": "The opponent overcommits into the open space, weight tipping forward."
+  },
+  {
+   "code": "DR-S1",
+   "name": "Low-level reply from a sway",
+   "kind": "stance",
+   "move": "The swaying body sinks suddenly into a deep crouch close to the floor, and from there a short arm or leg darts out at the opponent's knees or shins.",
+   "contact": "A short low strike lands on the knee or shin.",
+   "reaction": "The struck leg buckles and the opponent drops his weight to catch himself."
+  },
+  {
+   "code": "DR-S2",
+   "name": "Loose-to-tight switch",
+   "kind": "stance",
+   "move": "Arms and torso drift loose and floppy, then in an instant the whole body snaps into a tight compact shape with a sharp clean accent of the hands.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "DR-F3",
+   "name": "Roll-to-stand continuation",
+   "kind": "footwork",
+   "move": "The fighter rolls over one shoulder across the floor, comes up onto his feet in the same motion and goes straight back into the hand exchange with the partner.",
+   "contact": "",
+   "reaction": ""
+  }
+ ]
+}

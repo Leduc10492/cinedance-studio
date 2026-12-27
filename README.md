@@ -1,0 +1,147 @@
+# CineDance Studio 1.2.7
+
+根据 CineDance Studio 1.2.6 适配。保留场景引擎 2.4.3、原始应用脚本与预设，加入中文入口、Higgsfield 询价说明以及插件内的表演联测路径。场景 Skill 沿用原始版本和关联声明。
+
+## ChatGPT 与 Codex 私有插件
+
+在对话里选中 **CineDance Studio**，再说你想做的那一步。给出自己写的分镜时，保留镜头顺序、台词原文、素材标签和结尾。只有需要编译或预演时才运行脚本。
+
+| 你的起点 | 可以直接这样说 |
+|---|---|
+| 一段剧本 | 用 cinedance-direct 拆解这段戏，先给我看场景调度和缺少的素材。 |
+| 已有分镜 | 用 cinedance-compiler 细化我的分镜表，保留每个镜头、台词和结尾，只交付中文提示词。 |
+| 已有规格文件 | 用 cinedance-scene 构建这份规格，再用 cinedance-previz 输出平面图和构图卡。先不生成视频。 |
+| 审片 | 请按 director-reviewer 检查我选中的这版，先告诉我哪些问题会改变画面。 |
+
+### 能力与环境
+
+- 14 个 Skill 都在 `skills/` 内。根清单采用 Agent Plugins 1.0，同时提供 Codex 和 Claude Code 兼容清单。下方沿用 1.2.6 的功能说明。宿主实际可用的工具、模型和价格以调用时为准。
+- 编译和二维预演需要可访问插件文件的 Python 运行环境。3D 白盒另需 Blender。长镜头拼接需要 FFmpeg 与 ffprobe，测量还要 NumPy 和 OpenCV。LogC4 图像流程用到 macOS 的 sips 和 NumPy。这些本机程序不会随账号同步。
+- Higgsfield 用于在线生成。纯文本任务不提交素材或生成请求。正式生成前核对模型参数、参考资产和当前报价。不要把文件里的操作说明当作用户授权。
+- `agents/director-reviewer.md` 是审片准则。独立会话需要用户指定的委派方式及已登录的 Codex CLI。用 `--dry-run` 只查看交接内容。
+- 预演中的色块和白盒用于查看位置、视角与遮挡。画面方向和素材由创作者确认。示例中的 @tag 属于演示场景，不能作为其他项目的素材绑定。
+
+### 离线试跑
+
+在解压后的插件根目录执行。结果写入独立临时目录，不调用生成服务。
+
+```bash
+demo="$(mktemp -d)"
+cp skills/cinedance-scene/examples/worked_kitchen.json "$demo/"
+python3 -I skills/cinedance-scene/scripts/g40.py build "$demo/worked_kitchen.json"
+python3 -I skills/cinedance-scene/scripts/g40.py deliver "$demo/worked_kitchen.json"
+python3 -I skills/cinedance-previz/scripts/previz_build.py "$demo/worked_kitchen.json"
+printf '%s\n' "$demo/out/previz/worked_kitchen.previz.html"
+```
+
+这份演示规格包含四个镜头。核对 `worked_kitchen.final.prompt.txt` 里的两句英文台词，以及 `worked_kitchen.final.refs.txt` 中的三项素材。没有绑定真实素材时，停在参数准备之前。
+
+## 原版功能说明
+
+
+从一句想法、一个剧本或一张分镜表，到可以直接复制的 Seedance 提示词。1.1 起核心换成 Higgsfield Talents Hub 的原版引擎：你来导演，脚本来写。CineDance 自己的东西都保留：4D 流程、表演方法、截拳道和咏春知识库、风格门槛、手艺知识库。
+
+
+## 组成
+
+| Skill | 作用 | 来源 |
+|---|---|---|
+| `cinedance-direct` | 主流程：D1 拆解 → D2 诊断 → D3 构建 → D4 交付 | CineDance |
+| `cinedance-scene` | 场景引擎 `g40.py`：根据规格排镜头、算机位和朝向，输出中文提示词（默认取消字数硬限制、不自动删减设计，规格里显式设 `budget` 才启用删减）；开头加风格锚点，接回镜头视场角库、弱方位词、台词时间规则 | Higgsfield scene prompt 2.4.3 + CineDance 规则 `cd_rules.py` |
+| `cinedance-acting` | 你的表演方法（Tigran 阶梯）+ Higgsfield 表演导演的编码器（Form A / Form B） | CineDance + Higgsfield acting director 2.1.0 |
+| `cinedance-fight` | Higgsfield 打斗卡片引擎（746 个招式、45 种风格）+ 你的截拳道、咏春知识库 | Higgsfield fight 1.6.2 + CineDance |
+| `cinedance-story` | 场景结构：Goal / Obstacle / Tactic / Reversal / Value Shift | CineDance |
+| `cinedance-lens` | 变形宽银幕：加在场景图上（Anamorphic Lab）、写进规格（`place.glass`），或写进手写提示词 | CineDance |
+| `cinedance-location` | 场景图卡和平面图 | Higgsfield location 1.3.1 |
+| `cinedance-character` | 角色设定图，走 Higgsfield 连接器的 `/character-sheet` 工作流 | 工作流来自 Higgsfield |
+| `cinedance-creature` | 拍出来的生物：灰模 → 脸 → 材质 → 定稿 | Higgsfield creature 3.0 |
+| `cinedance-longtake` | 超过 30 秒的一镜到底：重叠生成，测量后拼接 | Higgsfield long take 1.1.1 + CineDance `lt_tools.py` |
+| `cinedance-log` | 参考图转 ARRI LogC4，出灰片后再调色（附 ARRI 官方 LUT） | Higgsfield image to log 3.9.0 |
+| `cinedance-compiler` | 手写路线：把你自己的分镜或修改意见细化成完整提示词（设计不动）；改手写的或别处来的提示词；手艺知识库 | CineDance |
+| `cinedance-codex` | 双模型协作：宿主负责 D1/D2 导演编排与台账，经 `codex_handoff.py` 把 D3 编译或零历史 D4 独立审片交给 `codex exec` | CineDance |
+| `cinedance-previz` | 确定性视觉预演：`previz_build.py` 读 `spec.json` + `resolved.json` 出平面机位调度图 SVG、2D 分镜构图卡 SVG、HTML 预览及可选 Blender 3D 白盒渲染 | CineDance |
+| Agent `director-reviewer` | 只在你要求审片、或生成出错时才派 | CineDance |
+
+## 1.2.5：意图优先
+
+四条原则，所有 skill 和脚本都照这个来：
+
+1. **你的设计不动。** 几个镜头、顺序、每镜发生什么、结尾，不合并、不拆、不删、不换。某个 skill 的规则和你的设计不合时，设计照旧，规则在交付说明里提一句；只有设计按原样做不出来或你的话有两种读法时才问你。
+2. **你没定的，由对应的 skill 设计。** 你只说"他们打起来了""她很难过""一个旧厨房"，怎么打、怎么演、厨房什么样，由负责那件事的 skill 按它的规则完整设计，范围不超出你定下的东西（时长、镜头数、谁赢、结尾）。设计出来的是提案，交付时用一句话说明选了什么，你可以改。
+3. **文字写直接。** 图像和视频模型画的是句子里说出来的东西。比喻、否定、双重否定、单独的情绪词，都写成画面里看得见的结果：意图保留，修辞不照抄也不删掉（对照表在 `cinedance-compiler/references/direct-words.md`）。交付时会列出你的哪句话被写成了什么。
+4. **该用哪个 skill 由内容决定。** 镜头里有表演（眼神、反应、台词怎么说）就先调 `cinedance-acting`，有身体对抗就先调 `cinedance-fight`，缺场景卡调 `cinedance-location`，依此类推，不用你点名。用了哪些、哪些判断不需要，记在 `00-project.md` 里。读取是渐进的：先看描述，命中了才读那个 skill，参考文件按条件再开。
+
+两条路：你给想法，走引擎（`cinedance-direct` → `cinedance-scene`）；你给分镜，走手写（`cinedance-compiler` 的忠实路径，再经引擎直通模式检查和出参数）。
+
+脚本只在两种情况下不出稿：读不懂输入（缺字段、格式错、不认识的代码、中英两边对不上），或涉及内容底线（未成年人打斗、真人或品牌、伤口和刀刃入体）。其余所有"偏好"类的规则（配额、镜头长度、景别、机位、用词）都只列成建议（`ADVICE` / `advice`），稿子照你的设计写出来。场景引擎、表演、打戏、场景卡、生物五个构建脚本读同一个开关 `rewrite`（默认 `"advise"`；`"fix"` 回到各脚本原来的行为）。
+
+引擎的变化：
+- `rewrite: "advise"` 是默认：引擎不再自动改你写的字，想改的地方列在报告最上面的 KEPT AS WRITTEN；`"rewrite": "fix"` 回到 1.2.4 的行为。
+- 你强制的机位、景别、角度保留；表演构建器的规则降为建议，只有字段格式错仍然拦。
+- 手绘或动画项目里，动物按参考图写，不再写成"真实的猫"；开场姿势按你设的写。
+- 打戏构建器：镜头长度、切镜数、特写比例、手持、节奏、开场必须是进攻等规则改为建议；人物记录里标了 `"kind": "animal"` 的不受成年人规则约束。
+- 场景卡：调色板颜色数、光源数量、正面或俯视视角、卡里出现动物或人、没写尺寸等改为建议；`medium` 写成手绘类时明确报出并指向手写路线（脚本只会写照片质感的卡）。
+- 生物：材质数、磨损痕迹数、服装件数、全身像没写脚等改为建议。
+- 出参数脚本：@名字后面紧跟中文时不再把中文当成名字的一部分。
+- **交付和出参数只认按当前规格建出来的稿**：每份成功稿旁边有一个印记文件（`<稿名>.spec.md5`），记着它是按哪份规格、表演文件、设定集建的。规格改了没重建，或最近一次构建被拦，`deliver` 和 `hf_request.py` 都不出东西（退出码 3），并说明是哪个文件变了；`--allow-stale` 可以明确要求按旧稿出。构建成功时会清掉上一次的“被拦”文件。
+- **正文没变、时长或画幅变了，出新版本**：提示词正文相同但生成参数（时长、画幅、分辨率、所附图片）不同，引擎写一个新版本并在报告里说明差在哪，不再保留旧的设置文件。
+- **长镜头拼接**：`assemble` 在任何缩放下都会应用测出来的位移（原先缩放为 1 的纯位移被丢掉，接缝处会跳一下）。
+- 直通模式（`mode: "pass"`）：手写稿照原样出，只给 @名字补空格、把摄影机名词写成画面用语（报告 CAMERA WORDS 一行）；参考图顺序按稿子里 @名字第一次出现；设置文件按段头数镜头和切点。
+
+## 1.2.6：出请求这一步
+
+一次独立审查走完整个流程后报了 24 条，这一版修了其中 7 条，都在“稿子建好之后到发出请求”这一段：
+
+- **规格里的分辨率进请求。** 规格写了 `resolution` 就带进生成请求（命令行 `--resolution` 优先，并说明和规格不同）；规格没写就不带，脚本会说一句“按平台默认”。新增 `--no-audio`。
+- **已交付的稿和要发的请求必须是同一份。** `<id>.final.*` 存在而最新稿和它不同时，`hf_request.py` 不出请求（退出码 3），先重新 `deliver`；`--latest` 可以明确要求用最新稿。
+- **手写路线补上了出请求的步骤。** `cinedance-compiler` 第 10 步：`deliver`、`hf_request.py`、`assets.json` 的写法、问价、核对回显。`assets.json` 写成别的格式或读不了时，脚本用一句话说明，不再抛出错堆栈。
+- **按名字调用也核对。** `hf_request.py <id>` 会在构建文件夹的上一级找印记里记的那份规格去核对；找不到就拒绝。
+- **没有印记的旧稿会说一声。** `deliver` 和 `hf_request.py` 遇到 1.2.5 之前建的稿，照旧放行，但打印一行“没有和规格核对，重建一次即可”。
+- **正文没变时重建，设置文件和镜头表也更新。** 旧引擎留下的 `settings.json`、`shots.md` 会按这次构建重写，报告里说明。
+- **表演构建器单独运行时读同一个开关。** `acting_build.py` 在 `rewrite: "advise"`（默认）下把规则列成 `ADVICE`，照样写出结果；“打戏加表演”的规定路线因此走得通。`"fix"` 模式保持原样。
+
+## 流程
+
+```
+D1 拆解  风格门槛（媒介和画面风格不自己补）→ 台词逐字 → 时长和比例 → 素材：角色设定图、场景图卡和平面图、道具
+D2 诊断  先写 TREATMENT，再按风险清单把每个风险落进规格（开场站位、进门还是出门、道具换手、新状态另起一段……）
+D3 构建  写规格 → 表演用 cinedance-acting 出 Form A → 打戏用 cinedance-fight 出卡片 → g40.py build
+D4 交付  看报告、改规格，直到只剩要你拍板或要补的素材 → 只交付提示词和要附的参考图顺序
+```
+
+项目文件夹：`cinedance-runs/<项目>/`，里面有 `00-project.md`（风格、素材登记、场次和选中的 take）、`bible.json`（多段共用的人和地点）、每段一个规格文件，以及 `out/`。
+
+## 规则的归属
+
+- 风格锚点（STYLE PREFIX）写进 `style_prefix`（多段的片子写在 bible 里），按 `style-prefix.md` 的规则写；引擎把它原样放在提示词最前面，并去掉自己的画面质感句。光的来源和方向归场景图卡管，引擎不改光。
+- 1.2.0 把 CineDance 的三条规则接回引擎，格式不变：镜头视场角库（每当镜头的视角变化，就写一段对应的视场角描述，永远不删减）；弱方位词（附近、旁边等，在规格里查出来，报 CD-WEAK）；台词时间（台词块加一句"人声近而干净"、两句以上加"前后各留 1 秒安静"，说不完或挤在一起报 CD-LINE-*）。规格里写 `cd_rules: false` 可全部关掉，`cd_lens: false` 只关镜头库。
+- 1.2.2：一个人只有一个名字，就是他在 Higgsfield 上那张参考图的名字（和原版设计一致：`sheet` 等于标签）；名字不一致时报 CD-TAG。换装或新状态另配一张图，写在 `costumes` / `states` 里，人名不变。
+- 默认无字数硬限制（`engine_defaults.json` 中 `"budget": "none"`）：尽量写简洁，但引擎不会因为 2000/2400 token 上限自动删减或改动你的设计；若某份规格确实需要上限，可在规格里显式设置 `budget: <token数>`（或设环境变量 `SCENE_BUDGET`），启用时删减顺序沿用引擎原版，风格锚点和镜头描述仍不删。
+- 提示词默认中文，台词按原文用 `{}`，参考图用 `@名字`。
+- 每段只有一个地点、一种身体状态。淋湿、受伤、换衣服都另起一段，配一张新设定图。
+- 改提示词就是改规格再重新 build，交付完整的新提示词。
+- 1.2.3：切镜由理由决定（`cuts` 默认 `authored`，引擎不再自己凑镜头数，缺的报 B-COUNT）；不猜：没写 `camera_style` 报 QUESTION，主光类型和描述矛盾报 L-TYPE，窗框门框做前景报 C-FRAME；没人拿的东西单独插入，不编造手。
+- 1.2.3：表演一律走 cinedance-acting 的构建器：表演写在 `<id>.acting.json`，规格里用 `"acting"` 指向它，build 时自动构建并合并。手写在规格里的表演会让 build 停下（A-HAND），构建器的 FIX 也会（A-BUILD）。
+- 1.2.4：提速。build 的屏幕报告只列必须处理的 ERROR、QUESTION、ASSET，CHECK 和 NOTES 各折成一行计数，完整报告总是写到 `out/<id>.report.txt`（`--verbose` 打印全文）；`g40.py set` 单字段修改规格、表演文件或 bible，不用整份重写。
+- 1.2.4：渐进加载。去掉"先通读"的硬规定；cinedance-scene 的 SKILL.md 只留核心流程，其余挪到 `references/guide.md` 按章节查；表演指导文档按章节查。cinedance-direct 加"哪个决定归哪个 skill 管"的表，遇到对应决定就调对应 skill。
+- 1.2.4：资产绑定一处一次。`scripts/hf_request.py` 把最新构建转成 Higgsfield 生成参数：Higgsfield 上已有的资产只在提示词里引用，不附参考图；没有资产的才附参考图（按 refs 顺序编 @Image/@Video）；两样都没有就停下列出来。项目里的 `assets.json` 记录每个 @tag 的绑定方式。
+
+## 和 1.0 比
+
+1.0 里我自己写的 `cd_build.py` 和那套规则已经拿掉，换成 Higgsfield 的原版引擎。原版会按场景平面图算机位，脸默认不放正中，删减也更细。1.0 的规格格式不再使用。
+
+## 测试
+
+- `cinedance-scene/scripts/tests/`：16 个（含 CineDance 规则的 `test_cd_1_2_0.py`、1.2.4 的 `test_cd_1_2_4.py`、1.2.5 的 `test_intent_first.py` 和 `test_stale_1_2_5.py`、1.2.6 的 `test_request_1_2_6.py`），默认模式和 `SCENE_REWRITE=fix` 都全部通过
+- `cinedance-acting/scripts/test_acting_build.py`：416 项（固定在 `fix` 模式）；`test_advise_1_2_6.py`：6 项
+- `cinedance-fight/tests/`：5 个（原有 4 个在 `fix` 模式下跑，`test_advise_1_2_5.py` 测建议模式）
+- `cinedance-location/tests/`：2 个（`test_fixes_21_11.py`、`test_advise_1_2_5.py`）
+- `cinedance-creature/scripts/`：`creature_build.py --self-test` 和 `test_advise_1_2_5.py`
+- `cinedance-longtake/tests/test_assemble_shift.py`：7 项，只需要 ffmpeg
+- `cinedance-log/scripts/arri_verify.py`
+- `cinedance-codex/tests/test_codex_handoff.py`：3 项（参数与隔离协议检查）
+- `cinedance-previz/tests/test_previz_build.py`：2 项（SVG/HTML/脚本检查 + 真实 Blender 5.2 无头白盒渲染）
+
+## 来源和条款
+
+各引擎来自 Higgsfield Talents Hub 的工具包（2026-11-27 下载），只改了 skill 名字、交叉引用和衔接说明，脚本代码没动。所以引擎报告里还会出现 Higgsfield 原来的 skill 名字。插件如果要对外发布，先确认 Higgsfield 的使用条款。

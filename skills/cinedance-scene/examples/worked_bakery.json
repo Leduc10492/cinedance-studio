@@ -1,0 +1,520 @@
+{
+ "id": "bakery_train",
+ "title": "The worked example of SKILL.md: a one-off scene that carries its own people, prop and place (no bible file)",
+ "aspect": "16:9",
+ "dur": 20,
+ "genre": "drama",
+ "register": "drama",
+ "brief": {
+  "en": "INT. BAKERY KITCHEN - NIGHT. Ines kneads dough alone under the one lamp. Her son Teo comes in from the yard, sets the shop keys on the table and says he is taking the morning train. She keeps kneading. Then she pushes half the dough across the table to him. He takes off his jacket and works it beside her.",
+  "zh": "内景 面包房后厨 夜。Ines 独自在唯一的一盏灯下揉面。她的儿子 Teo 从后院进来，把店里的钥匙放在钢台上，说他要坐明早的火车走。她继续揉面。然后她把一半面团从台面上推给他。他脱下夹克，在她旁边一起揉。"
+ },
+ "cast": [
+  "@ines",
+  "@teo"
+ ],
+ "people": {
+  "@ines": {
+   "name": "Ines",
+   "pronoun": "she",
+   "sheet": "@ines",
+   "age": "about 62",
+   "anchor": {
+    "en": "a broad-shouldered woman of about sixty, grey hair pinned up, a flour-white apron over a dark blue work dress",
+    "zh": "一个六十岁上下、肩膀宽厚的女人，灰发盘起，深蓝色工作裙外系着沾满面粉的白围裙"
+   },
+   "ref": {
+    "en": "a broad-shouldered woman of about sixty, a strong square face, grey hair pinned up, forearms dusted with flour",
+    "zh": "一个六十岁上下、肩膀宽厚的女人，方正有力的脸，灰发盘起，前臂沾着面粉"
+   },
+   "costume": {
+    "en": "a dark blue work dress with the sleeves pushed to the elbows, a white cotton apron dusted with flour, flat black work shoes",
+    "zh": "袖子挽到手肘的深蓝色工作裙，沾着面粉的白色棉围裙，黑色平底工作鞋"
+   },
+   "eyes": {
+    "en": "grey-green",
+    "zh": "灰绿色"
+   },
+   "voice": {
+    "en": "a warm sixty-year-old voice with a slight rasp",
+    "zh": "六十岁上下，温暖，带一点沙哑"
+   },
+   "speech": "English"
+  },
+  "@teo": {
+   "name": "Teo",
+   "pronoun": "he",
+   "sheet": "@teo",
+   "age": "about 33",
+   "anchor": {
+    "en": "a lean man of about thirty, dark curly hair, an ochre canvas work jacket over a grey T-shirt",
+    "zh": "一个三十岁上下的瘦削男人，深色卷发，灰色T恤外穿一件土黄色帆布工作夹克"
+   },
+   "ref": {
+    "en": "a lean man of about thirty, dark curly hair, a long face with his mother's square jaw",
+    "zh": "一个三十岁上下的瘦削男人，深色卷发，长脸，下巴和他母亲一样方正"
+   },
+   "costume": {
+    "en": "an ochre canvas work jacket over a grey T-shirt, dark jeans, worn brown boots",
+    "zh": "灰色T恤外穿一件土黄色帆布工作夹克，深色牛仔裤，磨旧的棕色靴子"
+   },
+   "eyes": {
+    "en": "dark brown",
+    "zh": "深棕色"
+   },
+   "voice": {
+    "en": "a light, slightly husky thirty-year-old voice",
+    "zh": "三十岁上下，声音偏亮，略带沙哑"
+   },
+   "speech": "English"
+  }
+ },
+ "things": {
+  "keys": {
+   "name": {
+    "en": "the shop keys",
+    "zh": "店里的钥匙"
+   },
+   "tag": {
+    "en": "the ring of shop keys",
+    "zh": "那串店铺钥匙"
+   },
+   "design": {
+    "en": "three worn brass keys on a steel ring with a round red plastic tag",
+    "zh": "一个钢圈上串着三把磨旧的黄铜钥匙，挂一块圆形红色塑料牌"
+   },
+   "scale": {
+    "en": "the ring about as wide as a palm",
+    "zh": "钥匙圈大约一个手掌宽"
+   },
+   "count": 1
+  }
+ },
+ "place": {
+  "card": "@bakery",
+  "name": {
+   "en": "the bakery kitchen",
+   "zh": "面包房的后厨"
+  },
+  "hour": "night",
+  "map": {
+   "en": "a small bakery kitchen at night: a long steel table in the middle under one hanging enamel lamp, a row of black deck ovens along the far wall, shelves of proving trays along the right wall, the back door to the yard in the left wall",
+   "zh": "夜里一间小小的面包房后厨：中间一张长长的不锈钢台，上方吊着一盏搪瓷灯，远处的墙边是一排黑色的层炉，右墙是一排放发酵盘的架子，左墙上是通往后院的后门"
+  },
+  "ground": {
+   "en": "the worn red floor tiles",
+   "zh": "磨旧的红色地砖"
+  },
+  "sound": {
+   "en": "the hum of the ovens, the slap and push of dough on steel, a dog far off in the yard",
+   "zh": "烤炉的嗡嗡声，面团在钢台上拍打推揉的声音，后院远处一只狗在叫"
+  },
+  "plan": {
+   "card_cam": [
+    0,
+    0
+   ],
+   "card_facing": 0,
+   "marks": {
+    "table": {
+     "box": [
+      [
+       -0.5,
+       3.5
+      ],
+      [
+       0.5,
+       6.0
+      ]
+     ],
+     "en": "the long steel table",
+     "zh": "长长的不锈钢台",
+     "low": true
+    },
+    "ovens": {
+     "line": [
+      [
+       -2.6,
+       8.0
+      ],
+      [
+       2.6,
+       8.0
+      ]
+     ],
+     "en": "the row of black deck ovens",
+     "zh": "那排黑色的层炉"
+    },
+    "shelves": {
+     "line": [
+      [
+       2.8,
+       2.0
+      ],
+      [
+       2.8,
+       7.0
+      ]
+     ],
+     "en": "the shelves of proving trays",
+     "zh": "放发酵盘的架子"
+    },
+    "back_door": {
+     "at": [
+      -2.8,
+      3.0
+     ],
+     "en": "the back door to the yard",
+     "zh": "通往后院的后门",
+     "exit": true
+    }
+   },
+   "spots": {
+    "table_right": {
+     "at": [
+      0.9,
+      4.8
+     ],
+     "en": "at the long steel table, on the shelf side",
+     "zh": "长不锈钢台靠架子的一侧"
+    },
+    "table_left": {
+     "at": [
+      -0.9,
+      4.8
+     ],
+     "en": "at the long steel table, on the door side",
+     "zh": "长不锈钢台靠后门的一侧"
+    }
+   }
+  },
+  "setups": {
+   "A": {
+    "en": "from the kitchen doorway toward the ovens",
+    "zh": "从厨房门口望向烤炉",
+    "card": true,
+    "facing": 0,
+    "at": [
+     0,
+     0.3
+    ],
+    "behind": {
+     "en": "the black ovens",
+     "zh": "黑色的烤炉"
+    }
+   },
+   "B": {
+    "en": "low by the back door, across the table toward the shelves",
+    "zh": "低低地在后门这一侧，越过钢台望向架子",
+    "facing": 75,
+    "at": [
+     -2.3,
+     3.8
+    ],
+    "low": true,
+    "near": [
+     {
+      "en": "the edge of the back door",
+      "zh": "后门的门边"
+     }
+    ],
+    "behind": {
+     "en": "the shelves of proving trays",
+     "zh": "放发酵盘的架子"
+    }
+   },
+   "C": {
+    "en": "beside the shelves, across the table toward the back door",
+    "zh": "在架子旁边，越过钢台望向后门",
+    "facing": -75,
+    "at": [
+     2.3,
+     3.8
+    ],
+    "near": [
+     {
+      "en": "a stack of proving trays",
+      "zh": "一叠发酵盘"
+     }
+    ],
+    "behind": {
+     "en": "the back door to the yard",
+     "zh": "通往后院的后门"
+    }
+   },
+   "D": {
+    "en": "at the near end of the table, looking along it to the ovens",
+    "zh": "在钢台靠近门口的一头，顺着台面望向烤炉",
+    "facing": 0,
+    "at": [
+     0,
+     2.4
+    ],
+    "near": [
+     {
+      "en": "a floury dough scraper on the steel",
+      "zh": "钢台上一把沾着面粉的刮板"
+     }
+    ],
+    "behind": {
+     "en": "the black ovens",
+     "zh": "黑色的烤炉"
+    }
+   }
+  },
+  "light": {
+   "key": {
+    "type": "lamp",
+    "what": {
+     "en": "the hanging enamel lamp over the table",
+     "zh": "钢台上方吊着的搪瓷灯"
+    },
+    "az": 0,
+    "el": "overhead",
+    "lands": {
+     "en": "a warm pool of light on the floury steel and the hands",
+     "zh": "一圈暖光落在沾着面粉的钢台和手上"
+    },
+    "place": {
+     "en": "low over the middle of the table",
+     "zh": "低低地吊在钢台中间的上方"
+    }
+   },
+   "second": {
+    "type": "fire_spill",
+    "phrase": {
+     "en": "the orange glow from the oven windows",
+     "zh": "烤炉小窗里透出的橙色火光"
+    }
+   },
+   "bounce": [
+    {
+     "what": {
+      "en": "the floury steel of the table",
+      "zh": "沾着面粉的不锈钢台面"
+     },
+     "material": "metal"
+    }
+   ],
+   "palette": {
+    "en": "warm amber, flour white, deep brown shadow",
+    "zh": "暖暖的橙黄色、面粉白、深棕色的阴影"
+   }
+  }
+ },
+ "want": {
+  "@teo": {
+   "en": "to leave with her blessing",
+   "zh": "想得到她的同意再走"
+  },
+  "@ines": {
+   "en": "to keep him one more night",
+   "zh": "想再留他一个晚上"
+  }
+ },
+ "hides": {
+  "@ines": {
+   "en": "that she knew he would go",
+   "zh": "她早就知道他会走"
+  }
+ },
+ "props": {
+  "keys": {
+   "holder": "@teo"
+  }
+ },
+ "blocking": {
+  "start": {
+   "@ines": {
+    "at": "table_right",
+    "faces": "table"
+   },
+   "@teo": {
+    "at": "back_door",
+    "faces": "@ines"
+   }
+  },
+  "moves": [
+   {
+    "who": "@teo",
+    "to": "table_left",
+    "t0": 2,
+    "t1": 4,
+    "how": {
+     "en": "slow steps",
+     "zh": "慢慢走"
+    }
+   }
+  ],
+  "turns": [
+   {
+    "who": "@ines",
+    "faces": "@teo",
+    "t": 13
+   }
+  ]
+ },
+ "beats": [
+  {
+   "type": "establish",
+   "who": "@ines",
+   "thing": {
+    "en": "the dough",
+    "zh": "面团"
+   },
+   "do": {
+    "en": "@ines kneads a big pale dough on the steel table, folding and pushing it with the heels of both hands; @teo stands just inside the back door, watching her",
+    "zh": "@ines 在不锈钢台上揉一大团浅色的面，用双手掌根折起、推开； @teo 站在后门里面一点，看着她"
+   },
+   "by": {
+    "en": "at 2s her hands slow on the dough, still folding it",
+    "zh": "2秒时她揉面的手慢下来，手里还折着面"
+   },
+   "why": {
+    "en": "she knows he has come to say something",
+    "zh": "她知道他是来说事的"
+   },
+   "to": "@teo",
+   "wants": {
+    "en": "to finish the dough before he speaks",
+    "zh": "想在他开口之前把这团面揉完"
+   }
+  },
+  {
+   "type": "talk",
+   "who": "@teo",
+   "thing": "keys",
+   "do": {
+    "en": "@teo stops across the table from her, the ring of shop keys in his fist",
+    "zh": "@teo 在钢台对面站定，那串店铺钥匙握在拳头里"
+   },
+   "say": {
+    "who": "@teo",
+    "line": "I'm taking the morning train.",
+    "how": {
+     "en": "tells her warmly, eyes on her hands",
+     "zh": "看着她的手，温暖地告诉她"
+    }
+   },
+   "props": {
+    "keys": {
+     "holder": null
+    }
+   },
+   "to": "@ines",
+   "by": {
+    "en": "at 5s sets the ring of shop keys down on the flour beside her hands",
+    "zh": "5秒时把那串店铺钥匙放在她手边的面粉上"
+   },
+   "why": {
+    "en": "it has to be said before she looks up",
+    "zh": "这话得在她抬头之前说完"
+   },
+   "listens": {
+    "who": "@ines",
+    "wants": {
+     "en": "to take it with a still face",
+     "zh": "想稳稳地接住这句话，脸色平静"
+    },
+    "by": {
+     "en": "her hands keep folding the dough, slower",
+     "zh": "她的手继续折面，慢了下来"
+    }
+   },
+   "force": {
+    "angle": "ots"
+   }
+  },
+  {
+   "type": "reveal",
+   "who": "@ines",
+   "thing": {
+    "en": "the dough",
+    "zh": "面团"
+   },
+   "do": {
+    "en": "she looks at the keys on the flour",
+    "zh": "她看着面粉上的钥匙"
+   },
+   "to": "@teo",
+   "by": {
+    "en": "at 10s lifts her floury hands off the dough and rests them flat on the steel",
+    "zh": "10秒时把沾着面粉的双手从面团上抬起来，平放在钢台上"
+   },
+   "why": {
+    "en": "the keys say it is already decided",
+    "zh": "钥匙说明这事已经定了"
+   },
+   "leak": {
+    "en": "at 11s her thumb presses deep into the dough, once",
+    "zh": "11秒时她的拇指深深按进面团，按了一下"
+   },
+   "force": {
+    "size": "medium",
+    "angle": "three_quarter"
+   }
+  },
+  {
+   "type": "talk",
+   "who": "@ines",
+   "peak": true,
+   "do": {
+    "en": "at 13s @ines turns to @teo and tears the dough in two",
+    "zh": "13秒时 @ines 转向 @teo，把面团撕成两半"
+   },
+   "say": {
+    "who": "@ines",
+    "line": "Then you'll knead tonight.",
+    "how": {
+     "en": "orders it briskly while she pushes the dough",
+     "zh": "一边推面团一边干脆地吩咐"
+    }
+   },
+   "to": "@teo",
+   "by": {
+    "en": "at 14s pushes half the dough across the steel to him",
+    "zh": "14秒时把一半面团从钢台上推给他"
+   },
+   "why": {
+    "en": "it is the only goodbye she knows how to give",
+    "zh": "这是她唯一会的告别"
+   },
+   "listens": {
+    "who": "@teo",
+    "wants": {
+     "en": "to see if she will stop him",
+     "zh": "想看她会不会留他"
+    },
+    "by": {
+     "en": "his eyes stay on her hands",
+     "zh": "他的目光一直落在她的手上"
+    }
+   }
+  },
+  {
+   "type": "intimate",
+   "who": "@teo",
+   "with": "@ines",
+   "do": {
+    "en": "at 17s @teo pulls off his jacket, drops it on the stool and sinks both hands into the dough across from her; they knead together",
+    "zh": "17秒时 @teo 脱下夹克扔在凳子上，双手按进她对面的面团；两人一起揉面"
+   },
+   "to": "@ines",
+   "by": {
+    "en": "at 18s matches her rhythm, fold for fold",
+    "zh": "18秒时跟上她的节奏，她折一下他也折一下"
+   },
+   "why": {
+    "en": "it is the answer his hands can give",
+    "zh": "这是他用双手给出的回答"
+   },
+   "force": {
+    "size": "medium"
+   }
+  }
+ ],
+ "end": {
+  "en": "@ines and @teo knead side by side across the steel table, the keys forgotten on the flour between them",
+  "zh": "@ines 和 @teo 隔着不锈钢台并排揉面，钥匙被遗忘在两人之间的面粉上"
+ }
+}

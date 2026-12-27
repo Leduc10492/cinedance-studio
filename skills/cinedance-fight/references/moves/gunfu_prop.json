@@ -1,0 +1,30 @@
+{
+ "prefix": "GFP",
+ "style": "Gun-fu prop contact (stage combat)",
+ "entries": [
+  {
+   "code": "GFP-W1",
+   "name": "Pistol-prop strike",
+   "kind": "weapon",
+   "move": "The hand holding the prop pistol swings it in a short arc so the grip or flat of the frame drives into the opponent's forearm or jaw, the shoulder turning in behind it.",
+   "contact": "The prop pistol frame lands as a blunt knock on the opponent's forearm or jaw.",
+   "reaction": "the head turns away with the blow, weight onto the far foot"
+  },
+  {
+   "code": "GFP-W2",
+   "name": "Rifle-butt prop strike",
+   "kind": "weapon",
+   "move": "Both hands drive the stock of the long prop forward and up in a short thrust from the hip toward the opponent's chest, the rear leg pushing the body behind it.",
+   "contact": "The butt of the prop knocks flat into the opponent's chest or shoulder.",
+   "reaction": "the chest caves back and the opponent stumbles backward, weight onto the heels"
+  },
+  {
+   "code": "GFP-W3",
+   "name": "Long-gun body strike",
+   "kind": "weapon",
+   "move": "Both hands hold the long prop horizontally and shove the barrel section forward like a bar into the opponent's chest or guard, the hips and back leg pushing through.",
+   "contact": "The body of the long prop slams across the opponent's forearms or chest.",
+   "reaction": "the opponent is driven back a few steps, weight onto the heels"
+  }
+ ]
+}

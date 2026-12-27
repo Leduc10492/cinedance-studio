@@ -1,0 +1,412 @@
+[
+ {
+  "id": "farmyard_day",
+  "kind": "exterior",
+  "place": "working farmyard in dry hill country",
+  "era": "today",
+  "hour": "at three in the afternoon in high summer",
+  "weather": "under a cloudless sky",
+  "ground": "packed earth",
+  "view": {
+   "camera": "just inside the yard gate",
+   "anchor": "the barn's near corner",
+   "run_left": "its front wall, with the sliding door",
+   "run_right": "its gable end",
+   "off": "the barn's long front wall"
+  },
+  "left": "a weathered gate post and a wire fence running into the depth, a galvanised trough, and an old red tractor under a lean-to",
+  "centre": "15 metres away, the barn of rust-brown corrugated iron, 6 metres tall at the ridge, its sliding door half open on a black doorway three metres wide with straw bales inside",
+  "right": "a white farmhouse with a shaded verandah, and a dirt track curving toward pale hills",
+  "landmarks": [
+   "the half-open barn door",
+   "the yard gate",
+   "the dirt track to the hills"
+  ],
+  "clear": "the packed earth between the gate, the trough and the barn door",
+  "clear_m": "twenty",
+  "light": {
+   "name": "the sun",
+   "source": "the hard afternoon sun",
+   "colour": "white",
+   "from": "high on the far left",
+   "covers": "it rakes across the barn's front wall so every corrugation shows a bright rib and a thin black line, and lays a hard bright slab of sun across the yard",
+   "bounce": "the sunlit earth bounces warm light under the eaves",
+   "dark": "the gable end, the long hard-edged shadow of the barn and the inside of the door"
+  },
+  "air": "heat haze softens the hills",
+  "palette": [
+   "bleached ochre",
+   "dull rust",
+   "faded red",
+   "pale sky blue"
+  ],
+  "mood": "Hot, still, quiet"
+ },
+ {
+  "id": "crossroads_night",
+  "kind": "street",
+  "place": "side-street crossroads",
+  "region": "a modern European city",
+  "era": "today",
+  "hour": "at two in the morning",
+  "weather": "the asphalt wet from rain that has just stopped",
+  "view": {
+   "camera": "on the near corner",
+   "line": "the wet side street",
+   "to": "a dark bend between parked cars",
+   "side": "the row of closed shopfronts beside it"
+  },
+  "left": "a grey five-storey block, its ground floor a closed café behind a plain grey metal shutter; at the corner, 8 metres away, a sodium streetlamp on a steel pole 6 metres tall",
+  "centre": "black wet asphalt with faded crossing stripes and a wide puddle, the street running away between parked cars",
+  "right": "a dark red brick corner building with a laundrette window, a row of white washing machines inside, bare brick and dark windows above",
+  "landmarks": [
+   "the streetlamp",
+   "the laundrette door",
+   "the crossing"
+  ],
+  "focus": "the pool of light under the streetlamp",
+  "clear": "the pavements and the crossing",
+  "clear_m": "four",
+  "light": {
+   "name": "the streetlamp",
+   "source": "the sodium streetlamp at the corner",
+   "colour": "orange-amber",
+   "quality": "small hard",
+   "from": "high on the left",
+   "covers": "its warm cone falls on the near junction and the wet asphalt carries its long broken reflection toward the camera",
+   "falloff": "it falls off within ten metres",
+   "dark": "the upper floors and the far street"
+  },
+  "air": "a faint mist from the wet road hangs in the cone",
+  "palette": [
+   "dull amber",
+   "smoky teal",
+   "slate blue",
+   "charcoal"
+  ],
+  "also_empty": [
+   "traffic"
+  ],
+  "mood": "Wet, late, still"
+ },
+ {
+  "id": "back_kitchen_dawn",
+  "kind": "room",
+  "place": "lived-in narrow kitchen at the back of a brick terraced house",
+  "region": "Sheffield, England",
+  "era": "the 1930s",
+  "hour": "at dawn in late autumn",
+  "weather": "the window misted",
+  "ground": "worn patterned lino",
+  "view": {
+   "short_wall": "end wall",
+   "long_wall": "window wall"
+  },
+  "left": "the half-glazed back door to the yard, 2 metres tall, small and dim",
+  "centre": "a small square table with a red Formica top and two wooden chairs by the corner, then the white sink under the sash window",
+  "right": "the old white gas cooker with a steel kettle",
+  "floor": "on the red table, a loaf and a blue plastic lunchbox with its lid open",
+  "landmarks": [
+   "the back door to the yard",
+   "the sash window",
+   "the lunchbox on the table"
+  ],
+  "focus": "the lunchbox",
+  "clear": "the lino between the table, the cooker and the camera",
+  "clear_m": "two",
+  "light": {
+   "name": "the window",
+   "source": "the sash window over the sink, a pale rectangle of the first dawn sky",
+   "colour": "cold blue-white",
+   "quality": "soft, low",
+   "from": "on the long wall",
+   "covers": "it falls across the draining board, the red tabletop and the lunchbox and lays a pale patch on the lino",
+   "dark": "the far end, the ceiling and the front of the cooker"
+  },
+  "air": "a thin steam from the kettle hangs under the ceiling",
+  "palette": [
+   "slate blue",
+   "faded green",
+   "dull red",
+   "warm cream"
+  ],
+  "mood": "Cold, early, quiet"
+ },
+ {
+  "id": "station_hall_dawn",
+  "kind": "hall",
+  "place": "railway station concourse under an iron and glass roof",
+  "region": "Glasgow, Scotland",
+  "era": "the 1910s",
+  "hour": "at dawn in winter",
+  "weather": "steam and smoke hanging under the roof",
+  "view": {
+   "camera": "on the raised step by the ticket hall door",
+   "short_wall": "platform-gate wall",
+   "long_wall": "arcade of iron columns"
+  },
+  "left": "the iron gates to the platforms, each 4 metres tall, half open on the dark trains beyond",
+  "centre": "a tall cast-iron clock pillar by the corner, then a wooden news kiosk with its shutters closed",
+  "right": "a row of heavy wooden benches",
+  "landmarks": [
+   "the platform gates",
+   "the clock pillar",
+   "the ticket hall door"
+  ],
+  "focus": "the clock pillar",
+  "clear": "the flagstone floor between the benches, the kiosk and the gates",
+  "clear_m": "twelve",
+  "light": {
+   "name": "the low sun",
+   "source": "the low winter sun through the glazed end of the roof",
+   "colour": "pale gold",
+   "from": "low on the far left",
+   "covers": "it cuts long diagonal shafts through the steam and lays bright bars across the flagstones",
+   "bounce": "the wet flagstones throw a dull gold bounce onto the column bases",
+   "dark": "the roof trusses, the corners and the space under the benches"
+  },
+  "air": "steam and coal smoke hang in layers under the roof and carry the shafts",
+  "palette": [
+   "soot black",
+   "pale gold",
+   "verdigris green",
+   "cold grey"
+  ],
+  "mood": "Cold, vast, waiting"
+ },
+ {
+  "id": "steamer_passage_night",
+  "kind": "passage",
+  "place": "narrow crew passage below decks of an old cargo steamer, its steel walls painted cream over rivets",
+  "era": "the 1950s",
+  "hour": "late at night",
+  "weather": "the ship rolling slowly in a calm sea",
+  "ground": "steel deck",
+  "short": "passage",
+  "view": {
+   "camera": "at the aft end of the passage, in the frame of the open bulkhead door",
+   "line": "the passage",
+   "to": "a closed steel door with a round porthole, 12 metres away",
+   "side": "the starboard wall with its row of cabin doors",
+   "other": "the port wall with its pipes and a fire hose on a reel",
+   "over": "the low ceiling of cable runs",
+   "length_m": 12,
+   "width_m": 1.1,
+   "ceiling_m": 2.1
+  },
+  "left": "the port wall of cream-painted steel, two thick pipes running along it at head height, a fire hose coiled on a red reel and a steel locker 1.8 metres tall",
+  "centre": "the passage, 1.1 metres wide and 2.1 metres high, its worn steel deck running away to the closed steel door with its round porthole at the far end",
+  "right": "the starboard wall coming toward the viewpoint, a row of steel cabin doors 1.8 metres tall with high sills, the nearest one standing half open on a dark cabin",
+  "landmarks": [
+   "the closed steel door at the far end",
+   "the half-open door of the nearest cabin",
+   "the open bulkhead door the viewpoint stands in"
+  ],
+  "focus": "the half-open door of the nearest cabin",
+  "clear": "the steel deck down the middle of the passage",
+  "clear_m": "1.1",
+  "closed": "the round porthole in the far door",
+  "light": {
+   "name": "the caged bulb",
+   "source": "a single caged bulb on the ceiling halfway along the passage",
+   "colour": "warm dim yellow",
+   "quality": "small hard",
+   "from": "on the ceiling halfway along the passage",
+   "covers": "it lays a small warm pool on the deck and the two nearest doors on each side and throws the shadow of its cage across the ceiling",
+   "dark": "both ends of the passage, the sills and the near doors"
+  },
+  "air": "a thin haze of warm engine air hangs under the ceiling",
+  "palette": [
+   "cream",
+   "rust red",
+   "dull steel grey",
+   "warm dim yellow"
+  ],
+  "mood": "Close, rolling, late"
+ },
+ {
+  "id": "pine_lake_fog",
+  "kind": "nature",
+  "place": "pine-ringed lake shore with a timber pier",
+  "region": "the Finnish lake country",
+  "era": "today",
+  "hour": "at dawn",
+  "weather": "in a dense ground fog",
+  "ground": "wet shingle",
+  "view": {
+   "camera": "on the shingle beside the root of the pier",
+   "line": "the timber pier",
+   "to": "its far end, 30 metres out in the fog",
+   "side": "the still water, flat as glass"
+  },
+  "left": "a stand of tall dark pines, 20 metres tall, fading into the fog",
+  "centre": "the grey timber pier on its posts, 1.5 metres wide, a small rowing boat tied at its end",
+  "right": "the open water and a low island of pines barely seen",
+  "landmarks": [
+   "the pier",
+   "the path down through the pines",
+   "the rowing boat"
+  ],
+  "focus": "the rowing boat",
+  "clear": "the shingle between the pines and the pier",
+  "clear_m": "eight",
+  "light": {
+   "name": "the sun",
+   "source": "the low sun, a pale disc in the fog",
+   "colour": "pale warm white",
+   "quality": "soft",
+   "from": "low over the far shore against the camera",
+   "covers": "it lays a dull gold path across the water to the pier",
+   "dark": "the pines and the near shingle"
+  },
+  "air": "the fog thickens with distance and swallows the far shore",
+  "palette": [
+   "pewter grey",
+   "dull gold",
+   "pine black",
+   "pale blue"
+  ],
+  "also_empty": [
+   "boats on the water"
+  ],
+  "mood": "Hushed, cold, waiting"
+ },
+ {
+  "id": "two_suns_shore",
+  "kind": "other_world",
+  "place": "shore",
+  "what": "a beach of black glassy sand by a still violet sea under two small suns",
+  "hour": "late in the afternoon",
+  "weather": "the air still and clear",
+  "key": "dim",
+  "ground": "beach",
+  "view": {
+   "camera": "on the dry black sand above the tide line",
+   "line": "the shoreline",
+   "to": "a low black headland",
+   "side": "the still sea"
+  },
+  "left": "the low headland of black volcanic rock, 20 metres tall and 200 metres away, with a natural archway at its tip",
+  "centre": "the wet black sand at the water's edge, glassy and smooth, a few rounded black stones on it",
+  "right": "the still violet sea, flat as glass, out to a pale horizon, and low in the sky above it two small suns close together",
+  "landmarks": [
+   "the archway in the headland",
+   "the tide line"
+  ],
+  "focus": "the wet edge of the sand",
+  "clear": "the black sand between the camera and the water",
+  "light": {
+   "name": "the brighter sun",
+   "source": "the brighter of the two suns",
+   "colour": "white",
+   "quality": "small hard",
+   "from": "low on the right",
+   "covers": "it lays a long glittering streak across the violet water toward the camera and a long shadow from every stone",
+   "dark": "the headland and the dry sand"
+  },
+  "air": "a faint salt haze softens the headland",
+  "palette": [
+   "glassy black",
+   "dusty violet",
+   "pale amber",
+   "slate"
+  ],
+  "also_empty": [
+   "creatures",
+   "structures",
+   "footprints"
+  ],
+  "mood": "Still, cold, strange"
+ },
+ {
+  "id": "lisbon_taxi",
+  "kind": "vehicle",
+  "place": "worn Lisbon taxi, a black saloon car",
+  "short": "taxi",
+  "region": "parked on a steep cobbled street",
+  "era": "from the early 2000s",
+  "hour": "at one in the morning",
+  "weather": "in a light rain",
+  "ground": "cobbles",
+  "view": {
+   "camera": "on the pavement",
+   "door": "rear door on the kerb side",
+   "across": "the rear bench",
+   "toward": "the driver's seat and the dashboard"
+  },
+  "left": "the rear bench in worn grey cloth, about 1.3 metres across, its far end by the closed rear door under the rain-streaked side window",
+  "centre": "about 1.5 metres away, the gap between the front seats with the gear lever, and beyond it the driver's seat in worn black leather under a cover of wooden beads, the thin black steering wheel and the dark dashboard",
+  "right": "close to the lens, the door pillar and the grey headrest of the front passenger seat",
+  "landmarks": [
+   "the open rear door",
+   "the driver's seat",
+   "the rain-streaked windscreen"
+  ],
+  "focus": "the driver's seat",
+  "clear": "the rear bench and the driver's seat",
+  "clear_m": "1.5",
+  "light": {
+   "name": "the streetlamp",
+   "source": "a sodium streetlamp beyond the windscreen",
+   "colour": "orange",
+   "quality": "small hard",
+   "from": "high on the left",
+   "covers": "its light falls through the wet windscreen and lays slanted bands across the driver's seat, the steering wheel and the rear bench, with the soft shadows of the raindrops",
+   "bounce": "the headrests catch a dull orange bounce",
+   "dark": "the footwells, the roof lining and the near seat back"
+  },
+  "air": "rain beads the glass and blurs the street beyond",
+  "palette": [
+   "dull sodium orange",
+   "smoky teal",
+   "charcoal",
+   "faded tan"
+  ],
+  "mood": "Wet, late, close"
+ },
+ {
+  "id": "neon_noodle_bar",
+  "kind": "street",
+  "style": "neon noir",
+  "place": "narrow alley of food stalls",
+  "region": "an old harbour district of a rainy Asian port city",
+  "era": "in the 1980s",
+  "hour": "at midnight",
+  "weather": "in a fine steady rain",
+  "ground": "wet flagstones",
+  "view": {
+   "camera": "under the eaves at the alley mouth",
+   "line": "the wet alley",
+   "to": "a far bend under hanging cables",
+   "side": "the row of shuttered stalls"
+  },
+  "left": "a noodle stall under a tin awning, 3 metres deep, its counter stacked with stools and bowls, steam rising from a covered pot",
+  "centre": "the narrow alley, 3 metres wide, its flagstones shining, puddles reflecting the colour",
+  "right": "shuttered stall fronts under a tangle of cables, and one deep magenta neon tube bent along the edge of an awning, 4 metres up",
+  "landmarks": [
+   "the alley mouth",
+   "the noodle stall counter",
+   "the far bend"
+  ],
+  "focus": "the noodle stall counter",
+  "clear": "the flagstones between the stall, the shutters and the camera",
+  "clear_m": "three",
+  "light": {
+   "name": "the neon tube",
+   "source": "the magenta neon tube along the awning",
+   "colour": "deep magenta",
+   "quality": "soft-edged",
+   "from": "high on the right",
+   "covers": "it washes the wet flagstones, the stall counter and the steam in magenta and lays long trembling reflections in the puddles",
+   "dark": "the far alley, the upper walls and the eaves"
+  },
+  "air": "rain and steam hang in the neon and soften every edge",
+  "palette": [
+   "deep magenta",
+   "electric teal",
+   "ink blue",
+   "warm black"
+  ],
+  "mood": "Wet, electric, lonely"
+ }
+]

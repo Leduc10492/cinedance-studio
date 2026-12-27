@@ -1,0 +1,70 @@
+{
+ "prefix": "HF",
+ "style": "HEMA longsword and dagger (Italian tradition)",
+ "entries": [
+  {
+   "code": "HF-W1",
+   "name": "Descending strike (Colpo fendente)",
+   "kind": "weapon",
+   "move": "The longsword falls diagonally from above the head down toward the opponent's head and shoulder line, the rear foot stepping through to drive the arms.",
+   "contact": "The edge meets the opponent's raised blade in a high cross.",
+   "reaction": "The opponent's arms buckle downward and their knees bend under the impact."
+  },
+  {
+   "code": "HF-W2",
+   "name": "Rising strike (Colpo sottano)",
+   "kind": "weapon",
+   "move": "The longsword swings up from below the knee on a diagonal line toward the opponent's hands and arms, the hips rising behind it.",
+   "contact": "The edge knocks up into the opponent's sword or hilt from underneath.",
+   "reaction": "The opponent's blade is flung upward and their weight rocks back onto the heels."
+  },
+  {
+   "code": "HF-W3",
+   "name": "Middle strike (Colpo mezano)",
+   "kind": "weapon",
+   "move": "The longsword swings horizontally at waist to head height across the opponent's line, the shoulders and hips turning fully behind it.",
+   "contact": "The edge lands across the opponent's blade, beating it sideways.",
+   "reaction": "The opponent's sword is carried to the side and their torso turns with it, weight on the far foot."
+  },
+  {
+   "code": "HF-W4",
+   "name": "Thrust (La punta)",
+   "kind": "weapon",
+   "move": "The longsword's point drives straight forward at the opponent's chest or face from a low or middle guard as the front foot lunges.",
+   "contact": "The point is caught or deflected on the opponent's crossed blade.",
+   "reaction": "The opponent's chest pulls back and weight shifts onto the rear foot."
+  },
+  {
+   "code": "HF-W5",
+   "name": "Pommel strike",
+   "kind": "weapon",
+   "move": "At close range the hands drive the longsword's pommel straight forward into the opponent's face, the blade held vertical and the body stepping in behind it.",
+   "contact": "The round pommel thumps against the cheek or jaw as blunt contact.",
+   "reaction": "The head snaps sideways and back, weight staggering onto the heels."
+  },
+  {
+   "code": "HF-W6",
+   "name": "Descending dagger attack (Dagger fendente)",
+   "kind": "weapon",
+   "move": "The dagger hand raises the blade overhead in an icepick grip and drives it down toward the opponent's collarbone line as the body steps in.",
+   "contact": "The defender's crossed forearms or own dagger stop the descending wrist before the blade arrives.",
+   "reaction": "The defender's arms brace upward under the wrist and their knees bend, weight sinking."
+  },
+  {
+   "code": "HF-W7",
+   "name": "Crosswise dagger attack (Dagger mezano)",
+   "kind": "weapon",
+   "move": "The dagger swings horizontally across at chest height from the outside, the shoulder and hips turning behind it.",
+   "contact": "The defender's forearm or blade blocks the attacking wrist mid-arc.",
+   "reaction": "The defender's torso leans away from the arc, weight onto the far foot."
+  },
+  {
+   "code": "HF-W8",
+   "name": "Rising dagger attack (Dagger upward attack)",
+   "kind": "weapon",
+   "move": "The dagger rises from below the waist in an underhand line toward the opponent's midsection, the body stepping forward to lift it.",
+   "contact": "The defender's crossed hands catch the attacking wrist low and stop it short.",
+   "reaction": "The defender's hips pull back and the chest folds forward over the block."
+  }
+ ]
+}

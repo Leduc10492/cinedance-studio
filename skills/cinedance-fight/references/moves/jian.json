@@ -1,0 +1,70 @@
+{
+ "prefix": "JN",
+ "style": "Wushu straight sword (jian)",
+ "entries": [
+  {
+   "code": "JN-W1",
+   "name": "Straight thrust (Ci jian)",
+   "kind": "weapon",
+   "move": "The sword hand drives the jian point straight forward at chest height, the arm extending into a line with the blade as the front foot steps into a bow stance.",
+   "contact": "The point meets the opponent's blade or guard and is deflected along it.",
+   "reaction": "The opponent's torso pulls back and weight drops onto the rear leg."
+  },
+  {
+   "code": "JN-W2",
+   "name": "Rising slice (Liao jian)",
+   "kind": "weapon",
+   "move": "The jian swings up from below the hip on a vertical arc, the edge leading toward the opponent's wrist, as the body steps forward and rises.",
+   "contact": "The edge knocks up into the opponent's blade or hand guard from underneath.",
+   "reaction": "The opponent's weapon is lifted out of line and their weight rocks onto the heels."
+  },
+  {
+   "code": "JN-W3",
+   "name": "Point tap (Dian jian)",
+   "kind": "weapon",
+   "move": "The wrist snaps the jian's tip sharply downward from a raised blade toward the opponent's wrist, the arm staying still and the body settling.",
+   "contact": "The tip taps down onto the opponent's blade or hand guard.",
+   "reaction": "The opponent's sword hand drops and twitches back toward the body."
+  },
+  {
+   "code": "JN-W4",
+   "name": "Chopping strike (Pi jian)",
+   "kind": "weapon",
+   "move": "The jian rises overhead and falls on a vertical line toward the opponent's head, the arm and blade forming one long line as the front foot steps in.",
+   "contact": "The edge meets the opponent's raised blade overhead.",
+   "reaction": "The opponent's arms brace upward and their knees bend under the weight."
+  },
+  {
+   "code": "JN-W5",
+   "name": "Flicking upward strike (Beng jian)",
+   "kind": "weapon",
+   "move": "The wrist snaps the jian's tip sharply upward from a level blade toward the opponent's wrist, the arm sinking slightly behind it.",
+   "contact": "The tip flicks up against the underside of the opponent's blade or guard.",
+   "reaction": "The opponent's sword hand jerks upward and away."
+  },
+  {
+   "code": "JN-T1",
+   "name": "Hanging parry (Gua jian)",
+   "kind": "defence",
+   "move": "The jian turns tip down and swings back along the body, the flat of the blade sweeping the attacking blade aside past the shoulder as the waist turns away.",
+   "contact": "The flat meets the incoming blade and carries it past the body.",
+   "reaction": "The attacker's weapon slides off line and their weight overshoots forward."
+  },
+  {
+   "code": "JN-T2",
+   "name": "Intercepting block (Jie jian)",
+   "kind": "defence",
+   "move": "The jian moves forward and slightly across into the path of the opponent's arm or blade, stopping it short with the edge before it develops.",
+   "contact": "The edge meets the opponent's blade or sword wrist guard early in its path.",
+   "reaction": "The opponent's attack stalls and their arm recoils toward the body."
+  },
+  {
+   "code": "JN-W6",
+   "name": "Wrist flower (Jian wan hua)",
+   "kind": "weapon",
+   "move": "The wrist circles the jian in figure eights on both sides of the forearm, the blade drawing two vertical rings while the body steps forward.",
+   "contact": "",
+   "reaction": "The opponent hesitates and gives ground, weight on the rear foot."
+  }
+ ]
+}

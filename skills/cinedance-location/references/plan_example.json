@@ -1,0 +1,35 @@
+{
+  "card": "@kitchen",
+  "name": "the narrow back kitchen",
+  "hour": "dawn",
+  "exterior": false,
+  "map": "a narrow 1930s back kitchen in Sheffield at dawn, seen from one corner into the far corner on the left third: the short wall with the half-glazed back door runs off to the left; the long window wall runs toward the camera on the right, with the red Formica table and two wooden chairs by the far corner, the white sink under the sash window, and the old white gas cooker nearest, at the right edge",
+  "plan": {
+    "card_cam": [0, 0],
+    "card_facing": 0,
+    "ceiling_m": 2.5,
+    "marks": {
+      "door_wall": {"line": [[-1.4, 4.8], [-3.1, 3.1]], "en": "the short wall with the back door"},
+      "window_wall": {"line": [[-1.4, 4.8], [1.7, 1.7]], "en": "the long window wall with the sink and the cooker"},
+      "back_door": {"at": [-2.3, 3.9], "en": "the half-glazed back door to the yard", "exit": true, "opening": true},
+      "window": {"at": [0.3, 3.1], "en": "the sash window over the sink", "opening": true},
+      "sink": {"at": [0.1, 2.9], "r": 0.4, "en": "the white sink"},
+      "cooker": {"at": [1.1, 1.9], "r": 0.4, "en": "the old white gas cooker"},
+      "table": {"box": [[-1.6, 3.5], [-0.8, 4.3]], "en": "the red Formica table", "low": true}
+    },
+    "spots": {
+      "table_door_side": {"at": [-1.9, 3.5], "en": "at the red table, on the back-door side"},
+      "table_sink_side": {"at": [-0.6, 3.3], "en": "at the red table, on the sink side"},
+      "back_door": {"at": [-2.4, 3.3], "en": "at the back door"}
+    }
+  },
+  "setups": {
+    "A": {"en": "in the corner across from the red table, looking diagonally into the far corner", "at": [0, 0], "facing": 0, "card": true},
+    "B": {"en": "by the back door, across the room toward the cooker", "at": [-2.6, 3.2], "facing": 110, "near": ["the edge of the back door"]},
+    "C": {"en": "by the cooker, along the window wall toward the red table", "at": [0.8, 1.3], "facing": -40, "near": ["the steel kettle on the cooker"]}
+  },
+  "light": {
+    "key": {"type": "window", "what": "the sash window over the sink, the first dawn sky", "az": 45, "el": "low", "lands": "a pale cold light on the draining board, the red tabletop and the lunchbox, and a pale patch on the lino", "place": "over the sink on the long window wall"},
+    "palette": "slate blue, faded green, dull red, warm cream"
+  }
+}

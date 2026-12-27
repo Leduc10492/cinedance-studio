@@ -1,0 +1,70 @@
+{
+ "prefix": "GF",
+ "style": "Gun-fu (stage combat)",
+ "entries": [
+  {
+   "code": "GF-W1",
+   "name": "Gunshot moment",
+   "kind": "weapon",
+   "move": "The shooter extends the prop pistol at arm's length, sights along it and fires into cover, the muzzle flash bursting and the hands absorbing a short kick of recoil.",
+   "contact": "The shots spark off a wall, a car door or a pillar.",
+   "reaction": "the opponent ducks behind cover, weight dropping low"
+  },
+  {
+   "code": "GF-W2",
+   "name": "Two-gun prop work",
+   "kind": "weapon",
+   "move": "The fighter holds a prop pistol in each hand and swings them to cover two directions at once, arms crossing and uncrossing as the body turns between opponents.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "GF-W3",
+   "name": "Gun-to-hands transition",
+   "kind": "weapon",
+   "move": "The fighter drops or tosses the empty prop gun aside and closes the distance in the same beat, the hands coming up into a fighting guard.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "GF-W4",
+   "name": "Hands-to-gun transition",
+   "kind": "weapon",
+   "move": "In the middle of the hand-to-hand exchange the fighter traps the opponent's arm with one hand and draws the prop pistol with the other, bringing it up on target.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "GF-W5",
+   "name": "Prop gun hand switch",
+   "kind": "weapon",
+   "move": "The fighter passes the prop pistol from one hand to the other behind the back or across the chest while turning, so it comes up ready in the new hand.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "GF-W6",
+   "name": "Empty-gun reaction",
+   "kind": "weapon",
+   "move": "The shooter squeezes the trigger, the prop clicks dry, and the fighter glances at the gun for a beat before flipping it in the hand to hold it as a club.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "GF-W7",
+   "name": "Reload beat",
+   "kind": "weapon",
+   "move": "The fighter drops the empty magazine, slaps a fresh one into the grip with the off hand and racks the slide, all while stepping toward cover.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "GF-W8",
+   "name": "Sword-and-gun exchange",
+   "kind": "weapon",
+   "move": "The fighter holds a sword in one hand and a prop pistol in the other, using the blade to beat aside the opponent's blade while the gun arm stays tucked and ready.",
+   "contact": "The sword clashes against the opponent's blade.",
+   "reaction": "the opponent's blade is driven wide, weight shifting onto the back leg"
+  }
+ ]
+}

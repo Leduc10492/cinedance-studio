@@ -1,0 +1,4 @@
+interface:
+  display_name: CineDance · 长镜头拼接
+  short_description: 测量重叠段，拼接与检查多段一镜到底
+  default_prompt: 使用 cinedance-longtake。检查这两段续拍素材的重叠区，测量接缝并另存拼接结果。

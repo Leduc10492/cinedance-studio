@@ -1,0 +1,134 @@
+{
+ "prefix": "KD",
+ "style": "Kendo",
+ "entries": [
+  {
+   "code": "KD-W1",
+   "name": "Head strike (men-uchi)",
+   "kind": "weapon",
+   "move": "The shinai rises overhead with both hands and snaps straight down onto the top of the opponent's helmet, the right foot stamping forward and the left foot snapping up behind.",
+   "contact": "The shinai lands with a sharp crack on the top of the head protector.",
+   "reaction": "The head dips under the impact and the opponent's guard sinks."
+  },
+  {
+   "code": "KD-W2",
+   "name": "Wrist strike (kote-uchi)",
+   "kind": "weapon",
+   "move": "The shinai makes a small quick lift and drops onto the opponent's right forearm guard, the fencer stepping in with a stamp as the tip snaps down.",
+   "contact": "The shinai lands on the padded right wrist guard.",
+   "reaction": "The opponent's sword hand jolts down and his tip drops off the center."
+  },
+  {
+   "code": "KD-W3",
+   "name": "Body strike (do-uchi)",
+   "kind": "weapon",
+   "move": "As the opponent raises his arms, the shinai swings diagonally down onto the right side of his chest armour while the striker steps past him on the right.",
+   "contact": "The shinai slaps across the side of the breastplate.",
+   "reaction": "The opponent's raised arms freeze and his body turns slightly away."
+  },
+  {
+   "code": "KD-W4",
+   "name": "Throat thrust (tsuki)",
+   "kind": "weapon",
+   "move": "The fencer drives the shinai straight forward point-first with both arms extended, hips pushing in, to the padded throat flap of the opponent's helmet.",
+   "contact": "The shinai tip lands on the throat guard of the helmet.",
+   "reaction": "The head and shoulders are driven straight back, weight onto the heels."
+  },
+  {
+   "code": "KD-W5",
+   "name": "Pre-emptive wrist strike (debana-kote)",
+   "kind": "weapon",
+   "move": "The instant the opponent starts to lift his shinai for a head strike, the fencer snaps a small strike down onto his rising right wrist.",
+   "contact": "The shinai lands on the wrist guard just as the opponent's arms begin to rise.",
+   "reaction": "The opponent's attack stalls mid-lift and his hands drop."
+  },
+  {
+   "code": "KD-W6",
+   "name": "Pre-emptive head strike (debana-men)",
+   "kind": "weapon",
+   "move": "As the opponent begins to step in, the fencer launches first, beating him to the line with a straight head strike down the center.",
+   "contact": "The shinai lands on the top of the helmet at the start of the opponent's step.",
+   "reaction": "The opponent's forward motion is stopped short, his head dipping."
+  },
+  {
+   "code": "KD-W7",
+   "name": "Wrist then head (kote-men)",
+   "kind": "weapon",
+   "move": "The fencer strikes the right wrist guard, and as the opponent's tip drops, steps on and lifts straight into a head strike.",
+   "contact": "Two cracks: first on the wrist guard, then on the top of the helmet.",
+   "reaction": "The guard drops on the first strike and the head dips on the second."
+  },
+  {
+   "code": "KD-W8",
+   "name": "Wrist then body (kote-do)",
+   "kind": "weapon",
+   "move": "The fencer strikes the wrist guard, and as the opponent lifts his arms in response, swings the shinai across the side of the breastplate while moving past.",
+   "contact": "The shinai lands on the wrist guard, then slaps across the side of the breastplate.",
+   "reaction": "The opponent's arms rise and his torso turns away from the second strike."
+  },
+  {
+   "code": "KD-W9",
+   "name": "Double head strike (men-men)",
+   "kind": "weapon",
+   "move": "The fencer delivers a head strike and, as the opponent blocks or retreats, immediately lifts and strikes the head again while pressing forward.",
+   "contact": "Two strikes land on the top of the helmet in quick succession.",
+   "reaction": "The opponent's head dips and he backs off under the pressure."
+  },
+  {
+   "code": "KD-W10",
+   "name": "Thrust then head (tsuki-men)",
+   "kind": "weapon",
+   "move": "The fencer drives a thrust to the throat guard, and as the opponent moves his tip to cover, lifts straight into a head strike.",
+   "contact": "The tip lands on the throat guard, then the shinai cracks onto the helmet.",
+   "reaction": "The opponent's head snaps back, then dips under the second strike."
+  },
+  {
+   "code": "KD-W11",
+   "name": "Wrist, head, body combination (kote-men-do)",
+   "kind": "weapon",
+   "move": "The fencer chains three strikes in one forward rush, wrist guard, then head, then a sweeping body strike as he moves past the opponent.",
+   "contact": "Three hits land in sequence on the wrist guard, the helmet and the side of the breastplate.",
+   "reaction": "The opponent's guard collapses and his body turns away."
+  },
+  {
+   "code": "KD-D1",
+   "name": "Repeated striking drill (kiri-kaeshi)",
+   "kind": "drill",
+   "move": "The fencer strikes a central head strike, then advances and retreats with a rapid alternating series of left and right diagonal head strikes onto the partner's raised shinai.",
+   "contact": "The shinai meets the receiver's held shinai on each side.",
+   "reaction": ""
+  },
+  {
+   "code": "KD-W12",
+   "name": "Wrist slip to head (kote-nuki-men)",
+   "kind": "weapon",
+   "move": "As the opponent strikes at the wrist, the fencer lifts his own hands up out of the way so the shinai slips by underneath, then brings his shinai straight down onto the head.",
+   "contact": "The shinai lands on the top of the helmet after the evasion.",
+   "reaction": "The opponent's strike hits empty air and his head dips under the counter."
+  },
+  {
+   "code": "KD-W13",
+   "name": "Head slip to body (men-nuki-do)",
+   "kind": "weapon",
+   "move": "As the opponent lunges in with a head strike, the fencer ducks and steps diagonally past him, sweeping the shinai across the side of his breastplate.",
+   "contact": "The shinai slaps across the side of the breastplate as the fencer moves past.",
+   "reaction": "The opponent's strike falls through empty air and his body continues forward."
+  },
+  {
+   "code": "KD-W14",
+   "name": "Wrist deflect to head (kote-suriage-men)",
+   "kind": "weapon",
+   "move": "The fencer scoops his shinai upward along the opponent's incoming wrist strike, knocking it aside, and in the same arc drops onto the head.",
+   "contact": "The shinai first deflects the opponent's shinai, then lands on the helmet.",
+   "reaction": "The opponent's shinai flies off line and his head dips under the counter."
+  },
+  {
+   "code": "KD-W15",
+   "name": "Head deflect to head (men-suriage-men)",
+   "kind": "weapon",
+   "move": "As the opponent's shinai comes down for the head, the fencer slides his own shinai up along it to knock it off line, then strikes straight down onto the head.",
+   "contact": "The shinai deflects the opponent's shinai upward, then lands on the top of the helmet.",
+   "reaction": "The opponent's sword slides off to the side and his head dips under the strike."
+  }
+ ]
+}

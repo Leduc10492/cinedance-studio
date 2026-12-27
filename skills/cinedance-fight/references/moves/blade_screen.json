@@ -1,0 +1,78 @@
+{
+ "prefix": "BL",
+ "style": "Swords and blades (stage combat)",
+ "entries": [
+  {
+   "code": "BL-W1",
+   "name": "Vertical downward cut",
+   "kind": "weapon",
+   "move": "The sword lifts overhead in both hands and comes straight down the centre line as the front foot steps in and the hips drop, aimed at the opponent's raised blade.",
+   "contact": "Edge meets the opponent's horizontal blade above the head with a ringing clash.",
+   "reaction": "The opponent's arms buckle under the weight and the knees bend, weight sinking straight down."
+  },
+  {
+   "code": "BL-W2",
+   "name": "Diagonal downward cut",
+   "kind": "weapon",
+   "move": "The blade swings from high over the right shoulder down across the body to the left hip, the hips turning and the rear foot pivoting behind it, into the opponent's guarding blade.",
+   "contact": "The edge slams diagonally into the opponent's blade held at shoulder height.",
+   "reaction": "The opponent's blade is driven down and aside, the body twisting with it onto the far foot."
+  },
+  {
+   "code": "BL-W3",
+   "name": "Diagonal rising cut",
+   "kind": "weapon",
+   "move": "The blade sweeps up from low beside the knee diagonally across to the opposite shoulder, the legs driving up out of a crouch behind it, into the opponent's lowered blade.",
+   "contact": "The rising edge strikes the underside of the opponent's blade and lifts it.",
+   "reaction": "The opponent's blade and arms are thrown upward, chest opening, weight onto the heels."
+  },
+  {
+   "code": "BL-W4",
+   "name": "Horizontal cut",
+   "kind": "weapon",
+   "move": "The blade swings flat across at waist or shoulder height, the hips and shoulders unwinding together and the rear foot pivoting, into the opponent's vertical blocking blade.",
+   "contact": "The edge clangs flat against the opponent's upright blade from the side.",
+   "reaction": "The opponent is shoved sideways a half-step, weight onto the outside foot."
+  },
+  {
+   "code": "BL-W5",
+   "name": "Reverse backhand cut",
+   "kind": "weapon",
+   "move": "The blade returns along the same line it came, turning over at the end of a cut and whipping back across the body on a backhand, the shoulders reversing behind it toward the opponent's blade.",
+   "contact": "The back-swing edge strikes the opponent's blade on the opposite side.",
+   "reaction": "The opponent's guard is jarred back the other way, the body swaying with it."
+  },
+  {
+   "code": "BL-W6",
+   "name": "Drawing slice",
+   "kind": "weapon",
+   "move": "The blade, already resting against the opponent's blade, is drawn back along it toward the body as the rear foot steps away, the arms pulling the edge in a long sliding line.",
+   "contact": "The edge grinds along the opponent's blade with a long scraping sound.",
+   "reaction": "The opponent's blade is dragged off line and they stumble a step forward following it."
+  },
+  {
+   "code": "BL-W7",
+   "name": "Straight thrust",
+   "kind": "weapon",
+   "move": "The point drives straight forward from chest height as the front foot lunges and the rear leg straightens, the arm extending fully behind it toward the opponent's guard.",
+   "contact": "The point is caught and turned aside by the opponent's blade in a sliding clash.",
+   "reaction": "The opponent turns sideways off the line, weight shifting onto the rear foot."
+  },
+  {
+   "code": "BL-W8",
+   "name": "Hilt strike",
+   "kind": "weapon",
+   "move": "In a bind at close range, the sword hand drives the cross-guard and grip forward and across in a short punch, the shoulder stepping in behind it, into the opponent's sword arm.",
+   "contact": "The hilt thumps into the opponent's forearm or upper arm.",
+   "reaction": "The opponent's sword arm is jammed back and the shoulder turns away."
+  },
+  {
+   "code": "BL-W9",
+   "name": "Pommel strike",
+   "kind": "weapon",
+   "move": "From a bind, the sword hand snaps the pommel forward in a short straight punch, the hips turning in behind it, into the opponent's guard or shoulder.",
+   "contact": "The pommel knocks into the opponent's forearm, shoulder or upper chest.",
+   "reaction": "The opponent's head and shoulders jolt back, weight onto the rear foot."
+  }
+ ]
+}

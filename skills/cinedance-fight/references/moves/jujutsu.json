@@ -1,0 +1,230 @@
+{
+ "prefix": "JJ",
+ "style": "Japanese Jujutsu",
+ "entries": [
+  {
+   "code": "JJ-H1",
+   "name": "Hand strike (atemi, tsuku)",
+   "kind": "strike",
+   "move": "The lead hand shoots straight out from the guard toward the opponent's face or ribs, hips turning in behind it, as a short distracting blow that opens the way for a grip or throw.",
+   "contact": "Fist or palm meets the face or the floating ribs in a short sharp hit.",
+   "reaction": "The head jerks back and the eyes close, weight rocking onto the heels."
+  },
+  {
+   "code": "JJ-K1",
+   "name": "Kick strike (atemi, keru)",
+   "kind": "kick",
+   "move": "From a planted support leg the other knee lifts and the foot snaps out at the opponent's shin, knee or belly, then drops back under the hips to set up a grip.",
+   "contact": "The ball or sole of the foot meets the shin, knee or stomach.",
+   "reaction": "The struck leg buckles or the torso folds forward, weight tipping onto the front foot."
+  },
+  {
+   "code": "JJ-G1",
+   "name": "Rear hold (ushiro-dori)",
+   "kind": "control",
+   "move": "The attacker steps in from behind and wraps both arms around the opponent's chest and upper arms, chest pressed to the back, hips low and close.",
+   "contact": "Both arms lock around the chest and upper arms from behind, hands clasped at the sternum.",
+   "reaction": "The shoulders hunch and the arms pin to the sides, weight pulled back onto the heels."
+  },
+  {
+   "code": "JJ-G2",
+   "name": "Fallen-tree drop (kuchiki-taoshi)",
+   "kind": "throw",
+   "move": "One hand scoops behind the opponent's heel and lifts it while the other hand and the shoulder drive into the chest, tipping the upright body back like a felled log.",
+   "contact": "One hand cups behind the heel, the other palm drives the chest or shoulder.",
+   "reaction": "The body topples straight backward as one stiff piece, arms flying out, landing flat on the back."
+  },
+  {
+   "code": "JJ-G3",
+   "name": "Bent-arm entanglement (ude-garami)",
+   "kind": "control",
+   "move": "Both of the attacker's hands lock in a figure-four around the opponent's bent arm, one gripping the wrist and the other threading under the elbow, then the forearm is cranked toward the shoulder.",
+   "contact": "Figure-four grip around the wrist and above the elbow, levering the shoulder.",
+   "reaction": "The shoulder rolls to follow the lever and the body turns face down, free hand slapping a tap."
+  },
+  {
+   "code": "JJ-H2",
+   "name": "Knife-hand strike (shuto-uchi)",
+   "kind": "strike",
+   "move": "The open hand chambers by the ear and whips in a flat or downward arc, edge of the palm leading, at the side of the neck or the collarbone, hips turning into it.",
+   "contact": "The little-finger edge of the open palm chops the side of the neck or the collarbone.",
+   "reaction": "The head tilts away from the chop and the shoulder drops, knees dipping."
+  },
+  {
+   "code": "JJ-H3",
+   "name": "Hammerfist strike (tettsui-uchi)",
+   "kind": "strike",
+   "move": "The clenched fist rises and falls in a short arc like a hammer, bottom of the fist leading, onto the opponent's collarbone, temple or a gripping forearm.",
+   "contact": "The bottom of the fist hits the collarbone, temple or forearm.",
+   "reaction": "The struck shoulder sinks and the grip springs open, head ducking away."
+  },
+  {
+   "code": "JJ-H4",
+   "name": "Straight fist punch (seiken-zuki)",
+   "kind": "strike",
+   "move": "The fist drives straight out from the hip or guard along the center line to the solar plexus or face, rotating knuckles-up at the end, the hip pushing forward behind it.",
+   "contact": "The two front knuckles land on the solar plexus or the face.",
+   "reaction": "The torso folds forward around the fist or the head snaps back, weight onto the heels."
+  },
+  {
+   "code": "JJ-K2",
+   "name": "Front kick (mae-geri)",
+   "kind": "kick",
+   "move": "The rear knee lifts high in front of the chest and the foot snaps straight forward into the opponent's stomach, toes pulled back, then recoils to the knee.",
+   "contact": "The ball of the foot lands in the stomach or groin line.",
+   "reaction": "The body jackknifes forward, hands dropping to the belly, stepping back one pace."
+  },
+  {
+   "code": "JJ-K3",
+   "name": "Side kick (yoko-geri)",
+   "kind": "kick",
+   "move": "The knee chambers across the body and the leg thrusts straight out sideways, heel and blade of the foot leading, into the opponent's ribs or knee as the hips turn side-on.",
+   "contact": "The heel and outer edge of the foot drive into the ribs or the side of the knee.",
+   "reaction": "The body is shoved sideways off its stance, the struck knee folding."
+  },
+  {
+   "code": "JJ-H5",
+   "name": "Palm-heel strike (teisho-uchi)",
+   "kind": "strike",
+   "move": "The open hand drives forward with the fingers bent back, heel of the palm leading, up under the opponent's chin or into the nose, the rear leg pushing the hip in behind it.",
+   "contact": "The heel of the palm lands under the chin or on the nose.",
+   "reaction": "The chin tips up and the head snaps back, weight rocking onto the heels."
+  },
+  {
+   "code": "JJ-H6",
+   "name": "Elbow strike (empi-uchi)",
+   "kind": "strike",
+   "move": "The arm folds tight and the point of the elbow swings forward or sideways at head height into the opponent's jaw or ribs, the whole torso turning behind it.",
+   "contact": "The point of the elbow hits the jaw, cheek or ribs.",
+   "reaction": "The head whips sideways with the elbow and the body sags toward that side."
+  },
+  {
+   "code": "JJ-H7",
+   "name": "Spear-hand strike (nukite)",
+   "kind": "strike",
+   "move": "The stiff open hand with fingertips aligned shoots straight forward like a spear toward the opponent's throat hollow or solar plexus, shoulder extending behind it.",
+   "contact": "The aligned fingertips jab the solar plexus or the throat hollow.",
+   "reaction": "The chest caves in and the chin drops, body flinching back half a step."
+  },
+  {
+   "code": "JJ-H8",
+   "name": "One-knuckle punch (ippon-ken)",
+   "kind": "strike",
+   "move": "The fist closes with the middle knuckle of the index finger jutting forward and drives in a short straight line at a pressure point under the ribs or beside the nose.",
+   "contact": "A single raised knuckle digs into a point under the ribs or on the face.",
+   "reaction": "The body twists away from the point of pain, shoulder jerking up."
+  },
+  {
+   "code": "JJ-K4",
+   "name": "Back kick (ushiro-geri)",
+   "kind": "kick",
+   "move": "The kicker turns the back to the opponent, looks over the shoulder and thrusts the heel straight backward into the opponent's stomach or chest.",
+   "contact": "The heel drives into the stomach or chest.",
+   "reaction": "The body is launched backward, bent at the waist, feet skidding."
+  },
+  {
+   "code": "JJ-H9",
+   "name": "Rising backfist to the face (uraken shomen-uchi)",
+   "kind": "strike",
+   "move": "The fist travels a short upward arc from the chest and flicks out, back of the knuckles leading, into the front of the opponent's face, elbow staying low.",
+   "contact": "The back of the two front knuckles flicks the nose or the bridge of the face.",
+   "reaction": "The head snaps up and back, eyes shutting."
+  },
+  {
+   "code": "JJ-H10",
+   "name": "Backfist strike (uraken-uchi)",
+   "kind": "strike",
+   "move": "The bent arm unfolds outward from the elbow and the back of the fist whips in a horizontal arc to the opponent's temple, snapping back at once.",
+   "contact": "The back of the knuckles strikes the temple or the cheek.",
+   "reaction": "The head turns sharply away from the strike, one shoulder dipping."
+  },
+  {
+   "code": "JJ-K5",
+   "name": "Low snap kick (kin-geri)",
+   "kind": "kick",
+   "move": "The front leg snaps up from the knee in a short low arc, instep leading, to the opponent's groin or inner thigh, then drops straight back to the floor.",
+   "contact": "The instep slaps up into the groin or the inner thigh.",
+   "reaction": "The knees knock together and the body folds forward, hands dropping."
+  },
+  {
+   "code": "JJ-K6",
+   "name": "Cutting stamp kick (fumikiri)",
+   "kind": "kick",
+   "move": "The knee lifts and the foot drives down and forward at a slant, edge of the foot leading, onto the opponent's front knee or shin.",
+   "contact": "The outer edge of the foot chops down onto the knee or the shin.",
+   "reaction": "The struck knee buckles inward and the weight collapses onto that leg."
+  },
+  {
+   "code": "JJ-H11",
+   "name": "Flat-fist strike (hiraken-uchi)",
+   "kind": "strike",
+   "move": "The fingers fold only at the middle joints into a flat fist and the hand drives straight forward into the opponent's throat line or upper lip.",
+   "contact": "The flat row of middle knuckles hits the upper lip or the base of the throat.",
+   "reaction": "The head pulls back and the chin tucks, body flinching away."
+  },
+  {
+   "code": "JJ-H12",
+   "name": "Ridge-hand strike (haito-uchi)",
+   "kind": "strike",
+   "move": "The open hand swings in a wide inward arc with the thumb tucked, inner edge of the palm leading, into the side of the opponent's neck or jaw, hips turning with it.",
+   "contact": "The thumb-side edge of the open hand strikes the side of the neck or the jaw.",
+   "reaction": "The head rocks sideways away from the arc and the knees dip."
+  },
+  {
+   "code": "JJ-K7",
+   "name": "Roundhouse kick (mawashi-geri)",
+   "kind": "kick",
+   "move": "The rear knee lifts out to the side and the support foot pivots as the leg sweeps a horizontal arc, instep or ball of the foot leading, into the opponent's ribs or head.",
+   "contact": "The instep or ball of the foot slaps into the ribs, thigh or head.",
+   "reaction": "The body bends sideways around the kick and the weight shifts onto the far leg."
+  },
+  {
+   "code": "JJ-K8",
+   "name": "Inside crescent kick (uchi mikazuki-geri)",
+   "kind": "kick",
+   "move": "The straight leg swings up from the outside in a crescent arc across the body, sole leading, sweeping the opponent's guard or face from outside to inside.",
+   "contact": "The sole of the foot slaps the arm or the side of the face.",
+   "reaction": "The guarding arm is knocked across the chest and the head turns with it."
+  },
+  {
+   "code": "JJ-H13",
+   "name": "Bear-paw strike (kumade-uchi)",
+   "kind": "strike",
+   "move": "The hand curls into a paw with the fingers bent at the middle joints and swats forward or down, palm heel and finger pads leading, at the opponent's face or ear.",
+   "contact": "Palm heel and curled fingers slap the face or ear.",
+   "reaction": "The head jerks sideways and the eyes squeeze shut."
+  },
+  {
+   "code": "JJ-K9",
+   "name": "Heel roundhouse kick (kakato mawashi-geri)",
+   "kind": "kick",
+   "move": "The leg swings a wide horizontal arc with the knee nearly straight, heel leading, into the side of the opponent's head or the back of the knee.",
+   "contact": "The heel strikes the side of the head or the back of the knee.",
+   "reaction": "The head snaps sideways and the knees give, body sinking toward the floor."
+  },
+  {
+   "code": "JJ-K10",
+   "name": "Stamping kick (fumikomi)",
+   "kind": "kick",
+   "move": "The knee lifts high and the heel drives straight down onto the opponent's instep or the knee of a fallen partner, body weight dropping through the leg.",
+   "contact": "The heel stamps onto the instep or the side of the knee.",
+   "reaction": "The trapped foot pins to the floor and the body bends forward over it."
+  },
+  {
+   "code": "JJ-K11",
+   "name": "Reverse roundhouse kick (gyaku mawashi-geri)",
+   "kind": "kick",
+   "move": "The leg rises and sweeps in a reverse arc from inside to outside, heel or sole leading, at the side of the opponent's head as the hips turn away.",
+   "contact": "The heel or sole hooks across the side of the head or the shoulder.",
+   "reaction": "The head is swept sideways in the direction of the kick, body stumbling with it."
+  },
+  {
+   "code": "JJ-K12",
+   "name": "Outside crescent kick (soto mikazuki-geri)",
+   "kind": "kick",
+   "move": "The straight leg swings up from inside to outside in a crescent arc, outer edge of the foot leading, clearing the opponent's arms or brushing the side of the face.",
+   "contact": "The outer edge of the foot sweeps the forearms or the side of the face.",
+   "reaction": "The arms are knocked outward, opening the chest, head turning away."
+  }
+ ]
+}

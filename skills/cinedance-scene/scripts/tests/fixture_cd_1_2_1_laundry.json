@@ -1,0 +1,612 @@
+{
+ "id": "laundry_B12",
+ "aspect": "16:9",
+ "dur": 15,
+ "genre": "drama",
+ "register": "drama",
+ "lang": "zh",
+ "treatment": {
+  "intent": {
+   "en": "Eleven at night in an old coin laundry. @xiaoman folds a warm grey man's shirt at the long counter. @ayuan, her ex, comes in to return her things in a paper bag. She answers in two words, sees her old keyring in the bag, and sends his shirt back on top of it without looking at him.",
+   "zh": "夜里十一点，老街上的自助洗衣房。@xiaoman 在长条桌前叠一件还带着热气的灰色男式衬衫。前男友 @ayuan 拎着一个纸袋进来，把她的东西还给她。她只回了两个字，看见袋子里自己那串旧钥匙，然后把他的衬衫叠好放在袋子上推回给他，始终没看他。"
+  },
+  "stakes": {
+   "en": "@ayuan wants her to ask him to stay; @xiaoman wants to end it without letting him see it costs her anything.",
+   "zh": "@ayuan 想让她开口留他；@xiaoman 想把这件事了结，又不让他看出她在乎。"
+  },
+  "subtext": {
+   "en": "both are returning things so neither has to say goodbye; the dryers keep turning as if nothing happened",
+   "zh": "两个人都在还东西，这样谁都不用说再见；烘干机照样转着，像什么都没发生"
+  },
+  "peak": {
+   "en": "at 13 s she lays his folded shirt on the bag and pushes it back across the counter to him",
+   "zh": "13秒，她把叠好的他的衬衫放在纸袋上，隔着桌子推回给他"
+  },
+  "mood": {
+   "en": "quiet, late, everyday, held back",
+   "zh": "安静的、深夜的、日常的、收着的"
+  },
+  "look": {
+   "en": "35 mm colour negative, fine grain, soft low contrast, the pale cyan of fluorescent tubes on white surfaces, shadows that keep their detail, the street outside the glass in deep blue",
+   "zh": "35毫米彩色负片，细颗粒，柔和的低反差，日光灯管的淡青色落在白色台面上，暗部保留细节，玻璃门外的街道是深蓝色"
+  },
+  "key_image": {
+   "en": "the paper bag on the counter between them, his folded grey shirt on top, her hands flat on the counter",
+   "zh": "两人之间桌上的纸袋，上面放着他叠好的灰衬衫，她的双手平放在桌面上"
+  },
+  "wants": {
+   "@xiaoman": {
+    "en": "to end it cleanly",
+    "zh": "干干净净地了结"
+   },
+   "@ayuan": {
+    "en": "to be asked to stay",
+    "zh": "等她开口留他"
+   }
+  },
+  "blocking": "He comes in from the glass door to the near side of the counter and stays there; she never leaves her side of the counter.",
+  "camera": "Her side from the door side of the room; his face only over her shoulder from the dryers."
+ },
+ "cast": [
+  "@xiaoman",
+  "@ayuan"
+ ],
+ "people": {
+  "@xiaoman": {
+   "name": "小满",
+   "pronoun": "she",
+   "sheet": "@xiaoman",
+   "age": "about 28",
+   "anchor": {
+    "en": "a slim woman of about twenty-eight, short black bob, an oversized cream knitted cardigan over a navy T-shirt",
+    "zh": "一个二十八岁上下的清瘦女人，黑色短发齐耳，藏青T恤外罩一件宽大的米白色针织开衫"
+   },
+   "ref": {
+    "en": "a slim woman of about twenty-eight, an oval face, straight brows, small dark eyes, a short black bob tucked behind one ear",
+    "zh": "一个二十八岁上下的清瘦女人，鹅蛋脸，平直的眉毛，眼睛不大，颜色很深，黑色齐耳短发一侧别在耳后"
+   },
+   "costume": {
+    "en": "an oversized cream knitted cardigan with the sleeves over her wrists, a navy crew-neck T-shirt, loose grey cotton trousers, white canvas shoes",
+    "zh": "宽大的米白色针织开衫，袖子盖过手腕，藏青色圆领T恤，宽松的灰色棉裤，白色帆布鞋"
+   },
+   "eyes": {
+    "en": "dark brown",
+    "zh": "深棕色"
+   },
+   "voice": {
+    "en": "a Mandarin-speaking woman of about twenty-eight, a slightly husky voice",
+    "zh": "二十八岁左右说普通话的女声，声音略带沙"
+   },
+   "speech": "Mandarin Chinese"
+  },
+  "@ayuan": {
+   "name": "阿远",
+   "pronoun": "he",
+   "sheet": "@ayuan",
+   "age": "about 30",
+   "anchor": {
+    "en": "a tall man of about thirty, short untidy black hair, a dark green work jacket over a white T-shirt",
+    "zh": "一个三十岁上下的高个男人，黑色短发有点乱，白T恤外穿一件墨绿色工装夹克"
+   },
+   "ref": {
+    "en": "a tall man of about thirty, a long face, a straight nose, heavy-lidded eyes, short untidy black hair, a day of stubble",
+    "zh": "一个三十岁上下的高个男人，长脸，鼻梁挺直，单眼皮，黑色短发有点乱，一天没刮的胡茬"
+   },
+   "costume": {
+    "en": "an open dark green cotton work jacket, a plain white T-shirt, dark blue jeans, worn black sneakers",
+    "zh": "敞开的墨绿色棉质工装夹克，素白T恤，深蓝色牛仔裤，磨旧的黑色运动鞋"
+   },
+   "eyes": {
+    "en": "dark brown",
+    "zh": "深棕色"
+   },
+   "voice": {
+    "en": "a Mandarin-speaking man of about thirty, a slightly hoarse voice",
+    "zh": "三十岁左右说普通话的男声，略带沙哑"
+   },
+   "speech": "Mandarin Chinese"
+  }
+ },
+ "things": {
+  "bag": {
+   "name": {
+    "en": "the paper bag of her things",
+    "zh": "装着她东西的纸袋"
+   },
+   "tag": {
+    "en": "the brown paper bag",
+    "zh": "那个牛皮纸袋"
+   },
+   "design": {
+    "en": "a plain brown paper shopping bag with twisted paper handles, open at the top, a folded scarf and a mug inside",
+    "zh": "一个素面牛皮纸购物袋，纸绳提手，袋口敞着，里面有一条叠好的围巾和一只马克杯"
+   },
+   "scale": {
+    "en": "about the size of a shoebox",
+    "zh": "大约一个鞋盒那么大"
+   },
+   "count": 1,
+   "sheet": "@bag"
+  },
+  "keyring": {
+   "name": {
+    "en": "her old keyring",
+    "zh": "她那串旧钥匙"
+   },
+   "tag": {
+    "en": "the keyring with the wooden bead",
+    "zh": "那串木珠钥匙"
+   },
+   "design": {
+    "en": "one worn brass door key on a steel ring, tied with a short loop of faded red cord through one round wooden bead",
+    "zh": "一把磨旧的铜门钥匙挂在钢圈上，系着一小段褪色的红棉绳，绳上穿着一颗圆木珠"
+   },
+   "scale": {
+    "en": "about the size of a thumb",
+    "zh": "大约拇指那么大"
+   },
+   "count": 1,
+   "sheet": "@keyring"
+  },
+  "shirt": {
+   "name": {
+    "en": "his grey shirt",
+    "zh": "他的灰衬衫"
+   },
+   "tag": {
+    "en": "the grey cotton shirt",
+    "zh": "那件灰色棉衬衫"
+   },
+   "design": {
+    "en": "a man's long-sleeved light grey cotton shirt, still warm from the dryer",
+    "zh": "一件男式长袖浅灰色棉衬衫，刚从烘干机里拿出来，还是热的"
+   },
+   "scale": {
+    "en": "a folded shirt",
+    "zh": "一件叠好的衬衫"
+   },
+   "count": 1,
+   "sheet": "@shirt"
+  }
+ },
+ "place": {
+  "card": "@laundry",
+  "name": {
+   "en": "the old coin laundry",
+   "zh": "老街自助洗衣房"
+  },
+  "hour": "night",
+  "exterior": false,
+  "ceiling_m": 2.7,
+  "map": {
+   "en": "a narrow old coin laundry at eleven at night: the glass door to the dark street on the left wall, a row of round-windowed dryers along the far wall, white washing machines down the right wall, a long white folding counter in the middle of the floor under two fluorescent tubes",
+   "zh": "夜里十一点，一间窄长的老式自助洗衣房：左墙是通往漆黑街道的玻璃门，远处整面墙是一排圆窗烘干机，右墙一排白色洗衣机，地面中间一张长条白色折叠桌，上方两根日光灯管"
+  },
+  "ground": {
+   "en": "the grey speckled vinyl floor",
+   "zh": "灰色带斑点的塑胶地板"
+  },
+  "sound": {
+   "en": "the dryers' low rumble and their buttons ticking against the drums, the fluorescent tubes' faint hum",
+   "zh": "烘干机低沉的轰隆声和衣扣在滚筒里的轻响，日光灯管微弱的嗡嗡声"
+  },
+  "plan": {
+   "card_cam": [
+    1.6,
+    0.3
+   ],
+   "card_facing": -38,
+   "ceiling_m": 2.7,
+   "marks": {
+    "door": {
+     "at": [
+      -2.0,
+      1.2
+     ],
+     "en": "the glass door to the dark street",
+     "zh": "通往漆黑街道的玻璃门",
+     "exit": true,
+     "opening": true
+    },
+    "dryers": {
+     "line": [
+      [
+       -1.2,
+       5.0
+      ],
+      [
+       1.8,
+       5.0
+      ]
+     ],
+     "en": "the row of round-windowed dryers",
+     "zh": "一排圆窗烘干机"
+    },
+    "washers": {
+     "line": [
+      [
+       2.3,
+       4.2
+      ],
+      [
+       2.3,
+       1.0
+      ]
+     ],
+     "en": "the white washing machines",
+     "zh": "白色洗衣机"
+    },
+    "counter": {
+     "box": [
+      [
+       -0.6,
+       2.6
+      ],
+      [
+       1.0,
+       3.2
+      ]
+     ],
+     "en": "the long white folding counter",
+     "zh": "长条白色折叠桌",
+     "low": true
+    }
+   },
+   "spots": {
+    "counter_back": {
+     "at": [
+      0.2,
+      3.6
+     ],
+     "en": "behind the folding counter, on the dryer side",
+     "zh": "折叠桌后面，靠烘干机的一侧"
+    },
+    "door_in": {
+     "at": [
+      -1.7,
+      1.3
+     ],
+     "en": "just inside the glass door",
+     "zh": "刚进玻璃门的地方"
+    },
+    "counter_front": {
+     "at": [
+      0.2,
+      2.2
+     ],
+     "en": "at the near side of the folding counter, across from her",
+     "zh": "折叠桌靠外的一侧，和她隔桌相对"
+    }
+   }
+  },
+  "setups": {
+   "A": {
+    "en": "the near corner by the washing machines, diagonally toward the glass door and the dryers",
+    "zh": "洗衣机旁靠近的角落，斜着望向玻璃门和烘干机",
+    "card": true,
+    "at": [
+     1.6,
+     0.3
+    ],
+    "facing": -38,
+    "behind": {
+     "en": "the row of dryers",
+     "zh": "那排烘干机"
+    }
+   },
+   "B": {
+    "en": "beside the dryers, toward the glass door",
+    "zh": "烘干机旁边，望向玻璃门",
+    "at": [
+     1.6,
+     4.5
+    ],
+    "facing": -132,
+    "near": [
+     {
+      "en": "a white plastic laundry basket on a dryer top",
+      "zh": "烘干机顶上的一个白色塑料洗衣篮"
+     }
+    ],
+    "behind": {
+     "en": "the glass door and the dark street",
+     "zh": "玻璃门和漆黑的街道"
+    }
+   },
+   "C": {
+    "en": "by the glass door, along the counter toward the dryers",
+    "zh": "玻璃门边，顺着长桌望向烘干机",
+    "at": [
+     -1.4,
+     2.0
+    ],
+    "facing": 45,
+    "near": [
+     {
+      "en": "a blue plastic laundry basket",
+      "zh": "一个蓝色塑料洗衣篮"
+     }
+    ],
+    "behind": {
+     "en": "the turning dryers",
+     "zh": "转着的烘干机"
+    }
+   },
+   "D": {
+    "en": "along the washing machines, toward the counter",
+    "zh": "顺着洗衣机，望向长桌",
+    "at": [
+     2.0,
+     2.0
+    ],
+    "facing": -48,
+    "near": [
+     {
+      "en": "a detergent bottle on a washer lid",
+      "zh": "洗衣机盖上的一瓶洗衣液"
+     }
+    ],
+    "behind": {
+     "en": "the dryers",
+     "zh": "烘干机"
+    }
+   },
+   "E": {
+    "en": "behind her by the dryers, toward the near side of the counter",
+    "zh": "她身后烘干机旁，望向长桌靠外的一侧",
+    "at": [
+     -0.9,
+     4.4
+    ],
+    "facing": 153,
+    "near": [
+     {
+      "en": "a stack of plastic chairs",
+      "zh": "一摞塑料椅"
+     }
+    ],
+    "behind": {
+     "en": "the washing machines and the dark window",
+     "zh": "洗衣机和黑窗"
+    }
+   }
+  },
+  "light": {
+   "key": {
+    "type": "lamp",
+    "what": {
+     "en": "the two bare fluorescent tubes over the counter",
+     "zh": "长桌上方两根裸露的日光灯管"
+    },
+    "az": 0,
+    "el": "overhead",
+    "lands": {
+     "en": "an even pale cyan light on the white counter, the machines and the faces",
+     "zh": "均匀的淡青色光落在白色桌面、机器和脸上"
+    },
+    "place": {
+     "en": "on the ceiling over the counter",
+     "zh": "在长桌上方的天花板上"
+    },
+    "colour": {
+     "en": "pale cyan-white",
+     "zh": "淡青白色"
+    }
+   },
+   "bounce": [
+    {
+     "what": {
+      "en": "the white folding counter",
+      "zh": "白色折叠桌"
+     },
+     "material": "default"
+    }
+   ],
+   "palette": {
+    "en": "pale cyan, white, steel grey, deep blue",
+    "zh": "淡青、白、钢灰、深蓝"
+   }
+  }
+ },
+ "props": {
+  "bag": {
+   "states": [
+    [
+     {
+      "en": "held",
+      "zh": "拎在手里"
+     },
+     0,
+     3.6,
+     {
+      "en": "in @ayuan's right hand",
+      "zh": "在 @ayuan 的右手里"
+     }
+    ],
+    [
+     {
+      "en": "open, standing",
+      "zh": "敞着口，立着"
+     },
+     3.6,
+     13,
+     {
+      "en": "on the counter in front of @xiaoman",
+      "zh": "在桌上，@xiaoman 面前"
+     }
+    ],
+    [
+     {
+      "en": "open, the shirt on top",
+      "zh": "敞着口，衬衫放在上面"
+     },
+     13,
+     15,
+     {
+      "en": "on the counter in front of @ayuan",
+      "zh": "在桌上，@ayuan 面前"
+     }
+    ]
+   ]
+  },
+  "shirt": {
+   "states": [
+    [
+     {
+      "en": "being folded",
+      "zh": "正在叠"
+     },
+     0,
+     13,
+     {
+      "en": "in @xiaoman's hands",
+      "zh": "在 @xiaoman 手里"
+     }
+    ],
+    [
+     {
+      "en": "folded",
+      "zh": "叠好了"
+     },
+     13,
+     15,
+     {
+      "en": "on top of the paper bag",
+      "zh": "在纸袋上面"
+     }
+    ]
+   ]
+  },
+  "keyring": {
+   "states": [
+    [
+     {
+      "en": "lying",
+      "zh": "躺着"
+     },
+     0,
+     15,
+     {
+      "en": "in the open paper bag, on the folded scarf",
+      "zh": "在敞开的纸袋里，叠好的围巾上面"
+     }
+    ]
+   ]
+  }
+ },
+ "blocking": {
+  "start": {
+   "@xiaoman": {
+    "at": "counter_back",
+    "faces": 180
+   },
+   "@ayuan": {
+    "at": "off",
+    "beyond": "door"
+   }
+  },
+  "moves": [
+   {
+    "who": "@ayuan",
+    "enter": "door",
+    "to": "counter_front",
+    "t0": 0.2,
+    "t1": 1.8,
+    "how": {
+     "en": "in from the dark street, straight to the counter",
+     "zh": "从漆黑的街上进来，径直走到桌边"
+    }
+   }
+  ],
+  "turns": []
+ },
+ "end": {
+  "en": "@xiaoman's hands flat on the counter, the paper bag with the folded grey shirt on top in front of @ayuan",
+  "zh": "@xiaoman 的双手平放在桌面上，放着灰衬衫的纸袋在 @ayuan 面前"
+ },
+ "elements": [
+  "@xiaoman",
+  "@ayuan",
+  "@laundry",
+  "@bag",
+  "@keyring",
+  "@shirt"
+ ],
+ "beats": [
+  {
+   "t": 1,
+   "type": "establish",
+   "who": "@xiaoman",
+   "to": "@ayuan",
+   "thing": "shirt",
+   "do": {
+    "en": "@xiaoman stands behind the folding counter folding the warm grey shirt, the dryers turning behind her; @ayuan comes in through the glass door, the paper bag in his right hand",
+    "zh": "@xiaoman 站在折叠桌后面叠那件还热着的灰衬衫，身后的烘干机在转； @ayuan 推开玻璃门进来，右手拎着纸袋"
+   },
+   "force": {
+    "size": "full"
+   }
+  },
+  {
+   "t": 5,
+   "type": "handover",
+   "who": "@ayuan",
+   "to": "@xiaoman",
+   "thing": "bag",
+   "do": {
+    "en": "@ayuan stands at the near side of the counter across from her",
+    "zh": "@ayuan 站在桌子靠外的一侧，和她隔桌相对"
+   },
+   "force": {
+    "size": "medium",
+    "on": "@ayuan"
+   }
+  },
+  {
+   "t": 4,
+   "type": "talk",
+   "who": "@xiaoman",
+   "to": "@ayuan",
+   "do": {
+    "en": "@xiaoman keeps folding the grey shirt behind the counter",
+    "zh": "@xiaoman 在桌后继续叠那件灰衬衫"
+   },
+   "force": {
+    "size": "close"
+   }
+  },
+  {
+   "t": 2,
+   "type": "detail",
+   "thing": "keyring",
+   "do": {
+    "en": "in the open paper bag, on top of the folded scarf, the keyring with the wooden bead with its one brass key",
+    "zh": "敞开的纸袋里，叠好的围巾上面，躺着那串木珠钥匙和它的一把铜钥匙"
+   },
+   "force": {
+    "angle": "pov",
+    "size": "insert"
+   }
+  },
+  {
+   "t": 3,
+   "type": "handover",
+   "who": "@xiaoman",
+   "to": "@ayuan",
+   "peak": true,
+   "key": 13,
+   "thing": "bag",
+   "do": {
+    "en": "@xiaoman and @ayuan stand on either side of the counter, the paper bag between them",
+    "zh": "@xiaoman 和 @ayuan 隔着长桌站着，纸袋在两人中间"
+   },
+   "force": {
+    "size": "close",
+    "angle": "three_quarter"
+   }
+  }
+ ],
+ "shot_layout": "plan",
+ "camera_style": "live_handheld",
+ "acting": "fixture_cd_1_2_1_laundry.acting.json"
+}

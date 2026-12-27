@@ -1,0 +1,78 @@
+{
+ "prefix": "STN",
+ "style": "Screen prop-and-stunt fighting",
+ "entries": [
+  {
+   "code": "STN-W1",
+   "name": "Prop block",
+   "kind": "defence",
+   "move": "The fighter snatches up an everyday object such as a chair or a pan and swings it into the line of the incoming punch, so the opponent's fist meets the object instead of the body.",
+   "contact": "The opponent's fist or stick lands on the prop with a clatter.",
+   "reaction": "The attacker shakes out the stung hand and steps back."
+  },
+  {
+   "code": "STN-W2",
+   "name": "Prop catch and handoff",
+   "kind": "weapon",
+   "move": "An object tossed or knocked loose is caught out of the air, flipped from hand to hand and handed or thrown on to another fighter without breaking the rhythm of the exchange.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "STN-F1",
+   "name": "Vault and re-entry",
+   "kind": "footwork",
+   "move": "The fighter plants both hands on a table or railing, vaults over it in one motion and lands right beside the opponent on the far side, already back in the exchange.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "STN-S1",
+   "name": "Comic receiving beat",
+   "kind": "other",
+   "move": "After a hit lands, the receiver freezes for a beat with a pained, exaggerated face and shakes out the struck hand or rubs his head, then dives back into the action.",
+   "contact": "",
+   "reaction": "A short pained wince and a shake of the hand, then a quick return to the fight."
+  },
+  {
+   "code": "STN-S2",
+   "name": "Rhythm switch inside an exchange",
+   "kind": "other",
+   "move": "A steady trading of blocks and punches stops short on a brief pause, both fighters frozen, then explodes into a new fast burst of hand strikes.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "STN-W3",
+   "name": "Prop chain reaction",
+   "kind": "other",
+   "move": "A shoved object such as a ladder or rolling cart swings or slides into the scene and knocks two or three fighters out of position one after another.",
+   "contact": "The prop bumps into the fighters' shoulders and legs.",
+   "reaction": "Each receiver is shoved sideways or trips backward in turn."
+  },
+  {
+   "code": "STN-S3",
+   "name": "Partner recoil",
+   "kind": "other",
+   "move": "The receiving partner jerks the torso back and takes a quick step away in time with the strike, selling the hit with the whole body while staying in control.",
+   "contact": "",
+   "reaction": "The torso snaps back and the feet step back to catch the weight."
+  },
+  {
+   "code": "STN-F2",
+   "name": "Fight-to-chase transition",
+   "kind": "footwork",
+   "move": "One fighter breaks out of the exchange and runs off through the next space, the other chasing after him over and around the obstacles in the way.",
+   "contact": "",
+   "reaction": ""
+  },
+  {
+   "code": "STN-F3",
+   "name": "Group exchange handoff",
+   "kind": "footwork",
+   "move": "As one attacker stumbles out of the exchange, the next attacker steps straight into his moving pattern, and the hero turns to meet him without losing the beat.",
+   "contact": "",
+   "reaction": ""
+  }
+ ]
+}

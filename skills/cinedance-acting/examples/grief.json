@@ -1,0 +1,214 @@
+{
+ "id": "grief",
+ "speech": "English",
+ "tone": "quiet",
+ "sound": [
+  "the kettle ticking as it heats on the gas and the clock on the wall",
+  "水壶在煤气灶上烧着，发出咔嗒声，墙上的钟在走"
+ ],
+ "people": {
+  "@emil": {
+   "want": [
+    "to make the morning tea the way he always has",
+    "想照每天早上的老样子泡茶"
+   ],
+   "hides": [
+    "that her funeral was yesterday",
+    "她的葬礼就在昨天"
+   ],
+   "tell": [
+    12.5,
+    "he turns to face the empty chair and stays there",
+    "他转身面对那把空椅子，就那样停着"
+   ],
+   "task": {
+    "against": [
+     "her empty chair at the table",
+     "桌边她那把空着的椅子"
+    ],
+    "tactic": [
+     "his hands keep to the morning order: the kettle, two cups down from the shelf, her blue cup set at her place",
+     "他的手照着早上的老规矩走：水壶，从架子上拿下两只杯子，把她的蓝杯子摆到她的位置上"
+    ],
+    "eyes": [
+     "on the kettle and the cups; on the empty chair once",
+     "看着水壶和杯子；看一次那把空椅子"
+    ],
+    "inner": [
+     "she always took her tea in the blue cup",
+     "她喝茶一向用这只蓝杯子"
+    ]
+   }
+  }
+ },
+ "props": {
+  "cup_blue": {
+   "name": [
+    "the blue cup",
+    "蓝色杯子"
+   ],
+   "states": [
+    [
+     [
+      "on the shelf",
+      "在架子上"
+     ],
+     0,
+     3.5,
+     [
+      "on the shelf above the counter",
+      "在台面上方的架子上"
+     ]
+    ],
+    [
+     [
+      "carried",
+      "拿在手里"
+     ],
+     3.5,
+     11,
+     [
+      "in @emil's hand",
+      "在 @emil 手里"
+     ]
+    ],
+    [
+     [
+      "at her place, the handle turned to the empty chair",
+      "放在她的位置上，杯柄转向那把空椅子"
+     ],
+     11,
+     25,
+     [
+      "on the small square table",
+      "在小方桌上"
+     ]
+    ]
+   ]
+  }
+ },
+ "beats": [
+  {
+   "type": "establish",
+   "who": "@emil",
+   "t": 5,
+   "thing": "cup_blue",
+   "do": [
+    "@emil fills the kettle at the sink and sets it on the gas",
+    "@emil 在水槽接满水壶，放到煤气灶上"
+   ],
+   "by": [
+    3.5,
+    "he takes two cups down from the shelf, a white one and the blue one with the chipped rim",
+    "他从架子上拿下两只杯子，一只白的，一只杯沿缺了口的蓝杯子"
+   ],
+   "why": [
+    "his hands have done it every morning for forty years",
+    "四十年来每天早上他的手都这么做"
+   ],
+   "shot": "medium, profile at the counter"
+  },
+  {
+   "type": "detail",
+   "who": "@emil",
+   "t": 5,
+   "thing": "cup_blue",
+   "do": [
+    "@emil carries the two cups toward the small table; at 6.5s his hand stops in the air with the blue cup, halfway to the table; at 8.5s his thumb runs once along the chipped rim",
+    "@emil 端着两只杯子走向小桌； 6.5秒时他拿着蓝杯子的手停在半空，离桌子还有一半； 8.5秒时他的拇指沿着缺口的杯沿抚过一次"
+   ],
+   "by": [
+    6.5,
+    "his hand stops in the air with the blue cup, halfway to the table",
+    "他拿着蓝杯子的手停在半空，离桌子还有一半"
+   ],
+   "why": [
+    "it is her cup",
+    "那是她的杯子"
+   ],
+   "force": {
+    "size": "insert"
+   },
+   "shot": "insert, the blue cup in his hand"
+  },
+  {
+   "type": "alone",
+   "who": "@emil",
+   "t": 4,
+   "thing": "cup_blue",
+   "do": [
+    "@emil turns from the counter to the small table, the blue cup in his hand",
+    "@emil 从台面转向小桌，蓝杯子在手里"
+   ],
+   "by": [
+    11,
+    "he sets the blue cup down at her place, its handle turned toward the empty chair",
+    "他把蓝杯子放在她的位置上，杯柄转向那把空椅子"
+   ],
+   "why": [
+    "that is how she liked it",
+    "她一向喜欢这样放"
+   ],
+   "force": {
+    "setup": "D",
+    "size": "chest",
+    "angle": "three_quarter"
+   },
+   "shot": "chest-up, three-quarter from the far side of the table"
+  },
+  {
+   "type": "alone",
+   "who": "@emil",
+   "t": 8,
+   "peak": true,
+   "key": 17,
+   "do": [
+    "@emil sits on the near chair across from the blue cup, his hands on his knees; at 15.6s his chin puckers once and steadies; at 16.4s the lower lids fill, and stay",
+    "@emil 坐在蓝杯子对面近处的椅子上，双手放在膝盖上； 15.6秒时他的下巴皱了一下，又稳住； 16.4秒时下眼皮蓄满，就那样停着"
+   ],
+   "by": [
+    17,
+    "one tear spills over his near lower lid and runs down his cheek to the jaw",
+    "一滴泪从他近侧的下眼皮溢出，顺着脸颊流到下巴"
+   ],
+   "why": [
+    "forty years of mornings end here",
+    "四十年的早晨到这里结束了"
+   ],
+   "sfx": [
+    "his breath catches at 18.4s, one stifled sob at 18.8s, a long breath out through the mouth at 20.2s",
+    "18.4秒时他的呼吸一顿，18.8秒时一声压住的抽泣，20.2秒时用嘴长长地呼出一口气"
+   ],
+   "force": {
+    "setup": "B",
+    "size": "close",
+    "angle": "three_quarter"
+   },
+   "shot": "close-up, three-quarter, past the back of the empty chair"
+  },
+  {
+   "type": "alone",
+   "who": "@emil",
+   "t": 3,
+   "do": [
+    "@emil sits across from the blue cup",
+    "@emil 坐在蓝杯子对面"
+   ],
+   "by": [
+    23,
+    "he lays his open hand around the blue cup and leaves it there",
+    "他张开手拢住蓝杯子，手就留在那里"
+   ],
+   "why": [
+    "it is the nearest he can come to holding her hand",
+    "这是他离握住她的手最近的一次"
+   ],
+   "force": {
+    "setup": "D",
+    "size": "medium",
+    "angle": "three_quarter"
+   },
+   "shot": "medium, three-quarter from the far side of the table"
+  }
+ ]
+}

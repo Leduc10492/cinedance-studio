@@ -1,0 +1,4 @@
+interface:
+  display_name: CineDance · LogC4 调色
+  short_description: 制作 ARRI LogC4 参考图并检查 LUT 还原
+  default_prompt: 使用 cinedance-log。先检查这张摄影参考图的 LogC4 转换条件和 LUT，告诉我哪些步骤可以在本地完成。

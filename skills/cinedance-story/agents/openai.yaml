@@ -1,0 +1,4 @@
+interface:
+  display_name: CineDance · 剧本诊断
+  short_description: 检查角色目标、阻碍、策略、反转和价值变化
+  default_prompt: 使用 cinedance-story。检查这场戏的目标、阻碍、策略、反转和价值变化，标出最薄弱的一处。
