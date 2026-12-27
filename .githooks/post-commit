@@ -1,0 +1,10 @@
+#!/bin/sh
+# This opt-in hook only mirrors clean commits on the primary branch.
+set -eu
+[ "${CINEDANCE_SKIP_SYNC:-0}" = 1 ] && exit 0
+[ "$(git symbolic-ref -q --short HEAD || true)" = main ] || exit 0
+cd "$(git rev-parse --show-toplevel)"
+if ! python3 -I -B tools/release.py sync; then
+    echo 'CineDance: Git 操作已完成，本机插件同步未完成。请查看上方原因，再运行 python3 tools/release.py sync。' >&2
+    exit 1
+fi

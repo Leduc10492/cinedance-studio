@@ -1,4 +1,12 @@
-# CineDance Studio 1.2.7
+# CineDance Studio
+
+## 1.3.0 · Gemini 和 Codex 共用一套场景引擎
+
+在 Gemini 或 Antigravity 中可以说「用 CineDance Studio，按 00-project.md 让 Codex CLI 编译 clip01，等编译成功后另开只读会话独立审片。先不生成视频。」先确认文件夹对应本次项目。在 Codex 里单独用本地功能时，可直接指定要做的步骤。
+
+D3 保存规格和编译结果。D4 单独审阅只读快照，输出 review.md、可核对的两次运行记录和对应文件摘要。审片范围是生成前的分镜、表演和提示词。需要看成片时再提供视频。若终端请求许可，仅确认本次项目所需的交接命令。不要把登录文件放进项目。
+
+两端使用相同的 skills 和 agents。Antigravity 安装包与 Codex 私有插件分别保留对应平台的清单。维护说明见源码仓库中的 MAINTAIN.md。v2 独立保留，不参与同步。
 
 根据 CineDance Studio 1.2.6 适配。保留场景引擎 2.4.3、原始应用脚本与预设，加入中文入口、Higgsfield 询价说明以及插件内的表演联测路径。场景 Skill 沿用原始版本和关联声明。
 
