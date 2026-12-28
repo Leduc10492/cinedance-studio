@@ -1,4 +1,4 @@
 interface:
-  display_name: CineDance · 分镜细化
-  short_description: 保留镜头顺序和结尾，补齐画面与动作细节
-  default_prompt: 使用 cinedance-compiler。按我给的分镜表逐镜写提示词，保留原有顺序、对白和结尾。
+  display_name: CineDance · 分镜细化 · Compiler
+  short_description: 按原镜次、动作和台词细化，输出结构化提示词
+  default_prompt: 使用 cinedance-compiler。保留我给的镜数、顺序、对白和结尾，逐镜细化为结构化提示词。

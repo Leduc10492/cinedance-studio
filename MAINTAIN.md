@@ -34,6 +34,20 @@ python3 -IB tools/release.py status
 5. 运行 `python3 -IB tools/hosts.py --refresh-codex`。它只刷新已启用且与仓库目标版本一致的 CineDance 私有插件。普通核对执行 `python3 -IB tools/hosts.py`。确认两端发现结果、版本、核心文件摘要一致，再打同名 Git 标签并推送。若 Codex 桌面程序位置不同，用 `CINEDANCE_DESKTOP_CODEX` 指定其内置命令行工具。
 6. 仓库与账号分开控制。Git 推送不会上传素材、更新账号插件或对外发布。
 
+## 1.4.0 日常出稿与测试
+
+GPT 和 Gemini 分别选择当前插件即可，不需要安装或登录另一个宿主。文本起点是 Direct 或 Compiler。只有明确要求导出完整规格、预演或双模型时才追加对应步骤。下方的 gemini.py 与 iterate.py 都是主动委派工具，不是日常入口。
+
+在本地准备好原文和宿主生成的草稿后，可用下面的命令核对。只有 request.txt 时列出识别结果，加入 shots.json 后才实际运行。使用未占用的新输出目录。Compiler 完整检查可加 --full。
+
+```sh
+python3 -IB skills/cinedance-direct/scripts/quick.py request.txt
+python3 -IB skills/cinedance-direct/scripts/quick.py request.txt shots.json --out take-01
+python3 -IB tests/test_quick.py
+```
+
+每一项实际调用在 receipt.json 记录对应镜次、构建器和输入输出摘要。先调用 acting_build.build，fight_build.build 接收其 Form A 并返回合并结果。两个模块分别按场批处理。计时 local_ms 只计算本机构建过程，宿主读稿与写稿耗时另计。文字稿仍须对照原分镜检查，脚本无法独立判断所有自然语言的语义。
+
 ## 运行一次双模型协作
 
 选一个可信的独立项目文件夹，准备好 00-project.md。真实执行会使用 Gemini 和 Codex 的账户额度。此命令从仓库运行，可把项目路径换成实际文件夹。

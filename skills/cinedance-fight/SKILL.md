@@ -5,6 +5,10 @@ description: CineDance Studio · 处理 CineDance 分镜中的打斗、追逐接
 
 # cinedance-fight v3.1
 
+## 快速模式的动作卡
+
+识别交手双方、接触点、发生时刻、受力结果和下一镜衔接。对白和听者反应同时交给 cinedance-acting。快速模式沿用同插件 cinedance-direct/references/quick.md，通过 fight_build.build 逐卡合入表演，保留用户的镜次、动作、输赢与台词。台词里出现“打架”不等于画面有接触。复杂多次交换、特定技法、武器与道具状态按下文原生动作卡处理，不得压成单次接触。只修订一段打戏时保留其他段落。
+
 Two layers, one fight:
 
 1. **The engine (Higgsfield fight choreography 1.6.2, bundled: `references/cards.md`, scripts `scripts/fight_build.py` and `scripts/moves.py`, moves in `references/moves/`).** Every fight is designed on exchange cards: one shot of 2–3 s, one or two events, each blow one limb on one path into one target at one second, the reaction following the blow's direction and weight, the feet and the distance written, close on the contact, full for a kick or a fall; bursts, a pause, one long struggle; bodies driven into the place. The builder resolves every move code and writes the beats for a `cinedance-scene` spec (Form A). Paragraphs for a hand-written prompt (Form B) are written by you from the cards, by `references/cards.md` §7; there is no script for them. Read `references/cards.md` §3, §4 and §4b before the first card of a session, and its other sections on their condition: §1 when the brief is thin, §2 when picking move codes, §5 for a weapon, §6 for a `cinedance-scene` spec (Form A; `references/cards-form_a.md` only for a field §6 does not settle), §7 for a prompt written by hand (Form B), §9 with `references/cards-reference_video.md` when the user gives a reference video, §10 before delivery of a Form A build. `references/cards-examples.md` is opened when a first card will not pass `--check`.

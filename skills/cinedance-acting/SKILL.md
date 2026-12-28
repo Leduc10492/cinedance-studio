@@ -5,6 +5,10 @@ description: CineDance Studio · 处理 CineDance 场景和手写稿中的人物
 
 # cinedance-acting
 
+## 快速模式的表演
+
+对白同时处理说话人目的、声音落点和听者的可见错拍反应。犹豫、压抑、停顿等转成一处有因果的动作或目光。保持原词和原语种。接触中说话时与 cinedance-fight 同时使用。快速模式由同插件 cinedance-direct/scripts/quick.py 调用 acting_build.build，把 Form A 实际结果交给提示词和动作卡。手写稿也要核对，不能用 acting: hand 代替表演构建记录。
+
 Method for building acting direction that makes AI-generated actors read ALIVE — because the mind behind the face is given real work, not choreography.
 
 **These definitions are Tigran's and are authoritative. Apply exactly as written. Never replace them with textbook Stanislavski summaries.**

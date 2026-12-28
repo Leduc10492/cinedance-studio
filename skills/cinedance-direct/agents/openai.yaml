@@ -1,4 +1,4 @@
 interface:
-  display_name: CineDance · 导演模式
-  short_description: 从想法或剧本设计分镜，编写 Seedance 提示词
-  default_prompt: 使用 cinedance-direct。用 CineDance 导演模式设计一段 20 秒的雨夜咖啡馆双人对白戏，16:9，写实电影风格，先给我看调度。
+  display_name: CineDance · 导演模式 · Direct
+  short_description: 从创意设计分镜，默认快速生成中文提示词
+  default_prompt: 使用 cinedance-direct。从我的剧情设计镜头，在当前会话快速输出结构化提示词。

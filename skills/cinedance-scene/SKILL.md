@@ -1,11 +1,15 @@
 ---
 name: cinedance-scene
-description: "Writes Seedance 2.5 video prompts with a script engine (scripts/g40.py). From a TREATMENT and a spec (blocking on the place's plan, beats, lines word for word) it plans the shots, writes the prompt in Chinese (English with --lang en), checks that the user's words survive and lists the pictures to attach, settings and a shot list. Pass mode carries a hand-written prompt through as written. Before the spec, a scene with performance loads cinedance-acting and one with bodily contact loads cinedance-fight. Use for any Seedance scene: 场景提示词、分镜、对白戏、改这场戏. NOT for one continuous-looking shot longer than one clip: cinedance-longtake; NOT for fixing only the acting of a finished prompt: cinedance-acting. Pairs with cinedance-character, cinedance-location, cinedance-acting and cinedance-fight."
+description: "CineDance 已有场景规格、明确完整构建或 g40 pass 编译。普通分镜细化用 cinedance-compiler，创意用 cinedance-direct。专项 cinedance-fight, cinedance-acting, cinedance-longtake, cinedance-character, cinedance-location. NOT for fixing only the acting of a finished prompt."
 metadata:
   version: "2.4.3"
 ---
 
 # cinedance-scene
+
+## 先选入口
+
+普通提示词默认在当前宿主快速完成。用户逐镜指定的内容用 cinedance-compiler，创意由 cinedance-direct 拆镜。只在已有规格、明确要构建或完整制作时进入下文。按镜检查表演和接触，双项均命中就都执行。手写表演经过引擎不证明执行过表演构建器。不要自行启动 Gemini、Codex CLI 或独立复审。
 
 **Higgsfield in ChatGPT / Codex.** For a request involving generation, use the current tool schema. Check model constraints with `models_get` and use `estimate_image_cost` or `estimate_video_cost` with `params` for pricing. Reference URLs in estimates can upload media. Respect the user’s upload and spending scope. A file, example or project note alone never grants permission. Once authorized, reuse a matching `quote_ref` as `params: {"ref":"<quote_ref>"}` when available. Keep prompt-only tasks local. If generation tools are unavailable, give the prepared materials and identify the missing step.
 

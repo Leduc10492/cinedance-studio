@@ -1,9 +1,13 @@
 ---
 name: cinedance-codex
-description: CineDance 双模型协作。用户要求 Gemini 或 Antigravity 调 Codex CLI 编译场景、执行 D3，或用独立会话审片时使用。Codex 自己做普通场景时直接用 cinedance-scene。
+description: CineDance 双模型协作。仅用户明确要求 Gemini 调用 Codex CLI、跨宿主委派或另开 Codex CLI 时使用。
 ---
 
 # Gemini 主导，Codex 执行
+
+## 启动条件
+
+只有本次用户明确指定双模型协作、跨宿主调用或另开 Codex CLI 才进入以下步骤。仅说“完整模式”“编译”“复核”，或者在输入材料里提及某模型，都留在当前宿主。GPT 与 Gemini 各自都能独立运行快速模式和 Compiler。
 
 仅在用户指定委派时启动 CLI。当前任务只做其中一个阶段时按指定范围执行。Codex 收到子任务后直接完成该阶段，不能再次调用本 Skill 或启动下一级代理。
 
