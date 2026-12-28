@@ -22,6 +22,9 @@ import os
 import re
 import subprocess
 import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import action_preview
 
 PALETTE = [
     '#4ea8de',  # sky blue
@@ -496,114 +499,6 @@ def render_plan_svg(spec, res, cast, paths, shot_states):
     return '\n'.join(parts)
 
 
-def render_board_svg(spec, res, cast):
-    shots = res.get('shots') or []
-    colors = color_map(cast)
-    ar = aspect_ratio(res.get('aspect', spec.get('aspect', '16:9')))
-
-    cols = 2
-    rows = max(1, math.ceil(len(shots) / cols))
-    card_w = 520
-    frame_h = int(round(card_w / max(0.56, min(2.4, ar))))
-    frame_h = max(190, min(320, frame_h))
-    header_h = 34
-    footer_h = 64
-    card_h = header_h + frame_h + footer_h
-    gap = 24
-    pad = 32
-
-    total_w = pad * 2 + cols * card_w + (cols - 1) * gap
-    total_h = 68 + pad + rows * card_h + (rows - 1) * gap
-
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_w}" height="{total_h}" viewBox="0 0 {total_w} {total_h}">',
-        '<style>text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; }</style>',
-        f'<rect width="{total_w}" height="{total_h}" fill="#0f141c"/>',
-        f'<text x="{pad}" y="38" fill="#f1f5f9" font-size="19" font-weight="600">STORYBOARD SHEET — {esc(res.get("id", spec.get("id")))}</text>',
-        f'<text x="{total_w - pad}" y="38" text-anchor="end" fill="#94a3b8" font-size="12">{esc(res.get("aspect", spec.get("aspect", "16:9")))} · {esc(res.get("dur", spec.get("dur", "")))}s · {len(shots)} shots</text>',
-    ]
-
-    size_scale = {
-        'extreme_wide': 0.38, 'wide': 0.45, 'full': 0.52, 'long': 0.48,
-        'medium_wide': 0.62, 'medium': 0.72, 'waist': 0.76,
-        'chest': 0.88, 'mcu': 0.88, 'close': 0.96, 'cu': 0.96, 'extreme_close': 1.0,
-    }
-
-    for idx, sh in enumerate(shots):
-        r = idx // cols
-        c = idx % cols
-        x0 = pad + c * (card_w + gap)
-        y0 = 60 + r * (card_h + gap)
-        fy0 = y0 + header_h
-        vw = view_to_fov_deg(sh.get('view'))
-
-        parts.append(f'<rect x="{x0}" y="{y0}" width="{card_w}" height="{card_h}" rx="10" fill="#141b26" stroke="#263244" stroke-width="1.5"/>')
-        parts.append(f'<text x="{x0 + 14}" y="{y0 + 22}" fill="#38bdf8" font-size="13" font-weight="700">Shot {sh.get("n")} ({sh.get("ts")}–{sh.get("te")}s)</text>')
-        meta = f'Setup {sh.get("setup", "-")} · {sh.get("size", "-")} · {vw:.0f}° · {sh.get("height", "-")} · {sh.get("move", "-")}'
-        parts.append(f'<text x="{x0 + card_w - 14}" y="{y0 + 22}" text-anchor="end" fill="#cbd5e1" font-size="11">{esc(meta)}</text>')
-
-        # Frame area
-        parts.append(f'<rect x="{x0 + 1}" y="{fy0}" width="{card_w - 2}" height="{frame_h}" fill="#1d2635"/>')
-        # Rule of thirds lines + active third highlight
-        third = sh.get('third')
-        if third == 'left':
-            parts.append(f'<rect x="{x0 + 1}" y="{fy0}" width="{card_w / 3:.1f}" height="{frame_h}" fill="#38bdf8" fill-opacity="0.06"/>')
-        elif third == 'right':
-            parts.append(f'<rect x="{x0 + card_w * 2 / 3:.1f}" y="{fy0}" width="{card_w / 3 - 1:.1f}" height="{frame_h}" fill="#38bdf8" fill-opacity="0.06"/>')
-        elif third == 'centre':
-            parts.append(f'<rect x="{x0 + card_w / 3:.1f}" y="{fy0}" width="{card_w / 3:.1f}" height="{frame_h}" fill="#38bdf8" fill-opacity="0.06"/>')
-        for k in (1, 2):
-            tx = x0 + card_w * k / 3.0
-            ty = fy0 + frame_h * k / 3.0
-            parts.append(f'<line x1="{tx:.1f}" y1="{fy0}" x2="{tx:.1f}" y2="{fy0 + frame_h}" stroke="#475569" stroke-width="0.7" stroke-dasharray="4,4" opacity="0.6"/>')
-            parts.append(f'<line x1="{x0}" y1="{ty:.1f}" x2="{x0 + card_w}" y2="{ty:.1f}" stroke="#475569" stroke-width="0.7" stroke-dasharray="4,4" opacity="0.6"/>')
-
-        # Optional foreground held_by bar
-        if sh.get('held_by'):
-            parts.append(f'<rect x="{x0 + 1}" y="{fy0}" width="30" height="{frame_h}" fill="#090d14" opacity="0.65"/>')
-
-        # Figures ordered left-to-right by shot['order']
-        order = list(sh.get('order') or sh.get('present') or [])
-        in_frame = sh.get('in_frame') or {}
-        sees = sh.get('sees') or {}
-        k_sc = size_scale.get(str(sh.get('size') or '').lower(), 0.72)
-        if order:
-            for j, p in enumerate(order):
-                fx = x0 + card_w * (j + 1) / (len(order) + 1)
-                role = in_frame.get(p, 'subject')
-                op = 0.95 if role == 'subject' else (0.78 if role == 'sharp' else 0.42)
-                col = colors.get(p, '#94a3b8')
-                head_r = 16 + 18 * k_sc
-                body_w = head_r * 2.2
-                head_y = fy0 + frame_h * 0.44 - (0.08 * frame_h if role == 'subject' else 0)
-                body_top = head_y + head_r + 6
-                body_h = max(24, fy0 + frame_h - body_top)
-                parts.append(f'<g opacity="{op:.2f}">')
-                parts.append(f'<rect x="{fx - body_w / 2:.1f}" y="{body_top:.1f}" width="{body_w:.1f}" height="{body_h:.1f}" rx="{body_w * 0.35:.1f}" fill="{col}"/>')
-                parts.append(f'<circle cx="{fx:.1f}" cy="{head_y:.1f}" r="{head_r:.1f}" fill="{col}" stroke="#0f141c" stroke-width="1.5"/>')
-                face_lbl = sees.get(p, '')
-                parts.append(f'<text x="{fx:.1f}" y="{head_y + 4:.1f}" text-anchor="middle" fill="#0f141c" font-size="10" font-weight="700">{esc(face_lbl)}</text>')
-                parts.append(f'<text x="{fx:.1f}" y="{head_y - head_r - 6:.1f}" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600">{esc(p)}</text>')
-                parts.append('</g>')
-
-        # Footer: dialogue + do_final snippet
-        lines = sh.get('lines') or []
-        do_txt = short_label(sh.get('do_final'), '')
-        if len(do_txt) > 54:
-            do_txt = do_txt[:53] + '…'
-        ly = fy0 + frame_h + 22
-        if lines:
-            l0 = lines[0]
-            l_str = f'{l0.get("who", "")}: "{l0.get("words", "")}"'
-            parts.append(f'<text x="{x0 + 14}" y="{ly}" fill="#fbbf24" font-size="12" font-weight="600">{esc(l_str)}</text>')
-            ly += 20
-        if do_txt:
-            parts.append(f'<text x="{x0 + 14}" y="{ly}" fill="#cbd5e1" font-size="11">{esc(do_txt)}</text>')
-
-    parts.append('</svg>')
-    return '\n'.join(parts)
-
-
 def generate_whitebox_py(spec, res, cast, shot_states, out_dir, width, height):
     spec_id = res.get('id', spec.get('id', 'scene'))
     plan = res.get('plan') or {}
@@ -871,62 +766,6 @@ if __name__ == "__main__":
 '''
 
 
-def render_html(spec, res, rendered_pngs):
-    sid = res.get('id', spec.get('id', 'scene'))
-    shots = res.get('shots') or []
-    cards = []
-    if rendered_pngs:
-        if os.path.basename(rendered_pngs[0]).endswith('_overview.png'):
-            ov = os.path.basename(rendered_pngs[0])
-            cards.append(f'<div class="card"><h3>Overview (3D Whitebox)</h3><img src="{esc(ov)}" alt="overview"/></div>')
-        for sh in shots:
-            fn = f'{sid}_shot{int(sh["n"]):02d}.png'
-            if any(os.path.basename(p) == fn for p in rendered_pngs):
-                vw = view_to_fov_deg(sh.get('view'))
-                lines = ' / '.join(f'{l.get("who", "")}: "{l.get("words", "")}"' for l in (sh.get('lines') or []))
-                cards.append(
-                    f'<div class="card">'
-                    f'<h3>Shot {sh["n"]} ({sh["ts"]}–{sh["te"]}s) · Setup {esc(sh.get("setup"))} · {esc(sh.get("size"))} · {vw:.0f}°</h3>'
-                    f'<img src="{esc(fn)}" alt="shot {sh["n"]}"/>'
-                    f'{f"<p class=line>{esc(lines)}</p>" if lines else ""}'
-                    f'<p>{esc(short_label(sh.get("do_final"), ""))}</p>'
-                    f'</div>'
-                )
-    wb_section = ''
-    if cards:
-        wb_section = f'<h2>Blender 3D Whitebox Renders</h2><div class="grid">{"".join(cards)}</div>'
-
-    return f'''<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8"/>
-<title>CineDance Previz — {esc(sid)}</title>
-<style>
-  body {{ background: #0b0f16; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; margin: 24px auto; max-width: 1180px; padding: 0 20px; }}
-  h1 {{ font-size: 22px; margin-bottom: 6px; }}
-  h2 {{ font-size: 16px; color: #38bdf8; margin-top: 28px; border-bottom: 1px solid #1e293b; padding-bottom: 6px; }}
-  .meta {{ color: #94a3b8; font-size: 13px; margin-bottom: 20px; }}
-  img, object {{ max-width: 100%; border-radius: 8px; border: 1px solid #263244; background: #141b26; display: block; }}
-  .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }}
-  .card {{ background: #141b26; border: 1px solid #263244; border-radius: 10px; padding: 12px; }}
-  .card h3 {{ font-size: 13px; margin: 0 0 8px; color: #cbd5e1; }}
-  .card p {{ font-size: 12px; color: #94a3b8; margin: 8px 0 0; }}
-  .card p.line {{ color: #fbbf24; font-weight: 600; }}
-</style>
-</head>
-<body>
-<h1>CineDance Previz — {esc(sid)}</h1>
-<div class="meta">{esc(res.get("aspect", spec.get("aspect", "16:9")))} · {esc(res.get("dur", spec.get("dur", "")))}s · {len(shots)} shots</div>
-<h2>Overhead Blocking &amp; Camera Plan</h2>
-<img src="{esc(sid)}.plan.svg" alt="overhead plan"/>
-<h2>2D Storyboard Sheet</h2>
-<img src="{esc(sid)}.board.svg" alt="storyboard sheet"/>
-{wb_section}
-</body>
-</html>
-'''
-
-
 def parse_res(res_str, aspect_str):
     if res_str:
         m = re.match(r'^(\d+)x(\d+)$', res_str.strip().lower())
@@ -945,6 +784,11 @@ def main(argv=None):
     ap.add_argument('--blender-bin', default='blender', help='Blender binary path or name (default: blender)')
     ap.add_argument('--res', default=None, help='Render resolution WxH (default: derived from spec aspect)')
     ap.add_argument('--skip-render', action='store_true', help='Write .whitebox.py without calling Blender')
+    ap.add_argument('--previous', help='Earlier scene spec with its own out/ folder')
+    art=ap.add_mutually_exclusive_group()
+    art.add_argument('--sheet', help='Local storyboard sheet in row-major order')
+    art.add_argument('--frames', help='Directory of local shot01.png, shot02.jpg etc.')
+    ap.add_argument('--columns',type=int,default=2)
     args = ap.parse_args(argv)
 
     spec_path = os.path.abspath(args.spec)
@@ -956,6 +800,8 @@ def main(argv=None):
 
     spec_dir = os.path.dirname(spec_path)
     spec_id = spec.get('id') or os.path.splitext(os.path.basename(spec_path))[0]
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*',spec_id):
+        ap.error('unsafe scene id')
     resolved_path = os.path.abspath(args.resolved) if args.resolved else find_latest_resolved(os.path.join(spec_dir, 'out'), spec_id)
     if not resolved_path or not os.path.isfile(resolved_path):
         sys.stderr.write(f'ERROR: resolved.json not found for `{spec_id}`. Run `g40.py build {spec_path}` first.\n')
@@ -963,6 +809,22 @@ def main(argv=None):
     with open(resolved_path, encoding='utf-8-sig') as f:
         res = json.load(f)
 
+    if res.get('id')!=spec_id:
+        ap.error('wrong resolved scene')
+    previous=None
+    if args.previous:
+        old=Path(args.previous).resolve()
+        before=json.loads(old.read_text(encoding='utf-8-sig'))
+        if before.get('id')!=spec_id:ap.error('expected same scene id in previous folder')
+        src=find_latest_resolved(str(old.parent/'out'),spec_id)
+        if not src:ap.error('no previous resolved scene')
+        oldres=json.loads(Path(src).read_text())
+        if oldres.get('id')!=spec_id:ap.error('wrong previous resolved id')
+        previous=before,oldres
+    try:
+        art=action_preview.frames(res['shots'],args.sheet,args.columns,args.frames)
+    except ValueError as err:
+        ap.error(str(err))
     out_dir = os.path.abspath(args.out) if args.out else os.path.join(spec_dir, 'out', 'previz')
     os.makedirs(out_dir, exist_ok=True)
     out_id = res.get('id') or spec_id
@@ -980,8 +842,6 @@ def main(argv=None):
         f.write(render_plan_svg(spec, res, cast, paths, shot_states))
 
     board_svg = os.path.join(out_dir, f'{out_id}.board.svg')
-    with open(board_svg, 'w', encoding='utf-8') as f:
-        f.write(render_board_svg(spec, res, cast))
 
     wb_py = os.path.join(out_dir, f'{out_id}.whitebox.py')
     with open(wb_py, 'w', encoding='utf-8') as f:
@@ -1004,8 +864,10 @@ def main(argv=None):
         rendered_pngs = expected
 
     html_path = os.path.join(out_dir, f'{out_id}.previz.html')
-    with open(html_path, 'w', encoding='utf-8') as f:
-        f.write(render_html(spec, res, rendered_pngs))
+    board,preview,manifest=action_preview.render(spec,res,previous,art,[os.path.basename(p) for p in rendered_pngs])
+    Path(board_svg).write_text(board)
+    Path(html_path).write_text(preview)
+    Path(out_dir,f'{out_id}.action.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 
     print(f'PREVIZ OK: {out_dir}')
     print(f'  plan:     {plan_svg}')

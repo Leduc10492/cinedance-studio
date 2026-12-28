@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'skills/cinedance-codex/scripts')]
+sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'skills/cinedance-previz/scripts'),str(ROOT/'skills/cinedance-codex/scripts')]
 import release
 import codex_handoff as handoff
 
@@ -32,6 +32,118 @@ class SafetyChecks(unittest.TestCase):
         self.spec.write_text(json.dumps(j))
         subprocess.run([sys.executable,'-I','-B',str(ROOT/'skills/cinedance-scene/scripts/g40.py'),'build',str(self.spec)],check=True,capture_output=True,cwd=self.proj)
         return handoff.bundles(self.proj,ROOT,'clip01')
+
+    def rebuild(self):
+        self.build()
+        spec=release.load(self.spec)
+        spec['beats'][-1]['say']['line']='Since winter.'
+        self.spec.write_text(json.dumps(spec))
+        subprocess.run([sys.executable,'-IB',str(ROOT/'skills/cinedance-scene/scripts/g40.py'),'build',str(self.spec)],
+                       check=True,capture_output=True,cwd=self.proj)
+        return handoff.bundles(self.proj,ROOT,'clip01')
+
+    def test_latest_report_only(self):
+        built=self.rebuild()
+        self.assertEqual(built['clip01']['bundle'],'clip01_v2')
+        files=handoff.review_copy(self.proj,self.root/'snapshot',built)
+        self.assertEqual([n for n in files if n.endswith('.report.txt')],['out/clip01_v2.report.txt'])
+        self.assertEqual(len(files),9)
+
+    def test_missing_swapped_or_linked_report_blocked(self):
+        self.rebuild()
+        new=self.out/'clip01_v2.report.txt'
+        old=self.out/'clip01.report.txt'
+        new.write_bytes(old.read_bytes())
+        with self.assertRaisesRegex(ValueError,'report does not match'):
+            handoff.bundles(self.proj,ROOT,'clip01')
+        new.unlink()
+        with self.assertRaisesRegex(ValueError,'missing or linked'):
+            handoff.bundles(self.proj,ROOT,'clip01')
+        new.symlink_to(old)
+        with self.assertRaisesRegex(ValueError,'missing or linked'):
+            handoff.bundles(self.proj,ROOT,'clip01')
+
+    def test_mismatched_resolved_version_blocked(self):
+        self.rebuild()
+        p=self.out/'clip01_v2.resolved.json'
+        p.write_bytes((self.out/'clip01.resolved.json').read_bytes())
+        with self.assertRaisesRegex(ValueError,'resolved version mismatch'):
+            handoff.bundles(self.proj,ROOT,'clip01')
+
+    def test_gemini_structured_response_takes_precedence(self):
+        import iterate
+        data={'brief':'director','edits':[{'path':'beats.0.force.move','value':'push'}]}
+        encoded=json.dumps(data)
+        self.assertEqual(iterate.structured(dict(response=encoded+encoded,structured_output=data)),data)
+        self.assertEqual(iterate.structured(dict(response=encoded)),data)
+        with self.assertRaises(ValueError):iterate.structured(dict(response=encoded+encoded))
+
+    def test_colliding_sessions_and_wrong_worker_rejected(self):
+        import gemini
+        step=dict(gemini_conversation='g1',codex_thread='d1')
+        with self.assertRaisesRegex(ValueError,'separate sessions'):
+            gemini.record(self.proj,'clip01',[step,dict(step,gemini_conversation='g2')])
+        with self.assertRaisesRegex(ValueError,'separate sessions'):
+            gemini.record(self.proj,'clip01',[step,dict(step,codex_thread='d2')])
+        self.out.mkdir()
+        (self.out/'clip01.codex-compile.json').write_text('{"requested_model":"model-a"}')
+        cmd=gemini.command('compile','clip01',ROOT,'model-b')
+        entries=[dict(init=dict(model='gemini-test',cwd=str(self.proj))),
+                 dict(step_update=dict(tool_name='run_command',state='DONE',
+                      tool_info=dict(parameters=dict(CommandLine=cmd),output='Command exited with code 0.'))),
+                 dict(result=dict(status='SUCCESS'))]
+        with self.assertRaisesRegex(ValueError,'different Codex model'):
+            gemini.verify('\n'.join(map(json.dumps,entries)),self.proj,'compile','clip01','gemini-test',ROOT,'model-b')
+
+    def test_director_edit_boundaries(self):
+        import iterate
+        spec={'beats':[{'force':{'move':'a'},'say':{'line':'How long?'}}]}
+        iterate.update(spec,[dict(path='beats.0.force.move',value='b')])
+        self.assertEqual(spec['beats'][0]['force']['move'],'b')
+        for path in ('beats.0.say.line','acting','elements','beats.0.force.setup','blocking.moves.0.to','id'):
+            with self.assertRaises(ValueError):iterate.update(spec,[dict(path=path,value='overwrite')])
+
+    def test_cli_worker(self):
+        import gemini
+        cmd=gemini.command('review','clip01',ROOT,'test-model')
+        self.assertIn('--clips clip01 --model test-model',cmd)
+        with self.assertRaises(ValueError):gemini.command('compile','clip01',ROOT,'x; rm')
+
+    def test_plan_intersection(self):
+        from action_preview import cross
+        box=[[0,0],[1,1]]
+        self.assertTrue(cross([-2,.5],[2,.5],box))
+        self.assertTrue(cross([.5,.5],[0,0],box))
+        self.assertFalse(cross([0,0],[0,1],box))
+        self.assertFalse(cross([2,0],[0,2],box))
+        self.assertFalse(cross([-1,-1],[0,0],box))
+
+    def test_previous_and_local_sheet(self):
+        import shutil
+        import xml.etree.ElementTree as ET
+        self.build()
+        before=self.root/'previous'
+        shutil.copytree(self.proj,before)
+        self.rebuild()
+        path=ROOT/'skills/cinedance-previz/scripts/previz_build.py'
+        cmd=[sys.executable,'-IB',str(path),str(self.spec),'--previous',str(before/self.spec.name)]
+        subprocess.run(cmd+['--sheet',str(ROOT/'assets/cinedance.png')],check=True,capture_output=True)
+        dest=self.out/'previz'
+        data=release.load(dest/'clip01.action.json')
+        self.assertEqual([layer['version'] for layer in data['layers']],[1,2])
+        self.assertEqual(data['art'],'local')
+        self.assertEqual(data['board_sha256'],handoff.digest(dest/'clip01.board.svg'))
+        svg=(dest/'clip01.board.svg').read_text()
+        ET.fromstring(svg)
+        self.assertEqual(svg.count('data:image/png;base64,'),1)
+        html=(dest/'clip01.previz.html').read_text()
+        self.assertIn('Since winter.',html)
+        self.assertIn('id="scrub"',html)
+        self.assertNotIn('@@PAYLOAD@@',html)
+        subprocess.run(cmd,check=True,capture_output=True)
+        self.assertEqual(release.load(dest/'clip01.action.json')['art'],'diagram')
+        self.assertNotIn('data:image/png;base64,',(dest/'clip01.board.svg').read_text())
+        self.assertNotEqual(subprocess.run(cmd+['--frames',str(before)],capture_output=True).returncode,0)
 
     def test_snapshot_has_no_prior_verdict_or_asset_ids(self):
         built=self.build()

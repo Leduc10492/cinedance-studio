@@ -24,3 +24,5 @@ python3 -I "/path/to/cinedance-codex/scripts/codex_handoff.py" review . --clips 
 - D4 在新会话用 read-only 检查已核验的快照。只给它导演台账、所选规格、绑定的表演文件和 bible、当前提示词与镜头表、设置、引擎报告等。编译日志、旧审片、资产 ID 注册表和生成历史不进入快照。D4 不重建。包装脚本负责写 `review.md`。
 - 运行结果在 `out/<id>.codex-compile.json` 与 `out/codex-review.json`。校验会话 ID 不同、版本和核心摘要一致、审片覆盖预期文件，两阶段均以最新规格为准。各自的 .txt 保留人类可读版本。
 - Gemini 侧没有 Higgsfield 时，继续完成本地部分，明确列出待补素材。纯本地任务不估价、不提交生成。
+
+每次重编译后按实际构建号交接。第 N 版只读同名的 `<id>_vN.report.txt`，同时校验提示词摘要、场次与版本。报告缺失、串版或被替换时停止交接，从规格重建并重新核验。保留旧版文件与审片结论。

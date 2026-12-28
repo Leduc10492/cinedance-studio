@@ -1,5 +1,9 @@
 # CineDance Studio
 
+## 1.3.1 · 动作分镜、走位对照和独立复审
+
+预演默认导出动作卡、可播放的走位图和时间数据。支持导入本地分镜画稿，按同一秒数对比旧版。详见 [预演用法](skills/cinedance-previz/SKILL.md)。独立审片会核对同一构建的报告、提示词与镜头表，缺失或版本不符时停止。源码仓库可用 tools/iterate.py 在新目录串联 Gemini 改稿、Codex 编译、独立复审和预演，保留旧版。
+
 ## 1.3.0 · Gemini 和 Codex 共用一套场景引擎
 
 在 Gemini 或 Antigravity 中可以说「用 CineDance Studio，按 00-project.md 让 Codex CLI 编译 clip01，等编译成功后另开只读会话独立审片。先不生成视频。」先确认文件夹对应本次项目。在 Codex 里单独用本地功能时，可直接指定要做的步骤。

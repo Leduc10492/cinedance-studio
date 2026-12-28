@@ -134,9 +134,18 @@ def bundles(p,root,requested):
             files.append(item)
         if (out/(name+'.spec.md5')).read_text()!=check.spec_stamp(str(f)):
             raise ValueError('wrong build stamp for '+sid)
-        report=out/(sid+'.report.txt')
-        if report.is_file() and not report.is_symlink():
-            files.append(report)
+        # All artifacts must come from one build, including its diagnostic report.
+        report=out/(name+'.report.txt')
+        if report.is_symlink() or not report.is_file() or not report.stat().st_size:
+            raise ValueError('missing or linked matching report: '+str(report))
+        compiled=(out/(name+'.prompt.txt')).read_bytes()
+        stamp=re.search(r'^prompt: [0-9]+ characters .*?md5 ([0-9a-f]{8})\b',report.read_text(),re.M)
+        if not stamp or stamp[1]!=hashlib.md5(compiled).hexdigest()[:8]:
+            raise ValueError('report does not match compiled prompt: '+name)
+        resolved=read(out/(name+'.resolved.json'))
+        if resolved['id']!=sid or name!=sid+('_v'+str(resolved['bundle']) if int(resolved['bundle'])>1 else ''):
+            raise ValueError('resolved version mismatch: '+name)
+        files.append(report)
         result[sid]={'bundle':name,'files':{str(k.relative_to(p)):digest(k) for k in files}}
     if not result or (requested!='all' and any(n not in result and not (n.isdigit() and 'clip'+n.zfill(2) in result) for n in requested.split(','))):
         raise ValueError('missing requested spec or build: '+requested)
@@ -173,6 +182,7 @@ Only use local files, the supplied plugin and its Python scripts. Reply in Simpl
     if a.command=='compile':
         return intro+f"""You are the D3 compiler for clip {a.clip_id}. Read 00-project.md and {root}/skills/cinedance-scene/SKILL.md.
 Read the acting/fight guides only if needed. Keep the shot ledger, tags, timing, exact lines and ending.
+If an existing spec is supplied, preserve the director's revision. Only repair technical errors or deviations from the brief, and never revert to a packaged example. Do not edit other files or prior build results.
 Create or update {a.clip_id}.json with id {a.clip_id}, its acting file or bible if required. Leave the brief unchanged.
 Run python3 -I "{root}/skills/cinedance-scene/scripts/g40.py" build {a.clip_id}.json
 Fix errors in source inputs and rebuild. Do not edit generated files or perform D4. Report the actual output and unresolved QUESTION/ASSET items. Use COMPILED on success or BLOCKED on failure. Keep findings specific and actionable."""
@@ -266,10 +276,11 @@ def run(a):
             checked=bundles(p,root,a.clip_id)
             if a.clip_id+'.json' not in checked[a.clip_id]['files']:
                 raise ValueError('wrong spec filename')
-        receipt=dict(**identity,phase=a.command,thread_id=session,command_count=calls,elapsed_seconds=round(time.monotonic()-begin,2),brief_sha256=start,bundles=checked,**doc)
+        receipt=dict(**identity,phase=a.command,thread_id=session,requested_model=a.model,command_count=calls,elapsed_seconds=round(time.monotonic()-begin,2),brief_sha256=start,bundles=checked,**doc)
         if review:
             receipt['snapshot']=inspected
-        report=doc['status']+'\n\n'+doc['summary']+'\n\n'+'\n'.join(f'{i}. {v}' for i,v in enumerate(doc['findings'],1))+'\n'
+        items=[re.sub(r'^\s*(?:[0-9]+[.)、．]\s*)+', '', val) for val in doc['findings']]
+        report=doc['status']+'\n\n'+doc['summary']+'\n\n'+'\n'.join(f'{i}. {v}' for i,v in enumerate(items,1))+'\n'
         write(out/(key+'.txt'),report)
         if review:
             write(p/'review.md',report)

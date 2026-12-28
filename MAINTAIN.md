@@ -46,6 +46,21 @@ python3 -IB tools/gemini.py "/项目文件夹" clip01
 
 核对 out 下的 codex-compile、codex-review 和 gemini-both 记录。两轮会话必须不同，双方处理的规格、提示词和版本摘要必须相同。REVISE 或 NEEDS-USER 表示有待修改或需创作者确认的内容。不要把这次审查当作成片验收。
 
+## 从上次复审自动完成一轮
+
+在 Git 主仓库中运行。上一轮放在独立目录，含 `00-project.md`、片段规格、对应构建和 `review.md`。把已批准的取舍写在单独的决定文件里。目标使用尚不存在的新目录。一次运行会使用 Gemini 与 Codex 两个账号的额度。
+
+```sh
+python3 -IB tools/iterate.py "/项目/第三轮" clip01 \
+  --previous "/项目/第二轮" --decisions "/项目/导演决定.md" \
+  --compare "/项目/首轮/clip01.json" --sheet "/项目/分镜画稿.png"
+```
+
+- 上次复审在其他目录时加 `--review 文件路径`。默认和上一轮对照，`--compare` 可改为更早的规格。画稿可省略或使用 `--frames 逐镜目录`。本地预演只引用提供的画稿，不改动素材绑定。
+- Gemini 先在空目录返回导演台账和受限的文字修改。脚本仅在新项目中写入这些修改。适合修订构图、动作与听者反应。新角色、走位坐标、台词或结构调整应单独决定。D3 依据台账编译，可纠正规格与台账的偏差。旧构建文件保留用于核验，重编译必须产生新版本。只想复审未变化的版本时使用 `tools/gemini.py --phase review`。
+- 可用 `--model` 选 Gemini，`--worker` 指定 Codex CLI 型号。发布前 `--candidate` 可指向解包的同版本、同核心目录，不会改动已安装插件。运行只对可信本地项目开放。
+- 检查 `out/<id>.loop.json`、`review.md`、`out/previz/<id>.previz.html`。两个独立 Codex 会话须核对同一份构建。旧报告仍保留在磁盘，但不会进入复审。流程只执行一轮并保留审片原结论，未通过的创意项不自动批准。
+
 ## 恢复
 
 Antigravity 自动备份位于 `~/Library/Application Support/CineDance Studio/backups/`。用 `python3 tools/release.py restore 备份目录名` 恢复指定版本，恢复前再次备份当前安装。恢复旧版后如需暂停镜像，可暂时关闭本仓库钩子。长期回退请在 Git 中还原对应改动并发布更高补丁版本，账号保持使用原插件身份。v2 永远不作为旧版恢复目标。
