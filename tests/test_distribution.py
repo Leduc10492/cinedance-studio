@@ -70,6 +70,26 @@ class SafetyChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'resolved version mismatch'):
             handoff.bundles(self.proj,ROOT,'clip01')
 
+    def test_performance_guide_is_recorded_only_when_used(self):
+        import iterate
+        guide=ROOT/'skills/cinedance-acting/SKILL.md'
+        data=dict(brief='Scene',acting_review='Shot 1: look up as the glass stops moving.')
+        self.assertEqual(iterate.reviewed_brief(data,None),('Scene',{}))
+        brief,record=iterate.reviewed_brief(data,guide)
+        self.assertIn('cinedance-acting',brief)
+        self.assertIn(data['acting_review'],brief)
+        self.assertEqual(record['sha256'],handoff.digest(guide))
+        with self.assertRaises(ValueError):iterate.reviewed_brief(dict(data,acting_review=' '),guide)
+
+    def test_props_revisions_keep_timing_and_counts(self):
+        import iterate
+        spec={'props':{'letter':{'states':[[{},4.2,15,{'zh':'table'}]]}},'things':{'cup':{'scale':{'zh':'cup'},'count':1}}}
+        iterate.update(spec,[dict(path='props.letter.states.0.3.zh',value='edge'),dict(path='things.cup.scale.zh',value='size')])
+        self.assertEqual(spec['props']['letter']['states'][0][1:],[4.2,15,{'zh':'edge'}])
+        self.assertEqual(spec['things']['cup']['scale']['zh'],'size')
+        for path in ['things.cup.count','props.letter.states.0.1']:
+            with self.assertRaises(ValueError):iterate.update(spec,[dict(path=path,value='2')])
+
     def test_gemini_structured_response_takes_precedence(self):
         import iterate
         data={'brief':'director','edits':[{'path':'beats.0.force.move','value':'push'}]}
