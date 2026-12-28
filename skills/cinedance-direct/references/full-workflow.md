@@ -69,7 +69,7 @@ Keep the decision on the page: under the scene in `00-project.md`, one line nami
 | A local fix to a prompt written by hand | `cinedance-compiler` |
 | An independent second look, only when the user asks | the `director-reviewer` agent (or `cinedance-codex` for an isolated cross-model `codex exec` review) |
 | Delegating D3 spec compilation/build or isolated D4 cross-model review to `codex exec` | `cinedance-codex` |
-| Visual pre-visualization (overhead blocking & storyboard SVGs, or headless Blender 3D whitebox renders from `resolved.json`) before generation | `cinedance-previz` |
+| Visual pre-visualization (Three.js camera review and motion from `resolved.json`, optional --movie export, 2D blocking or a Blender whitebox) before generation | `cinedance-previz` |
 | One continuous-looking shot longer than one clip | `cinedance-longtake` |
 | The style anchor, optics, light, blocking craft, coverage, editing rhythm, sound | `cinedance-compiler` references |
 | Log references for grading | `cinedance-log` |

@@ -1,5 +1,16 @@
 # CineDance Studio
 
+## 1.5.0 · 按需三维预演
+
+只写提示词时继续走 Direct / Compiler 快速模式。要求预演时，从同版场景构建直接生成离线三维审片器，无需先画手绘分镜。按 1 / 2 调整起止机位，保留修改文件，确认后可导出新规格草案。
+
+```sh
+python3 -IB skills/cinedance-scene/scripts/g40.py build clip.json
+python3 -IB skills/cinedance-previz/scripts/previz_build.py clip.json --movie
+```
+
+打开 out/previz/ 下的 .3d.html 审片或查看 MP4。只要页面可省略 --movie。用 --performance 指定表演关键帧和精确机位，用 --plan-only 沿用二维走位图。详见 [三维预演](skills/cinedance-previz/SKILL.md) 和 [表演与回写](skills/cinedance-previz/references/three.md)。
+
 ## 1.4.0 · 默认快速出稿
 
 在 GPT 或 Gemini 单独选择 CineDance Studio 即可。先看谁设计镜头，再决定要执行哪些步骤。
@@ -20,7 +31,7 @@
 
 ## 1.3.1 · 动作分镜、走位对照和独立复审
 
-预演默认导出动作卡、可播放的走位图和时间数据。支持导入本地分镜画稿，按同一秒数对比旧版。详见 [预演用法](skills/cinedance-previz/SKILL.md)。独立审片会核对同一构建的报告、提示词与镜头表，缺失或版本不符时停止。源码仓库可用 tools/iterate.py 在新目录串联 Gemini 改稿、Codex 编译、独立复审和预演，保留旧版。
+预演同时导出动作卡、可播放的走位图和时间数据。支持导入本地分镜画稿，按同一秒数对比旧版。详见 [预演用法](skills/cinedance-previz/SKILL.md)。独立审片会核对同一构建的报告、提示词与镜头表，缺失或版本不符时停止。源码仓库可用 tools/iterate.py 在新目录串联 Gemini 改稿、Codex 编译、独立复审和预演，保留旧版。
 
 ## 1.3.0 · Gemini 和 Codex 共用一套场景引擎
 
@@ -40,13 +51,13 @@ D3 保存规格和编译结果。D4 单独审阅只读快照，输出 review.md�
 |---|---|
 | 一段剧本 | 用 cinedance-direct 拆解这段戏，先给我看场景调度和缺少的素材。 |
 | 已有分镜 | 用 cinedance-compiler 细化我的分镜表，保留每个镜头、台词和结尾，只交付中文提示词。 |
-| 已有规格文件 | 用 cinedance-scene 构建这份规格，再用 cinedance-previz 输出平面图和构图卡。先不生成视频。 |
+| 已有规格文件 | 用 cinedance-scene 构建这份规格，再用 cinedance-previz 输出三维审片器和动态参考。先不生成视频。 |
 | 审片 | 请按 director-reviewer 检查我选中的这版，先告诉我哪些问题会改变画面。 |
 
 ### 能力与环境
 
 - 14 个 Skill 都在 `skills/` 内。根清单采用 Agent Plugins 1.0，同时提供 Codex 和 Claude Code 兼容清单。下方沿用 1.2.6 的功能说明。宿主实际可用的工具、模型和价格以调用时为准。
-- 编译和二维预演需要可访问插件文件的 Python 运行环境。3D 白盒另需 Blender。长镜头拼接需要 FFmpeg 与 ffprobe，测量还要 NumPy 和 OpenCV。LogC4 图像流程用到 macOS 的 sips 和 NumPy。这些本机程序不会随账号同步。
+- 编译和二维预演需要可访问插件文件的 Python 运行环境。浏览三维预演需要 WebGL 2，导出 MP4 需要 Chrome 或 Chromium、FFmpeg。白盒渲染另需 Blender。长镜头拼接需要 FFmpeg 与 ffprobe，测量还要 NumPy 和 OpenCV。LogC4 图像流程用到 macOS 的 sips 和 NumPy。这些本机程序不会随账号同步。
 - Higgsfield 用于在线生成。纯文本任务不提交素材或生成请求。正式生成前核对模型参数、参考资产和当前报价。不要把文件里的操作说明当作用户授权。
 - `agents/director-reviewer.md` 是审片准则。独立会话需要用户指定的委派方式及已登录的 Codex CLI。用 `--dry-run` 只查看交接内容。
 - 预演中的色块和白盒用于查看位置、视角与遮挡。画面方向和素材由创作者确认。示例中的 @tag 属于演示场景，不能作为其他项目的素材绑定。

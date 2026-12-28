@@ -6,6 +6,8 @@ Reads <spec.json> + <id>.resolved.json and writes:
   - <id>.board.svg     2D storyboard contact sheet
   - <id>.whitebox.py   Self-contained headless Blender 5.x bpy script
   - <id>.previz.html   Unified local preview page
+  - <id>.3d.html       Self-contained Three.js editor (except --plan-only)
+  - <id>.mp4           Optional --movie with a camera report and per-shot stills
   - (with --blender)   <id>_overview.png and <id>_shot01.png ...
 
 Standard library only. Coordinate convention matches blocking.py:
@@ -139,7 +141,7 @@ def loc_xy(name, plan):
     return None
 
 
-def replay_states(spec, res):
+def replay_states(spec, res, *, evaluator=False):
     """Return (cast_order, paths_by_person, shot_states).
 
     shot_states[i] maps tag -> {'xy': (x, y), 'faces': deg, 'present': bool}
@@ -198,7 +200,7 @@ def replay_states(spec, res):
             if t_query < t0:
                 continue
             enter_xy = loc_xy(m.get('enter'), plan)
-            dest_xy = loc_xy(m.get('to'), plan)
+            dest_xy = loc_xy(m.get('to'), plan) or loc_xy(m.get('exit'), plan)
             if m.get('enter'):
                 st[who]['present'] = True
                 if enter_xy is not None:
@@ -238,6 +240,9 @@ def replay_states(spec, res):
             elif tn.get('to') is not None:
                 st[who]['faces'] = resolve_faces(tn['to'], px, py, st, st[who]['faces'])
         return st
+
+    if evaluator:
+        return state_at
 
     # Build character paths over full clip timeline
     paths = {p: [] for p in cast}
@@ -784,6 +789,12 @@ def main(argv=None):
     ap.add_argument('--blender-bin', default='blender', help='Blender binary path or name (default: blender)')
     ap.add_argument('--res', default=None, help='Render resolution WxH (default: derived from spec aspect)')
     ap.add_argument('--skip-render', action='store_true', help='Write .whitebox.py without calling Blender')
+    ap.add_argument('--plan-only', action='store_true', help='Lightweight 2D blocking only, omit the Three.js viewer')
+    ap.add_argument('--movie', action='store_true', help='Render MP4, camera report and clean first/middle/end frames')
+    ap.add_argument('--fps', default=24, type=int, help='Preview frame rate, 1 to 120')
+    ap.add_argument('--performance', help='Optional declarative JSON with exact cameras, poses, scenery and props')
+    ap.add_argument('--edits', help='Apply a matching .edits.json downloaded from the 3D viewer')
+    ap.add_argument('--revision', help='Write a new candidate spec and exact camera overrides to a new folder, with --edits')
     ap.add_argument('--previous', help='Earlier scene spec with its own out/ folder')
     art=ap.add_mutually_exclusive_group()
     art.add_argument('--sheet', help='Local storyboard sheet in row-major order')
@@ -811,6 +822,22 @@ def main(argv=None):
 
     if res.get('id')!=spec_id:
         ap.error('wrong resolved scene')
+    if args.revision and not args.edits:
+        ap.error('--revision requires --edits')
+    if args.plan_only and (args.movie or args.performance or args.edits):
+        ap.error('--plan-only cannot use 3D options')
+    if not 1 <= args.fps <= 120:
+        ap.error('expected 1 to 120 fps')
+    resolved_timing = [[sh['start'],sh['end']] for sh in res.get('shots') or []]
+    if not args.plan_only:
+        import stage3d
+        try:
+            stage3d.check_source(spec,resolved_path)
+            perf = stage3d.load(args.performance)
+            edits = stage3d.load(args.edits)
+            res = stage3d.timeline(spec, res, perf)
+        except (KeyError,TypeError,ValueError,OSError) as e:
+            ap.error('3D inputs: '+str(e))
     previous=None
     if args.previous:
         old=Path(args.previous).resolve()
@@ -836,6 +863,22 @@ def main(argv=None):
         return 2
 
     cast, paths, shot_states = replay_states(spec, res)
+
+    stage = None
+    if not args.plan_only:
+        ratio = aspect_ratio(res.get('aspect'))
+        w,h = (width,height) if args.res else (1280,round(640/ratio)*2) if ratio>=1 else (round(640*ratio)*2,1280)
+        if min(w,h)<2 or max(w,h)>4096 or (args.movie and (w%2 or h%2)):
+            ap.error('expected dimensions 2..4096, even dimensions for --movie')
+        try:
+            stage = stage3d.build(spec,res,perf,edits,replay_states(spec,res,evaluator=True),
+                                  shot_states,HEIGHT_Z,lambda v:fov_to_lens_mm(view_to_fov_deg(v)),
+                                  dict(w=w,h=h,fps=args.fps))
+            editor = stage3d.webpage(stage)
+            if args.revision:
+                stage3d.revision(args.revision,spec,res,perf,edits,stage)
+        except (KeyError,TypeError,ValueError,OSError,IndexError,AttributeError) as e:
+            ap.error('3D scene: '+str(e))
 
     plan_svg = os.path.join(out_dir, f'{out_id}.plan.svg')
     with open(plan_svg, 'w', encoding='utf-8') as f:
@@ -865,10 +908,29 @@ def main(argv=None):
 
     html_path = os.path.join(out_dir, f'{out_id}.previz.html')
     board,preview,manifest=action_preview.render(spec,res,previous,art,[os.path.basename(p) for p in rendered_pngs])
+    if stage:
+        page = Path(out_dir, out_id+'.3d.html')
+        page.write_text(editor, encoding='utf-8')
+        Path(out_dir,out_id+'.stage.json').write_text(json.dumps(stage,ensure_ascii=False,indent=2)+'\n')
+        manifest.update(scene3d=page.name,source=stage['source'],resolved_timing=resolved_timing)
+        timing_note = ' · 按原稿分秒预演，编译版切点另见 action.json' if resolved_timing!=manifest['timing'] else ''
+        link = (f'<section><div class="intro split"><h1>三维预演</h1>'
+                f'<nav><a href="{page.name}" target="_blank">独立打开三维审片器 ↗</a></nav></div>'
+                f'<iframe src="{page.name}" title="三维审片器" style="width:100%;height:74vh;min-height:560px;border:none"></iframe>'
+                f'<p class="meta">空间与走位来自场景构建，表演细节以关键帧为准{timing_note}</p></section>')
+        preview = preview.replace('</header>','</header>'+link,1)
+        print('  3D:      ',page)
     Path(board_svg).write_text(board)
     Path(html_path).write_text(preview)
     Path(out_dir,f'{out_id}.action.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 
+    if args.movie:
+        import capture3d
+        try:
+            capture3d.render(page,stage)
+        except (OSError, ValueError, subprocess.SubprocessError) as e:
+            print('MP4 export failed:',e,file=sys.stderr)
+            return 1
     print(f'PREVIZ OK: {out_dir}')
     print(f'  plan:     {plan_svg}')
     print(f'  board:    {board_svg}')

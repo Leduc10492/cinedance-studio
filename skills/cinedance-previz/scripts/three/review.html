@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@ID@@ · 三维预演</title>
+<link rel="icon" href="data:,">
+<script type="importmap">@@IMPORTS@@</script>
+<style>
+  :root {
+    --bg: #0c0e14; --panel: #131620; --line: #262b3a; --text: #e7eaf2; --muted: #8d94a8;
+    --accent: #ff6a2b; --start: #3dff9a; --end: #ff8a3d; --live: #ffd23d; --warn: #ffb020;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, -apple-system, sans-serif; overflow: hidden; }
+  #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; }
+  .app { position: relative; z-index: 1; display: grid; grid-template-rows: auto 1fr auto; height: 100vh; }
+  button, select, input, textarea { font: inherit; color: inherit; }
+  button, select { background: #1c2131; border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; cursor: pointer; }
+  button:hover { border-color: #3c4563; }
+  button.on { border-color: var(--accent); background: #2a2f45; }
+  button:disabled { opacity: .4; cursor: default; }
+  kbd { font: 11px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 3px; }
+
+  header { display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-size: 14px; margin: 0 8px 0 0; font-weight: 650; }
+  .grp { display: flex; gap: 4px; align-items: center; }
+  #t-now { font: 12px var(--mono); color: var(--muted); min-width: 110px; }
+  #save-state { font-size: 12px; color: var(--muted); margin-left: auto; }
+  #save-state.dirty { color: var(--warn); }
+
+  main { display: flex; gap: 10px; padding: 10px; min-height: 0; }
+  .col-shot { flex: 1.4 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .col-shot .fit { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .col-map { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .bar { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12px; flex-wrap: wrap; min-height: 26px; }
+  .view { position: relative; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; touch-action: none; }
+  #view-map { flex: 1; cursor: grab; }
+  body.is-framing #view-shot { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); cursor: grab; }
+  aside { width: 330px; flex: none; overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+  aside h2 { font-size: 15px; margin: 0 0 2px; }
+  aside h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
+  aside p { margin: 0 0 6px; }
+  .muted { color: var(--muted); }
+  #p-spec { background: #0f121a; border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-family: var(--mono); font-size: 12px; }
+  .keys { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; font: 11px var(--mono); }
+  .keys b.a { color: var(--start); } .keys b.b { color: var(--end); }
+  .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .row label { color: var(--muted); font-size: 12px; }
+  #p-warn { color: var(--warn); font-size: 12px; }
+  #p-warn div::before { content: '⚠ '; }
+  #p-status button.on[data-s="ok"] { border-color: var(--start); }
+  #p-status button.on[data-s="fix"] { border-color: var(--warn); }
+  textarea { width: 100%; min-height: 54px; background: #0f121a; border: 1px solid var(--line); border-radius: 6px; padding: 6px; resize: vertical; }
+
+  /* shot view overlays (never in the export) */
+  .hud { position: absolute; pointer-events: none; font-family: var(--mono); text-shadow: 0 1px 2px #000; font-size: 12px; }
+  #hud-top { top: 8px; left: 10px; right: 10px; display: flex; justify-content: space-between; }
+  #hud-id { font-weight: 700; font-size: 14px; }
+  #hud-beat { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #444; margin-left: 6px; vertical-align: middle; }
+  #hud-beat.on { background: var(--accent); }
+  #hud-spec { bottom: 8px; left: 10px; right: 10px; color: #dfe4ee; }
+  #hud-k { position: absolute; top: 0; left: 0; height: 3px; background: var(--accent); }
+  .guides { position: absolute; inset: 0; pointer-events: none; }
+  .guides i { position: absolute; background: rgba(255,255,255,.18); }
+  .guides .safe { position: absolute; inset: 5%; border: 1px dashed rgba(255,255,255,.22); }
+  body:not(.is-guides) .guides { display: none; }
+
+  footer { background: var(--panel); border-top: 1px solid var(--line); padding: 8px 12px 10px; }
+  #timeline { position: relative; height: 46px; cursor: ew-resize; user-select: none; }
+  #tl-beats, #tl-shots { position: absolute; left: 0; right: 0; }
+  #tl-beats { top: 0; height: 10px; }
+  #tl-beats i { position: absolute; top: 4px; width: 1px; height: 6px; background: #3a4058; }
+  #tl-beats i.bar { top: 0; height: 10px; background: #6a7290; }
+  #tl-shots { top: 12px; height: 32px; }
+  .tl-shot { position: absolute; top: 0; height: 100%; background: #20263a; border: 1px solid #343c58; border-radius: 4px; padding: 3px 6px; font: 11px var(--mono); overflow: hidden; white-space: nowrap; }
+  .tl-shot.cur { border-color: var(--accent); background: #2b2436; }
+  .tl-shot[data-status="ok"]::after, .tl-shot[data-status="fix"]::after { content: ''; position: absolute; right: 5px; top: 5px; width: 7px; height: 7px; border-radius: 50%; }
+  .tl-shot[data-status="ok"]::after { background: var(--start); } .tl-shot[data-status="fix"]::after { background: var(--warn); }
+  #playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--live); pointer-events: none; }
+  #toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); background: #222838; border: 1px solid var(--line); padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; z-index: 5; pointer-events: none; }
+  #toast.show { opacity: 1; }
+
+  /* clean export: only the canvas at the export size */
+  body.is-export .app { display: none; }
+  body.is-export #gl { position: fixed; left: 0; top: 0; }
+  :root { --bg:#0d1618;--panel:#152124;--line:#2c3d40;--accent:#e4a159;--text:#f1f3ef;--muted:#a0b4b6;--live:#78e0cd; }
+  h1 {max-width:26vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  h3 {font:600 13px system-ui;letter-spacing:.08em}
+  .col-shot{flex:1.75 1 0} aside{width:clamp(242px,22vw,330px)}
+  #p-action{font:14px/1.65 system-ui} .bar{flex-wrap:wrap} header{flex-wrap:wrap}
+  #p-warn{color:var(--warn)}
+  @media(max-width:930px){.col-map{display:none} main{gap:4px}header{gap:4px}}
+  @media(max-width:650px){main{flex-direction:column}.col-shot{min-height:45%}aside{width:100%;flex:1}.bar span,#save-state,#b-click,#b-all{display:none}}
+</style>
+</head>
+<body class="is-guides">
+<canvas id="gl"></canvas>
+<div class="app">
+  <header>
+    <h1 id="title">CineDance</h1>
+    <div class="grp">
+      <button id="b-prev" title="previous shot (←)">◀</button>
+      <button id="b-play" title="play / pause (space)">播放</button>
+      <button id="b-next" title="next shot (→)">▶</button>
+      <button id="b-loop" title="loop the current shot (L)">循环</button>
+      <span id="t-now">0:00.00</span>
+    </div>
+    <div class="grp">
+      <button id="b-click" title="click on every beat (K)">节拍</button>
+      <button id="b-guides" class="on" title="thirds and safe area (G)">构图线</button>
+      <button id="b-all" class="on" title="frustums of every shot on the map (H)">全部机位</button>
+    </div>
+    <span id="save-state">未修改</span>
+    <div class="grp">
+      <button id="b-save" title="下载机位、状态和备注（⌘S）">导出修改</button>
+      <button id="b-export" title="导出镜头参数和检查结果">机位表</button>
+    </div>
+  </header>
+  <main>
+    <div class="col-shot">
+      <div class="bar"><b>摄影机</b><span class="muted">按 <kbd>1</kbd>/<kbd>2</kbd> 调整起止机位，<kbd>F</kbd> 调整当前帧，<kbd>Esc</kbd> 退出</span></div>
+      <div class="fit" id="fit-shot">
+        <div class="view" id="view-shot">
+          <div class="guides"><i style="left:33.33%;top:0;bottom:0;width:1px"></i><i style="left:66.66%;top:0;bottom:0;width:1px"></i><i style="top:33.33%;left:0;right:0;height:1px"></i><i style="top:66.66%;left:0;right:0;height:1px"></i><div class="safe"></div></div>
+          <div class="hud" id="hud-top"><span><span id="hud-id">s01</span> <span id="hud-time"></span><span id="hud-beat"></span></span><span id="hud-mode"></span></div>
+          <div id="hud-k"></div>
+          <div class="hud" id="hud-spec"></div>
+        </div>
+      </div>
+      <div class="bar" id="frame-bar" hidden>
+        <label>FOV <input id="f-fov" type="range" min="4" max="110" step="0.5"></label><span id="f-fov-v"></span>
+        <button id="f-to-a">写入起点</button><button id="f-to-b">写入终点</button><button id="f-exit">完成</button>
+        <span class="muted">拖动环绕，右键平移，滚轮推拉，按住 Alt 调焦距</span>
+      </div>
+    </div>
+    <div class="col-map">
+      <div class="bar"><b>俯视图</b><span class="muted">米 · <span style="color:var(--start)">起点</span> / <span style="color:var(--end)">终点</span> 视锥 · <span style="color:var(--live)">now</span> · 拖动平移 · 滚轮缩放</span></div>
+      <div class="view" id="view-map"></div>
+    </div>
+    <aside>
+      <h2 id="p-id">s01</h2>
+      <div class="muted" id="p-time"></div>
+      <h3>画面</h3><p id="p-picture"></p>
+      <h3>动作</h3><p id="p-action" class="muted"></p>
+      <h3>镜头</h3>
+      <div id="p-spec"></div>
+      <div id="p-warn"></div>
+      <div class="keys" style="margin-top:8px">
+        <b class="a">起点</b><span id="p-a"></span>
+        <b class="b">终点</b><span id="p-b"></span>
+      </div>
+      <div class="row">
+        <label>变速 <select id="p-ease"><option>inOut</option><option>linear</option><option>in</option><option>out</option><option>whip</option><option>hold</option></select></label>
+        <label>路径 <select id="p-path"><option value="line">line</option><option value="arc">arc</option></select></label>
+      </div>
+      <div class="row">
+        <button id="p-go-a">调整起点 <kbd>1</kbd></button><button id="p-go-b">调整终点 <kbd>2</kbd></button>
+        <button id="p-reset" title="恢复初始机位">重置</button>
+      </div>
+      <h3>审片意见</h3>
+      <div class="row" id="p-status"><button data-s="ok">通过</button><button data-s="fix">需调整</button></div>
+      <textarea id="p-note" placeholder="本镜备注"></textarea>
+      <h3>快捷键</h3>
+      <p class="muted" style="font-size:12px"><kbd>空格</kbd> 播放 · <kbd>← →</kbd> 切镜 · <kbd>L</kbd> 循环 · <kbd>M</kbd> 复位俯视图 · <kbd>⌘S</kbd> 导出修改</p>
+    </aside>
+  </main>
+  <footer>
+    <div id="timeline"><div id="tl-beats"></div><div id="tl-shots"></div><div id="playhead"></div></div>
+  </footer>
+</div>
+<div id="toast"></div>
+<script type="module">
+import('cd/main.js').catch(e=>{
+ const message=String(e).slice(0,350);
+ const panel=document.createElement('p');panel.textContent='无法启动三维画面，请检查 WebGL 2。'+message;
+ Object.assign(panel.style,{position:'fixed',top:'20%',left:'5%',background:'#243637',color:'white',padding:'20px',zIndex:100});
+ document.body.append(panel);
+ const q=new URLSearchParams(location.search);
+ if(q.has('token'))fetch('/'+q.get('token')+'/error',{method:'POST',body:message});
+});
+</script>
+</body>
+</html>

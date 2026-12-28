@@ -1,4 +1,4 @@
 interface:
-  display_name: CineDance · 机位预演
-  short_description: 导出平面机位图、动作分镜与动态走位对照
-  default_prompt: 使用 cinedance-previz。用现有场景规格和构建结果做机位平面图、动作分镜和动态走位预览，有旧版时同轴比较。
+  display_name: CineDance · 三维预演
+  short_description: 查看三维走位、编辑机位、导出动态预演与机位表
+  default_prompt: 使用 cinedance-previz。按现有场景与镜头时间线制作三维预演，检查走位、动作交接与遮挡，提供可编辑审片器和预览视频。

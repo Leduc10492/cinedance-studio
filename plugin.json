@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cinedance-studio",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "author": {
     "name": "CineDance team"
   },
@@ -13,12 +13,12 @@
     "shot-design",
     "cinematography"
   ],
-  "description": "CineDance Studio 把剧本、参考素材或已有分镜整理成 Seedance 中文提示词，保留镜头顺序和台词，支持表演设计、机位预演、分段拼接与 LogC4 调色。",
+  "description": "CineDance Studio 把剧本、参考素材或已有分镜整理成 Seedance 中文提示词，保留镜头顺序和台词，支持表演设计、三维预演、分段拼接与 LogC4 调色。",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "CineDance Studio",
-        "shortDescription": "从剧本到分镜、机位预演和 Seedance 提示词",
+        "shortDescription": "从剧本到分镜、三维预演和 Seedance 提示词",
         "longDescription": "从创意出发设计一场戏，或沿用你的逐镜分镜和对白。用 14 个 Skill 完成场景与角色设计、表演和动作编排，导出提示词、参考图顺序及画幅时长。支持用 SVG 和 Blender 检查机位，按需通过 Higgsfield 生成。",
         "developerName": "CineDance team",
         "category": "Creativity",
