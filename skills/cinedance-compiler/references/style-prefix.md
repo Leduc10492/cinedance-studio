@@ -22,17 +22,19 @@ Build the module from the highest available source:
 
 Genre, period, location, subject, and mood words are not a source for medium or look; when nothing above supplies them, the gate applies.
 
-Copy an approved or explicitly locked prefix verbatim, including LUT names and supplied control strings. Change only clauses covered by the current request; do not silently clean up or relocate an `Audio` clause in a locked block. When a new instruction conflicts with a locked clause, apply the authorized override or surface the smallest unresolved conflict outside the prompt. From a visual reference, extract only observable palette, contrast, exposure, source and shadow behavior, atmosphere, texture, perspective, composition, material rendering, and motion character. Do not infer camera brands, film stocks, sensors, shutter, frame rate, or resolution from appearance alone.
+Preserve the agreed look and exact technical controls. Copy the entire prefix verbatim only when the user explicitly locks its wording. Change only clauses covered by the current request; do not silently clean up or relocate an `Audio` clause in a locked block. When a new instruction conflicts with a locked clause, apply the authorized override or surface the smallest unresolved conflict outside the prompt. From a visual reference, extract only observable palette, contrast, exposure, source and shadow behavior, atmosphere, texture, perspective, composition, material rendering, and motion character. Do not infer camera brands, film stocks, sensors, shutter, frame rate, or resolution from appearance alone.
 
 Keep the actual style-reference handle and its scope in the references. Extract the visible tone and texture for the prefix. Identity, blocking, actions and shots follow the brief.
 
 ## Project lock and scene variation
 
+In native scenes, `delivery.style_source` records provenance. Project inheritance and a request containing an old prefix both default to an editable style. Recast legacy Lighting, Color and Surface realism headings into shared tone, source positions and shot detail. Preserve protected strings in `delivery.keep` and verify their survival. Use the boolean `delivery.style_verbatim: true` only with explicit approval and matching source text. Keep lighting coverage even for locks. See [opening](../../cinedance-direct/references/opening.md).
+
 Use a locked `style_prefix` from the spec or project bible unchanged, including any supplied labels, LUT, technical settings and control strings. Inherit the agreed medium and recurring rendering properties. Let two scenes in the same project differ in tone only within the user’s choices. For a new scene, test the prefix across that scene's camera reversals, shot sizes, and changes of light. A lighting change can shift brightness across the cut while the contrast curve, grain, or brushwork remain recognizable.
 
 ## Writing rules
 
-Write one natural Chinese paragraph beginning with `Style：` and ending with `。`. Describe the shared medium, tonal range, palette relationships, highlight and shadow response, and characteristic surface of the image. Pick the properties that distinguish this scene. Use one flowing sentence or a few short ones. No mandatory camera, performance, lighting or technical subheadings. Keep an approved source's exact form.
+Write one natural Chinese paragraph beginning with `Style：` and ending with `。`. Describe the shared medium, tonal range, palette relationships, highlight and shadow response, and characteristic surface of the image. Pick the properties that distinguish this scene. Use one flowing sentence or a few short ones. No mandatory camera, performance, lighting or technical subheadings. Keep the exact form of a verbatim lock.
 
 ### Two tests for every sentence
 

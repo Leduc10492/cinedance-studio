@@ -87,6 +87,26 @@ class Assets(unittest.TestCase):
         self.cli(SCENE/'g40.py', 'build', spec, '--fresh')
         return spec
 
+    def test_old_project_style_needs_separation_or_a_confirmed_lock(self):
+        bible = self.get().bible
+        old = bible['style'] + 'Lighting：靠窗处有侧光。LUT：snow.cube。'
+        write(self.p/'bible.json', dict(bible, style=old))
+        before = (self.p/'bible.json').read_bytes()
+        def rejected():
+            return self.cli(DIRECT/'quick.py', self.src, write(self.sc, self.d), '--out', self.q/'bad', code=1)
+        self.assertIn('CD-PHOTOGRAPHY', rejected())
+        self.d['style_prefix'] = bible['style']
+        self.assertIn('preserve inherited control', rejected())
+        self.d['style_prefix'] += 'LUT：snow.cube。'
+        _, result = self.quick('revised')
+        self.assertEqual(result['opening']['style'], 'inherited')
+        self.assertEqual((self.q/'revised/prompt.txt').read_text().split('\n\n')[0], self.d.pop('style_prefix'))
+        self.d['delivery'] = dict(style_verbatim=True)
+        _, result = self.quick('locked')
+        self.assertEqual(result['opening']['style'], 'verbatim')
+        self.assertEqual((self.q/'locked/prompt.txt').read_text().split('\n\n')[0], old)
+        self.assertEqual((self.p/'bible.json').read_bytes(), before)
+
     def test_autofill_order_aliases_and_reopen(self):
         self.d['beats'][0]['do']='@a 抬眼，一直看到对侧。'
         dest, receipt = self.quick()
@@ -102,6 +122,9 @@ class Assets(unittest.TestCase):
         self.assertNotRegex((dest/'prompt.txt').read_text(), r'@a(?![\w-])')
         self.assertEqual(ar.read(dest/'out'/(doc['id']+'.settings.json'))['asset_snapshot'], snap)
         self.assertEqual(doc['style_prefix'], self.get().bible['style'])
+        self.assertFalse(doc['delivery']['style_verbatim'])
+        self.assertEqual(receipt['opening']['style'], 'inherited')
+        self.assertEqual((dest/'prompt.txt').read_text().split('\n\n')[0], doc['style_prefix'])
         self.assertEqual(self.reg('show', '@a')['assets'][0]['tag'], '@a')
         self.assertEqual(len(self.reg('show', '@a')['assets']), 1)
         self.assertEqual(len(self.reg('show', '甲')['assets']), 2)

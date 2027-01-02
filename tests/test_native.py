@@ -302,7 +302,7 @@ class QuickNative(unittest.TestCase):
 
     def test_locked_prefix_with_local_lights(self):
         d=self.lit();d['style_prefix']='STYLE：高反差。Lighting：右侧有暖光。LUT-4'
-        d['delivery']={'style_source':'request.txt'}
+        d['delivery']={'style_source':'request.txt','style_verbatim':True}
         _,p=self.build('保留以下前缀 '+d['style_prefix']+'\n'+request)
         self.assertEqual(p.split('\n\n')[0],d['style_prefix'])
         for b in d['beats']:self.assertIn(b['light'],p)
@@ -328,6 +328,8 @@ class QuickNative(unittest.TestCase):
 
     def test_dark_and_glow_cues_not_filled_on_unchanged_angle(self):
         d=self.lit();del d['beats'][1]['light']
+        self.fails()
+        d['beats'][1]['light_hold']='同一机位衔接，沿用前镜曝光，亮暗没有变化。'
         r,p=self.build()
         self.assertEqual([row['n'] for row in r['shots'] if row.get('light')],[1,3])
         self.assertEqual(p.count(d['beats'][0]['light']),1)
@@ -371,7 +373,7 @@ class QuickNative(unittest.TestCase):
         self.assertIn('拳套',p)
 
     def test_short_locked_style_story(self):
-        self.d.update(style_prefix='高反差，冷色',delivery={'style_source':'request.txt','story_source':'request.txt','story_verbatim':'两个朋友。'})
+        self.d.update(style_prefix='高反差，冷色',delivery={'style_source':'request.txt','style_verbatim':True,'story_source':'request.txt','story_verbatim':'两个朋友。'})
         r,p=self.build('画面风格：“高反差，冷色”\n场景概述：“两个朋友。”\n'+request)
         self.assertTrue(p.startswith('高反差，冷色\n\n两个朋友。\n'))
 

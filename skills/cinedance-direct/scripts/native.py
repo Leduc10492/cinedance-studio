@@ -20,6 +20,9 @@ TAG = re.compile(r'(?<![A-Za-z0-9_.])@(?:[A-Za-z0-9_-]+|(?:图片?|视频|音频
 
 SKILLS = Path(__file__).resolve().parents[2]
 SCENE = SKILLS / 'cinedance-scene' / 'scripts'
+sys.path.insert(0, str(SCENE))
+import photography as photo
+
 BUILD = 'quick-native'
 
 
@@ -79,31 +82,26 @@ def opening(d, request, originals=None):
     sources = {}
     opts = d.get('delivery', {})
     style, tr = d.get('style_prefix'), d.get('treatment') or {}
+    source = opts.get('style_source')
+    mode = photo.style_mode(opts)
+    inherited = request if source == 'request.txt' else (originals or {}).get(source)
+    if source and not inherited:
+        raise ValueError('unverified style_source: supply the original request, --original or project source')
+    if mode == 'inherited':
+        sources['style'] = dict(source=source, sha256=sha_text(inherited))
     for part, value in [('style', style), ('story', opts.get('story_verbatim'))]:
         via = opts.get(part + '_source')
         if 'omit_' + part in opts:
             text(opts['omit_' + part], 'reason for omission')
             require(not via and not value, 'ambiguous omission of ' + part)
-        elif via or (part == 'story' and value):
+        elif part == 'style':
+            text(style, 'style_prefix')
+            if mode == 'verbatim':
+                sources[part] = lock_source(part, value, via, request, originals)
+        elif via or value:
             text(via, part + '_source')
             text(value, part)
             sources[part] = lock_source(part, value, via, request, originals)
-        elif part == 'style':
-            text(style, 'style_prefix')
-            # A shared tonal/texture sentence is sufficient for any medium. Preserve
-            # approved text and allow earlier scene specs to replay without migration.
-            body = style[len('Style：'):]
-            phrases = [v for v in re.split(r'[。；，、,;]', body) if v.strip()]
-            require(style.startswith('Style：') and style.endswith('。') and len(phrases) > 1,
-                    'style_prefix needs the shared tone and texture, or a verbatim source')
-            if any('light' in b for b in d['beats']):
-                labels = {v.strip() for v in re.findall(r'([A-Za-z][A-Za-z ]*)[：:]', style)}
-                extra = labels - {'Style', 'Color', 'Surface realism'}
-                require(not extra, 'move shot-specific clauses out of style_prefix: ' + ', '.join(sorted(extra)))
-                for item in [d['place'], *d['beats']]:
-                    light = item.get('light')
-                    if isinstance(light, str) and compact(light):
-                        require(compact(light) not in compact(style), 'keep local lighting out of style_prefix')
         else:
             fields = ['intent', 'mood', 'look', 'key_image']
             if d.get('drama', bool(d['cast'])):
@@ -111,7 +109,8 @@ def opening(d, request, originals=None):
             for key in fields:
                 text(tr.get(key), 'treatment.' + key)
             require(len(set(tr[k] for k in fields)) == len(fields), 'repeated treatment fields')
-    return dict(style='verbatim' if opts.get('style_source') else 'authored' if style else 'omitted',
+    photo.check(d, style, d['place'], inherited=photo.style_line(inherited), quick=True)
+    return dict(style=mode if style else 'omitted',
                 story='verbatim' if opts.get('story_verbatim') else 'omitted' if opts.get('omit_story') else 'authored',
                 sources=sources, supplied=list(tr), request_sha256=sha_text(request))
 
@@ -184,7 +183,8 @@ def prepare(request, original, workflow, registered=(), *, originals=None):
             text(ref.get('what'), 'voice reference scope')
             require(not d.get('silent'), 'voice reference on a silent scene')
     for word in opts.get('keep', []):
-        require(text(word, 'keep') in request, 'locked control absent from request')
+        require(any(text(word, 'keep') in src for src in (request, *(originals or {}).values()) if src),
+                'locked control absent from request or original')
     ignored = []
     for item in opts.get('non_dialogue', []):
         text(item.get('reason'), 'non_dialogue.reason')
@@ -381,6 +381,8 @@ def verify(root, sc, doc, rows):
             require(compact(line).count(compact(illumination)) == 1,
                     name + 'light missing, repeated or changed in SHOTS')
             row['light'] = b['light']
+        elif b.get('light_hold'):
+            row['light_hold'] = b['light_hold']
         for k in ('face', 'sfx'):
             if ab.get(k):
                 phrase = pair(ab[k], k)
@@ -448,7 +450,6 @@ def run(request, original, out, workflow='auto', project=None, *, originals=None
     if workflow == 'auto' and any(isinstance(b, dict) and b.get('source') for b in original.get('beats') or []):
         workflow = 'compiler'
     workflow = plan(request, workflow)['workflow']
-    sys.path.insert(0, str(SCENE))
     import asset_registry as registry
     destination = registry.locate(out.parent)
     if project and destination:
@@ -475,7 +476,8 @@ def run(request, original, out, workflow='auto', project=None, *, originals=None
         require(not err, err)
         log = io.StringIO()
         with contextlib.redirect_stdout(log):
-            sc = g40.build_one(data, str(root), out=str(root / 'out'), fresh=True, project=project)
+            sc = g40.build_one(data, str(root), out=str(root / 'out'), fresh=True, project=project,
+                               style_originals=originals)
         require(not sc.lint_errors and sc.wrote, 'native build stopped: ' + str(sc.lint_errors[:3]))
         prompt, info = verify(root, sc, doc, rows)
         used = sc.quick_story_fields

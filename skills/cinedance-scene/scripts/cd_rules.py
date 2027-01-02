@@ -79,7 +79,7 @@ def style_block(sc):
     t = style_text(sc)
     if not t:
         return ''
-    if _spec(sc).get('quick') is True and (_spec(sc).get('delivery') or {}).get('style_source'):
+    if (_spec(sc).get('delivery') or {}).get('style_verbatim') is True:
         return t
     lang = getattr(sc, 'lang', 'zh')
     if not re.search(r'[。.！!？?]$', t):

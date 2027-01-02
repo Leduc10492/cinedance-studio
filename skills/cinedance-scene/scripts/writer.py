@@ -428,7 +428,10 @@ def story_paragraph(sc, beats, q=frozenset()):
                 used.append('place.light')
                 out.append(_sent(lt, lang))
     else:
-        lt = light_words(sc)
+        light = sc.place.get('light')
+        has_rig = isinstance(light, dict) and light.get('key')
+        lt = (_sent(sc.T(light), lang) if light and not has_rig and any(b.get('light') for b in sc.beats)
+              else light_words(sc))
         if lt:
             out.append(lt)
     try:
@@ -2067,7 +2070,7 @@ def shot_text(sc, b, beats, q=frozenset()):
     if lens:
         parts.append(lens)
     local = sc.spec.get('quick') is True
-    if local and b.get('light'):
+    if b.get('light'):
         parts.append(_sent(b['light'], lang))
     if b.i == 0 and not (local and b.get('composition')):
         st = start_items(sc, beats, do)

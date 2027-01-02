@@ -61,7 +61,10 @@ def shots(text, lang='zh'):
 
 class Style(unittest.TestCase):
     def test_first_and_verbatim(self):
-        sc = build(dict(load('worked_kitchen.json'), style_prefix=PREFIX))
+        with self.assertRaisesRegex(ValueError, 'CD-PHOTOGRAPHY'):
+            build(dict(load('worked_kitchen.json'), style_prefix=PREFIX))
+        sc = build(dict(load('worked_kitchen.json'), bible={'style': PREFIX},
+                        delivery={'style_source': 'bible.json#style', 'style_verbatim': True}))
         self.assertTrue(sc.text.startswith(PREFIX))
         self.assertEqual(sc.text.count(PREFIX), 1)
         self.assertNotIn('画面质感：', sc.text)       # the anchor is the only home of style

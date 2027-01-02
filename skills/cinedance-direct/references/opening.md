@@ -4,12 +4,12 @@
 
 ## style_prefix
 
-新作读同包 [Style Prefix](../../cinedance-compiler/references/style-prefix.md) 的 Writing rules 和对应媒介。已批准的完整前缀或用户锁定的短句一字不改。仅给方向词时展开为可见结果。缺媒介或视觉方向且无授权时，只确认缺项。明确授权自由试稿、盲测或暂定方向时自行作出适合剧本的两项决定并展开，标注暂定放在提示词外。局部编辑不重定整片画风。
+新作读同包 [Style Prefix](../../cinedance-compiler/references/style-prefix.md) 的 Writing rules 和对应媒介。沿用已确认的画风。用户明确要求保留的原句和控制串一字不改。仅给方向词时展开为可见结果。缺媒介或视觉方向且无授权时，只确认缺项。明确授权自由试稿、盲测或暂定方向时自行作出适合剧本的两项决定并展开，标注暂定放在提示词外。局部编辑不重定整片画风。
 
 `style_prefix` 只定**本场**各镜共用的视觉基调。新写成一段自然中文，从 `Style：` 起，以句号收束。交代媒介、色彩倾向与饱和度、反差、高光过渡、暗部层次和颗粒或笔触，选有辨识度且在各镜都成立的部分。不要把“写实电影感”之类的风格词当成完整描述。用特写、全景、正反打分别检验它，换一个角度仍然成立才保留。已确认的项目基调延续到本场。
 
 - 如 `Style：真人实拍，灰蓝底色里保留少量暖色，整体低饱和。亮部过渡柔和，深灰中仍分得出层次，暗面带细密颗粒。`
-- `place.light` 只记场地共用的光源事实。`treatment.look` 写环境色块与人物、物件如何分离。两者分别只写一次，避免与前缀重复。
+- `place.light` 只记场地固定光源、位置与开场状态。比如冰箱开合时，开门漏光和关门后暗下去分别跟随相应动作。`treatment.look` 写环境色块与人物、物件如何分离。两者分别只写一次，避免与前缀重复。
 - `beats[].composition` 负责具体镜头的景别关系、视角、焦点与运动。`beats[].light` 写该视角可见的受光或阴影和曝光依据。光线随动作变化时在 `do` 对应时点承接。手势、表演、物理、声音各归原字段。前缀不列灯位、受光对象、机位、动作或表演指令。
 
 ## treatment 与 direction
@@ -33,7 +33,8 @@
 ## 原文、创作与省略
 
 - **通常用 authored**。把新写的整场叙述拆入上面的字段，由 Writer 组合。已有分镜用 Compiler，自主设计用 Direct。两种路径都能使用 authored。旧提示词只用于核对已定事实，不要按首个标点拆成镜位和动作，不要用首镜补 direction、末镜补 key_image 或按镜号机械标峰值。
-- **风格与整场段各自锁定**。已批准前缀在 `style_prefix` 写原文，`delivery.style_source` 指向 `request.txt` 或下述独立出处。受管项目可自动取 bible 中已确认的风格。前缀锁定无需填写 `story_verbatim`。
+- **继承画风**时，`delivery.style_source` 只指向出处，如 `request.txt`、独立原件或项目自动带入的 `bible.json#style_prefix`。未填 `style_verbatim` 或填布尔值 `false` 均按继承处理。回执分别标记无来源新写的 `authored` 和有来源的 `inherited`。遇到旧版 Lighting、Color、Surface realism 栏目，提炼跨镜共性，逐镜分配局部结果。保留原件，将本场版本放在 spec。用 `delivery.keep` 列出要逐字保留的控制串，核对输出中 LUT、Audio 和素材标签。
+- **逐字锁定**只用于用户明确要求原样保留的前缀。在 `style_prefix` 填原文，另设 `"delivery": {"style_source": "request.txt", "style_verbatim": true}`，或换为下述独立出处。回执为 `verbatim`。锁定保留原格式，仍检查场地和逐镜光线。禁止为通过检查给旧素材补锁。前缀与整场段独立授权。
 - **仅逐字复用已确认的整场段时**，才填 `delivery.story_verbatim` 和 `delivery.story_source`。Writer 原样输出这段，会跳过本段的 treatment、direction 和角色任务组合，镜内表演、对白和逐镜光线仍照常处理。若原始请求整份就是原段，或原文明确标出“场景原文”“场景概述”“整场叙述”等，来源可写 `request.txt`。例如原始输入中已有「场景原文：两人隔着一道线。」时，只锁「两人隔着一道线。」。不要自行给新稿添加标签或追加到原始请求。
 - **独立出处**。若用户另有已确认的文字文件，或请求内没有明确分界，构建时传 `--original /实际路径/confirmed.txt`，对应的 `story_source` 或 `style_source` 写 `confirmed.txt`。可多次传入不同文件名。只读明确传入的 UTF-8 文件，逐字核对并记录来源和摘要。来源摘要能检查文本一致性，是否获准使用要回到用户指令核对。
 - 仅用户明确省略或交付格式排除时填 `delivery.omit_style` 或 `delivery.omit_story` 的依据，原因不打印。纯空镜可照常写 intent、mood、look、key_image，按可见状态和声音设计，无需编人物任务或虚构转折。

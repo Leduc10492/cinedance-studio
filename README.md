@@ -14,7 +14,7 @@ Direct 与 Compiler 共用[原生 Quick](skills/cinedance-direct/references/quic
 
 原文与创作分开保存。已有逐镜设计绑定 source，独立新镜可走 Direct。风格锁定与整场段锁定分别核对，`opening` 记录实际组合和跳过的字段。批量检查用 `audit.py` 加所选结果目录。详见[原文、创作与省略](skills/cinedance-direct/references/opening.md#原文创作与省略)和[交付检查](skills/cinedance-direct/references/quick.md#交付检查)。
 
-新写的 Style Prefix 统一本场的影调、色彩关系和成像质感。`place.light` 给整场共用的光源，`beats[].light` 直接写进对应镜头。光变跟随 `do` 的动作时点。每镜的曝光、焦点、受光方向、反射与遮挡按实景关系独立设计。已锁前缀及旧规格沿用原文。回执摘要的 `shot_lights` 只列有独立光线句的镜号。
+新写的 Style Prefix 统一本场的影调、色彩关系和成像质感。`place.light` 给整场共用的光源，`beats[].light` 直接写进对应镜头。光变跟随 `do` 的动作时点。每镜的曝光、焦点、受光方向、反射与遮挡按实景关系独立设计。`delivery.style_source` 记录出处。继承旧稿时保留控制串，把旧版多栏目拆回对应字段。只有明确要求逐字保留且出处可核对时才填 `delivery.style_verbatim: true`。前缀锁定不改变逐镜检查。Quick 摘要的 `shot_lights` 和 `light_holds` 分别列出独立光线句及有依据的延续镜号。详见[开场与原文](skills/cinedance-direct/references/opening.md)。
 
 ```sh
 python3 -IB skills/cinedance-direct/scripts/quick.py request.txt spec.json --out result

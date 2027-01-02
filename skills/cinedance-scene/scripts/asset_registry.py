@@ -265,12 +265,14 @@ class Project:
             if tag:
                 check(self.active(tag), 'not an approved project asset: ' + tag)
                 tags.append(tag)
-        if 'style_prefix' not in doc and not doc.get('delivery', {}).get('omit_style'):
+        if not doc.get('delivery', {}).get('omit_style'):
             for field in ('style_prefix', 'style'):
                 style = zh(self.bible.get(field))
                 if isinstance(style, str) and style.strip():
-                    doc['style_prefix'] = style
-                    doc.setdefault('delivery', {}).setdefault('style_source', 'bible.json#' + field)
+                    doc.setdefault('style_prefix', style)
+                    opts = doc.setdefault('delivery', {})
+                    opts.setdefault('style_source', 'bible.json#' + field)
+                    opts.setdefault('style_verbatim', False)
                     break
         people = doc.setdefault('people', {})
         cast = doc.get('cast', list(people))

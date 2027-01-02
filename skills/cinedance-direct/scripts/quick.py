@@ -385,6 +385,7 @@ def main():
                  calls=[(r['skill'],r['shots']) for r in data['calls']],out=str(a.out))
     if data.get('writer')=='v2':
         summary.update(writer='v2',opening=data['opening'],blocks=list(data['blocks']),cuts=[r['end'] for r in data['shots'][:-1]],
+                       light_holds=[r['n'] for r in data['shots'] if r.get('light_hold')],
                        shot_lights=[r['n'] for r in data['shots'] if r.get('light')],
                        timing=data['timing'],checks=sorted({s.split()[0] for s in data['checks']}),
                        review={r['n']:r['review'] for r in data['shots'] if r.get('review')})

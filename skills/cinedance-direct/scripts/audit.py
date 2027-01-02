@@ -12,6 +12,9 @@ if __name__ == '__main__':
 
 from routing import story_in_request
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'cinedance-scene/scripts'))
+import photography
+
 
 def norm(value):
     return re.sub(r'[\s。.!！?？,，;；]+', '', value) if isinstance(value, str) else ''
@@ -28,6 +31,9 @@ def field_checks(d):
     site = norm(d['place'].get('map'))
     if any(norm(v) and norm(v) in site for v in (tr.get('subtext'), d.get('direction'))):
         yield 'CD-MAP place.map contains performance text; check landmarks and paths'
+    lights = [norm(beat.get('light')) for beat in shots if beat.get('light')]
+    if len(lights) > len(set(lights)):
+        yield 'CD-LIGHT-REPEAT repeated shot lighting; check exposure and material from each viewpoint'
     seen = set()
     for actor, record in d.get('acting', {}).get('people', {}).items():
         against = record.get('task', {}).get('against')
@@ -58,6 +64,13 @@ def audit(roots, *, expect_workflow=None, expect_story=None):
         for key in ('request.txt', 'spec.json', 'prompt.txt'):
             if sha256((root / key).read_bytes()).hexdigest() != data['files'].get(key):
                 checks.append('CD-DRIFT ' + key)
+        opts = doc.get('delivery') or {}
+        if opening.get('style') == 'verbatim' and opts.get('style_verbatim') is not True:
+            checks.append('CD-STYLE-ORIGIN style_source was treated as a lock without explicit style_verbatim')
+        try:
+            photography.check(doc, doc.get('style_prefix'), doc['place'], quick=True)
+        except ValueError as exc:
+            checks.append('CD-PHOTOGRAPHY ' + str(exc).removeprefix('CD-PHOTOGRAPHY '))
         if opening['story'] == 'verbatim':
             opts = doc['delivery']
             if opts.get('story_source') == 'request.txt':
@@ -71,7 +84,7 @@ def audit(roots, *, expect_workflow=None, expect_story=None):
             value = norm((doc.get('treatment') or {}).get(key))
             if value:
                 groups[key, value].append(name)
-        results.append(dict(id=name, workflow=data['workflow'], story=opening['story'],
+        results.append(dict(id=name, workflow=data['workflow'], story=opening['story'], style=opening.get('style'),
                             checks=list(dict.fromkeys(checks)),
                             review={s['n']:s['review'] for s in data['shots'] if s.get('review')}))
     return dict(results=results, repeated=[dict(field=key, ids=ids) for (key,_),ids in groups.items() if len(ids)>1])
@@ -85,6 +98,6 @@ if __name__ == '__main__':
     args = parser.parse_args()
     report = audit(args.results, expect_workflow=args.expect_workflow, expect_story=args.expect_story)
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    if any(check.split()[0] in {'CD-DRIFT', 'CD-WORKFLOW', 'CD-STORY-MODE', 'CD-SOURCE', 'CD-STORY-ORIGIN'}
+    if any(check.split()[0] in {'CD-DRIFT', 'CD-WORKFLOW', 'CD-STORY-MODE', 'CD-SOURCE', 'CD-STORY-ORIGIN', 'CD-PHOTOGRAPHY', 'CD-STYLE-ORIGIN'}
            for row in report['results'] for check in row['checks']):
         sys.exit(1)

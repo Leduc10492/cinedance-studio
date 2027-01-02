@@ -50,6 +50,7 @@ try:
     sys.dont_write_bytecode = False
 except Exception:
     pass
+import photography as PHOTO
 import asset_registry as AR  # noqa: E402
 import blocking as BK  # noqa: E402
 import acting as AC  # noqa: E402
@@ -15918,7 +15919,9 @@ def refs_txt(sc, attach):
 
 def settings(sc, attach):
     snap = getattr(sc, 'asset_snapshot', None)
-    return {**({'asset_snapshot': snap} if snap is not None else {}), 'id': sc.file_id, 'engine': ENGINE_VERSION, 'duration': sc.dur, 'aspect': sc.aspect, 'resolution': sc.res, 'model': 'Seedance 2.5',
+    return {**({'asset_snapshot': snap} if snap is not None else {}),
+            'style_mode': getattr(sc, 'photography_mode', None),
+            'id': sc.file_id, 'engine': ENGINE_VERSION, 'duration': sc.dur, 'aspect': sc.aspect, 'resolution': sc.res, 'model': 'Seedance 2.5',
             'audio': 'off' if sc.spec.get('quick') is True and sc.spec.get('silent') else 'on: dialogue, ambience and effects', 'lang': sc.lang,
             'shots': len(brief_shots(sc)) if (sc.mode == 'pass' and len(brief_shots(sc)) > 1) else len(shot_rows(sc)),
             'cuts': [b.te for b in sc.beats[:-1]] if sc.mode == 'scene' else
@@ -16284,6 +16287,7 @@ def schema40():
         'gloss': D(TEXT, 'the line\'s meaning in the user\'s language, for subtitles at the edit; never printed in the '
                          'prompt: it goes to the shot list and to <id>.lines.srt')}}
     beat = {'type': 'object', 'properties': {
+        'light': STR, 'light_hold': STR,
         'type': {'enum': keys(L['beats']) + ['status', None]}, 'who': OSTR, 'with': OSTR,
         't': {'type': 'number', 'minimum': 0.1, 'maximum': 60}, 'do': TEXT,
         'say': {'type': ['text', 'array', 'object', 'null'], 'items': say_item, 'properties': say_item['properties']},
@@ -16333,7 +16337,7 @@ def schema40():
         'people': {'type': 'object', 'additionalProperties': person},
         'things': {'type': 'object', 'additionalProperties': thing},
         'places': {'type': 'object', 'additionalProperties': place},
-        'style': TEXT, 'era': TEXT, 'locks': {'type': 'object'},
+        'style': TEXT, 'style_prefix': TEXT, 'era': TEXT, 'locks': {'type': 'object'},
         'pairs': {'type': 'array', 'items': {'type': 'array', 'items': STR}},
         'elements': {'type': 'array', 'items': STR, 'coerce': True}, 'surface': surface, 'title': TEXT}}
     FACES = {'type': ['string', 'number', 'null']}
@@ -16363,6 +16367,7 @@ def schema40():
                    'visible arc; or `cross: true` on the beat'),
         'opener': D({'type': ['boolean', 'object', 'null']}, '`true`: a 1 s service opener (a wide with everyone at their spot) is carved out of beat 1; off by default, so the first story shot starts at 0 s; every second in the spec is a clip second counted from 0')}}
     spec = {'type': 'object', 'properties': {
+        'style_prefix': TEXT, 'delivery': {'type': 'object'},
         'id': {'type': ['string', 'number']}, 'lang': {'enum': ['en', 'zh', None]}, 'aspect': STR, 'resolution': STR,
         'numbers': BOOL, 'binding': {'enum': ['tags', 'names', 'images', None]},
         'bible': {'type': ['string', 'object', 'null']}, 'place': {'type': ['string', 'object', 'null']},
@@ -16632,12 +16637,12 @@ def schema_check_spec(spec, base, bible_default=None):
     if spec.get('quick') is True:
         # Extend the local view only. The regular g40 schema and its cached objects stay intact.
         fields = schema['properties'].copy()
+        item = fields['beats']['items']
         fields.update({k: {'type': 'boolean'} for k in ('quick', 'cd_lens', 'drama', 'silent')})
         fields.update({'style_prefix': {'type': 'string'}, 'continuity': {'type': 'string'},
-                       'end_at': {'type': 'number'}, 'delivery': {'type': 'object'}})
-        item = fields['beats']['items']
-        props = dict(item['properties'], composition={'type': 'string'}, light={'type': 'string'},
-                     cut_on={'type': 'string'}, exchange={'type': 'object'}, source={'type': 'string'})
+                       'end_at': {'type': 'number'}})
+        props = dict(item['properties'], composition={'type': 'string'}, cut_on={'type': 'string'},
+                     exchange={'type': 'object'}, source={'type': 'string'})
         fields['beats'] = dict(fields['beats'], items=dict(item, properties=props))
         schema = dict(schema, properties=fields)
     schema_check(spec, schema, '', notes, errs)
@@ -16909,7 +16914,8 @@ def rel_path(p, base):
         return p
 
 
-def build_one(spec, base, lang=None, out=None, fresh=False, carry=None, dry=False, quiet=False, show_only=False, project=None):
+def build_one(spec, base, lang=None, out=None, fresh=False, carry=None, dry=False, quiet=False, show_only=False, project=None,
+              *, style_originals=None):
     t0 = time.perf_counter()
     project = project or AR.locate(base)
     if project:
@@ -16939,6 +16945,11 @@ def build_one(spec, base, lang=None, out=None, fresh=False, carry=None, dry=Fals
     spec2 = dict(spec)
     spec2['_file_id'] = sid_lang   # the files carry the language; the seed keeps the spec's own id
     sc = resolve(spec2, base, lang=lang, out=out, carry=carry, fresh=fresh, prev=prev)
+    if sc.mode == 'scene':
+        try:
+            photography_mode = PHOTO.validate_scene(sc, base, style_originals, project)
+        except ValueError as exc:
+            raise AR.AssetError(str(exc)) from exc
     join_ck = None
     if spec.get('continues') and not carry:
         # an unresolved continues is a CHECK naming the folders searched
@@ -16965,6 +16976,9 @@ def build_one(spec, base, lang=None, out=None, fresh=False, carry=None, dry=Fals
                               % (type(e).__name__, e)))
     if project and sc.mode == 'scene':
         text, blocks = project.bind_text(sc.spec, {t[0] for t in attach}, text, blocks)
+    if sc.mode == 'scene':
+        sc.photography_mode = photography_mode
+        PHOTO.verify_output(sc, text, dict(blocks), AR.check)
     budget_check(sc, text)           # 2.0.2: F-BUDGET for every layout (the classic writer and face mode too)
     method_check(sc, text)           # 2.3.0: F-METHOD in the paragraph acting mode
     place_thing_check(sc, text)      # 2.3.2: F-PLACE-THING, a place named after a thing, every mode

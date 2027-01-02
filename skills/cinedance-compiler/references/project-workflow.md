@@ -30,7 +30,7 @@ Keep the original character tag, silhouette, landmark, costume back/closures, an
 | # | Scene | Duration | Run folder | Selected takes |
 ```
 
-Read the relevant scene notes, preserve the approved prefix and query only active references. Register approved changes once. Never maintain a second manual asset table.
+Read the relevant scene notes, preserve the approved look and any explicit verbatim locks and query only active references. Register approved changes once. Never maintain a second manual asset table.
 
 ## Stage 2 — Direct each scene
 
