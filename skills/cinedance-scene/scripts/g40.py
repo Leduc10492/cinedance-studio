@@ -11964,7 +11964,11 @@ def refs_block(sc, beats):
             if th.get('sheet'):
                 lines.append(fill(T(R['card_prop'], lang), thing=sc.T(txt), card=card, tag=th['sheet']))
     for r in sc.spec.get('refs') or []:
-        if isinstance(r, dict) and r.get('tag') and r.get('role') in ('look', 'motion'):
+        if sc.spec.get('quick') is True and isinstance(r, dict) and r.get('role') == 'voice' and r.get('tag'):
+            what = sc.T(r.get('what'))
+            lines.append(r['tag'] + ' ' + what)
+            attach.append((r['tag'], 'voice', what))
+        elif isinstance(r, dict) and r.get('tag') and r.get('role') in ('look', 'motion'):
             lines.append(fill(T(R[r['role']], lang), tag=r['tag']))
             attach.append((r['tag'], r['role'], sc.T(r.get('what')) or r['role']))
     if card and not sc.nobody:

@@ -12,7 +12,8 @@ import sys
 import tempfile
 import time
 
-from routing import RANGE, plan, route, split, check_dialogue
+from audit import field_checks
+from routing import story_in_request, RANGE, plan, route, route_fields, split, check_dialogue
 
 # Keep common Chinese numbered attachment names as well as literal ASCII handles.
 TAG = re.compile(r'(?<![A-Za-z0-9_.])@(?:[A-Za-z0-9_-]+|(?:图片?|视频|音频|角色|场景|道具|素材|参考图)\d+)')
@@ -54,7 +55,28 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def opening(d, request):
+def sha_text(value):
+    return hashlib.sha256(value.encode('utf-8')).hexdigest()
+
+
+def lock_source(part, value, via, request, originals):
+    # Only the caller can supply independent originals. Never open paths
+    # from untrusted prompt text or from a draft.
+    if via == 'request.txt':
+        source = request
+        require(value in source, 'locked ' + part + ' is absent from request.txt')
+        if part == 'story':
+            require(story_in_request(source, value),
+                    'unmarked story in request.txt: use authored treatment, or bind a confirmed --original')
+    else:
+        source = (originals or {}).get(via)
+        require(isinstance(source, str) and value in source,
+                'unverified ' + part + '_source: supply the matching --original or project source')
+    return dict(source=via, sha256=sha_text(source), value_sha256=sha_text(value))
+
+
+def opening(d, request, originals=None):
+    sources = {}
     opts = d.get('delivery', {})
     style, tr = d.get('style_prefix'), d.get('treatment') or {}
     for part, value in [('style', style), ('story', opts.get('story_verbatim'))]:
@@ -65,8 +87,7 @@ def opening(d, request):
         elif via or (part == 'story' and value):
             text(via, part + '_source')
             text(value, part)
-            if via == 'request.txt':
-                require(value in request, 'locked ' + part + ' is absent from request.txt')
+            sources[part] = lock_source(part, value, via, request, originals)
         elif part == 'style':
             text(style, 'style_prefix')
             # A shared tonal/texture sentence is sufficient for any medium. Preserve
@@ -92,10 +113,41 @@ def opening(d, request):
             require(len(set(tr[k] for k in fields)) == len(fields), 'repeated treatment fields')
     return dict(style='verbatim' if opts.get('style_source') else 'authored' if style else 'omitted',
                 story='verbatim' if opts.get('story_verbatim') else 'omitted' if opts.get('omit_story') else 'authored',
-                treatment=list(tr))
+                sources=sources, supplied=list(tr), request_sha256=sha_text(request))
 
 
-def prepare(request, original, workflow, registered=()):
+def voice_roles(doc, acting_beats):
+    """A whole-scene voice is still a speaking role, but has no position on set."""
+    explicit = doc.get('delivery', {}).get('voice_only', [])
+    require(isinstance(explicit, list) and all(isinstance(p, str) and p in doc.get('people', {}) for p in explicit), 'unknown voice_only role')
+    voices = set(explicit)
+    spoken = {}
+    for ab in acting_beats:
+        lines = ab.get('say', [])
+        for line in [lines] if isinstance(lines, dict) else lines:
+            spoken.setdefault(line.get('who'), []).append(line.get('vo') is True)
+    visible = {b.get('who') for b in doc['beats']}
+    visible.update(b.get('with') for b in doc['beats'] if isinstance(b.get('with'), str))
+    visible.update(b.get('to') for b in doc['beats'] if b.get('exchange'))
+    blocking = doc.get('blocking') or {}
+    visible.update(m.get('who') for m in blocking.get('moves', []))
+    for tag, start in blocking.get('start', {}).items():
+        if (start.get('at') if isinstance(start, dict) else start) != 'off':
+            visible.add(tag)
+    for tag, person in doc.get('people', {}).items():
+        # For existing drafts, infer only from an explicit whole-role description
+        # corroborated by all cues. One VO line alone is never enough.
+        if (tag not in visible and spoken.get(tag) and all(spoken[tag]) and isinstance(person.get('design'), str) and
+                re.fullmatch(r'(?:仅有画外声|仅画外音|全程画外音|只闻其声)(?:，画面不出现本人)?。?', person.get('design') or '')):
+            voices.add(tag)
+    for tag in sorted(voices):
+        require(all(spoken.get(tag, [])), tag + ' voice_only requires vo:true on every line')
+        require(tag not in visible, tag + ' voice_only conflicts with picture or blocking')
+        doc.setdefault('blocking', {}).setdefault('start', {}).setdefault(tag, dict(at='off'))
+    return sorted(voices)
+
+
+def prepare(request, original, workflow, registered=(), *, originals=None):
     d = copy.deepcopy(original)
     require(isinstance(d, dict) and not any(k.startswith('_') for k in d), 'expected a scene spec without internal keys')
     for k, v in dict(quick=True, mode='scene', lang='zh', rewrite='advise', cuts='authored', opener=False).items():
@@ -123,10 +175,14 @@ def prepare(request, original, workflow, registered=()):
     text(place.get('name'), 'place.name')
     text(place.get('map'), 'place.map')
     require(place.get('light'), 'specify the actual source and lighting in place.light')
-    opened = opening(d, request)
+    opened = opening(d, request, originals)
     opts = d.get('delivery', {})
     refs = list(dict.fromkeys([*TAG.findall(request), *registered]))
     require(set(d.setdefault('elements', refs)) == set(refs), 'elements must match the source tags')
+    for ref in d.get('refs', []):
+        if ref.get('role') == 'voice':
+            text(ref.get('what'), 'voice reference scope')
+            require(not d.get('silent'), 'voice reference on a silent scene')
     for word in opts.get('keep', []):
         require(text(word, 'keep') in request, 'locked control absent from request')
     ignored = []
@@ -142,7 +198,8 @@ def prepare(request, original, workflow, registered=()):
     names = {}
     if people:
         require(set(a.get('people', {})) == set(people) and 'beats' in a, 'acting.people and acting.beats required')
-        text(d.get('direction'), 'direction')
+        if opened['story'] == 'authored' or 'direction' in d:
+            text(d.get('direction'), 'direction')
     for p, person in people.items():
         require(re.fullmatch(r'@\w+', p, re.ASCII), 'use @id for the cast key and put the literal attachment tag in sheet')
         names[p] = text(person.get('name'), p + '.name')
@@ -164,13 +221,18 @@ def prepare(request, original, workflow, registered=()):
         else:
             text(item.get('design'), key + '.design')
 
+    opened['voice_only'] = voice_roles(d, extra)
+    if opened['voice_only']:
+        d.setdefault('delivery', {})['voice_only'] = opened['voice_only']
     numbered = split(request)
     require(not numbered or workflow == 'compiler' and len(numbered) == len(beats), 'preserve the original shot count in Compiler')
     rows, spoken, groups = [], [], []
     cursor = pos = 0
     for i, (b, ab) in enumerate(zip(beats, extra)):
         name = 'shot %d ' % (i + 1)
-        raw = numbered[i] if numbered else request if len(beats) == 1 else b.get('source', '')
+        raw = numbered[i] if numbered else b.get('source') or (request if len(beats) == 1 else '')
+        if numbered and b.get('source'):
+            require(raw == b['source'].strip(), name + 'source differs from numbered request')
         start = cursor
         cursor = round(start + sec(b.get('t'), name + 'duration'), 4)
         require(cursor > start, name + 'needs positive length')
@@ -197,7 +259,7 @@ def prepare(request, original, workflow, registered=()):
             action = pair(action, name + 'do')
         if not b.get('exchange'):
             text(action, name + 'do')
-        need = route(raw + ' ' + action, dict(ab, fight=b.get('exchange')))
+        need = route_fields(dict(ab, fight=b.get('exchange')), raw, action)
         if b.get('who') and not need:
             need = ['acting']
         if 'fight' in need:
@@ -379,10 +441,12 @@ def compact(s):
     return re.sub(r'[\s，,。.!！?？]', '', s)
 
 
-def run(request, original, out, workflow='auto', project=None):
+def run(request, original, out, workflow='auto', project=None, *, originals=None):
     start = time.perf_counter()
     out = Path(out)
     require(not out.exists() and not out.is_symlink(), 'pick a new output directory')
+    if workflow == 'auto' and any(isinstance(b, dict) and b.get('source') for b in original.get('beats') or []):
+        workflow = 'compiler'
     workflow = plan(request, workflow)['workflow']
     sys.path.insert(0, str(SCENE))
     import asset_registry as registry
@@ -391,9 +455,12 @@ def run(request, original, out, workflow='auto', project=None):
         require(project.root == destination.root, 'cannot write Quick into a different project')
     project = project or destination
     registered = ()
+    originals = dict(originals or {})
     if project:
         original, registered = project.quick(original)
-    doc, rows, opened, timing = prepare(request, original, workflow, registered)
+        for field in ('style', 'style_prefix'):
+            originals['bible.json#' + field] = registry.zh(project.bible.get(field))
+    doc, rows, opened, timing = prepare(request, original, workflow, registered, originals=originals)
     import g40
     require(Path(g40.__file__).resolve() == SCENE / 'g40.py' and
             Path(g40.WR.__file__).resolve() == SCENE / 'writer.py', 'unexpected engine source')
@@ -411,6 +478,19 @@ def run(request, original, out, workflow='auto', project=None):
             sc = g40.build_one(data, str(root), out=str(root / 'out'), fresh=True, project=project)
         require(not sc.lint_errors and sc.wrote, 'native build stopped: ' + str(sc.lint_errors[:3]))
         prompt, info = verify(root, sc, doc, rows)
+        used = sc.quick_story_fields
+        supplied = opened['supplied'] + (['direction'] if doc.get('direction') else [])
+        supplied += ['acting.' + p for p in doc.get('acting', {}).get('people', {})]
+        opened.update(used=used, treatment=[k for k in opened['supplied'] if k in used],
+                      skipped=[k for k in supplied if k not in used],
+                      light=sc.quick_light_block, suppressed=sc.quick_story_suppressed)
+        for tag in opened['voice_only']:
+            require(all(row['in_frame'].get(tag, 'out') == 'out' for row in rows),
+                    tag + ' voice_only was placed in frame')
+        info['checks'].extend(field_checks(doc))
+        if opened['story'] == 'authored':
+            for field in opened['skipped']:
+                info['checks'].append('CD-UNUSED ' + field + ' not composed into STORY')
         (root / 'prompt.txt').write_text(prompt, encoding='utf-8')
         files = {str(p.relative_to(root)): digest(p) for p in sorted(root.rglob('*')) if p.is_file()}
         # Imported modules may have come through an alias of this directory

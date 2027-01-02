@@ -14,7 +14,7 @@
 
 ## treatment 与 direction
 
-原生 `treatment` 含 `intent、stakes、subtext、peak、mood、look、key_image`。把下表的 setting 并入 intent，direction 是与 treatment 并列的顶层字段。无人物戏可省 stakes、subtext、peak。Writer 会把人物的目标、阻力、策略和眼神从 Form A 写入这段，stakes 重点写两人僵持下去的代价，避免重复列任务。每句推进理解，不逐条列提纲，不复述台词或把开头当镜头表。画面与行动承载判断，无依据不编经历或秘密。
+原生 `treatment` 含 `intent、stakes、subtext、peak、mood、look、key_image`。把下表的 setting 并入 intent，direction 是与 treatment 并列的顶层字段。无人物戏可省 stakes、subtext、peak。Writer 会把人物的目标、阻力、策略和眼神从 Form A 写入这段，stakes 重点写两人僵持下去的代价，避免重复列任务。角色 task.against 可写简短阻碍或以“但”“偏偏”等起句的具体回应，已在 stakes 或 direction 完整交代的相同阻力只写一次。纯画外角色不写可见眼神。每句推进理解，不逐条列提纲，不复述台词或把开头当镜头表。画面与行动承载判断，无依据不编经历或秘密。
 
 | 字段 | 交付的句子 |
 |---|---|
@@ -30,4 +30,10 @@
 
 空镜由光、反射、材质状态、运动、声音或持续静止组织，不拟人。即使没有台词也判断是否有人物戏。具体人物识别、声线和物件辨识另写，不占用此段。
 
-已锁定风格原句时 `style_prefix` 填原文，`delivery.style_source` 写 `request.txt` 或已确认的真实出处。整场段原样沿用时填 `delivery.story_verbatim` 和 `delivery.story_source`。仅用户明确省略或交付格式排除时填 `delivery.omit_style` 或 `delivery.omit_story` 的依据，原因不打印。不得用省略绕过创作。
+## 原文、创作与省略
+
+- **通常用 authored**。把新写的整场叙述拆入上面的字段，由 Writer 组合。已有分镜用 Compiler，自主设计用 Direct。两种路径都能使用 authored。旧提示词只用于核对已定事实，不要按首个标点拆成镜位和动作，不要用首镜补 direction、末镜补 key_image 或按镜号机械标峰值。
+- **风格与整场段各自锁定**。已批准前缀在 `style_prefix` 写原文，`delivery.style_source` 指向 `request.txt` 或下述独立出处。受管项目可自动取 bible 中已确认的风格。前缀锁定无需填写 `story_verbatim`。
+- **仅逐字复用已确认的整场段时**，才填 `delivery.story_verbatim` 和 `delivery.story_source`。Writer 原样输出这段，会跳过本段的 treatment、direction 和角色任务组合，镜内表演、对白和逐镜光线仍照常处理。若原始请求整份就是原段，或原文明确标出“场景原文”“场景概述”“整场叙述”等，来源可写 `request.txt`。例如原始输入中已有「场景原文：两人隔着一道线。」时，只锁「两人隔着一道线。」。不要自行给新稿添加标签或追加到原始请求。
+- **独立出处**。若用户另有已确认的文字文件，或请求内没有明确分界，构建时传 `--original /实际路径/confirmed.txt`，对应的 `story_source` 或 `style_source` 写 `confirmed.txt`。可多次传入不同文件名。只读明确传入的 UTF-8 文件，逐字核对并记录来源和摘要。来源摘要能检查文本一致性，是否获准使用要回到用户指令核对。
+- 仅用户明确省略或交付格式排除时填 `delivery.omit_style` 或 `delivery.omit_story` 的依据，原因不打印。纯空镜可照常写 intent、mood、look、key_image，按可见状态和声音设计，无需编人物任务或虚构转折。

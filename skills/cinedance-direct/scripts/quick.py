@@ -15,7 +15,7 @@ import time
 HERE=Path(__file__).resolve().parent
 SKILLS=HERE.parents[1]
 sys.path.insert(0,str(HERE))
-from routing import plan, quotes, route, split, RANGE, TAG
+from routing import plan, quotes, route_fields, split, RANGE, TAG
 
 
 def require(ok, reason):
@@ -95,9 +95,7 @@ def check_source(source,doc,workflow):
             if spoken:
                 require(spoken==[l['line'] for l in lines(s)],f'shot {n} quoted lines changed')
         action=s['do'][1] if isinstance(s['do'],list) else s['do']
-        need=route(raw+' '+action,s)
-        if len(shots)==1:
-            need=route(source+' '+raw+' '+action,s)
+        need=route_fields(s, raw, action, source if len(shots)==1 else '')
         if doc.get('_studio'):
             if s.get('insert') and 'fight' not in need and not any(s.get(k) for k in ('face','say','listen','fight')):
                 # A prop insert may show a word or a face in a still photograph.
@@ -283,11 +281,11 @@ def render(doc,source,rows,beats,names):
     return prompt
 
 
-def run(source,doc,out,workflow='auto',full=False,*,legacy=None,project=None):
+def run(source,doc,out,workflow='auto',full=False,*,legacy=None,project=None,originals=None):
     if 'beats' in doc:
         require(not full and not legacy, 'use the normal Quick entry with a native scene')
         from native import run as native_build
-        return native_build(source, doc, out, workflow, project=project)
+        return native_build(source, doc, out, workflow, project=project, originals=originals)
     tick=time.perf_counter()
     selected=plan(source,workflow)['workflow']
     original=doc
@@ -343,6 +341,9 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('request',type=Path,help='original shot list or story, UTF-8')
     ap.add_argument('draft',type=Path,nargs='?',help='single native scene JSON')
+    ap.add_argument('--request-sha256', help='pin the original request digest returned by the planning command')
+    ap.add_argument('--original',type=Path,action='append',default=[],
+                    help='trusted UTF-8 source for locked text, bind by filename (repeatable)')
     ap.add_argument('--workflow',choices=['auto','direct','compiler'],default='auto')
     ap.add_argument('--out',type=Path)
     ap.add_argument('--project',type=Path,help='managed project for a new Quick scene (auto from the draft)')
@@ -351,8 +352,11 @@ def main():
     ap.add_argument('--full',action='store_true',help='Compiler only: local g40 pass')
     a=ap.parse_args()
     text=a.request.read_text(encoding='utf-8-sig')
+    fingerprint = hashlib.sha256(text.encode('utf-8')).hexdigest()
+    if a.request_sha256 and a.request_sha256 != fingerprint:
+        ap.error('request.txt changed since planning')
     if not a.draft:
-        print(json.dumps(plan(text,a.workflow),ensure_ascii=False,indent=2))
+        print(json.dumps(dict(plan(text,a.workflow), request_sha256=fingerprint),ensure_ascii=False,indent=2))
         return
     if not a.out:ap.error('use --out NEW_DIRECTORY')
     doc=json.loads(a.draft.read_text(encoding='utf-8-sig'))
@@ -370,11 +374,17 @@ def main():
         project = locate(a.project,required=True) if a.project else draft_project
         if draft_project and draft_project.root != project.root:
             ap.error('draft and --project belong to different projects')
-    data=run(text,doc,a.out,a.workflow,a.full,legacy=a.legacy,project=project)
+    originals = {}
+    for path in a.original:
+        if ('beats' not in doc or not path.is_file() or path.name in originals
+                or path.name == 'request.txt' or path.samefile(a.request) or path.samefile(a.draft)):
+            ap.error('--original needs a distinct, uniquely named native Quick source')
+        originals[path.name] = path.read_text(encoding='utf-8-sig')
+    data=run(text,doc,a.out,a.workflow,a.full,legacy=a.legacy,project=project,originals=originals)
     summary=dict(workflow=data['workflow'],mode=data['mode'],draft_format=data['draft_format'],local_ms=data['local_ms'],
                  calls=[(r['skill'],r['shots']) for r in data['calls']],out=str(a.out))
     if data.get('writer')=='v2':
-        summary.update(writer='v2',blocks=list(data['blocks']),cuts=[r['end'] for r in data['shots'][:-1]],
+        summary.update(writer='v2',opening=data['opening'],blocks=list(data['blocks']),cuts=[r['end'] for r in data['shots'][:-1]],
                        shot_lights=[r['n'] for r in data['shots'] if r.get('light')],
                        timing=data['timing'],checks=sorted({s.split()[0] for s in data['checks']}),
                        review={r['n']:r['review'] for r in data['shots'] if r.get('review')})

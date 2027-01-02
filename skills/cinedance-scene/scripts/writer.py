@@ -284,8 +284,11 @@ def treatment(sc):
 def _light_in_story(sc):
     """Keep the previous placement for older specs and for omitted or verbatim story text."""
     delivery = sc.spec.get('delivery') or {}
-    return not (delivery.get('story_verbatim') or delivery.get('omit_story')) and any(
-        b.get('light') for b in sc.beats)
+    if delivery.get('story_verbatim'):
+        # An approved paragraph may already include the common light source.
+        light = sc.place.get('light')
+        return isinstance(light, str) and bool(_end(light)) and _end(light) in delivery['story_verbatim']
+    return not delivery.get('omit_story') and any(b.get('light') for b in sc.beats)
 
 
 def _scene_light(sc):
@@ -306,12 +309,22 @@ def story_paragraph(sc, beats, q=frozenset()):
     lang = sc.lang
     tr = treatment(sc)
     local = sc.spec.get('quick') is True
-    if local and (sc.spec.get('delivery') or {}).get('story_verbatim'):
-        return sc.spec['delivery']['story_verbatim']
+    # Record the actual branches of this pass, including the lock short circuit.
+    used = []
+    if local:
+        sc.quick_story_fields = used
+        sc.quick_story_suppressed = {}
+        sc.quick_light_block = 'STORY' if _light_in_story(sc) else 'PICTURES'
+        delivery = sc.spec.get('delivery') or {}
+        if delivery.get('story_verbatim'):
+            return delivery['story_verbatim']
+        if delivery.get('omit_story'):
+            return ''
     out = []
     intent = _tx(tr.get('intent'), sc)
     place = sc.T(sc.place.get('name')) or sc.T(sc.place.get('card')) or ''
     if intent:
+        used.append('intent')
         out.append(_sent(intent, lang))
     else:
         cast = [sc.label(p) for p in sc.cast if p in sc.people]
@@ -319,6 +332,7 @@ def story_paragraph(sc, beats, q=frozenset()):
         out.append(W('story.fallback', lang, dur=_fmt(sc.dur), place=place, cast=sep.join(cast) or place))
     stakes = _tx(tr.get('stakes'), sc)
     if stakes:
+        used.append('stakes')
         out.append(_sent(stakes, lang))
     want = sc.spec.get('want') if isinstance(sc.spec.get('want'), dict) else {}
     hides = sc.spec.get('hides') if isinstance(sc.spec.get('hides'), dict) else {}
@@ -326,16 +340,30 @@ def story_paragraph(sc, beats, q=frozenset()):
     tasks = sc.spec.get('tasks') if isinstance(sc.spec.get('tasks'), dict) else {}
     direction = _end(_tx(sc.spec.get('direction'), sc))
     if direction:
+        used.append('direction')
         out.append(_sent(direction, lang) if local else W('story.direction', lang, direction=direction))
     para = paragraph_mode(sc)
     for p in [x for x in sc.cast if x in sc.people]:
+        task = tasks.get(p) if isinstance(tasks.get(p), dict) else {}
+        if local:
+            obstacle = _end(_tx(task.get('against'), sc))
+            if obstacle and obstacle in (_end(stakes), direction):
+                task = dict(task, against=None)
+                sc.quick_story_suppressed[p + '.against'] = 'already stated in stakes or direction'
+            if p in delivery.get('voice_only', []) and task.get('eyes'):
+                task = dict(task, eyes=None)
+                sc.quick_story_suppressed[p + '.eyes'] = 'voice only'
         if para:
-            pg = acting_paragraph(sc, p, tasks.get(p) if isinstance(tasks.get(p), dict) else {}, want.get(p), hides.get(p), q)
+            pg = acting_paragraph(sc, p, task, want.get(p), hides.get(p), q)
             if pg:
+                used.append('acting.' + p)
                 out.append(pg)
             continue
         if isinstance(tasks.get(p), dict):
-            out.extend(task_sentences(sc, p, tasks[p], want.get(p), hides.get(p), q))
+            sentences = task_sentences(sc, p, task, want.get(p), hides.get(p), q)
+            if sentences:
+                used.append('acting.' + p)
+                out.extend(sentences)
             continue
         if stakes:
             continue
@@ -371,20 +399,24 @@ def story_paragraph(sc, beats, q=frozenset()):
         out.append(life)
     sub = _tx(tr.get('subtext'), sc)
     if sub and not _on(q, 'subtext'):
+        used.append('subtext')
         out.append(_sent(sub, lang) if local else W('story.subtext', lang, subtext=_end(sub)))
     elif sub:
         _cut(sc, 'subtext')
     peak = _tx(tr.get('peak'), sc)
     if peak:
+        used.append('peak')
         out.append(_sent(peak, lang) if local else W('story.peak', lang, peak=_end(peak)))
     mood = _tx(tr.get('mood'), sc)
     if mood:
+        used.append('mood')
         out.append(_sent(mood, lang) if local else W('story.mood', lang, mood=_end(mood)))
     look = _tx(tr.get('look'), sc)
     if not look:
         lk = lib()['looks'].get(sc.genre) or lib()['looks']['default']
         look = lk[lang]
     if local and tr.get('look'):
+        used.append('look')
         # The reusable style is distinct from how the light lands on this set.
         out.append(_sent(look, lang))
     elif not CD.style_text(sc) and not local:       # CineDance 1.2.0: the style anchor is the only home of style
@@ -393,6 +425,7 @@ def story_paragraph(sc, beats, q=frozenset()):
         if _light_in_story(sc):
             lt = _scene_light(sc)
             if lt and _end(lt) not in ''.join(out):
+                used.append('place.light')
                 out.append(_sent(lt, lang))
     else:
         lt = light_words(sc)
@@ -411,6 +444,7 @@ def story_paragraph(sc, beats, q=frozenset()):
             pass
     key = _tx(tr.get('key_image'), sc) or _tx(sc.spec.get('end'), sc)
     if key:
+        used.append('key_image' if tr.get('key_image') else 'end')
         out.append(_sent(key, lang) if local else W('story.key', lang, key=_end(key)))
     return _join(out, lang)
 
@@ -444,10 +478,15 @@ def acting_paragraph(sc, p, t, want=None, hides=None, q=frozenset()):
     if w:
         if sc.spec.get('quick') is True and lang == 'zh' and re.search(r'[A-Za-z0-9]$', who):
             who += ' '
-        s = W('para.need_to' if (lang == 'zh' or re.match(r'(?i)to\b', w)) else 'para.need', lang, who=who, wants=w)
         ag = _end(_tx(t.get('against'), sc))
-        if ag and not short:
-            s += W('para.against', lang, against=ag)
+        if sc.spec.get('quick') is True and lang == 'zh':
+            s = who + '想' + w
+            if ag and not short:
+                s += ('，' if ag.startswith(('可是', '可惜', '但', '偏偏', '却')) else '，难处在于') + ag
+        else:
+            s = W('para.need_to' if (lang == 'zh' or re.match(r'(?i)to\b', w)) else 'para.need', lang, who=who, wants=w)
+            if ag and not short:
+                s += W('para.against', lang, against=ag)
         pl = _end(_tx(((sc.spec.get('plays') or {}) if isinstance(sc.spec.get('plays'), dict) else {}).get(p), sc))
         if pl and not t:
             # the pair the person shows over what they hold back ("with composure over shame"), as the story prints it
@@ -714,6 +753,8 @@ def references(sc, beats, attach, q=frozenset()):
             shared = [sc.label(k) for k in sorted(sc.props) if (sc.things.get(k) or {}).get('sheet') == tag]
             sh = W('refs.shared', lang, things=('、' if lang == 'zh' else ', ').join(shared)) if shared else ''
             rows.append(W('refs.place', lang, tag=tag, name=sc.T(sc.place.get('name')) or tag, shared=sh))
+        elif local and role == 'voice':
+            rows.append(_sent(tag + ' ' + what, lang))
         elif role in ('look', 'motion'):
             rows.append(_sent(tag + ' ' + what, lang) if local and what and what != role else W('refs.' + role, lang, tag=tag))
         else:

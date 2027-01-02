@@ -12,6 +12,8 @@
 
 Direct 与 Compiler 共用[原生 Quick](skills/cinedance-direct/references/quick.md)。单个 Agent 写一份场景规格，Quick 核对原文和镜次，按镜调用表演与打斗模块。场景引擎 `g40.py` 解算一次，`writer.py` 的 v2 写出完整提示词。普通场景规格沿用原流程。
 
+原文与创作分开保存。已有逐镜设计绑定 source，独立新镜可走 Direct。风格锁定与整场段锁定分别核对，`opening` 记录实际组合和跳过的字段。批量检查用 `audit.py` 加所选结果目录。详见[原文、创作与省略](skills/cinedance-direct/references/opening.md#原文创作与省略)和[交付检查](skills/cinedance-direct/references/quick.md#交付检查)。
+
 新写的 Style Prefix 统一本场的影调、色彩关系和成像质感。`place.light` 给整场共用的光源，`beats[].light` 直接写进对应镜头。光变跟随 `do` 的动作时点。每镜的曝光、焦点、受光方向、反射与遮挡按实景关系独立设计。已锁前缀及旧规格沿用原文。回执摘要的 `shot_lights` 只列有独立光线句的镜号。
 
 ```sh
