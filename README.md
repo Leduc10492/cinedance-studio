@@ -1,5 +1,9 @@
 # CineDance Studio
 
+## 1.8.2 · 原文锁定和逐镜光色
+
+Quick 按分镜来源选择 Direct 或 Compiler，分别核对风格和整场叙述的逐字锁定。继承旧稿时，Style Prefix 保留跨镜影调和质感，场地交代光源初态，各镜写曝光、光色和材质，光变跟随动作。保留明确锁定的原文、控制串和纯空镜。修正跨句误判打斗、画外角色入画和部分叙述重复。回执与[批量检查](skills/cinedance-direct/references/quick.md#交付检查)可追溯字段使用、原文来源和逐镜光线。
+
 ## 1.8.1 · 道具和候选图
 
 [道具制作](skills/cinedance-scene/references/prop-design.md)沿用场景引擎和 `things`。角色、地点、道具和 [Creature](skills/cinedance-creature/SKILL.md) 共用[候选与选定](skills/cinedance-scene/references/project-assets.md#候选与选定)。多张备选留在同一标签下。中间图仅用于制作，确认过的成图才进入镜头。原版单张登记、Quick 与完整模式继续可用。
