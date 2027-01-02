@@ -88,6 +88,10 @@ def _fmt(x):
     return G.fmt_t(x)
 
 
+def _clock(sc, t):
+    return ('%.4f' % t).rstrip('0').rstrip('.') if sc.spec.get('quick') is True else _fmt(t)
+
+
 # ---------------------------------------------------------------- the squeeze ladder (2.2.0)
 # Over the reading window the writer tightens its text one step at a time, in this order, and stops at the first step
 # that fits. The engine's own repetition and decoration go first; the acting tasks, the place's life, the subtext, the
@@ -277,9 +281,33 @@ def treatment(sc):
     return t if isinstance(t, dict) else {}
 
 
+def _light_in_story(sc):
+    """Keep the previous placement for older specs and for omitted or verbatim story text."""
+    delivery = sc.spec.get('delivery') or {}
+    return not (delivery.get('story_verbatim') or delivery.get('omit_story')) and any(
+        b.get('light') for b in sc.beats)
+
+
+def _scene_light(sc):
+    light = sc.place.get('light')
+    if not isinstance(light, dict) or not light.get('key'):
+        return sc.T(light) or ''
+    # Reuse the native card source and palette, preserving explicit placement and shadow detail.
+    summary = light_words(sc)
+    key = light['key']
+    for field in (key.get('place'), key.get('lands'), light.get('dark')):
+        phrase = _end(sc.T(field)) if field else ''
+        if phrase and phrase not in summary:
+            summary += _sent(phrase, sc.lang)
+    return summary
+
+
 def story_paragraph(sc, beats, q=frozenset()):
     lang = sc.lang
     tr = treatment(sc)
+    local = sc.spec.get('quick') is True
+    if local and (sc.spec.get('delivery') or {}).get('story_verbatim'):
+        return sc.spec['delivery']['story_verbatim']
     out = []
     intent = _tx(tr.get('intent'), sc)
     place = sc.T(sc.place.get('name')) or sc.T(sc.place.get('card')) or ''
@@ -298,7 +326,7 @@ def story_paragraph(sc, beats, q=frozenset()):
     tasks = sc.spec.get('tasks') if isinstance(sc.spec.get('tasks'), dict) else {}
     direction = _end(_tx(sc.spec.get('direction'), sc))
     if direction:
-        out.append(W('story.direction', lang, direction=direction))
+        out.append(_sent(direction, lang) if local else W('story.direction', lang, direction=direction))
     para = paragraph_mode(sc)
     for p in [x for x in sc.cast if x in sc.people]:
         if para:
@@ -330,11 +358,11 @@ def story_paragraph(sc, beats, q=frozenset()):
         if h:
             s += W('story.hides', lang, hides=h)
         out.append(_sent(s, lang))
-    if para and (tasks or (plays and not stakes)):      # the shared line where the task lines print theirs
+    if not local and para and (tasks or (plays and not stakes)):      # the shared line where the task lines print theirs
         if _on(q, 'rules'):
             _cut(sc, 'rules')
         out.append(W('para.rule_short' if _on(q, 'rules') else 'para.rule', lang))     # 2.3.0: method-free
-    elif tasks or (plays and not stakes):
+    elif not local and (tasks or (plays and not stakes)):
         if _on(q, 'rules'):
             _cut(sc, 'rules')
         out.append(W('story.task_rule_short' if _on(q, 'rules') else 'story.task_rule', lang))
@@ -343,22 +371,30 @@ def story_paragraph(sc, beats, q=frozenset()):
         out.append(life)
     sub = _tx(tr.get('subtext'), sc)
     if sub and not _on(q, 'subtext'):
-        out.append(W('story.subtext', lang, subtext=_end(sub)))
+        out.append(_sent(sub, lang) if local else W('story.subtext', lang, subtext=_end(sub)))
     elif sub:
         _cut(sc, 'subtext')
     peak = _tx(tr.get('peak'), sc)
     if peak:
-        out.append(W('story.peak', lang, peak=_end(peak)))
+        out.append(_sent(peak, lang) if local else W('story.peak', lang, peak=_end(peak)))
     mood = _tx(tr.get('mood'), sc)
     if mood:
-        out.append(W('story.mood', lang, mood=_end(mood)))
+        out.append(_sent(mood, lang) if local else W('story.mood', lang, mood=_end(mood)))
     look = _tx(tr.get('look'), sc)
     if not look:
         lk = lib()['looks'].get(sc.genre) or lib()['looks']['default']
         look = lk[lang]
-    if not CD.style_text(sc):       # CineDance 1.2.0: the style anchor is the only home of style
+    if local and tr.get('look'):
+        # The reusable style is distinct from how the light lands on this set.
+        out.append(_sent(look, lang))
+    elif not CD.style_text(sc) and not local:       # CineDance 1.2.0: the style anchor is the only home of style
         out.append(W('story.look', lang, look=_end(look)))
-    if not sc.nobody or True:
+    if local:
+        if _light_in_story(sc):
+            lt = _scene_light(sc)
+            if lt and _end(lt) not in ''.join(out):
+                out.append(_sent(lt, lang))
+    else:
         lt = light_words(sc)
         if lt:
             out.append(lt)
@@ -375,7 +411,7 @@ def story_paragraph(sc, beats, q=frozenset()):
             pass
     key = _tx(tr.get('key_image'), sc) or _tx(sc.spec.get('end'), sc)
     if key:
-        out.append(W('story.key', lang, key=_end(key)))
+        out.append(_sent(key, lang) if local else W('story.key', lang, key=_end(key)))
     return _join(out, lang)
 
 
@@ -406,6 +442,8 @@ def acting_paragraph(sc, p, t, want=None, hides=None, q=frozenset()):
     w = _plain_want(_tx(t.get('wants') or want, sc), lang)
     out = []
     if w:
+        if sc.spec.get('quick') is True and lang == 'zh' and re.search(r'[A-Za-z0-9]$', who):
+            who += ' '
         s = W('para.need_to' if (lang == 'zh' or re.match(r'(?i)to\b', w)) else 'para.need', lang, who=who, wants=w)
         ag = _end(_tx(t.get('against'), sc))
         if ag and not short:
@@ -446,6 +484,8 @@ def acting_paragraph(sc, p, t, want=None, hides=None, q=frozenset()):
                     break
         if x and x != w and x not in steps:
             steps.append(x)
+    if sc.spec.get('quick') is True:
+        steps = []  # keep each timed beat in SHOTS, the playable strategy here
     if len(steps) >= 2 and not short:
         parts = [W('para.first', lang, x=steps[0])] + [W('para.then', lang, x=x) for x in steps[1:-1]] + \
             [W('para.last', lang, x=steps[-1])]
@@ -455,7 +495,7 @@ def acting_paragraph(sc, p, t, want=None, hides=None, q=frozenset()):
     ey = _end(_tx(t.get('eyes'), sc))
     if ey:
         pos = sc.pron(p, 'pos')
-        out.append(W('para.eyes', lang, Pos=_cap(pos), pos=sc.label(p), eyes=ey))
+        out.append(W('para.eyes', lang, Pos=_cap(pos), pos=who, eyes=ey))
     inn = _end(_tx(t.get('inner'), sc))
     if inn and not _on(q, 'inner'):
         out.append(W('para.inner', lang, inner=inn))
@@ -482,7 +522,7 @@ def acting_paragraph(sc, p, t, want=None, hides=None, q=frozenset()):
                 if m and txt:
                     tn = W('para.turn_leak', lang, t=_fmt(float(m.group(1))), leak=txt[m.end():])
                 break
-    if tn:
+    if tn and sc.spec.get('quick') is not True:
         out.append(tn)
     return _join([_sent(x, lang) for x in out], lang) if out else ''
 
@@ -601,7 +641,8 @@ def light_words(sc):
 def references(sc, beats, attach, q=frozenset()):
     lang = sc.lang
     R = lib()['refs']
-    rows = [W('titles.refs', lang)]
+    local = sc.spec.get('quick') is True
+    rows = [W('titles.refs', lang) if not local or attach else '人物、场地与物件' if sc.cast else '场地与物件']
     people = [p for p in G.ref_order(sc, beats)]
     state = sc.spec.get('state') or {}
     costume = sc.spec.get('costume') or {}
@@ -674,7 +715,7 @@ def references(sc, beats, attach, q=frozenset()):
             sh = W('refs.shared', lang, things=('、' if lang == 'zh' else ', ').join(shared)) if shared else ''
             rows.append(W('refs.place', lang, tag=tag, name=sc.T(sc.place.get('name')) or tag, shared=sh))
         elif role in ('look', 'motion'):
-            rows.append(W('refs.' + role, lang, tag=tag))
+            rows.append(_sent(tag + ' ' + what, lang) if local and what and what != role else W('refs.' + role, lang, tag=tag))
         else:
             rows.append('%s%s%s' % (tag, '：' if lang == 'zh' else ': ', what))
     # people drawn by words only (a group, a stranger with a design), then the props drawn by words only
@@ -685,7 +726,18 @@ def references(sc, beats, attach, q=frozenset()):
         d = _end(sc.T(P.get('design') or P.get('anchor')))
         if d:
             rows.append(W('refs.design', lang, name=sc.label(p) if not p.startswith('@') else sc.name(p), design=d))
-    for key in sorted(sc.props):
+            if local and p in speakers and P.get('voice'):
+                rows[-1] += _sent('声线　' + sc.T(P['voice']), lang)
+    if local and sc.place.get('map'):
+        site = _sent(sc.T(sc.place['map']), lang)
+        light = None if _light_in_story(sc) else sc.place.get('light')
+        if isinstance(light, dict) and light.get('key'):
+            key = light['key']
+            facts = [sc.T(key.get(k)) for k in ('what', 'colour', 'lands')]
+            facts.append(sc.T(light.get('dark')))
+            light = '，'.join(_end(v) for v in facts if v)
+        rows.append(site + (_sent(sc.T(light), lang) if light else ''))
+    for key in sorted(set(sc.props) | (set(sc.things) if local else set())):
         th = sc.things.get(key) or {}
         if th.get('sheet') or not th.get('design'):
             continue
@@ -787,17 +839,32 @@ def lang_line(sc, beats):
 def lines_part(sc, beats):
     lang = sc.lang
     rows = []
+    local = sc.spec.get('quick') is True
+    previous = 0
     for b in beats:
-        for ln in (b.get('_w') or {}).get('lines') or []:
-            lw = '' if own_lang(sc, ln.get('lang')) else line_lang_word(sc, ln.get('lang'))
+        for j, ln in enumerate((b.get('_w') or {}).get('lines') or []):
+            timing = b['say'][j] if local else {}
+            lg = timing.get('lang') or ln.get('lang')
+            lw = '' if own_lang(sc, lg) else line_lang_word(sc, lg)
             lgs = W('ledger_lang', lang, lang=lw) if lw else ''
             key = 'ledger_vo' if ln.get('vo') else 'ledger'
-            rows.append(W(key, lang, a=_fmt(ln['a']), who=G.speaker_label(sc, ln['sp']), lang=lgs, lb='{', rb='}', line=ln['line']))
+            span = _clock(sc, ln['a'])
+            who = G.speaker_label(sc, ln['sp'])
+            if local:
+                group = timing.get('group', 1)
+                if previous and group != previous:
+                    rows.append('')
+                previous = group
+                span += '–' + _clock(sc, ln['e'])
+                if timing.get('to'):
+                    who += ' 对 ' + sc.label(timing['to'])
+            rows.append(W(key, lang, a=span, who=who, lang=lgs, lb='{', rb='}', line=ln['line']))
     if not rows:
         return ''
     ll = lang_line(sc, beats)
     cdx = CD.lines_extra(sc)        # CineDance 1.2.0: the clean voice and the one-second quiet
-    return (ll + '\n' if ll else '') + W('titles.lines', lang) + '\n' + '\n'.join(rows) + ('\n' + cdx if cdx else '')
+    title = '台词按原文各说一次，画内说话者的口型与起收音同步。' if local else W('titles.lines', lang)
+    return (ll + '\n' if ll else '') + title + '\n' + '\n'.join(rows) + ('\n' + cdx if cdx else '')
 
 
 def zh_delivery(how, lgs):
@@ -840,6 +907,10 @@ def line_sentence(sc, b, ln):
     lang = sc.lang
     lw = '' if own_lang(sc, ln.get('lang')) else line_lang_word(sc, ln.get('lang'))
     who = G.speaker_label(sc, ln['sp'])
+    if sc.spec.get('quick') is True:
+        how = _end(ln.get('how') or '')
+        return _sent('%s秒，%s%s%s，%s秒收音' % (_clock(sc, ln['a']), who,
+                     '画外音' if ln.get('vo') else ' ', how, _clock(sc, ln['e'])), lang)
     if ln.get('vo'):
         lgs = W('line_lang_vo', lang, lang=lw) if lw else ''
         return W('line_vo', lang, a=_fmt(ln['a']), who=who, lang=lgs, lb='{', rb='}', line=ln['line'])
@@ -1050,7 +1121,10 @@ def framing(sc, b, form, q=frozenset()):
         if miss:
             others.append(W('other_plain', lang, who=_and_list(miss, lang)))
     rest = side + held + ''.join(others)
-    hd = W('shot_head', lang, n=b.i + 1, a=_fmt(b.ts), b=_fmt(b.te))
+    hd = W('shot_head', lang, n=b.i + 1, a=_clock(sc, b.ts), b=_clock(sc, b.te))
+    if sc.spec.get('quick') is True and b.get('composition'):
+        # Retain the resolved shot size. Authored framing supersedes synthetic room/set-up descriptions.
+        return hd + '　' + size + '，' + _sent(b['composition'], lang)
     f = form % 3
     if lang == 'zh':
         if f == 0:
@@ -1429,6 +1503,10 @@ def cue_items(sc, b, q=frozenset()):
             _cut(sc, 'listener_wants', '%s in shot %d' % (lab(x), b.i + 1))
         lis.append(W('cue.listener', lang, who=lab(x), act=act,
                      wants=W('cue.listener_wants', lang, wants=wants) if (wants and not _on(q, 'listener_wants')) else ''))
+    if sc.spec.get('quick') is True:
+        # The classic acting formatter rounds to tenths. Keep the exact time on the resolved acting cue.
+        events = [(t, i, txt.replace(G.fmt_t(t) + '秒', _clock(sc, t) + '秒', 1) if t is not None else txt)
+                  for t, i, txt in events]
     res = out + [txt for _, _, txt in sorted(events, key=lambda x: (1e9 if x[0] is None else x[0], x[1]))] + lis
     return [AC._fin(s, lang) for s in res if s and s.strip()]
 
@@ -1947,7 +2025,10 @@ def shot_text(sc, b, beats, q=frozenset()):
     lens = CD.lens_sentence(sc, b)      # CineDance 1.2.0: the field-of-view block (never squeezed)
     if lens:
         parts.append(lens)
-    if b.i == 0:
+    local = sc.spec.get('quick') is True
+    if local and b.get('light'):
+        parts.append(_sent(b['light'], lang))
+    if b.i == 0 and not (local and b.get('composition')):
         st = start_items(sc, beats, do)
         if st and not (_on(q, 'start') or _on(q, 'blocking')):
             parts.append(st)
@@ -1963,6 +2044,16 @@ def shot_text(sc, b, beats, q=frozenset()):
             mdo = sep_.join(([do] if do else []) + extra)
     timed = cues + _drop_stops(sc, b, move_items(sc, b, mdo), lang, q) + \
         [line_sentence(sc, b, ln) for ln in w.get('lines') or []]
+    if local:
+        # A standalone visible beat can be a hand, a shoulder, or a pause.
+        # Classic cues only print face as a modifier of a close-up with a by.
+        face = _end(sc.T(b.get('face')) or '')
+        if face and face not in do and not any(face in x for x in timed):
+            timed.append(face)
+        for ln in b.get('say') or []:
+            if ln.get('listen'):
+                at, reaction = ln['listen']
+                timed.append('%s秒，%s %s' % (_clock(sc, at), sc.label(ln['to']), reaction))
     dups = [x for x in timed if x and x.startswith(DUP_MARK)]
     timed = [_sent(x, lang) for x in timed if x and not x.startswith(DUP_MARK)]
     first_line = min([float(ln['a']) for ln in w.get('lines') or []] or [1e9])
@@ -1995,8 +2086,16 @@ def shot_text(sc, b, beats, q=frozenset()):
                 txt = W('v240_order.same' if same else 'v240_order.then', lang, x=txt)
             parts[j] = txt
             prev_key = x
-    parts += [_sent(x, lang) for x in w.get('phys') or []]
-    parts += [_sent(x, lang) for x in (w.get('pre') or []) + (w.get('post') or [])]
+    if local and b.get('exchange'):
+        # fight_build has already named the move and target. Keep its force and result once.
+        contact = b.get('contact') or {}
+        for k in ('cause', 'end'):
+            phrase = _end(sc.T(contact.get(k)) or '')
+            if phrase and phrase not in do:
+                parts.append(_sent(phrase, lang))
+    else:
+        parts += [_sent(x, lang) for x in w.get('phys') or []]
+        parts += [_sent(x, lang) for x in (w.get('pre') or []) + (w.get('post') or [])]
     busy = w.get('busy') or []
     if _on(q, 'busy') and len(busy) > 1:
         _cut(sc, 'busy', 'shot %d' % (b.i + 1))
@@ -2023,9 +2122,14 @@ def shot_text(sc, b, beats, q=frozenset()):
     sfx = sc.T(b.get('sfx')) if b.get('sfx') else ''
     if sfx:
         parts.append(W('sfx', lang, sfx=_end(sfx)))
-    if b.get('peak'):
+    if b.get('peak') and not local:
         parts.append(W('peak', lang))
-    if w.get('end'):
+    if local and b.get('cut_on'):
+        parts.append(_sent(b['cut_on'], lang))
+    if local and b.i == len(beats) - 1:
+        end_at = sc.spec.get('end_at', sc.dur)
+        parts.append(_sent(('%s秒，' % _clock(sc, end_at) if end_at < sc.dur else '') + sc.T(sc.spec['end']), lang))
+    elif w.get('end'):
         parts.append(W('last', lang, end=_end(w['end'])))
     body = _join(parts, lang)
     return head + ('' if lang == 'zh' else ' ') + body
@@ -2037,7 +2141,7 @@ def closing(sc, beats, q=frozenset()):
     lang = sc.lang
     cuts = [b.ts for b in beats[1:]]
     sep = '、' if lang == 'zh' else ', '
-    cw = W('cuts', lang, list=sep.join(_fmt(x) for x in cuts)) if cuts else W('cuts_one', lang)
+    cw = W('cuts', lang, list=sep.join(_clock(sc, x) for x in cuts)) if cuts else W('cuts_one', lang)
     bed = ''
     try:
         bed = _end(G.place_ambience(sc) or '')
@@ -2070,6 +2174,11 @@ def closing(sc, beats, q=frozenset()):
     txt = W(key, lang, aspect=sc.aspect, dur=_fmt(sc.dur), n=len(beats), cuts=cw, regime=reg, bed=bed, music=_end(music),
             lightlock=lock, change=W('costume_change', lang) if changes else '')
     phys = physics_words(sc, beats)
+    if sc.spec.get('quick') is True:
+        lock = sc.T(sc.spec.get('continuity')) or ''
+        sound = '全程静音' if sc.spec.get('silent') else sc.T(sc.spec.get('sound'))
+        base = '%s，%s秒，%d个镜头，%s' % (sc.aspect, _clock(sc, sc.dur), len(beats), cw)
+        return _join([_sent(x, lang) for x in (base, lock, sound) if x], lang)
     # 2.0.2: the subtitle line is positive ("the lines live only in the sound"); a wordless clip keeps the clean frame only
     subs = W('nosubs', lang)
     if not any((b.get('_w') or {}).get('lines') for b in beats):
@@ -2124,6 +2233,29 @@ def compose(sc, attach, q=frozenset()):
 
 def finish(sc, blocks):
     """the engine's own text passes (tags, device words, Chinese spacing and grammar, English grammar)."""
+    if sc.spec.get('quick') is True:
+        # Preserve punctuation and quoted text through Chinese normalization.
+        delivery = sc.spec.get('delivery') or {}
+        exact = {'LINES'}
+        if delivery.get('story_verbatim'):
+            exact.add('STORY')
+        # Protect literal controls and attachment tags from word/spacing repairs.
+        keep = {s: s for s in list(delivery.get('keep', [])) + list(sc.spec.get('elements', []))}
+        keep.update({p: sc.label(p) for p in sc.cast if sc.P(p).get('sheet')})
+        working = [(k, v) for k, v in blocks if k not in exact]
+        restore = {}
+        if keep:
+            mask = {word: '@CDLocked%d_' % i for i, word in enumerate(sorted(keep, key=len, reverse=True))}
+            while any(token in s for token in mask.values() for _, s in working):
+                mask = {k: v + '_' for k, v in mask.items()}
+            restore = {token: keep[word] for word, token in mask.items()}
+            pattern = re.compile('|'.join(re.escape(w) + (r'(?![\w-])' if w.startswith('@') else '') for w in mask), re.ASCII)
+            working = [(k, pattern.sub(lambda m: mask[m.group()], v)) for k, v in working]
+        clean = dict(G.finish_blocks(sc, working))
+        for key in clean:
+            for token, word in restore.items():
+                clean[key] = clean[key].replace(token, word)
+        return [(k, v if k in exact else clean[k]) for k, v in blocks if not (k == 'STORY' and delivery.get('omit_story'))]
     try:
         return G.finish_blocks(sc, blocks)
     except Exception:
@@ -2348,6 +2480,9 @@ def form_findings(sc, text, blocks):
     out = []
     names = [k for k, _ in blocks]
     need = ['STORY', 'PICTURES', 'SHOTS', 'CLOSE'] + (['LINES'] if any((b.get('_w') or {}).get('lines') for b in sc.beats) else [])
+    local = sc.spec.get('quick') is True
+    if local and (sc.spec.get('delivery') or {}).get('omit_story'):
+        need.remove('STORY')
     for k in need:
         if k not in names:
             out.append(('prompt', 'F-FORM', 'the part %s is missing' % k))
@@ -2358,7 +2493,10 @@ def form_findings(sc, text, blocks):
     for b in sc.beats:
         for ln in (b.get('_w') or {}).get('lines') or []:
             n = text.count('{%s}' % ln['line'])
-            if n != 2 * same[ln['line']]:
+            if local:
+                if n != same[ln['line']] or dict(blocks).get('LINES', '').count('{%s}' % ln['line']) != n:
+                    out.append(('shot %d' % (b.i + 1), 'F-FORM', 'expected the exact utterance in LINES only'))
+            elif n != 2 * same[ln['line']]:
                 out.append(('shot %d' % (b.i + 1), 'F-FORM', 'the line "%s" is printed %d times (once in the lines, once in its shot)'
                             % (ln['line'], n)))
     rx = re.compile(lib()['centre_rx'][sc.lang], re.I)

@@ -8,12 +8,8 @@ usage: python3 scripts/card_build.py SPEC.json [--out DIR] [--quiet] [--plan]
     --plan also writes a passage's plan skeleton for the video skill (DIR/<id>.plan.json, or stdout): set-ups from both
     ends and from a side, all on one side of the action line.
 
-The spec holds only what changes from place to place (references/spec.md). The script writes word for word every
-sentence that sets the softness and the tone (the wide view, the key, the texture, the falloff, the film, the closing
-paragraph) and picks the view form from the kind: the room corner form, the hall corner form, the one-point form down a
-passage, the open-door form for a vehicle, the line form for a street, nature and another world, the building-corner
-form for an exterior. The card names no camera, lens or negation: it says where the view stands and what the place
-holds."""
+One map drives the plan and the master. plate_art supplies a separate photographic treatment.
+Explicit finish=legacy reconstructs 1.6 cards. The default finish is scenecraft."""
 import json
 import math
 import os
@@ -23,6 +19,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import card_lint  # noqa: E402
+import plate_art
 
 KINDS = ('room', 'hall', 'passage', 'street', 'exterior', 'nature', 'other_world', 'vehicle')
 STYLES = {  # style -> the register sentence's words; any style but "natural" takes the designed palette
@@ -168,7 +165,7 @@ HOUSED = {'bulb': ('lamp', 'lantern', 'torch', 'spotlight', 'floodlight', 'headl
 # fields that hold one phrase of text, and the fields of the light and the view
 TEXT_FIELDS = ('id', 'kind', 'place', 'hour', 'weather', 'left', 'centre', 'right', 'air', 'mood', 'region', 'era', 'ground',
                'focus', 'clear', 'clear_m', 'floor', 'short', 'what', 'register', 'style', 'key')
-LIST_FIELDS = ('landmarks', 'palette', 'also_empty')
+LIST_FIELDS = ('landmarks', 'palette', 'also_empty', 'traces')
 FILE_ID = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]*')
 DOORLIKE = re.compile(r'\b(doors?|doorways?|hatch(?:es)?|openings?|tailgates?|boot|trunk|gates?|ramps?|hatchback|curtains?|'
                       r'lids?|flaps?|archways?)\b', re.I)
@@ -304,6 +301,10 @@ def _types(spec):
             what = ('one string' if isinstance(v, str) else 'a list with something other than text' if isinstance(v, list)
                     else type(v).__name__)
             raise SpecError('%s: a list of phrases (["%s"]), not %s' % (k, v if isinstance(v, str) else '...', what))
+    if 'traces' in spec:
+        traces = spec['traces']
+        if not isinstance(traces, list) or len(traces) > 3 or any(not _t(t) for t in traces):
+            raise SpecError('traces: up to three visible surface details as nonempty phrases')
     for k, fields in (('light', LIGHT_REQUIRED), ('view', ())):
         v = spec.get(k)
         if v is None:
@@ -357,7 +358,8 @@ def check(spec):
     if not isinstance(spec['landmarks'], list) or not spec['landmarks']:
         raise SpecError('landmarks: a list with at least one way in or out')
     if 'behind the camera' in spec['light']['from'].lower():
-        taste('light.from: the sun or source sits to the side or against the camera, never behind it')
+        if spec.get('finish') == 'legacy':
+            taste('light.from: the sun or source sits to the side or against the camera, never behind it')
     if len(_t(spec['mood']).split()) > 6:
         taste('mood: three words')
     kind, v = spec['kind'], spec.get('view', {})
@@ -394,7 +396,7 @@ def check(spec):
     for part, housings in HOUSED.items():
         if part in stems and stems & set(housings):
             stems.discard(part)
-    if len(stems) > 1:
+    if len(stems) > 1 and spec.get('finish') == 'legacy':
         taste('light: one source; the cover and bounce name several (%s)' % ', '.join(sorted(set(others))))
 
 
@@ -466,6 +468,8 @@ def focus(spec):
         door = _t(v['door']).lower()
         if not spec.get('focus') or door in target.lower():
             target = _t(v['toward'])
+    if spec.get('finish') != 'legacy':
+        return f'Focus sits on {target}. The foreground and the far plane remain spatially legible.'
     return form.format(focus=target, near=near, far=far, haze=haze)
 
 
@@ -621,10 +625,13 @@ def geography(spec):
                                                                                   _t(spec['right'])))
     elif spec.get('floor'):
         out.append(_cap(_t(spec['floor'])) + '.')
-    if shopfronts(spec):
+    if shopfronts(spec) and spec.get('finish') == 'legacy':
         out.append(SIGNS)
     if closed(spec):
         out.append(closed(spec))
+    # Scenecraft: retain only frame-readable marks of use, without changing the plan.
+    for trace in spec.get('traces', []):
+        out.append(_cap(_t(trace)) + '.')
     out.append('In plain view: %s.' % _join(spec['landmarks']))
     ground = _t(spec.get('ground', GROUND[kind]))
     clear = _t(spec.get('clear') or ('the %s down the middle of %s' % (ground, _t(spec['view']['line'])) if kind == 'passage'
@@ -690,6 +697,8 @@ def exclusions(spec):
         square = SQUARE_PASSAGE.format(third=third, enter=enter)
     else:
         square = SQUARE_ROOM if kind in ('room', 'hall') else SQUARE
+    if spec.get('finish') != 'legacy':
+        return plate_art.close(empty, square)
     return ' '.join([empty, blank, square, LOOK.format(name=_t(spec['light']['name']))])
 
 
@@ -697,8 +706,10 @@ def warnings(spec):
     """Advice that never blocks a card: what the spec chooses that the model is known to bend."""
     out = []
     text = ' '.join(str(spec.get(k, '')) for k in ('place', 'what', 'left', 'centre', 'right', 'ground', 'weather')).lower()
+    if spec.get('finish') != 'legacy':
+        out.extend(plate_art.visible(spec)[1])
     hits = sorted(set(WHITE.findall(text)))
-    if key_of(spec) == 'day' and hits:
+    if spec.get('finish') == 'legacy' and key_of(spec) == 'day' and hits:
         out.append(WHITE_DAY % ', '.join(hits))
     if spec['kind'] == 'vehicle' and _long_cabin(spec):
         out.append(LONG_CABIN_WARN)
@@ -853,11 +864,31 @@ def plan(spec):
 def build(spec):
     """The card prompt for one spec: seven paragraphs, the fixed sentences word for word; an edit spec gives the edit."""
     if is_edit(spec):
+        if 'art' in spec or 'traces' in spec:
+            raise SpecError('one edit only: describe the visible change in what, keep the approved master')
         return build_edit(spec)
     check(spec)
     key = key_of(spec)
-    paras = [opening(spec, key), view(spec), geography(spec), light(spec, key), colour(spec, key), film(spec, key),
-             exclusions(spec)]
+    finish = spec.get('finish','scenecraft')
+    if finish == 'legacy':
+        if 'art' in spec:
+            raise SpecError('legacy reproduces an old card only. Omit legacy to use art.')
+        paras = [opening(spec, key), view(spec), geography(spec), light(spec, key), colour(spec, key),
+                 film(spec, key), exclusions(spec)]
+    elif finish == 'scenecraft':
+        try:
+            art = plate_art.prepare(spec, key)
+        except ValueError as e:
+            raise SpecError(str(e)) from e
+        copy = dict(spec,traces=art['keep'])
+        start = opening(copy, key).replace('Create a 16:9 still','Create a still')
+        if copy['kind']=='other_world':
+            start = start.replace(OTHER_REAL, 'It is a location photograph of a real place with tangible surface detail.')
+        paras = [start, view(copy), geography(copy), plate_art.lighting(copy,key,art,_t,dedup),
+                 plate_art.colour(copy,art,_t,LOCAL),
+                 plate_art.finish(copy,key,art,_t,register_of(copy,key)), exclusions(copy)]
+    else:
+        raise SpecError('finish: scenecraft or legacy')
     return '\n\n'.join(paras) + '\n'
 
 

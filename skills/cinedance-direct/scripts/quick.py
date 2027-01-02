@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the two local CineDance builders as needed and assemble a faithful shot sheet."""
+"""Build a native scene with g40 + writer v2. Old shot drafts are explicit replay inputs."""
 import argparse
 import hashlib
 import importlib.util
@@ -82,6 +82,7 @@ def check_source(source,doc,workflow):
             pos=i+len(raw)
     cursor=0
     rows=[]
+    excluded=doc.get("_unspoken",[])
     for n,(s,raw) in enumerate(zip(shots,locked),1):
         duration=float(s['t'])
         require(math.isfinite(duration) and duration>0,'invalid duration')
@@ -90,13 +91,19 @@ def check_source(source,doc,workflow):
             match=RANGE.match(raw.strip(' \t（([【'))
             if match:
                 require((cursor,end)==tuple(map(float,match.groups())),f'shot {n} changed time window')
-            spoken=quotes(raw)
+            spoken=[v for v in quotes(raw) if v not in excluded]
             if spoken:
                 require(spoken==[l['line'] for l in lines(s)],f'shot {n} quoted lines changed')
         action=s['do'][1] if isinstance(s['do'],list) else s['do']
         need=route(raw+' '+action,s)
         if len(shots)==1:
             need=route(source+' '+raw+' '+action,s)
+        if doc.get('_studio'):
+            if s.get('insert') and 'fight' not in need and not any(s.get(k) for k in ('face','say','listen','fight')):
+                # A prop insert may show a word or a face in a still photograph.
+                need=[]
+            elif s.get('who') and not need:
+                need=['acting']
         if 'fight' in need:
             require(s.get('fight') in ('grab','hit'),f'shot {n} needs a fight card (grab or hit)')
         if 'acting' in need:
@@ -114,6 +121,10 @@ def specs(doc,rows):
         require(name in ids,'undeclared performer '+str(name))
         return ids[name]
     actors={v:{} for v in ids.values()}
+    for name,card in (doc.get('people',{}) if doc.get('_studio') else {}).items():
+        person=actors[actor(name)]
+        person.update({k:card[k] for k in ('want','hides','voice') if k in card})
+        person['task']={k:card[k] for k in ('tactic','eyes','against','inner') if k in card}
     beats=[]
     cards=[]
     fighters=set()
@@ -122,24 +133,28 @@ def specs(doc,rows):
         start=r['start']
         fight='fight' in r['required']
         if 'acting' not in r['required']:
-            beats.append(dict(t=t,type='action'))
+            plain=dict(t=t,type='action')
+            if s.get('frame'):plain['shot']=s['frame']
+            if s.get('peak'):plain['peak']=True
+            beats.append(plain)
             cards.append(dict(t=t,acting=idx))
             continue
         a=actor(s['who'])
         b=actor(s['to']) if s.get('to') else None
         action=pair(s['do'],'do')
         beat=dict(t=t,type='confront' if fight else ('talk' if s.get('say') else 'action'),who=a,do=action)
+        if s.get('frame'):beat['shot']=s['frame']
         if b:beat['to']=b
         if s.get('face'):beat['face']=pair(s['face'],'face')
         if s.get('peak'):beat['peak']=True
         for line in lines(s):
             speaker=actor(line.get('who',s['who']))
-            other=b if speaker==a else a
+            other=(actor(line['to']) if line.get('to') else None) if doc.get('_studio') else (b if speaker==a else a)
             utterance=dict(who=speaker,line=line['line'],how=pair(line['how'],'how'),
                            t=moment(dict(line,t=t),'at',t*.3,start))
             if other:utterance['to']=other
             beat.setdefault('say',[]).append(utterance)
-        if s.get('say') and b:
+        if s.get('say') and b and not doc.get('_studio'):
             require(s.get('listen'),'supply the visible listener reaction')
         if s.get('listen'):
             listener=actor(s['listener']) if s.get('listener') else b
@@ -226,8 +241,10 @@ def sentence(parts):
 def render(doc,source,rows,beats,names):
     refs=doc.get('references',{})
     sections=[]
-    if doc.get('style'):sections.append(doc['style'])
-    sections.append('场景　'+doc['overview'])
+    style=doc.get('style_prefix',doc.get('style'))
+    require('style' not in doc or doc['style']==style,'conflicting style and style_prefix')
+    if style:sections.append(style)
+    if doc['overview']:sections.append('场景　'+doc['overview'])
     if refs:sections.append('参考素材\n'+'\n'.join(k+' '+v for k,v in refs.items()))
     for s,r,b in zip(doc['shots'],rows,beats):
         components=[s['camera'],s.get('position','')]
@@ -266,13 +283,30 @@ def render(doc,source,rows,beats,names):
     return prompt
 
 
-def run(source,doc,out,workflow='auto',full=False):
+def run(source,doc,out,workflow='auto',full=False,*,legacy=None):
+    if 'beats' in doc:
+        require(not full and not legacy, 'use the normal Quick entry with a native scene')
+        from native import run as native_build
+        return native_build(source, doc, out, workflow)
     tick=time.perf_counter()
     selected=plan(source,workflow)['workflow']
+    original=doc
+    require(not any(k.startswith('_') for k in doc),'reserved internal key')
+    # Historical Python clients and full pass mode can replay 1.7.2 documents.
+    # New CLI drafts use native beats. Shot drafts enter here only for replay or full pass.
+    old=not isinstance(doc.get('overview'),dict) and not any(k in doc for k in ('people','location','end_at','bed','mix','props'))
+    if legacy is None or full:legacy=old
+    if legacy:require(old,'cannot replay a studio draft with the legacy renderer')
+    if not legacy:
+        from studio import prepare, deliver
+        doc,review=prepare(source,doc,selected)
     rows=check_source(source,doc,selected)
     beats,names,calls,artifacts=execute(doc,rows)
-    prompt=render(doc,source,rows,beats,names)
-    artifacts.update({'prompt.txt':prompt.encode(),'request.txt':source.encode(),'shots.json':dump(doc)})
+    if legacy:
+        prompt=render(doc,source,rows,beats,names)
+    else:
+        prompt=deliver(doc,source,rows,beats,names,review)
+    artifacts.update({'prompt.txt':prompt.encode(),'request.txt':source.encode(),'shots.json':dump(original)})
     out=Path(out)
     require(not out.exists() and not out.is_symlink(),'pick a new output directory')
     out.parent.mkdir(parents=True,exist_ok=True)
@@ -295,6 +329,9 @@ def run(source,doc,out,workflow='auto',full=False):
                      workflow=selected,mode='full' if full else 'quick',shots=rows,calls=calls,
                      files={n:digest(data) for n,data in artifacts.items()},
                      local_ms=round((time.perf_counter()-tick)*1000,3))
+        receipt['build']='quick-single'
+        receipt['draft_format']='1.7.2-replay' if legacy else 'studio'
+        if not legacy:receipt.update(review)
         (root/'receipt.json').write_bytes(dump(receipt))
         root.rename(out)
     return receipt
@@ -303,9 +340,11 @@ def run(source,doc,out,workflow='auto',full=False):
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('request',type=Path,help='original shot list or story, UTF-8')
-    ap.add_argument('draft',type=Path,nargs='?',help='host-authored shot JSON')
+    ap.add_argument('draft',type=Path,nargs='?',help='single native scene JSON')
     ap.add_argument('--workflow',choices=['auto','direct','compiler'],default='auto')
     ap.add_argument('--out',type=Path)
+    ap.add_argument('--replay',action='store_true',help='replay a previous studio shot draft')
+    ap.add_argument('--legacy',action='store_true',help='Replay an existing 1.7.2 short draft only')
     ap.add_argument('--full',action='store_true',help='Compiler only: local g40 pass')
     a=ap.parse_args()
     text=a.request.read_text(encoding='utf-8-sig')
@@ -313,9 +352,20 @@ def main():
         print(json.dumps(plan(text,a.workflow),ensure_ascii=False,indent=2))
         return
     if not a.out:ap.error('use --out NEW_DIRECTORY')
-    data=run(text,json.loads(a.draft.read_text(encoding='utf-8-sig')),a.out,a.workflow,a.full)
-    print(json.dumps(dict(workflow=data['workflow'],mode=data['mode'],local_ms=data['local_ms'],
-                          calls=[(r['skill'],r['shots']) for r in data['calls']],out=str(a.out)),ensure_ascii=False))
+    doc=json.loads(a.draft.read_text(encoding='utf-8-sig'))
+    if 'beats' not in doc and not (a.full or a.replay or a.legacy):
+        ap.error('new Quick requires spec.json with beats. Use --replay or --legacy for old shots.json only')
+    if a.replay and (a.legacy or a.full or 'beats' in doc):
+        ap.error('--replay selects a previous studio draft only')
+    data=run(text,doc,a.out,a.workflow,a.full,legacy=a.legacy)
+    summary=dict(workflow=data['workflow'],mode=data['mode'],draft_format=data['draft_format'],local_ms=data['local_ms'],
+                 calls=[(r['skill'],r['shots']) for r in data['calls']],out=str(a.out))
+    if data.get('writer')=='v2':
+        summary.update(writer='v2',blocks=list(data['blocks']),cuts=[r['end'] for r in data['shots'][:-1]],
+                       shot_lights=[r['n'] for r in data['shots'] if r.get('light')],
+                       timing=data['timing'],checks=sorted({s.split()[0] for s in data['checks']}),
+                       review={r['n']:r['review'] for r in data['shots'] if r.get('review')})
+    print(json.dumps(summary,ensure_ascii=False))
 
 
 if __name__=='__main__':

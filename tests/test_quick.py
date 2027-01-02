@@ -11,7 +11,7 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'skills/cinedance-direct/scripts'))
 import quick
-from routing import plan,route,split
+from routing import plan,quotes,route,split
 
 SOURCE='''分镜一：0–3秒，甲看向乙，问“还来吗？”
 分镜二：3–6秒，甲挥拳打中乙的拳套，同时喊“回答我！”
@@ -55,6 +55,15 @@ class Quick(unittest.TestCase):
         self.assertEqual(route('他对她说“别打架。”'),['acting'])
         self.assertEqual(route('打电话，他犹豫了一下，没有打斗。'),['acting'])
         self.assertEqual(route('打开窗户，雨落在玻璃上'),[])
+
+    def test_quoted_opening_is_not_dialogue(self):
+        text='Style Prefix：「写实电影质感」。已有场景段“雨刚停。”'
+        self.assertEqual(plan(text)['shots'][0]['required'],[])
+        line=text+'\n她答“写实电影质感”，他接了一句「雨刚停。」'
+        self.assertEqual(quotes(line),['写实电影质感','雨刚停。'])
+        self.assertEqual(route(line),['acting'])
+        self.assertEqual(quotes('她说风格是“雨里的站台”。'),['雨里的站台'])
+        self.assertEqual(route('风格：“冷灰”。甲挥拳打中乙的拳套。'),['acting','fight'])
 
     def test_real_builders_and_merger(self):
         with patch.object(quick.subprocess,'run',side_effect=AssertionError('unexpected extra process')):
@@ -119,6 +128,14 @@ class Quick(unittest.TestCase):
         self.assertTrue((self.out/'prompt.txt').read_text().startswith('35mm DAY\n'))
         with self.assertRaisesRegex(ValueError,'tags changed'):
             quick.run('天台',d,self.out.parent/'other')
+
+    def test_standalone_style_prefix_roundtrip(self):
+        prefix='Style：写实实拍，暗部保留衣料纹理。Color：冷灰色为主，只有肤色偏暖。'
+        d=dict(draft(),style_prefix=prefix)
+        quick.run(SOURCE,d,self.out)
+        self.assertEqual((self.out/'prompt.txt').read_text().split('\n\n')[0],prefix)
+        with self.assertRaisesRegex(ValueError,'conflicting style'):
+            quick.run(SOURCE,dict(d,style='写实'),self.out.parent/'other')
 
     def test_only_acting(self):
         d=draft()

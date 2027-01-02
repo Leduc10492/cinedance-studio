@@ -129,6 +129,8 @@ def compose(spec, acting):
         c['props'] = copy.deepcopy(spec['props'])
     c['id'] = spec.get('id') or 'scene'
     c['beats'] = out
+    if spec.get('quick') is True:
+        c['quick'] = True
     return c, None
 
 
@@ -150,7 +152,7 @@ def merge(spec, fa):
         for k in ACT_SPEC:
             b.pop(k, None)
         for k, v in fb.items():
-            if k in ACT_SPEC or k == 'force':
+            if k in ACT_SPEC or k == 'force' or (s.get('quick') is True and k == 'sfx'):
                 b[k] = v
     s.pop('acting', None)
     return s
@@ -265,4 +267,48 @@ def run(spec, base, lang, mode='fix'):
     fa, errs, notes = run_builder(compact, lang, mode)
     if errs:
         return spec, errs, notes
-    return merge(spec, fa), [], notes
+    scene = merge(spec, fa)
+    if spec.get('quick') is True:
+        scene['_quick_form_a'] = fa
+        if any(b.get('exchange') for b in spec['beats']):
+            try:
+                merge_exchanges(scene, fa, notes)
+            except ValueError as exc:
+                return spec, [err('K-BUILD', str(exc), 'exchange')], notes
+    return scene, [], notes
+
+
+def merge_exchanges(scene, fa, notes):
+    '''Only on contact shots. Feed the very same Form A to fight_build, in the same shot order.'''
+    path = os.path.normpath(os.path.join(HERE, '..', '..', 'cinedance-fight', 'scripts', 'fight_build.py'))
+    loader = importlib.util.spec_from_file_location('cd_fight', path)
+    fight = importlib.util.module_from_spec(loader)
+    loader.loader.exec_module(fight)
+    fight.QUICK_TIMES = True  # private module, never shared with ordinary builds
+    cards = []
+    for i, b in enumerate(scene['beats']):
+        card = copy.deepcopy(b.get('exchange') or {})
+        if card:
+            card.update(attacker=b['who'], receiver=b['to'])
+        card.update(acting=i, t=b['t'])
+        cards.append(card)
+    fighters = {c[k] for c in cards if 'attacker' in c for k in ('attacker', 'receiver')}
+    people = {p: scene['people'][p] for p in scene['cast'] if p in fighters}
+    request = dict(id=scene['id'], dur=scene['dur'], cast=list(people), people=people, seconds='all',
+                   exchanges=cards, stunt=scene.get('fight') == 'stunt', rewrite='advise')
+    try:
+        result, errors, notices = fight.build(request, acting=fa)
+    except fight.SpecError as exc:
+        raise ValueError(str(exc)) from exc
+    if errors or len(result['beats']) != len(cards):
+        raise ValueError('fight_build: %s' % (errors[:3] or 'shot count changed'))
+    for b, fb in zip(scene['beats'], result['beats']):
+        if not b.get('exchange'):
+            continue
+        if fb.get('say', []) != b.get('say', []) or fb.get('t') != b['t']:
+            raise ValueError('fight_build changed speech or duration')
+        force = dict(fb.get('force') or {}, **(b.get('force') or {}))
+        b.update(fb, force=force)
+    scene['_quick_fight'] = result
+    scene.setdefault('fight', result.get('fight') or 'live')
+    notes.extend(map(str, notices))

@@ -1,5 +1,35 @@
 # CineDance Studio
 
+## 1.7.3 · 单 Agent 原生 Quick
+
+Direct 与 Compiler 共用[原生 Quick](skills/cinedance-direct/references/quick.md)。单个 Agent 写一份场景规格，Quick 核对原文和镜次，按镜调用表演与打斗模块。场景引擎 `g40.py` 解算一次，`writer.py` 的 v2 写出完整提示词。普通场景规格沿用原流程。
+
+新写的 Style Prefix 统一本场的影调、色彩关系和成像质感。`place.light` 给整场共用的光源，`beats[].light` 直接写进对应镜头。光变跟随 `do` 的动作时点。每镜的曝光、焦点、受光方向、反射与遮挡按实景关系独立设计。已锁前缀及旧规格沿用原文。回执摘要的 `shot_lights` 只列有独立光线句的镜号。
+
+```sh
+python3 -IB skills/cinedance-direct/scripts/quick.py request.txt spec.json --out result
+```
+
+`result/spec.json` 是补齐开关的唯一原生规格。`result/prompt.txt` 和 `result/out/<id>.prompt.txt` 逐字节一致。`receipt.json` 可核查原文、分段指纹、镜次、对话段、专项和解算报告。改稿时从规格改，另选空目录构建。仅重放原生引擎可运行 `python3 -IB skills/cinedance-scene/scripts/g40.py build result/spec.json --fresh --out replay`，这条命令不校验用户原文。已有 Studio 分镜草稿用 `--replay`，1.7.2 的短草稿用 `--legacy`。
+
+## 1.7.2 · 蓝灰棚全身定装
+
+- [角色设计](skills/cinedance-character/SKILL.md) 有三种输出。Joey Seedcast 是胶片选角三联图，Castkit 是标准中性灰底三视图。[影棚布光](skills/cinedance-character/references/studio-lighting.md) 是 2:3 蓝灰棚单人全身照。
+- 说「用选好的胶片版做影棚布光」即可沿用本人的脸、身形和衣服。只出指定格式，多套按需分别制作。未指定时，新写实角色仍默认先选角再做中性三视图。
+
+## 1.7.0 · 人物设计、空间与摄影
+
+- [人物设计](skills/cinedance-character/references/character-design.md) 吸收 Joey Story Bible Builder 的人物功能、当前压力、动作习惯与静止基线。身份、衣服和表演分别记录。锁脸、Castkit、Seedcast 共享同一人物设定。
+- [实景美术](skills/cinedance-location/references/art-direction.md) 与空间图共用地点。主卡根据场景任务和光线表现材质，按距离、运动与亮度筛选细节。反打从同一套机位和光源方位计算。手绘与单色项目沿用已定画风。
+- 新建写实主卡默认启用 Scenecraft。已批准的图和标签照旧。旧地图可以复用，只有要重建 1.6 的原文时才指定 finish 为 legacy。旧卡的柔哑光、强制高光溢出、统一深黑和圆形散景不用于新卡。摄影、材质判断不改变平面图。
+- 脚本只做本地文本构建与预检。没有实际图像时不宣称成图通过。
+
+## 1.6.0 · 角色三联图与实景设计
+
+- [角色设计](skills/cinedance-character/SKILL.md) 默认用 Castkit v1。左栏展示正面服装，中栏展示完整背面，右栏展示正脸特写。指定胶片选角照时用 Seedcast v2，切换为四分之三肖像、正面全身、背身侧脸。明确指定正侧背时按指定视图排版。
+- [场景设计](skills/cinedance-location/SKILL.md) 把 Scenecraft v2 的构图、生活痕迹和反打连续性写进场景卡流程。按需用 Seedplate v1 做粗颗粒氛围图。保留平面图、主光和原有角色标签。旧规格无需迁移。
+- 资产方法和模板来自 [Joey](https://higgsfield.ai/@joeysnoisygroup/blogs/all-my-claude-skills-for-better-prompting) 公开提供的四个技能，已随插件内置。人物与场景提示词可单独交付，生成图片仍按项目授权执行。
+
 ## 1.5.0 · 按需三维预演
 
 只写提示词时继续走 Direct / Compiler 快速模式。要求预演时，从同版场景构建直接生成离线三维审片器，无需先画手绘分镜。按 1 / 2 调整起止机位，保留修改文件，确认后可导出新规格草案。
@@ -11,7 +41,7 @@ python3 -IB skills/cinedance-previz/scripts/previz_build.py clip.json --movie
 
 打开 out/previz/ 下的 .3d.html 审片或查看 MP4。只要页面可省略 --movie。用 --performance 指定表演关键帧和精确机位，用 --plan-only 沿用二维走位图。详见 [三维预演](skills/cinedance-previz/SKILL.md) 和 [表演与回写](skills/cinedance-previz/references/three.md)。
 
-## 1.4.0 · 默认快速出稿
+## 使用入口
 
 在 GPT 或 Gemini 单独选择 CineDance Studio 即可。先看谁设计镜头，再决定要执行哪些步骤。
 
@@ -21,7 +51,7 @@ python3 -IB skills/cinedance-previz/scripts/previz_build.py clip.json --movie
 | 分镜一、分镜二、镜头表、既定动作 | Compiler 分镜细化 | 按原镜次细化构图、动作、说听反应和声音，给结构化提示词 |
 | 已有稿件的局部调整 | Compiler 局部编辑 | 只改指定内容，其他段落原样保留 |
 
-直接说「按我的四个分镜细化，保留每句对白和结尾」。输出顺序为原有风格前缀、场景概述、已有参考标签、带时间的逐镜段落与连续性。无需给每个动作点名技能。发生肢体对抗且有对白时，同一镜会使用打斗和表演两项。提示词、构建建议与执行记录分开保存。
+直接说「按我的四个分镜细化，保留每句对白和结尾」。Quick 按题材完成可复用的画面风格、整场叙述、真实参考、人物表演与空间物件、对白及声音、逐镜与连续性。无需给每个动作点名技能。发生肢体对抗且有对白时，同一镜会使用打斗和表演两项。提示词、构建建议与执行记录分开保存。
 
 - **默认快速**。当前宿主编写，按镜处理专项，交付提示词。可运行 Python 时调用本地构建器。只有文本能力时在同一会话细化，注明未运行脚本。
 - **指定完整模式**。Direct 按完整场景流程构建，Compiler 保留原设计，通过 pass 模式核验。预演、复审和生成按需执行。
@@ -93,8 +123,8 @@ printf '%s\n' "$demo/out/previz/worked_kitchen.previz.html"
 | `cinedance-fight` | Higgsfield 打斗卡片引擎（746 个招式、45 种风格）+ 你的截拳道、咏春知识库 | Higgsfield fight 1.6.2 + CineDance |
 | `cinedance-story` | 场景结构：Goal / Obstacle / Tactic / Reversal / Value Shift | CineDance |
 | `cinedance-lens` | 变形宽银幕：加在场景图上（Anamorphic Lab）、写进规格（`place.glass`），或写进手写提示词 | CineDance |
-| `cinedance-location` | 场景图卡和平面图 | Higgsfield location 1.3.1 |
-| `cinedance-character` | 角色设定图，走 Higgsfield 连接器的 `/character-sheet` 工作流 | 工作流来自 Higgsfield |
+| `cinedance-location` | 场景图卡、生活痕迹、多视角和平面图 | CineDance Location 1.7.0 + Joey Scenecraft / Seedplate |
+| `cinedance-character` | 锁脸、换装、三视图、胶片选角照、影棚布光 | Joey Story Bible Builder / Castkit / Seedcast / 蓝灰棚 |
 | `cinedance-creature` | 拍出来的生物：灰模 → 脸 → 材质 → 定稿 | Higgsfield creature 3.0 |
 | `cinedance-longtake` | 超过 30 秒的一镜到底：重叠生成，测量后拼接 | Higgsfield long take 1.1.1 + CineDance `lt_tools.py` |
 | `cinedance-log` | 参考图转 ARRI LogC4，出灰片后再调色（附 ARRI 官方 LUT） | Higgsfield image to log 3.9.0 |
@@ -176,7 +206,9 @@ D4 交付  看报告、改规格，直到只剩要你拍板或要补的素材 �
 - `cinedance-scene/scripts/tests/`：16 个（含 CineDance 规则的 `test_cd_1_2_0.py`、1.2.4 的 `test_cd_1_2_4.py`、1.2.5 的 `test_intent_first.py` 和 `test_stale_1_2_5.py`、1.2.6 的 `test_request_1_2_6.py`），默认模式和 `SCENE_REWRITE=fix` 都全部通过
 - `cinedance-acting/scripts/test_acting_build.py`：416 项（固定在 `fix` 模式）；`test_advise_1_2_6.py`：6 项
 - `cinedance-fight/tests/`：5 个（原有 4 个在 `fix` 模式下跑，`test_advise_1_2_5.py` 测建议模式）
-- `cinedance-location/tests/`：2 个（`test_fixes_21_11.py`、`test_advise_1_2_5.py`）
+- `cinedance-character/tests/test_design.py` 和 `cinedance-location/tests/test_art.py` 检查人物造型、表演交接、材质、可见性、昼夜与反打。
+- `cinedance-character/tests/test_sheet.py` 覆盖 Castkit、Seedcast 和缺少输入的情况。另见 `test_studio.py` 的蓝灰棚及参考顺序测试。
+- `cinedance-location/tests/` 包括 `test_fixes_21_11.py`、`test_advise_1_2_5.py`、`test_traces.py`。
 - `cinedance-creature/scripts/`：`creature_build.py --self-test` 和 `test_advise_1_2_5.py`
 - `cinedance-longtake/tests/test_assemble_shift.py`：7 项，只需要 ffmpeg
 - `cinedance-log/scripts/arri_verify.py`
@@ -185,4 +217,4 @@ D4 交付  看报告、改规格，直到只剩要你拍板或要补的素材 �
 
 ## 来源和条款
 
-各引擎来自 Higgsfield Talents Hub 的工具包（2026-11-27 下载），只改了 skill 名字、交叉引用和衔接说明，脚本代码没动。所以引擎报告里还会出现 Higgsfield 原来的 skill 名字。插件如果要对外发布，先确认 Higgsfield 的使用条款。
+各引擎来自 Higgsfield Talents Hub 的工具包（2026-11-27 下载）。保留原引擎的报告名称。1.6.0 合并 Joey 的角色与场景方法，新增三联图构建，并将可选的表面使用痕迹接入场景卡脚本。插件如果要对外发布，先确认 Higgsfield 的使用条款。

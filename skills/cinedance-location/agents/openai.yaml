@@ -1,4 +1,4 @@
 interface:
   display_name: CineDance · 场景卡
-  short_description: 制作场景参考图提示词和空间平面图
-  default_prompt: 使用 cinedance-location。按这张参考图整理场景卡和平面图，标出门窗、主光和可用机位。
+  short_description: 在同一平面图上设计材质、景深、实景光和反打
+  default_prompt: 使用 cinedance-location。先确定出入口、走位和主光，然后按机位安排三层景深、材质反射和夜景曝光，复核反打光向。

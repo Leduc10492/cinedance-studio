@@ -1,14 +1,14 @@
 # Lighting and exposure
 
-> 1.2.5. For a prompt the user wrote or designed (`cinedance-compiler` § Faithful path), this module is advice: add a light lock to a shot only when the light went wrong in a take or the user asks; never one in every new set-up by default. Tell the user what you would change and let them decide.
+> An edit of a finished prompt keeps its lighting except where the user requests a change or an observed problem needs a fix. For a new prompt from a script or simple shot list, design each view with the same established sources. Preserve the selected angles, actions and timing.
 
 Preserve the light established by the user's instructions and active references. Do not invent a key, fill, rim, color effect, practical, or exposure treatment merely to complete a lighting description.
 
-Project-wide lighting philosophy belongs in `STYLE PREFIX`. Actual source, direction, shadow geometry, exposure, and change inside the current shot belong in its `SHOT` or `SEGMENT`. Do not output a standalone `LIGHTING` section.
+The scene prefix carries shared tone and texture. Keep source position in the scene or approved location card. Put concrete lighting, exposure, shadow geometry and changes in the relevant shot. Quick renders `beats[i].light` as ordinary prose immediately after framing. Keep a timed change with the action that causes it. Omit redundant descriptions when a setup repeats.
 
 ## Lighting is a priority lock, not decoration
 
-Light is a constraint the model must hold, not mood language. In every execution block that opens a new setup, write the light as a lock with these parts:
+For each setup consider the points below. Write the visible results that matter for this framing. Retain the source through cuts even when it is offscreen.
 
 1. the visible or implied source
 2. its direction

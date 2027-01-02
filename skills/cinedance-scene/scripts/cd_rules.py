@@ -4,7 +4,7 @@ Four rules the engine did not carry, brought back from CineDance 0.11 without ch
 
   style    the style anchor (STYLE PREFIX): one block printed first, verbatim, from the spec's `style_prefix`, else the
            bible's `style_prefix`, else the bible's `style`; with it the story paragraph drops its own look sentence
-           (the prefix is the only home of style). CHECK CD-STYLE on the prefix's words (style-prefix.md).
+           (Quick keeps the site-specific look in STORY and per-shot light in SHOTS). See style-prefix.md.
   lens     the field-of-view library (camera-optics.md): the shot's view prints as its CineDance block on the first
            shot and on every shot whose view changes; never squeezed. The reading window is the engine's + 400
            (`budget` in lib_cd.json; a spec's `budget` wins).
@@ -79,6 +79,8 @@ def style_block(sc):
     t = style_text(sc)
     if not t:
         return ''
+    if _spec(sc).get('quick') is True and (_spec(sc).get('delivery') or {}).get('style_source'):
+        return t
     lang = getattr(sc, 'lang', 'zh')
     if not re.search(r'[。.！!？?]$', t):
         t += '。' if lang == 'zh' else '.'
@@ -104,7 +106,7 @@ def style_findings(sc):
                            '(锐度、噪点、高光滚降、暗部压到多深)'),
                           ('quality', S['quality_rx'], 'a quality stack; drop it'),
                           ('source', S['source_rx'], 'a specific light source; the light belongs to the location card and the shot, '
-                           'the anchor says only how light renders (反差、曝光优先、高光和暗部)'),
+                           'the anchor carries shared tone and texture (反差、高光过渡、暗部层次、颗粒)'),
                           ('neg', S['neg_rx'], 'a negative; state the wanted look positively')):
         hits = sorted(set(m.group(0) for m in re.finditer(rx, t)))
         if hits:
@@ -277,7 +279,9 @@ def lines_extra(sc):
     lang = getattr(sc, 'lang', 'zh')
     Lx = lib()['lines']
     out = [Lx['clean'][lang]]
-    if len(rows) > 1:
+    if _spec(sc).get('quick') is True:
+        out.append('每段连续对白前后留出人声空隙，段内按表演节奏自然接话。')
+    elif len(rows) > 1:
         out.append(Lx['gap'][lang])
     return ('' if lang == 'zh' else ' ').join(out)
 
@@ -289,6 +293,21 @@ def line_findings(sc):
     gap = lib()['lines']['gap_s']
     dur = float(getattr(sc, 'dur', 0) or 0)
     out = []
+    if _spec(sc).get('quick') is True:
+        previous, end = None, 0
+        for b in sc.beats:
+            for ln in b.get('say') or []:
+                g = ln.get('group', 1)
+                if g != previous and ln['t'] - end < gap - 1e-6:
+                    out.append(('lines', 'CD-GROUP-GAP', 'check %.2fs before dialogue group %s' % (ln['t'] - end, g)))
+                previous, end = g, ln['until']
+                need = _say_secs(ln['line'], ln.get('lang', ''))
+                if need > end - ln['t'] + 0.3:
+                    out.append(('lines', 'CD-LINE-FIT', 'shot %d at %gs: %.2fs for about %.1fs of speech' %
+                                (b.i + 1, ln['t'], end - ln['t'], need)))
+        if previous and dur - end < gap - 1e-6:
+            out.append(('lines', 'CD-GROUP-GAP', 'check %.2fs after dialogue group %s' % (dur - end, previous)))
+        return out
     for i, r in enumerate(rows):
         need = _say_secs(r['line'], r['lang'])
         end = r['a'] + need
@@ -324,6 +343,8 @@ def tag_findings(sc):
             continue        # the people of this part only
         sh = P.get('sheet') if isinstance(P, dict) else None
         if isinstance(sh, str) and sh.startswith('@') and sh != tag:
+            if _spec(sc).get('quick') is True and sc.label(tag) == sh:
+                continue
             out.append(('people', 'CD-TAG', '%s draws its picture %s: the prompt names one person two ways; rename the person '
                         'to %s in the bible and the specs (a costume or state keeps its own `sheet`)' % (tag, sh, sh)))
     return out

@@ -427,7 +427,7 @@ REACT_TAILS = (STOP_TAIL, LIVE_TAIL)
 BEAT_KEYS = ('type', 'who', 'to', 'with', 't', 'peak', 'key', 'thing', 'do', 'against', 'by', 'why', 'turn', 'say', 'leak',
              'lands', 'listens', 'face', 'sfx', 'end', 'force')
 COMPACT_BEAT = set(BEAT_KEYS) | {'pair', 'shot', 'wants', 'react'}
-COMPACT_TOP = {'id', 'speech', 'speech_zh', 'sound', 'note', 'people', 'props', 'beats', 'title', 'direction', 'tone', 'rewrite'}
+COMPACT_TOP = {'id', 'speech', 'speech_zh', 'sound', 'note', 'people', 'props', 'beats', 'title', 'direction', 'tone', 'rewrite', 'quick'}
 TASK_KEYS = ('against', 'tactic', 'eyes', 'inner')     # 1.8.0: the acting task, printed in place of the pair label
 # 1.8.0: a literal face or a feeling label plays as theatre; people reacting together plays as a chorus
 LITERAL = re.compile(r'\b(?:eyes\s+(?:widen|go\s+wide|fly\s+open|bulge)\w*|wide-eyed|jaws?\s+(?:drop|fall)s?|mouths?\s+(?:fall|drop)s?\s+open|'
@@ -885,6 +885,11 @@ def build_form_a(spec):
                 for k in ('t', 'over', 'vo', 'to'):
                     if k in s:
                         item[k] = s[k]
+                if spec.get('quick') is True:
+                    # Keep the heard reaction on its utterance even when the listener speaks next.
+                    for k in ('until', 'listen', 'group', 'lang'):
+                        if k in s:
+                            item[k] = s[k]
                 says.append(item)
             o['say'] = says
         if 'leak' in b:
@@ -1269,7 +1274,7 @@ def lint(spec, fa):
                             '在某个词上嗓音一裂, 重音压在第一个词上, 话出口前呼吸一卡, 快了半拍)' % hz)
                 words_rules(ws + '.how', how, open_peak=bool(b.get('peak')))
             st = s.get('t')
-            if st is not None:
+            if st is not None and spec.get('quick') is not True:
                 win = line_window(line)
                 tail = 2.0 if i == n - 1 else 0.7
                 if float(st) < t0 + 0.99:
@@ -1288,7 +1293,7 @@ def lint(spec, fa):
             hearer = s.get('to') or (b.get('to') if spk == b.get('who') else b.get('who'))
             nxt = beats[i + 1] if i + 1 < n else None
             lk_who = ((lk.get('who') if isinstance(lk, dict) else None) or b.get('who')) if lk else None
-            reacted = bool(s.get('over')) or (lis.get('who') and lis.get('who') != spk) or \
+            reacted = (spec.get('quick') is True and bool(s.get('listen'))) or bool(s.get('over')) or (lis.get('who') and lis.get('who') != spk) or \
                 (bool(b.get('lands')) and spk == b.get('who')) or (nxt is not None and nxt.get('who') == hearer and hearer != spk) or \
                 (hearer and hearer != spk and lk_who == hearer and (st is None or (lead_t(lk) or t1) >= float(st))) or \
                 (hearer and hearer != spk and b.get('who') == hearer and b.get('by') and   # 2.0: the hearer's own act
@@ -1538,7 +1543,8 @@ def lint_v2(spec, fa, fix, note):
                 continue
             src = rs[j] if j < len(rs) and isinstance(rs[j], dict) else {}
             shape = (bil(src['shape'], 'shape')[0] if src.get('shape') is not None else '') or E(s.get('how')) or ''
-            said.append((float(s['t']), float(s['t']) + line_window(s['line']), s.get('who') or b.get('who'),
+            until = s.get('until') if spec.get('quick') is True else None
+            said.append((float(s['t']), until if until is not None else float(s['t']) + line_window(s['line']), s.get('who') or b.get('who'),
                          'beats[%d].say[%d]' % (i, j), shape.lower()))
     said.sort()
     for a_, b_ in zip(said, said[1:]):
@@ -2116,7 +2122,8 @@ def form_a_out(fa):
     o = json.loads(json.dumps(fa))
     for b in o.get('beats') or []:
         for s in b.get('say') or []:
-            s.pop('to', None)
+            if 'until' not in s:  # Quick keeps listener and timing together in Form A
+                s.pop('to', None)
     return o
 
 

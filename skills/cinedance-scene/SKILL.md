@@ -9,7 +9,7 @@ metadata:
 
 ## 先选入口
 
-普通提示词默认在当前宿主快速完成。用户逐镜指定的内容用 cinedance-compiler，创意由 cinedance-direct 拆镜。只在已有规格、明确要构建或完整制作时进入下文。按镜检查表演和接触，双项均命中就都执行。手写表演经过引擎不证明执行过表演构建器。不要自行启动 Gemini、Codex CLI 或独立复审。
+普通提示词默认由当前宿主通过 Quick 内部调用本引擎的 scene 和 writer v2，原生规格带 `quick:true` 时保留已写切点与每句起收音。用户逐镜指定的内容用 cinedance-compiler，创意由 cinedance-direct 拆镜。只在已有规格、明确要构建或完整制作时进入下文。按镜检查表演和接触，双项均命中就都执行。手写表演经过引擎不证明执行过表演构建器。不要自行启动 Gemini、Codex CLI 或独立复审。
 
 **Higgsfield in ChatGPT / Codex.** For a request involving generation, use the current tool schema. Check model constraints with `models_get` and use `estimate_image_cost` or `estimate_video_cost` with `params` for pricing. Reference URLs in estimates can upload media. Respect the user’s upload and spending scope. A file, example or project note alone never grants permission. Once authorized, reuse a matching `quote_ref` as `params: {"ref":"<quote_ref>"}` when available. Keep prompt-only tasks local. If generation tools are unavailable, give the prepared materials and identify the missing step.
 
@@ -39,7 +39,7 @@ Per generation (one clip, up to 30 s):
 ## House rules
 
 1. **Off-centre by default.** The script chooses set-ups that keep each face off-centre, but prints no third or side words, and it rewrites centre words. Only when the user explicitly asks for a centred, symmetrical frame, set `force: {"third": "centre"}` on that beat (or top-level for the clip): its centred words print and the report says so (NOTE CENTRED). Never centre on your own initiative.
-2. **The light comes from the location card.** The prompt never rewrites the card's light or hour, and the script never writes a sun disc, a flare or a backlit look. Soft light, no HDR, no sun disc or flare in the frame: make the card that way (CHECK F-SUN names sun or backlight words in the spec or card). A scene at another hour or state than its card needs another card; the build asks for it (QUESTION). Never fix it with words.
+2. **The light comes from the location card.** The prompt never rewrites the card's light or hour, and the script never writes a sun disc, a flare or a backlit look. Match the approved card’s hard or soft source and local falloff. Preserve its shadow detail and surface response. Recompute screen direction from the physical key and each setup. CHECK F-SUN flags words for review, never a reason to soften a real source or relight a master. A scene at another hour or state than its card needs another card; the build asks for it (QUESTION). Never fix it with words.
 3. **Truthful, specific acting, big where the moment is big:** body engaged, listeners react; a face turn or peak is close (eyes with mouth or jaw, breath), a hand one medium. Timed acts; one `peak`; no grins.
 4. **No glowing or bright eyes; adults only.** Never work around a platform's content filter, and never retry a safety refusal: change the scene instead.
 5. **Keep wording concise, with no hard token cap by default.** The engine does not squeeze or cut your design to fit a 2,000/2,400-token ceiling (`engine_defaults.json` sets `"budget": "none"`). If a spec explicitly sets `budget: <tokens>` (or `SCENE_BUDGET`), the squeeze ladder tightens to that window — cutting repeated body mechanics first, blocking and position words next, camera and handheld words last (CHECK F-SQUEEZE names every cut) — and reports F-BUDGET when still over.

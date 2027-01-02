@@ -944,6 +944,8 @@ class Scene(object):
             if isinstance(p.get('sheet'), str) and p['sheet'].startswith('@'):
                 return p['sheet']
             return T(p.get('tag') or p.get('name') or tag.replace('_', ' '), self.lang)
+        if self.spec.get('quick') is True and p.get('sheet'):
+            return p['sheet']
         if words_stranger(self, tag):
             # 2.2.0: a stranger drawn by words only is written by their words, never by an @tag with no picture
             return T(p.get('name') or p.get('tag'), self.lang) or tag.lstrip('@').replace('_', ' ')
@@ -3029,7 +3031,8 @@ def norm_beats(sc):
     """Each beat: type, who, with, thing, lines, needs (from the spec, inferred when missing)."""
     L = lib()
     raw = [b for b in (sc.spec.get('beats') or []) if isinstance(b, dict)]
-    raw = split_beats(sc, raw)
+    if sc.spec.get('quick') is not True:
+        raw = split_beats(sc, raw)
     if not raw:
         sc.asks.append(('What happens in this scene: one line per beat?', 'one quiet beat of the first person'))
         raw = [{'type': 'alone' if len(sc.cast) < 2 else 'talk', 'do': ''}]
@@ -3697,7 +3700,36 @@ def shift_events(sc, b, d):
         b['_lead'] = [round(max(0.0, t + d), 1) for t in b['_lead']]
 
 
+def authored_times(sc, beats):
+    """Quick's explicit shot lengths and absolute speech windows. Never fit a lock by moving it."""
+    sc.tmap = []
+    start = 0
+    for b in beats:
+        b.ts, b.te = start, round(start + b['t'], 4)
+        if b.te <= start:
+            raise ValueError('shot %d: nonpositive t' % (b.i + 1))
+        b.windows, b.line_src = [], []
+        spoken = b.get('say') or []
+        if len(spoken) != len(b.lines):
+            raise ValueError('shot %d: line count changed' % (b.i + 1))
+        last = start
+        for ln in spoken:
+            a, e = ln.get('t'), ln.get('until')
+            if a is None or e is None or not last <= a < e <= b.te:
+                raise ValueError('shot %d: check absolute say.t / until and speaking order' % (b.i + 1))
+            b.windows.append((a, e))
+            b.line_src.append('say')
+            last = e
+        start = b.te
+    if sc.spec.get('dur') != start:
+        raise ValueError('sum of beats[].t differs from dur')
+    sc.dur, sc.dur_user, sc.dur_reason = start, True, 'authored cuts and speech'
+    return start
+
+
 def plan_times(sc, beats):
+    if sc.spec.get('quick') is True:
+        return authored_times(sc, beats)
     L = lib()
     n = len(beats)
     sc.tmap = []     # (beat index, the second as written, the resolved second, why)
@@ -7473,6 +7505,25 @@ def talk_turns(sc, beats, sb, blk):
                        and not (x.get('_reason') and x.get('_with') != other) for x in own):
                     continue
                 done.add((me, b.i))
+                if sc.spec.get('quick') is True:
+                    # An addressee is not a direction to turn. Respect an authored facing
+                    # until a new explicit move/turn, including a deliberately averted reply.
+                    authored = sc.spec.get('blocking') or {}
+                    origin = (authored.get('start') or {}).get(me)
+                    locked = isinstance(origin, dict) and origin.get('faces') is not None
+                    for key in ('moves', 'turns'):
+                        locked = locked or any(isinstance(x, dict) and x.get('who') == me and
+                                               x.get('faces') is not None and not x.get('_synth') and
+                                               float(x.get('t', x.get('t0', 0)) or 0) <= t
+                                               for x in authored.get(key) or [])
+                    if locked:
+                        note = ('shot %d' % (b.i + 1), 'B-BACKS', '%s is facing away from %s. Explicit facing kept; '
+                                'check the eyeline and mouth visibility.' % (me, other))
+                        if note not in sc.checks:
+                            sc.checks.append(note)
+                        done.add((me, b.i))
+                        continue
+                done.add((me, b.i))
                 out.append({'who': me, 'faces': other, 't': round(t0, 2), '_synth': True, '_reason': role, '_with': other})
     return out
 
@@ -11189,7 +11240,11 @@ def action_text(sc, b, V, face):
     b.do_events = do
     if do and 'F-LIMBS' not in sc.keep:
         do = limbs_fix(sc, b, do, 'shot %d do' % (b.i + 1), V)
-    do = hand_rule(sc, b, do)
+    if sc.spec.get('quick') is True:
+        # The user can lock a particular hand. Keep the author's wording in the action.
+        do = sc.T(b.get('do')) or ''
+    else:
+        do = hand_rule(sc, b, do)
     b.do_final = do
     if do:
         parts.append(do.rstrip('.。') + ('。' if lang == 'zh' else '.'))
@@ -13104,7 +13159,7 @@ def resolve(spec, base, lang=None, out=None, carry=None, fresh=False, prev=None)
     # the plan, presence, the line and the views, from the resolved times
     sc.beats = beats
     blk_build(sc, beats)
-    if sc.blk and not spec.get('_splits'):
+    if sc.blk and not spec.get('_splits') and spec.get('quick') is not True:
         need = split_needs(sc, beats)
         if need:
             # the plan cannot shoot these beats whole with every speaker seen: build again with them
@@ -13831,6 +13886,9 @@ def words_stranger(sc, p):
     if not isinstance(p, str) or not p.startswith('@'):
         return False
     P = sc.P(p) if hasattr(sc, 'P') else {}
+    if (getattr(sc, 'spec', None) or {}).get('quick') is True and P:
+        # A cast key is required by acting_build. Only real supplied sheets are pictures.
+        return not P.get('sheet') and p not in (sc.spec.get('elements') or [])
     if P.get('kind') != 'stranger' or P.get('sheet') or not (P.get('design') or P.get('anchor') or P.get('ref')):
         return False
     have, given = have_inventory(sc)
@@ -15882,7 +15940,7 @@ def refs_txt(sc, attach):
 
 def settings(sc, attach):
     return {'id': sc.file_id, 'engine': ENGINE_VERSION, 'duration': sc.dur, 'aspect': sc.aspect, 'resolution': sc.res, 'model': 'Seedance 2.5',
-            'audio': 'on: dialogue, ambience and effects', 'lang': sc.lang,
+            'audio': 'off' if sc.spec.get('quick') is True and sc.spec.get('silent') else 'on: dialogue, ambience and effects', 'lang': sc.lang,
             'shots': len(brief_shots(sc)) if (sc.mode == 'pass' and len(brief_shots(sc)) > 1) else len(shot_rows(sc)),
             'cuts': [b.te for b in sc.beats[:-1]] if sc.mode == 'scene' else
                     ([(int(a) if a == int(a) else a) for a, _ in brief_shots(sc)[1:]] if sc.mode == 'pass' else []), 'references': [a[0] for a in attach],
@@ -15918,7 +15976,7 @@ def table(sc):
     rows = [COLS]
     for b in shot_rows(sc):
         rows.append('%2d  %-6s %-10s %-10s %-2s %-14s %-6s %-5s %-8s %-16s %-3s %s%s' % (
-            b.i + 1, '%s–%s' % (fmt_t(b.ts), fmt_t(b.te)), b.type[:10], (b.who or '')[:10], b.setup, b.angle, b.size, b.view,
+            b.i + 1, '%s–%s' % (WR._clock(sc, b.ts), WR._clock(sc, b.te)), b.type[:10], (b.who or '')[:10], b.setup, b.angle, b.size, b.view,
             b.height, move_col(sc, b), 'C' if b.centre else {'left': 'L', 'right': 'R'}.get(b.third, '-'),
             T(b.held_by, 'en')[:38] if sc.lang == 'en' else (b.held_by or '')[:20], ' *' if b.sticky else ''))
     return '\n'.join(rows)
@@ -16591,7 +16649,19 @@ def semantic_check(spec, bible, errs, src_of):
 def schema_check_spec(spec, base, bible_default=None):
     """the spec and its bible against the schema. Returns (errors, notes); coerces in place."""
     notes, errs = [], []
-    schema_check(spec, schema40()['spec'], '', notes, errs)
+    schema = schema40()['spec']
+    if spec.get('quick') is True:
+        # Extend the local view only. The regular g40 schema and its cached objects stay intact.
+        fields = schema['properties'].copy()
+        fields.update({k: {'type': 'boolean'} for k in ('quick', 'cd_lens', 'drama', 'silent')})
+        fields.update({'style_prefix': {'type': 'string'}, 'continuity': {'type': 'string'},
+                       'end_at': {'type': 'number'}, 'delivery': {'type': 'object'}})
+        item = fields['beats']['items']
+        props = dict(item['properties'], composition={'type': 'string'}, light={'type': 'string'},
+                     cut_on={'type': 'string'}, exchange={'type': 'object'}, source={'type': 'string'})
+        fields['beats'] = dict(fields['beats'], items=dict(item, properties=props))
+        schema = dict(schema, properties=fields)
+    schema_check(spec, schema, '', notes, errs)
     bible = spec.get('bible') if spec.get('bible') is not None else bible_default
     bobj = None
     if isinstance(bible, dict):
@@ -16883,10 +16953,14 @@ def build_one(spec, base, lang=None, out=None, fresh=False, carry=None, dry=Fals
         sc, text, blocks, attach = lint_loop(sc, spec2, base, lang, out, carry, fresh, prev, text, blocks, attach)
         if join_ck and join_ck not in sc.checks:
             sc.checks.append(join_ck)     # a re-solved scene keeps the join CHECK (it was lost with the first scene)
+    if spec2.get('quick') is True and (sc.mode != 'scene' or writer_mode(spec2) != 'v2' or not sc.beats):
+        raise ValueError('Quick requires scene mode, beats and writer v2')
     if sc.mode == 'scene' and writer_mode(spec2) == 'v2' and sc.beats:
         try:
             text, blocks = writer_v2(sc, attach)
         except Exception as e:      # an engine fault of the writer: the block form is delivered, and the report says so
+            if spec2.get('quick') is True:
+                raise
             sc.checks.append(('prompt', 'F-WRITER', 'the five-part writer stopped (%s: %s); this build carries the block '
                               'form instead: tell the user it is an engine fault and give them the spec and the report'
                               % (type(e).__name__, e)))

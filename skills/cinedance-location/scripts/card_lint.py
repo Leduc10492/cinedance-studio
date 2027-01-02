@@ -10,13 +10,14 @@ usage: python3 scripts/card_lint.py [--model seedream|soul] FILE...
            fails); no camera or lens word; a new light source (a lamp, lightning, daylight) fails unless "Change only
            the hour" or --allow-light. Over about 120 words it warns (never a FAIL).
 
-A card prompt is paragraphs separated by blank lines, every one in positive words: no negation and no camera, lens or
-lens value anywhere. The last paragraph closes the card in positive words: the place stands empty, every surface is
-plain and unmarked, the view stays three-quarter, one light source lights the whole place."""
+Check map and photographic treatment separately. The existing matte profile is limited to legacy cards."""
 import json
 import os
 import re
 import sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import plate_art
 
 FILM = '35mm colour negative motion-picture film'
 SOUL_WORDS = 600
@@ -201,6 +202,19 @@ def lint(s, model=None, warns=None):
     body = ' '.join(paras[:-1]) if len(paras) > 1 else ''
     blow = body.lower()
     last = paras[-1].lower() if paras else ''
+    modern = ('the exits and their clear approaches' in last or 'the palette follows the surfaces' in blow
+              or 'gradually lowers contrast toward' in blow or 'high micro contrast' in blow)
+    # Joey's optional closing sentence excludes synthetic artefacts. Keep the other
+    # clauses under the normal checks, including negatives outside this finish.
+    production_text = s
+    if modern and len(paras)==7:
+        photo_close = re.sub(
+            r'(?i)\bnever clipping\b|\bno (?:CGI|rendered look|game-engine look|digital cleanliness|plastic surfaces|'
+            r'waxy or smoothed skin|glossy AI sheen|oversharpening|HDR overprocessing)\b',
+            '',paras[5])
+        production_text = s.replace(paras[5],photo_close,1)
+    # Optical finish language can include 'macro contrast' without changing the shot scale.
+    scale_text = re.sub(r'\bmacro[ -]contrast\b','overall contrast',s,flags=re.I) if modern else s
     words = len(re.findall(r"[A-Za-z0-9'’-]+", s))
     fails = []
     if not s.startswith('Create a'):
@@ -237,7 +251,7 @@ def lint(s, model=None, warns=None):
             warns.append(THING_PLACE_MSG % '", "'.join(tp))
     if len(paras) < 5:
         fails.append('%d paragraphs: view, map, light, colour and tone, film, then the exclusions' % len(paras))
-    prod = sorted(set(m.group(0).lower() for m in PRODUCTION.finditer(s)))
+    prod = sorted(set(m.group(0).lower() for m in PRODUCTION.finditer(production_text)))
     if prod:
         fails.append('production words reach the image model (%s): write only in film and stills-photography terms (a still '
                      'photograph, an establishing view, a location photograph)' % ', '.join(prod))
@@ -266,7 +280,7 @@ def lint(s, model=None, warns=None):
     symm = [w for cl in _clauses(s) for w in _bare(cl, SYMM) if not (passage and w == 'one-point perspective')]
     if symm:
         fails.append('a symmetric or square-on view ("%s")' % '", "'.join(dict.fromkeys(symm)))
-    close = [w for cl in _clauses(s) for w in _bare(cl, CLOSE)]
+    close = [w for cl in _clauses(scale_text) for w in _bare(cl, CLOSE)]
     if close:
         fails.append('a close, detail, overhead or fisheye view ("%s")' % '", "'.join(dict.fromkeys(close)))
     # geography
@@ -319,39 +333,50 @@ def lint(s, model=None, warns=None):
     _need(fails, blow, [r'\bstays? clear\b|\bstays? open\b'], 'no clear floor ("the floor between X and Y stays clear, about N metres across")')
     # light
     _need(fails, blow, [r'\bone (main )?source lights the place\b'], 'no "One source lights the place: ..." sentence')
-    _need(fails, blow, [r'\bclip(?:s|ping)? to (?:pure )?white'], 'the source\'s core does not clip to white')
-    _need(fails, blow, [r'the shadows stay deep'], 'no "The shadows stay deep, holding only a trace of detail."')
-    # tone, texture, colour, film
-    if 'low-key' not in blow and DAY_TONE not in blow:
-        fails.append('no tonal key: "A dim, low-key frame with low, soft contrast", or on a day card "A soft, low-contrast frame '
-                     'inside the sunlit and the shaded areas, the highlights rolling off gently"')
-    if not re.search(r'\bmuted\b', blow) and DESIGNED_PALETTE not in blow:
-        fails.append('no muted palette ("The palette is muted: ...") or designed palette ("The palette is bold and designed, '
-                     'each colour laid in broad, soft, matte fields: ...")')
-    _need(fails, blow, [r'matte, with soft edges', r'every texture stays soft and matte'], 'no texture block ("matte, with soft edges ..."; "Every texture stays soft and matte: ...")')
-    _need(fails, blow, [r'keeps its own local colo', r'stays local to its source'], 'no local-colour sentence')
-    _need(fails, blow, [re.escape(FILM)], 'no film sentence ("Photographed on %s: ...")' % FILM)
+    if modern:
+        fails.extend(plate_art.lint(blow,last))
+        _need(fails, blow, [r'keeps its own local colo', r'stays local to its source'], 'no local-colour sentence')
+        _need(fails, blow, [r'the palette follows the surfaces'], 'no material palette')
+        if len(paras)!=7:
+            fails.append('a master needs seven paragraphs')
+    else:
+        _need(fails, blow, [r'\bclip(?:s|ping)? to (?:pure )?white'], 'the source\'s core does not clip to white')
+        _need(fails, blow, [r'the shadows stay deep'], 'no "The shadows stay deep, holding only a trace of detail."')
+        # tone, texture, colour, film
+        if 'low-key' not in blow and DAY_TONE not in blow:
+            fails.append('no tonal key: "A dim, low-key frame with low, soft contrast", or on a day card "A soft, low-contrast frame '
+                         'inside the sunlit and the shaded areas, the highlights rolling off gently"')
+        if not re.search(r'\bmuted\b', blow) and DESIGNED_PALETTE not in blow:
+            fails.append('no muted palette ("The palette is muted: ...") or designed palette ("The palette is bold and designed, '
+                         'each colour laid in broad, soft, matte fields: ...")')
+        _need(fails, blow, [r'matte, with soft edges', r'every texture stays soft and matte'], 'no texture block ("matte, with soft edges ..."; "Every texture stays soft and matte: ...")')
+        _need(fails, blow, [r'keeps its own local colo', r'stays local to its source'], 'no local-colour sentence')
+        _need(fails, blow, [re.escape(FILM)], 'no film sentence ("Photographed on %s: ...")' % FILM)
     # the closing paragraph, once, at the end, in positive words
     _need(fails, last, [r'stands empty and still, waiting for its people', r'every person and animal is elsewhere',
                         r'every shape in it belongs to the place itself'],
           'the last paragraph lacks the empty-place sentence ("The {place} stands empty and still, waiting for its people: '
           'every person and animal is elsewhere, every shape in it belongs to the place itself, ...")')
-    _need(fails, last, [r'\bunmarked\b', r'\bplain (?:glass|ground)\b'],
-          'the last paragraph lacks the blank-surface sentence ("Every surface carries plain, unmarked material: bare walls, '
-          'blank boards, plain glass, every sign, plate and label a blank field of one flat colour.")')
+    if modern:
+        _need(fails,last,[r'lettering fields stay blank'], 'missing master lettering protection')
+    else:
+        _need(fails, last, [r'\bunmarked\b', r'\bplain (?:glass|ground)\b'],
+              'the last paragraph lacks the blank-surface sentence ("Every surface carries plain, unmarked material: bare walls, '
+              'blank boards, plain glass, every sign, plate and label a blank field of one flat colour.")')
     _need(fails, last, [r'the view stays three-quarter and asymmetrical'],
           'the last paragraph lacks "the view stays three-quarter and asymmetrical"')
-    _need(fails, last, [r'one light source, [^.:;]{1,80}, lights the whole place', r'every shadow keeps its depth',
-                        r'small and round', r'every tone stays natural', r'every edge stays soft'],
-          'the last paragraph lacks the look sentence ("One light source, {the source}, lights the whole place: every shadow '
-          'keeps its depth, out-of-focus lights stay small and round, every tone stays natural, as the film records it, and '
-          'every edge stays soft.")')
-    neg = sorted(set(m.group(0).strip() for m in NEG.finditer(low)))
+    if not modern:
+        _need(fails, last, [r'one light source, [^.:;]{1,80}, lights the whole place', r'every shadow keeps its depth',
+                            r'small and round', r'every tone stays natural', r'every edge stays soft'],
+              'the last paragraph lacks the look sentence ("One light source, {the source}, lights the whole place: every shadow '
+              'keeps its depth, out-of-focus lights stay small and round, every tone stays natural, as the film records it, and '
+              'every edge stays soft.")')
+    neg = sorted(set(m.group(0).strip() for m in NEG.finditer(production_text.lower())))
     if neg:
         fails.append('negative words (%s): state what is there ("the place stands empty and still", "bare walls, blank '
                      'boards")' % ', '.join(neg))
     dev = sorted(set(m.group(0).lower() for m in DEVICE.finditer(s)))
-    if dev:
+    if dev and not modern:
         fails.append('camera or lens words (%s): say where the view stands and how wide it is ("The view stands in the near '
                      'corner", "a wide view, about 74 degrees from side to side"); a slot names the viewpoint "the viewpoint"'
                      % ', '.join(dev))
@@ -378,7 +403,7 @@ def lint(s, model=None, warns=None):
     if cyr:
         fails.append('Cyrillic reaches the image model ("%s"): write every slot in English' % cyr.group(0))
     gloss = sorted(set(m.group(0) for m in GLOSSY.finditer(blow)))
-    if gloss:
+    if gloss and not modern:
         fails.append('glossy or advertising words (%s): name the material plainly ("worn chrome", "waxed oak"); the card '
                      'stays soft and matte' % ', '.join(gloss))
     if re.search(r'\b(directed by|in the style of|shot by)\b', low):

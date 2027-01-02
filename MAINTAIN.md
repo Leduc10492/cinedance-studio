@@ -4,7 +4,7 @@
 
 | 位置 | 更新方式 |
 | --- | --- |
-| GitHub 私有仓库 | 本机 commit 后执行 `git push`，另一台 Mac 用 `git pull --ff-only` |
+| GitHub 公开仓库 | 仅提交通用源码和测试，私有清单、账号更新包和项目素材留在本机。另一台 Mac 用 `git pull --ff-only` |
 | Gemini 和 Antigravity | 此 Mac 的 main 分支提交或合并后由本仓库 Git 钩子校验、备份和同步 |
 | Codex 个人插件 | 版本发布时由 Plugin Creator 更新同一个私有插件，之后刷新并核对本机 |
 | cinedance-studio-v2 | 独立目录保留，保持停用。同步只操作不带后缀的目录 |
@@ -16,7 +16,7 @@
 ```sh
 git pull --ff-only
 # 编辑并暂存本次的文件。新增文件先加入 Git。
-python3 -IB tests/test_distribution.py
+python3 -IB -m unittest discover -s tests
 python3 -IB tools/release.py check
 git commit -m '描述本次修改'
 git push

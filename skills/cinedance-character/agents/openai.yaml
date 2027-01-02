@@ -1,4 +1,4 @@
 interface:
   display_name: CineDance · 角色设定
-  short_description: 整理角色正背面、面部与服装参考
-  default_prompt: 使用 cinedance-character。根据人物小传写角色设定图提示词，保留已有的名字和服装标签。
+  short_description: Seedcast 胶片选角、Castkit 中性灰底三视图、影棚布光蓝灰棚全身定装
+  default_prompt: 使用 cinedance-character，沿用已定演员和服装。按我指定的胶片版、中性灰底或影棚布光做角色资产。没有指定时新写实人物先出 Seedcast 选角，等我选定再做 Castkit。

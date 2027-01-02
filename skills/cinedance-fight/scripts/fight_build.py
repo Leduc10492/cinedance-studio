@@ -475,7 +475,12 @@ def load_library():
     return mod.Library(mod.DEFAULT_LIB)
 
 
+QUICK_TIMES = False
+
+
 def fmt(t):
+    if QUICK_TIMES and not isinstance(t, str):
+        return ('%.4f' % float(t)).rstrip('0').rstrip('.')
     return t if isinstance(t, str) else '%.1f' % float(t)
 
 
@@ -2386,7 +2391,7 @@ def lint(spec, rows, fix, notes, built, bible=None, world='ground', thing_stems=
         if r.get('acting_only'):
             continue                    # higgsfield-acting-director-skill lints its own beats
         n = len(bl)
-        if abs(float(c['t']) - round(float(c['t']))) > 1e-9:
+        if not QUICK_TIMES and abs(float(c['t']) - round(float(c['t']))) > 1e-9:
             fix('K-WINDOW', w, 'beats run whole seconds (t %s)' % c['t'])
         lo = t0 + (first if i == 0 else 1.0) - 0.01
         hi = t1 - 1.0 + 0.01

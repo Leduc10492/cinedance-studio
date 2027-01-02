@@ -5,9 +5,13 @@ description: CineDance Studio · 处理 CineDance 场景和手写稿中的人物
 
 # cinedance-acting
 
+## 从人物设定接入
+
+新旧镜头先看现有角色的静止基线、重心、习惯动作和已确认的当前压力。若有 cinedance-character 的 handoff，仅把可见且适合这个景别的变化放进原有节拍。一个动作可以在压力下停住、做完或缩小。没有剧情依据不重复习惯、不增加反应、台词与镜头。身份、衣服和空间光向继续跟批准资产，选角照站姿和棚光不参与表演。
+
 ## 快速模式的表演
 
-对白同时处理说话人目的、声音落点和听者的可见错拍反应。犹豫、压抑、停顿等转成一处有因果的动作或目光。保持原词和原语种。接触中说话时与 cinedance-fight 同时使用。快速模式由同插件 cinedance-direct/scripts/quick.py 调用 acting_build.build，把 Form A 实际结果交给提示词和动作卡。手写稿也要核对，不能用 acting: hand 代替表演构建记录。
+对白同时处理说话人目的、声音落点和听者的可见错拍反应。犹豫、压抑、停顿等转成一处有因果的动作或目光。保持原词和原语种。接触中说话时与 cinedance-fight 同时使用。快速模式由同插件 cinedance-direct/scripts/quick.py 经 g40 和 acting_pass 调用 acting_build.build，把 Form A 实际结果交给提示词和动作卡。手写稿也要核对，不能用 acting: hand 代替表演构建记录。
 
 Method for building acting direction that makes AI-generated actors read ALIVE — because the mind behind the face is given real work, not choreography.
 

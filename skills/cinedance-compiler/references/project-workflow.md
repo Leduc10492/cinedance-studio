@@ -7,10 +7,10 @@ Use this module when the user is making a multi-scene film or series rather than
 ## Stage 1 — Build the assets before any scene prompt
 
 1. **Style first.** Settle medium and look (the style gate) before any asset: every picture is made in that look. For a look the user cannot name, offer Higgsfield's Atlas master prompts as candidates, or describe two or three concrete options.
-2. **Characters.** One sheet per person who speaks or acts on screen: a face close-up and the full figure from the front and the back, one costume. Make it with `cinedance-character` (Higgsfield's `/character-sheet` workflow through the connector). A non-human character with a sculpted, photographed body: `cinedance-creature`. A new state of the costume or the face (wet, wounded, older) is a look made from the approved sheet, never a fresh sheet.
-3. **Locations.** One location card per place, hour and state: `cinedance-location` (wide, empty, three-quarter view, one motivated light, a line running to a landmark). Another hour, weather or a crowd is an edit of the approved card, one change per edit. The card binds space, materials and light only; shots never repeat its view.
+2. **Characters.** Read character-design.md in the character module. Track immutable shape, garment fit/back and present-tense movement or stillness separately. Keep motivation out of still text. Carry observations to acting without adding beats. Use `cinedance-character` and its references/casting.md. For a character request for 影棚布光 or 蓝灰棚 use the single full-length portrait in [studio-lighting.md](../../cinedance-character/references/studio-lighting.md). Keep an existing actor, wait on pending selections and leave scene lighting independent. By default for each uncast live-action role show a Seedcast v2 candidate, pause that role until the user selects a specific image, then use that actor in a neutral Castkit v1 sheet (frontal garment form, complete rear, tight frontal face). Never approve a candidate automatically or register it as the production sheet. Keep approved assets, explicit user layouts and drawn styles. Route a photographed non-human creature to `cinedance-creature`. Derive state changes from the approved identity. Only the single real character enters the shot.
+3. **Locations.** Use art-direction.md in the location module. Keep one surveyed space and select material response, depth, night treatment and optical character per approved state. Use `cinedance-location` for a CineDance master card with Scenecraft v2 composition and wear. Keep one physical plan, set of exits and key light per approved state. Derive other views and edits from the master. Separate occupied images and Seedplate v1 texture studies from the clean geography reference. Change hour or weather by editing one variable at a time. Use the card for space, materials and light, without copying its view.
 4. **Props.** A picture for each prop the plot turns on or that returns, with its count and design; a prop with text on it carries the exact words in its picture prompt.
-5. **Optional looks on the references.** An anamorphic lens on the location card (Anamorphic Lab, see `cinedance-lens`), or log references for grading later (`cinedance-log`). Both are applied to the card, then every shot is made from it.
+5. **Optional looks.** For a separate Anamorphic Lab pass set art.lens to neutral first. For subsequent log work keep a clean source. Never double the optical treatment or bake the cast lighting into the location.
 6. **Register names.** Name every approved asset with the convention in `asset-references.md`, record it in the project file and in the spec's `references` with `status: approved`.
 
 Asset prompts are still-image prompts; write each as its own block, never inside a motion prompt.
@@ -25,6 +25,9 @@ Keep one file per project: `cinedance-runs/<project-slug>/00-project.md`. Scene 
 
 ## Asset registry
 | Name | Class | What it controls | State window | Status (approved / pending) |
+
+## Approved visual continuity
+Keep the original character tag, silhouette, landmark, costume back/closures, and rest or gesture notes. Record the master, its physical key, plan, surface responses and approved changes. Leave unconfirmed decisions out of the registry.
 
 ## Scenes
 | # | Scene | Duration | Run folder | Selected takes |
