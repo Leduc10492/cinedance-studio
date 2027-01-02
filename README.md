@@ -1,5 +1,9 @@
 # CineDance Studio
 
+## 1.8.1 · 道具和候选图
+
+[道具制作](skills/cinedance-scene/references/prop-design.md)沿用场景引擎和 `things`。角色、地点、道具和 [Creature](skills/cinedance-creature/SKILL.md) 共用[候选与选定](skills/cinedance-scene/references/project-assets.md#候选与选定)。多张备选留在同一标签下。中间图仅用于制作，确认过的成图才进入镜头。原版单张登记、Quick 与完整模式继续可用。
+
 ## 1.8.0 · 项目资产
 
 单 Agent 的 Quick、完整模式和角色场景制作共用[项目资产](skills/cinedance-scene/references/project-assets.md)。`bible.json` 保存角色与造型关系，`assets.json` 保存选片、各版文件和平台绑定。切换会话后从项目路径按需查找。已登记项目按真实附件固定版本，换图后只重建涉及该图的片段。Higgsfield 主体限定在已核实的项目库。LibTV 节点独立核对。所有脚本都在本地读写，不会自行发送平台请求。

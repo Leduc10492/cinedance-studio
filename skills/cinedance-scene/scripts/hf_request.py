@@ -25,7 +25,6 @@ Standard library only. Prints the params as JSON (or writes them with --write) a
 """
 import argparse
 import glob
-import hashlib
 import json
 import os
 import re
@@ -50,43 +49,7 @@ def latest_bundle(out, sid):
     return best
 
 
-def spec_stamp(path):
-    """cd 1.2.5: the same stamp g40.py writes beside a bundle (<bundle>.spec.md5): the spec, its acting file and its bible,
-    each with the md5 of its content (JSON in a canonical form). Keep the two functions the same."""
-    if not path or not os.path.isfile(path):
-        return ''
-    base = os.path.dirname(os.path.abspath(path))
-
-    def one(fp):
-        try:
-            with open(fp, 'rb') as f:
-                data = f.read()
-        except OSError:
-            return 'missing'
-        try:
-            data = json.dumps(json.loads(data.decode('utf-8-sig')), ensure_ascii=False, sort_keys=True).encode('utf-8')
-        except (ValueError, UnicodeDecodeError):
-            pass
-        return hashlib.md5(data).hexdigest()
-
-    rows = [(one(path), os.path.basename(path))]
-    try:
-        with open(path, encoding='utf-8-sig') as f:
-            raw = json.load(f)
-    except (OSError, ValueError):
-        raw = {}
-    if isinstance(raw, dict):
-        for key in ('acting', 'bible'):
-            v = raw.get(key)
-            if isinstance(v, str) and v.strip():
-                rows.append((one(os.path.join(base, v)), v))
-        if 'bible' not in raw and os.path.isfile(os.path.join(base, 'bible.json')):
-            rows.append((one(os.path.join(base, 'bible.json')), 'bible.json'))
-        elif 'bible' not in raw and not raw.get('quick') and raw.get('mode') != 'pass':
-            default = AR.default_bible(base)
-            if default:
-                rows.append((one(os.path.join(base, default)), default))
-    return ''.join('%s  %s\n' % r for r in rows)
+spec_stamp = AR.spec_stamp
 
 
 def stale_reasons(spec_path, out, sid, name):
@@ -109,7 +72,7 @@ def stale_reasons(spec_path, out, sid, name):
     if old is not None and spec_path:
         def rows(t):
             return dict((ln.split('  ', 1)[1], ln.split('  ', 1)[0]) for ln in (t or '').splitlines() if '  ' in ln)
-        o, n = rows(old), rows(spec_stamp(spec_path))
+        o, n = rows(old), rows(spec_stamp(spec_path, old))
         ch = [k + (' (missing)' if n.get(k) == 'missing' else ' (new)' if k not in o else ' (no longer read)' if k not in n else '')
               for k in list(dict.fromkeys(list(o) + list(n))) if o.get(k) != n.get(k)]
         if ch:

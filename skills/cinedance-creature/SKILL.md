@@ -16,9 +16,12 @@ One original character per image, made to look like a real photograph of a real 
 ## Inside CineDance
 
 - This skill makes photographs only (the builder's text is photoreal whatever the card says). A drawn, painted or animated creature or animal does not come here: its sheet is a drawn sheet through `cinedance-character`, or the user's own picture kept as it is.
-- The final photo is the creature's sheet for video: register it in `00-project.md` and in the scene spec's `cast` under the name the user or the project already uses for it, or as `@char_<name>_v<N>` when it has none. A human in a costume goes to `cinedance-character` instead.
+- For a standalone request, keep the card, prompts and checked pictures together. A human in a costume goes to `cinedance-character`.
+- 项目内先查 [项目资产](../cinedance-scene/references/project-assets.md#继续项目)。沿用角色键 `people.@id`、现有 `sheet` 和 `character` 类别。生物卡保留创作细节，项目只登记对应关系。无需建立新的资产类别或手改 `00-project.md`。
+- 需要选片时按[候选与选定](../cinedance-scene/references/project-assets.md#候选与选定)保留各阶段图片。灰模用 `sculpt`，人面用 `face`，每份材质用 `material` 与独立 `slot`（如 `swatch_1`）。逐步验图选中，按构建器 `*_refs.txt` 顺序将对应候选编号记入正式候选的 `inputs`。实际生成引用按工具要求传原始来源，候选编号不能充当任务 ID。
+- 只有获准的 `final` 才用 `select … --approve` 关联角色。已有正式照片可直接登记。Quick 与完整模式的 `cast` 用原角色键，只附正式图。改选同一形态的修订稿沿用标签并升版本，另一形态走已有角色状态。
 - Give it a `voice` in `people` if it speaks, and a want and a task like any person (`cinedance-acting`).
-- The clip never redescribes its body: count-critical parts (limbs, horns, tails) are settled on the clay sculpt and carried by the picture. In the scene spec it is a cast @tag like any person, with its photo in `elements`.
+- The clip never redescribes its body: count-critical parts (limbs, horns, tails) are settled on the clay sculpt and carried by the picture. Use the role in `cast` like any other person. In an unmanaged scene list its photo in `elements`.
 
 ## What it does and does not do
 

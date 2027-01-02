@@ -1,6 +1,6 @@
 ---
 name: cinedance-scene
-description: "CineDance 已有场景规格、明确完整构建或 g40 pass 编译。普通分镜细化用 cinedance-compiler，创意用 cinedance-direct。专项 cinedance-fight, cinedance-acting, cinedance-longtake, cinedance-character, cinedance-location. NOT for fixing only the acting of a finished prompt."
+description: "CineDance 道具设计与道具图、候选选片、项目资产换版、已有场景规格或 g40 pass 编译。普通分镜细化用 cinedance-compiler，创意用 cinedance-direct。专项 cinedance-fight, cinedance-acting, cinedance-longtake, cinedance-character, cinedance-location. NOT for fixing only the acting of a finished prompt."
 metadata:
   version: "2.4.3"
 ---
@@ -9,7 +9,9 @@ metadata:
 
 ## 先选入口
 
-已有项目按[项目资产](references/project-assets.md#继续项目)读取人物、状态、地点和附件。构建、交付、平台参数共用同一份版本快照。只在新增资产、换图或平台回读时使用相应登记命令。
+已有项目按[项目资产](references/project-assets.md#继续项目)读取人物、状态、地点、道具和附件。构建、交付、平台参数共用同一份版本快照。只在新增资产、换图或平台回读时使用相应登记命令。
+
+只做道具时，按[道具制作](references/prop-design.md)交付。只做选图、换版或恢复项目时，按[候选与选定](references/project-assets.md#候选与选定)操作。以上任务不启动分镜和构建。
 
 普通提示词默认由当前宿主通过 Quick 内部调用本引擎的 scene 和 writer v2，原生规格带 `quick:true` 时保留已写切点与每句起收音。用户逐镜指定的内容用 cinedance-compiler，创意由 cinedance-direct 拆镜。只在已有规格、明确要构建或完整制作时进入下文。按镜检查表演和接触，双项均命中就都执行。手写表演经过引擎不证明执行过表演构建器。不要自行启动 Gemini、Codex CLI 或独立复审。
 

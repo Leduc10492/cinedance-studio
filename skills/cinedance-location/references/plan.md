@@ -28,7 +28,7 @@ Move the spots and the set-ups to the story's places on the card; keep every set
 "things": {"lunchbox": {"name": "the blue plastic lunchbox", "sheet": "@kitchen", "count": 1}}
 ```
 
-- A prop the hands work with in close shots (a key, a letter, a hand-wrap) gets its own prop sheet as well, made with the prop template of cinedance-character; its `sheet` is then the prop sheet's tag.
+- A prop the hands work with in close shots (a key, a letter, a hand-wrap) gets its own prop sheet as well, made with the [prop design guide](../../cinedance-scene/references/prop-design.md); its `sheet` is then the prop sheet's tag.
 
 ## How the video uses the card
 - Image reference only, never a first or last frame. Role line: "the space, materials and light of {place}; use only the place". A prop sheet's role line: "use it only for the {thing}'s design and size, and place exactly {N}".

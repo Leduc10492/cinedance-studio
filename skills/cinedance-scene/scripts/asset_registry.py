@@ -148,6 +148,19 @@ def locate(start, required=False):
     return None
 
 
+STAGES = {'final', 'casting', 'sculpt', 'face', 'material', 'scale', 'detail', 'layout'}
+
+
+def binding(record):
+    return {k: v for k, v in record.items() if k not in ('history', 'candidate', 'candidates')}
+
+
+def same_source(a, b):
+    def ids(r):
+        return {r.get('source_id'), r.get('media')} - {None}
+    return bool((a.get('sha256') and a['sha256'] == b.get('sha256')) or ids(a) & ids(b))
+
+
 class Project:
     def __init__(self, root, records, bible=None):
         self.root = Path(root).resolve()
@@ -170,19 +183,33 @@ class Project:
         item = self.records.get(tag, {})
         return item if item.get('status') == 'approved' else {}
 
-    def lookup(self, queries=()):
+    def lookup(self, queries=(), candidates=False, history=False):
         rows = []
         for tag in dict.fromkeys([*self.links.values(), *self.records]):
             if tag == '_project':
                 continue
             rec = self.records.get(tag, {})
             paths = [p for p, t in self.links.items() if t == tag]
-            names = [self.bible[p.split('.')[0]][p.split('.')[1]].get('name', '') for p in paths]
-            search = ' '.join(map(str, [tag, rec.get('display_name'), *names, *paths]))
+            options = self.candidates(tag)
+            pending = {r['owner'] for r in options if r.get('owner')}
+            names = [self.bible.get(p.split('.')[0], {}).get(p.split('.')[1], {}).get('name', '')
+                     for p in set(paths) | pending]
+            search = ' '.join(map(str, [tag, rec.get('display_name'), *names, *paths, *pending]))
             if queries and not any(q == tag if q.startswith('@') else q in search for q in queries):
                 continue
-            rows.append(dict(tag=tag, owners=paths, status=rec.get('status', 'unbound'),
-                             **{k: v for k, v in rec.items() if k not in ('status', 'history')}))
+            shown = binding(rec) if self.active(tag) else {
+                k: rec[k] for k in ('display_name', 'category', 'status') if k in rec}
+            row = dict(tag=tag, owners=paths, **shown)
+            row.setdefault('status', 'unbound')
+            if options:
+                row['candidate_count'] = len(options)
+            if candidates:
+                row['candidates'] = [
+                    dict(r, outdated=True) if r['status'] == 'pending' and not self.current_candidate(tag, r) else r
+                    for r in options]
+            if history:
+                row['history'] = rec.get('history', [])
+            rows.append(row)
         descriptions = {key: {k: zh(item[k]) for k in ('name', 'kind', 'anchor', 'design') if k in item}
                         for key, item in self.bible.get('people', {}).items()
                         if not item.get('sheet') and any(
@@ -193,7 +220,7 @@ class Project:
         rows = {}
         for tag in dict.fromkeys(tags):
             item = self.active(tag)
-            row = {k: v for k, v in item.items() if k not in ('history', 'candidate')}
+            row = binding(item)
             if row.get('file'):
                 path = self.path(row['file'])
                 check(path.is_file() and digest(path) == row.get('sha256'),
@@ -286,8 +313,7 @@ class Project:
         if isinstance(place, dict):
             use(place, 'card')
         things = doc.setdefault('things', {})
-        wanted = [*things, *doc.get('props', {}), *(b.get('thing') for b in doc.get('beats', []))]
-        for key in dict.fromkeys(k for k in wanted if isinstance(k, str)):
+        for key in prop_keys(doc):
             item = copy.deepcopy(self.bible.get('things', {}).get(key, {}))
             item.update(things.get(key, {}))
             if item:
@@ -331,48 +357,79 @@ class Project:
             check(swap(phrase) == phrase, 'a literal phrase contains a conflicting role tag')
         return swap(text), [(key, swap(body)) for key, body in blocks]
 
-    def register(self, change, copies):
-        """Record a confirmed local picture or keep an unselected candidate aside."""
-        allowed = {'tag', 'category', 'display_name', 'status', 'source', 'file', 'version',
-                   'expected_version', 'owner', 'media', 'kind', 'source_type', 'source_id'}
-        check(isinstance(change, dict) and not set(change) - allowed, 'unknown registration field')
+    def candidates(self, tag):
+        """Read both 1.8.0 shapes without mutating a registry on lookup."""
+        rec = self.records.get(tag, {})
+        if 'candidates' in rec:
+            return rec['candidates']
+        legacy = rec.get('candidate') or (rec if rec.get('status') == 'pending' else None)
+        if not legacy:
+            return []
+        row = dict(legacy, id='c01', stage='final', base_version=self.active(tag).get('version'))
+        row.setdefault('display_name', rec.get('display_name') or tag[1:])
+        row.setdefault('category', rec.get('category'))
+        row.pop('version', None)
+        return [row]
+
+    def current_candidate(self, tag, row):
+        if row['base_version'] != self.active(tag).get('version'):
+            return False
+        parent = row.get('expected_sheet')
+        return not parent or self.active(parent).get('version') == row.get('parent_version')
+
+    def target(self, change):
+        """Resolve a Bible slot without writing it. A shared picture is edited by tag."""
         owner = change.get('owner')
-        proposed = None
+        node = self.bible
+        proposed = linked = inferred = None
         if owner:
-            owner_field(owner)
+            field = owner_field(owner)
             bits = owner.split('.')
-            proposed = self.links.get(owner) or '@' + '_'.join(bits[1::2]).lstrip('@')
+            for key in bits:
+                check(isinstance(node.get(key), dict), 'unknown Bible record: ' + owner)
+                node = node[key]
+            linked = node.get(field)
+            proposed = linked or '@' + '_'.join(bits[1::2]).lstrip('@')
+            inferred = {'people': 'character', 'places': 'environment', 'things': 'prop'}[bits[0]]
         tag = check_tag(change.get('tag') or proposed)
         check(not any(k != tag and k.casefold() == tag.casefold() for k in self.records),
               'duplicate asset handle: ' + tag)
-        old = self.active(tag)
-        inferred = {'people': 'character', 'places': 'environment', 'things': 'prop'}
-        category = change.get('category') or old.get('category') or (inferred[bits[0]] if owner else None)
-        check(category in PREFIX and (not old or category == old['category']), 'missing or changed category')
-        for path, used in self.links.items():
-            if used == tag and not path.startswith('things.'):
+        rec = self.records.get(tag, {})
+        category = change.get('category') or rec.get('category') or inferred
+        check(category in PREFIX and rec.get('category', category) == category, 'missing or changed category')
+        others = [p for p, t in self.links.items() if p != owner and t == tag]
+        if linked and linked != tag:
+            check(inferred == 'prop' and change.get('expected_sheet') == linked and not others
+                  and not self.active(tag) and any(p != owner and t == linked for p, t in self.links.items()),
+                  'keep the existing handle for ' + owner + ' or split a shared prop with expected_sheet')
+        else:
+            check('expected_sheet' not in change, 'unexpected or changed shared sheet')
+        if inferred == 'prop':
+            check(not others, 'shared reference: update by tag or split this prop with expected_sheet')
+        if inferred == 'character':
+            check(not any(p.startswith('people.') for p in others), 'different role already owns ' + tag)
+        check(not inferred or inferred == category, 'asset category does not match owner')
+        for path in others:
+            if not path.startswith('things.'):
                 required = 'character' if path.startswith('people.') else 'environment'
                 check(required == category, 'wrong category for ' + path)
-        status = change.get('status', 'pending')
-        check(status in ('pending', 'approved'), 'expected pending or approved')
-        old_n = version_number(old['version']) if old else 0
-        ver = change.get('version', 'v%d' % (old_n + 1))
-        n = version_number(ver)
-        item = dict(category=category, display_name=change.get('display_name') or old.get('display_name') or tag[1:],
-                    status=status, version=ver)
+        return tag, category, node
+
+    def source(self, change, copies, dest_name):
+        item = {}
         check('source' not in change or 'file' not in change, 'choose source or file')
         if 'source' in change or 'file' in change:
             src = self.path(change.get('source', change.get('file')))
             check(src.is_file() and src.stat().st_size, 'missing or empty file: ' + str(src))
+            sha = digest(src)
             dest = src
-            if 'source' in change and status == 'approved':
-                dest = self.path(filename(tag, category, ver, src.suffix))
-                check(dest not in copies or copies[dest] == src, 'conflicting reference filenames')
+            if 'source' in change and dest_name:
+                dest = self.path(dest_name)
                 if dest.exists():
-                    check(dest.is_file() and digest(src) == digest(dest), 'refuse to overwrite ' + str(dest))
+                    check(dest.is_file() and sha == digest(dest), 'refuse to overwrite ' + str(dest))
                 else:
                     copies[dest] = src
-            item.update(file=str(dest.relative_to(self.root)), sha256=digest(src))
+            item.update(file=str(dest.relative_to(self.root)), sha256=sha)
         if change.get('media'):
             kind = change.get('kind', 'image')
             check(kind in ('image', 'video'), 'unknown media kind')
@@ -381,42 +438,156 @@ class Project:
             check(change.get('source_type') in ('media_input', 'image_job', 'video_input'), 'source_type required')
             item.update(source_id=token(change['source_id'], 'source ID'), source_type=change['source_type'])
         check(any(item.get(k) for k in ('file', 'source_id', 'media')), 'a real source is required')
-        if status != 'approved':
-            if old:
-                old['candidate'] = item
-            else:
-                self.records[tag] = item
-            return
+        return item
+
+    def register(self, change, copies):
+        """Keep alternatives on the same tag, outside the approved binding."""
+        fields = {'stage', 'slot', 'inputs', 'note'}
+        allowed = {'tag', 'category', 'display_name', 'status', 'source', 'file', 'version', 'expected_sheet',
+                   'expected_version', 'owner', 'media', 'kind', 'source_type', 'source_id'}
+        check(isinstance(change, dict) and not set(change) - allowed - fields, 'unknown registration field')
+        tag, category, node = self.target(change)
+        rec = self.records.get(tag, {})
+        old = self.active(tag)
+        base = old.get('version')
+        status = change.get('status', 'pending')
+        check(status in ('pending', 'approved'), 'expected pending or approved')
+        approved = status == 'approved'
+        check(not approved or not fields.intersection(change), 'register staged images as candidates first')
+        check(change.get('expected_version', None if approved else base) == base,
+              tag + ': check expected_version before updating')
+        old_n = version_number(base) if base else 0
+        ver = change.get('version', 'v%d' % (old_n + 1))
+        n = version_number(ver)
+        rows = self.candidates(tag)
+        cid = 'c%02d' % (len(rows) + 1)
+        dest = None
+        if 'source' in change:
+            suffix = Path(change['source']).suffix.lower()
+            dest = filename(tag, category, ver, suffix)
+            if not approved:
+                dest = 'refs/candidates/%s/%s%s' % (tag[1:], cid, suffix)
+        # Stage a copy only after deduplication. Two different handles can have the same packed slug.
+        pending = {}
+        source = self.source(change, pending, dest)
+        check(not copies.keys() & pending.keys(), 'conflicting reference filenames')
+        name = change.get('display_name') or rec.get('display_name') or tag[1:]
+        item = dict(category=category, display_name=name, status=status, **source)
+        owner = change.get('owner')
+        if not approved:
+            check('version' not in change or n == old_n + 1, 'candidates do not allocate versions')
+            stage = change.get('stage', 'final')
+            check(stage in STAGES, 'unknown candidate stage')
+            check(stage != 'material' or 'slot' in change, 'give each material a slot')
+            if 'slot' in change:
+                token(change['slot'], 'input slot')
+                check(stage != 'final', 'a final image has one slot')
+            if 'note' in change:
+                check(isinstance(change['note'], str), 'note must be text')
+            item.update(id=cid, stage=stage, base_version=base)
+            if change.get('expected_sheet'):
+                item['parent_version'] = self.active(change['expected_sheet']).get('version')
+            item.update({k: change[k] for k in ('owner', 'expected_sheet', 'slot', 'note', 'inputs') if k in change})
+            self.check_inputs(rows, item)
+            for row in rows:
+                if (self.current_candidate(tag, row) and row['stage'] == stage and row.get('slot') == item.get('slot')
+                        and same_source(row, item)):
+                    self.check_file(row)
+                    check(row.get('sha256') == item.get('sha256') and row.get('owner') == owner
+                          and row.get('inputs') == item.get('inputs')
+                          and row.get('expected_sheet') == item.get('expected_sheet'), 'conflicting candidate')
+                    return dict(tag=tag, id=row['id'], status=row['status'])
+            if stage == 'final':
+                check(not same_source(old, item), 'source already registered: reuse ' + tag)
+            check(all(not owner or not r.get('owner') or r['owner'] == owner for r in rows),
+                  'different owner for candidate tag')
+            rows.append(item)
+            record = old or dict(category=category, display_name=name, status='pending')
+            record.pop('candidate', None)
+            record['candidates'] = rows
+            self.records[tag] = record
+            copies.update(pending)
+            return dict(tag=tag, id=cid, status=status)
+        item['version'] = ver
         if old:
-            check(change.get('expected_version') == old['version'], tag + ': check expected_version before updating')
             if n == old_n and not old.get('file') and item.get('file'):
                 check('file' in change and not any(k in change for k in ('source_id', 'media', 'owner')),
                       'only a verified local copy of the existing version can be linked')
                 old.update(file=item['file'], sha256=item['sha256'])
-                return
+                return dict(tag=tag, version=ver)
             check(n == old_n + 1, 'use the next version for ' + tag)
             self.snapshot([tag])
-            same_file = item.get('sha256') and item['sha256'] == old.get('sha256')
-            same_input = ({item.get('source_id'), item.get('media')} &
-                          {old.get('source_id'), old.get('media')}) - {None}
-            check(not same_file and not same_input, 'source already registered: reuse ' + tag)
-            item['history'] = old.get('history', []) + [
-                {k: v for k, v in old.items() if k not in ('history', 'candidate')}]
+            check(not same_source(old, item), 'source already registered: reuse ' + tag)
+            item['history'] = old.get('history', []) + [binding(old)]
+        if rows:
+            check(not owner or all(not r.get('owner') or r['owner'] == owner for r in rows),
+                  'different owner for candidate tag')
+            for row in rows:
+                if self.current_candidate(tag, row) and same_source(row, item):
+                    check(row['stage'] == 'final' and row['status'] == 'pending', 'not a pending final')
+                    check(not row.get('owner') or row['owner'] == owner, 'select the candidate by ID')
+                    check(row.get('sha256') == item.get('sha256'), 'candidate source mismatch')
+                    self.check_inputs(rows, row)
+                    row.update(status='approved', version=ver)
+            item['candidates'] = rows
         if owner:
-            field = owner_field(owner)
-            check(bits[0] == 'things' or category == ('character' if bits[0] == 'people' else 'environment'),
-                  'asset category does not match owner')
-            node = self.bible
-            for key in bits:
-                check(isinstance(node.get(key), dict), 'unknown Bible record: ' + owner)
-                node = node[key]
-            check(not node.get(field) or node[field] == tag, 'keep the existing handle for ' + owner)
-            if bits[0] == 'people':
-                check(not any(p.startswith('people.') and p != owner and t == tag
-                              for p, t in self.links.items()), 'different role already owns ' + tag)
-            node[field] = tag
+            node[owner_field(owner)] = tag
             self.links[owner] = tag
         self.records[tag] = item
+        copies.update(pending)
+        return dict(tag=tag, version=ver)
+
+    def check_inputs(self, rows, row):
+        inputs = row.get('inputs', [])
+        check(isinstance(inputs, list) and all(isinstance(cid, str) for cid in inputs)
+              and len(inputs) == len(set(inputs)), 'expected unique input IDs')
+        check(not inputs or row['stage'] == 'final', 'link inputs on the final candidate')
+        for cid in inputs:
+            source = next((r for r in rows if r['id'] == cid), None)
+            check(source and source['stage'] != 'final' and source['status'] == 'selected',
+                  'missing or superseded input: ' + str(cid))
+            self.check_file(source)
+
+    def check_file(self, row):
+        if row.get('file'):
+            path = self.path(row['file'])
+            check(path.is_file() and digest(path) == row.get('sha256'), 'candidate file missing or changed')
+
+    def decide(self, args, copies):
+        tag = check_tag(args.tag)
+        rows = self.candidates(tag)
+        row = next((r for r in rows if r['id'] == args.id), None)
+        check(row and row['status'] in ('pending', 'selected'), 'unknown or closed candidate')
+        if args.cmd == 'reject':
+            row['status'] = 'rejected'
+        else:
+            check(self.current_candidate(tag, row), 'candidate based on an older version')
+            self.check_file(row)
+            self.check_inputs(rows, row)
+            if row['stage'] == 'final':
+                check(args.approve, 'a final requires explicit --approve')
+                change = {k: row[k] for k in ('category', 'display_name', 'owner', 'expected_sheet',
+                                              'media', 'kind', 'source_type', 'source_id') if k in row}
+                if args.owner:
+                    check(change.setdefault('owner', args.owner) == args.owner, 'wrong candidate owner')
+                if row.get('file'):
+                    change['source'] = row['file']
+                result = self.register(dict(change, tag=tag, expected_version=row['base_version'],
+                                            status='approved'), copies)
+                check(any(r['id'] == row['id'] and r.get('version') == result['version']
+                          for r in self.candidates(tag)), 'candidate changed before approval')
+                return dict(result, id=row['id'])
+            check(not args.approve and not args.owner, 'only a final can become a sheet')
+            for other in rows:
+                if (other['stage'] == row['stage'] and other.get('slot') == row.get('slot')
+                        and other['status'] == 'selected'):
+                    other['status'] = 'pending'
+            row['status'] = 'selected'
+        rec = self.active(tag) or dict(category=row['category'], display_name=row['display_name'], status='pending')
+        rec.pop('candidate', None)
+        rec['candidates'] = rows
+        self.records[tag] = rec
+        return dict(tag=tag, id=row['id'], status=row['status'])
 
     def scope(self):
         root = token(self.meta.get('higgsfield_root_id'), 'Higgsfield project_root_id')
@@ -557,8 +728,10 @@ class Project:
             if tag == '_project':
                 continue
             state = '本地已选，平台待核对' if item.get('conflict') else item.get('status', 'unbound')
-            if item.get('candidate'):
-                state += '（有候选）'
+            count = sum(r['status'] == 'pending' and self.current_candidate(tag, r)
+                        for r in self.candidates(tag))
+            if count:
+                state += '（待选 %d）' % count
             fields = [tag, item.get('display_name'), item.get('version'), state, item.get('file')]
             rows.append('| ' + ' | '.join(str(v or '—').replace('|', r'\|').replace('\n', ' ') for v in fields) + ' |')
         table = '\n'.join(rows + [END])
@@ -573,7 +746,8 @@ class Project:
         prior = {p: p.read_bytes() if p.exists() else None for p in files}
         written = []
         try:
-            hashes = {r['file']: r['sha256'] for r in self.records.values() if r.get('file')}
+            hashes = {r['file']: r['sha256'] for tag, item in self.records.items()
+                      for r in [*self.candidates(tag), item] if r.get('file')}
             for dest, source in copies.items():
                 check(not dest.exists(), 'target exists: ' + str(dest))
                 data = source.read_bytes()
@@ -647,6 +821,76 @@ def default_bible(base):
     return os.path.relpath(project.root / 'bible.json', base) if project else None
 
 
+def spec_stamp(path, previous=''):
+    """Shared by build, deliver and platform preparation. Keep 1.8.0 whole-Bible stamps readable."""
+    if not path or not os.path.isfile(path):
+        return ''
+    base = os.path.dirname(os.path.abspath(path))
+
+    def canonical(value):
+        return json.dumps(value, ensure_ascii=False, sort_keys=True).encode('utf-8')
+
+    def one(name, bible=False):
+        file = Path(base) / name
+        try:
+            data = file.read_bytes()
+        except OSError:
+            return 'missing'
+        try:
+            doc = json.loads(data.decode('utf-8-sig'))
+        except (ValueError, UnicodeDecodeError):
+            return hashlib.md5(data).hexdigest()
+        whole = hashlib.md5(canonical(doc)).hexdigest()
+        if not bible or file.name != 'bible.json' or whole + '  ' + name in previous.splitlines():
+            return whole
+        if not isinstance(doc, dict) or not doc.get('things') or not locate(file.parent):
+            return whole
+        # An unused prop can leave a group picture without invalidating other scenes.
+        # Preserve all authored facts. A pass can name an object in free text, so
+        # retain whether it has a sheet as well as every explicitly referenced tag.
+        used = prop_keys(raw)
+        text = canonical(raw).decode('utf-8')
+        for key, item in doc['things'].items():
+            if not isinstance(item, dict) or not isinstance(item.get('sheet'), str):
+                continue
+            if key in used or item['sheet'] in text:
+                continue
+            if raw.get('mode') == 'pass':
+                item['sheet'] = bool(item['sheet'])
+            else:
+                item.pop('sheet')
+        return hashlib.md5(canonical(doc)).hexdigest()
+
+    rows = [(one(os.path.basename(path)), os.path.basename(path))]
+    try:
+        with open(path, encoding='utf-8-sig') as f:
+            raw = json.load(f)
+    except (OSError, ValueError):
+        raw = {}
+    if isinstance(raw, dict):
+        for key in ('acting', 'bible'):
+            ref = raw.get(key)
+            if isinstance(ref, str) and ref.strip():
+                rows.append((one(ref, bible=key == 'bible'), ref))
+        if 'bible' not in raw:
+            ref = 'bible.json' if (Path(base) / 'bible.json').is_file() else None
+            if not ref and not raw.get('quick') and raw.get('mode') != 'pass':
+                ref = default_bible(base)
+            if ref:
+                rows.append((one(ref, bible=True), ref))
+    return ''.join('%s  %s\n' % r for r in rows)
+
+
+def prop_keys(doc):
+    """The same prop scope for Quick and the build stamp."""
+    wanted = [*(doc.get('things') or {}), *(doc.get('props') or {})]
+    for beat in doc.get('beats') or []:
+        if isinstance(beat, dict):
+            wanted.append(beat.get('thing'))
+            wanted.extend(beat.get('props') or {})
+    return dict.fromkeys(k for k in wanted if isinstance(k, str))
+
+
 def saved_snapshot(out, name):
     path = Path(out) / (name + '.settings.json')
     return read(path).get('asset_snapshot') if path.is_file() else None
@@ -679,13 +923,21 @@ def guard_bundle(settings, spec_path, assets_path=None):
     if project or snap:
         check(project and snap, 'missing project or asset snapshot: rebuild inside the correct project')
         project.verify(snap, settings.get('references', []))
+        # Standalone Quick specs embed the old Bible selection. The first picture
+        # of a formerly text-only prop was absent from the old list of tags.
+        doc = read(spec_path) if spec_path else {}
+        if doc.get('quick'):
+            for key, item in (doc.get('things') or {}).items():
+                expected = project.links.get('things.' + key)
+                if expected and project.active(expected):
+                    check(item.get('sheet') == expected, 'prop binding changed: rebuild this clip')
     return project
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='cmd', required=True)
-    for cmd in ('init', 'bind', 'show', 'register', 'sync', 'hf-plan', 'libtv-refs'):
+    for cmd in ('init', 'bind', 'show', 'register', 'select', 'reject', 'sync', 'hf-plan', 'libtv-refs'):
         p = commands.add_parser(cmd)
         p.add_argument('project', type=Path, help='local project directory')
         if cmd in ('init', 'bind'):
@@ -696,6 +948,14 @@ def main(argv=None):
                 p.add_argument('--import-elements', action='store_true', help='adopt a reviewed legacy elements.json once')
         elif cmd == 'show':
             p.add_argument('query', nargs='*', help='tag, owner or display name')
+            p.add_argument('--candidates', action='store_true', help='include candidate IDs, stages and sources')
+            p.add_argument('--history', action='store_true', help='include prior approved versions')
+        elif cmd in ('select', 'reject'):
+            p.add_argument('tag')
+            p.add_argument('id', help='candidate ID from show --candidates')
+            if cmd == 'select':
+                p.add_argument('--approve', action='store_true', help='confirm a reviewed final for production')
+                p.add_argument('--owner', help='recover the missing Bible owner of a legacy candidate')
         elif cmd == 'hf-plan':
             p.add_argument('tag')
             p.add_argument('library', type=Path, help='complete scoped lookup JSON')
@@ -707,7 +967,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     root = args.project.resolve()
     if args.cmd == 'show':
-        return locate(root, required=True).lookup(args.query)
+        return locate(root, required=True).lookup(args.query, args.candidates, args.history)
     if args.cmd == 'libtv-refs':
         return locate(root, required=True).libtv_refs(read(args.input))
     if args.cmd == 'hf-plan':
@@ -719,7 +979,7 @@ def main(argv=None):
         fcntl.flock(fd, fcntl.LOCK_EX)
         project = initialize(root, args) if args.cmd == 'init' else locate(root, required=True)
         check(root == project.root, 'write from the project root only')
-        copies, conflicts = {}, {}
+        copies, conflicts, results = {}, {}, []
         if args.cmd in ('init', 'bind'):
             for key in ('higgsfield_root_id', 'libtv_project_id'):
                 value = getattr(args, key)
@@ -728,14 +988,23 @@ def main(argv=None):
         if args.cmd == 'register':
             data = read(args.input)
             changes = data if isinstance(data, list) else [data]
-            check(len({r.get('tag') or r.get('owner') for r in changes}) == len(changes),
-                  'duplicate tag in registration batch')
+            seen = {}
             for change in changes:
-                project.register(change, copies)
+                result = project.register(change, copies)
+                tag = result['tag']
+                approved = 'version' in result
+                check(tag not in seen or not (approved or seen[tag]), 'split approval and candidates into separate batches')
+                seen[tag] = approved
+                results.append(result)
+        if args.cmd in ('select', 'reject'):
+            results.append(project.decide(args, copies))
         if args.cmd == 'sync':
             conflicts = project.sync(read(args.input), args.tag)
         project.save(copies)
-        return dict(command=args.cmd, assets=len(project.records)-1, conflicts=conflicts)
+        response = dict(command=args.cmd, assets=len(project.records)-1, conflicts=conflicts)
+        if results:
+            response['results'] = results
+        return response
     finally:
         os.close(fd)
 

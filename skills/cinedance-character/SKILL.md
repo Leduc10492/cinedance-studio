@@ -78,7 +78,9 @@ description: CineDance 角色设计与定装。Joey Seedcast 胶片选角、Cast
 
 ## Register it
 
-Register final approved assets only. A casting choice identifies the actor and does not register a second Element. For each approved production sheet or look:
+项目里需保留多张图时，用[候选与选定](../cinedance-scene/references/project-assets.md#候选与选定)。选角图用 `stage=casting`，选中后按原选角要求把同一项目、角色和实际图像带入 `casting` 与 `selection`，不把候选编号当图像来源。保留图像的原路径可用 `file`。只有确认过的正式定装图才用 `stage=final` 选定。已有候选只执行一次选定，直接提供的正式图按下文登记。随身件需要独立特写时读[道具制作](../cinedance-scene/references/prop-design.md)。
+
+A casting choice identifies the actor and does not register a second Element. For each approved production sheet or look:
 
 - Preserve an existing handle. A new state gets its own sheet. An approved revision of the same look advances its version and retains its history.
 - For a project, use [project assets](../cinedance-scene/references/project-assets.md#一次登记). On approval, run `asset_registry.py register` with the existing Bible owner and source. Keep category, display name, version and actual handle separate.

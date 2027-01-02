@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import json
+import hashlib
 import re
 import subprocess
 import sys
@@ -156,18 +157,232 @@ class Assets(unittest.TestCase):
         self.change(dict(tag=self.selected, source='snow2.png'))
         self.change(dict(tag='@b', status='approved', source='rain.png', expected_version='v1'))
         self.assertEqual(old, self.get().snapshot([self.selected]))
-        self.assertIn('candidate',self.get().active(self.selected))
+        self.assertEqual(self.get().candidates(self.selected)[0]['id'], 'c01')
         self.update()
         item = self.get().active(self.selected)
         self.assertEqual(len(item['history']), 1)
         self.assertEqual(item['history'][0]['version'], 'v1')
-        self.assertNotIn('candidate', item)
+        self.assertEqual(item['candidates'][0]['status'], 'approved')
+        self.assertNotIn('candidates', item['history'][0])
         self.assertTrue((self.p/item['history'][0]['file']).is_file())
         self.assertEqual(self.files[2].read_text().count(ar.START), 1)
         self.assertTrue(self.files[2].read_text().startswith('# 小片\n## 导演笔记\n原文。\n'))
         self.assertRaises(ar.AssetError, self.update)
         self.assertRaises(ar.AssetError, self.change, dict(tag=self.selected, status='approved',
                           source='snow2.png', expected_version='v2'))
+
+    def test_multiple_pending_stable_ids_and_fresh_commands(self):
+        baseline = self.get().snapshot(['@hat'])
+        before = self.files[1].read_bytes()
+        changes = [dict(owner='things.hat', source=name + '.png', note=note)
+                   for name, note in [('rain', '深灰色'), ('snow2', '米白色')]]
+        ids = self.change(changes)['results']
+        self.assertEqual([x['id'] for x in ids], ['c01','c02'])
+        self.assertEqual(self.change(changes)['results'], ids)
+        self.assertEqual(self.files[1].read_bytes(), before)
+        self.assertEqual(self.get().snapshot(['@hat']), baseline)
+        self.assertNotIn('candidates', self.reg('show','帽子')['assets'][0])
+        self.assertIn('待选 2', self.files[2].read_text())
+        rows = self.reg('show','@hat','--candidates')['assets'][0]['candidates']
+        self.assertEqual([r['note'] for r in rows], ['深灰色','米白色'])
+        (self.p/'snow2.png').write_bytes(b'another render')
+        self.assertRaises(ar.AssetError,self.reg,'select','@hat','c02')
+        self.cli(SCENE/'asset_registry.py', 'select', self.p, '@hat','c02','--approve')
+        updated = self.get().active('@hat')
+        self.assertEqual((updated['file'],updated['version']), ('refs/prop_hat_v2.png','v2'))
+        self.assertEqual((self.p/updated['file']).read_bytes(), b'snow2')
+        self.assertEqual(updated['history'], [{k:v for k,v in baseline['bindings']['@hat'].items() if k != 'owners'}])
+        show = self.reg('show','@hat','--history','--candidates')['assets'][0]
+        self.assertEqual(show['history'][0]['version'],'v1')
+        self.assertEqual(show['candidates'][1]['version'],'v2')
+        self.assertNotIn('candidates', self.get().snapshot(['@hat'])['bindings']['@hat'])
+        self.assertRaisesRegex(ar.AssetError,'older version',self.reg,'select','@hat','c01','--approve')
+        self.assertRaises(ar.AssetError,self.reg,'select','@hat','c02','--approve')
+        self.assertEqual(self.files[1].read_bytes(), before)
+        self.reg('reject','@hat','c01')
+        self.assertEqual(self.get().candidates('@hat')[0]['status'], 'rejected')
+        self.assertEqual(self.change(changes[0])['results'][0]['id'], 'c03')
+
+    def test_new_prop_pending_lookup_reject_and_digest(self):
+        b = self.get().bible
+        b['things']['ring'] = dict(name='小戒指', scale='小指粗')
+        write(self.files[1], b)
+        self.change([dict(owner='things.ring', file=f+'.png') for f in ('snow2','rain')])
+        row = self.reg('show','小戒指','--candidates')['assets'][0]
+        self.assertFalse(row['owners'])
+        self.assertNotIn('version', row)
+        self.assertFalse(self.get().active('@ring'))
+        self.assertNotIn('sheet',self.get().bible['things']['ring'])
+        self.assertRaises(ar.AssetError,self.get().hf_plan,'@ring',dict(scope=self.scope,has_more=False,items=[]))
+        prev = [p.read_bytes() for p in self.files]
+        (self.p/'rain.png').write_bytes(b'different')
+        self.assertRaisesRegex(ar.AssetError,'changed',self.reg,'select','@ring','c02','--approve')
+        self.assertRaises(ar.AssetError,self.reg,'select','@ring','c01','--approve','--owner','things.hat')
+        self.assertEqual(prev, [p.read_bytes() for p in self.files])
+        self.reg('reject','@ring','c02')
+        self.assertRaises(ar.AssetError,self.reg,'select','@ring','c02','--approve')
+        self.reg('select','@ring','c01','--approve')
+        r = self.get()
+        self.assertEqual(r.links['things.ring'],'@ring')
+        self.assertEqual(r.active('@ring')['file'], 'refs/prop_ring_v1.png')
+        self.assertEqual(r.quick(dict(props=dict(ring={})))[1],['@ring'])
+
+    def test_intermediates_and_creature_inputs_are_not_attachments(self):
+        b = self.get().bible
+        b['people']['@keeper'] = dict(name='守门兽', design='盐晶鳞甲')
+        write(self.files[1],b)
+        owner = 'people.@keeper'
+        tag = '@keeper'
+        for stage, slot, f in [('sculpt',None,'a'),('face',None,'b'),('material','hide','gym'),
+                               ('material','felt','rain')]:
+            data = dict(owner=owner,stage=stage,source=f+'.png')
+            if slot:
+                data['slot']=slot
+            cid = self.change(data)['results'][0]['id']
+            self.assertRaises(ar.AssetError,self.reg,'select',tag,cid,'--approve')
+            self.reg('select',tag,cid)
+        self.assertFalse(self.get().active(tag))
+        self.assertNotIn(owner,self.get().links)
+        self.assertEqual(self.get().quick(dict(cast=[tag]))[1],[])
+        inputs = ['c01','c02','c03','c04']
+        self.assertEqual([r['id'] for r in self.get().candidates(tag) if r['status']=='selected'], inputs)
+        self.change(dict(owner=owner,inputs=inputs,source='hat.png'))
+        self.change(dict(owner=owner,stage='sculpt',source='snow.png'))
+        self.reg('select',tag,'c06')
+        self.assertRaisesRegex(ar.AssetError,'superseded input',self.reg,'select',tag,'c05','--approve')
+        self.reg('select',tag,'c01')
+        self.reg('select',tag,'c05','--approve')
+        project=self.get()
+        self.assertEqual(project.active(tag)['file'],'refs/char_keeper_image_v1.png')
+        self.assertEqual(project.candidates(tag)[4]['inputs'],inputs)
+        self.assertEqual(project.quick(dict(cast=[tag]))[1],[tag])
+        self.assertNotIn('c01',json.dumps(project.snapshot([tag])))
+
+    def test_shared_prop_split_only_on_approval(self):
+        b = self.get().bible
+        for key, sheet in [('clip','@a'),('ribbon','@hat'),('table','@gym')]:
+            b['things'][key] = dict(name=key,sheet=sheet)
+        write(self.files[1],b)
+        for key, parent in [('clip','@a'),('ribbon','@hat'),('table','@gym')]:
+            old = self.get().active(parent)
+            change = dict(owner='things.'+key,source='rain.png')
+            self.assertRaises(ar.AssetError,self.change,change)
+            self.assertRaises(ar.AssetError,self.change,dict(change,tag='@'+key))
+            self.assertRaises(ar.AssetError,self.change,dict(change,tag='@'+key,expected_sheet='@wrong'))
+            self.change(dict(change,tag='@'+key,expected_sheet=parent))
+            self.assertEqual(self.get().links['things.'+key],parent)
+            self.reg('select','@'+key,'c01','--approve')
+            r=self.get()
+            self.assertEqual(r.links['things.'+key],'@'+key)
+            self.assertEqual(r.active(parent),old)
+            self.assertEqual(r.active('@'+key)['category'],'prop')
+        self.assertEqual(self.get().links['things.hat'],'@hat')
+
+    def test_legacy_pending_singletons_both_shapes(self):
+        records = self.get().records
+        old = dict(status='pending', file='rain.png', category='prop', display_name='帽子',
+                   sha256=ar.digest(self.p/'rain.png'),version='v2')
+        records['@hat']['candidate']=old
+        records['@wet']=dict(old,category='character',display_name='雨中',version='v1')
+        write(self.files[0],records)
+        before = self.files[0].read_bytes()
+        self.assertEqual(self.reg('show','@hat','--candidates')['assets'][0]['candidates'][0]['id'],'c01')
+        self.assertEqual(self.files[0].read_bytes(),before)
+        self.change(dict(tag='@hat',source='snow2.png'))
+        self.assertEqual(len(self.get().candidates('@hat')),2)
+        self.reg('select','@hat','c01','--approve')
+        self.assertEqual(self.get().active('@hat')['version'],'v2')
+        self.reg('select','@wet','c01','--owner','people.@a.states.wet','--approve')
+        self.assertEqual(self.get().links['people.@a.states.wet'],'@wet')
+        self.assertEqual(self.get().active('@wet')['version'],'v1')
+
+    def test_pending_transaction_and_rebinding(self):
+        before=[p.read_bytes() for p in self.files]
+        change=dict(tag='@hat', source='snow2.png')
+        for bad in [dict(stage='typo'),dict(stage='casting',status='approved',expected_version='v1'),
+                    dict(expected_version='v7'),dict(inputs=['c07']),dict(owner='things.typo')]:
+            self.assertRaises(ar.AssetError,self.change,[change,dict(change,**bad)])
+        self.assertFalse((self.p/'refs/candidates/hat/c01.png').exists())
+        self.assertEqual(before,[p.read_bytes() for p in self.files])
+        self.upload(self.selected)
+        self.sync(self.hf())
+        self.sync(dict(platform='libtv',project_id='canvas-1',items=[
+            dict(tag=self.selected,version='v1',node_id='n1')]))
+        self.change(dict(tag=self.selected,source_id='new-img',source_type='image_job'))
+        self.reg('select',self.selected,'c01','--approve')
+        item=self.get().active(self.selected)
+        self.assertTrue('libtv' not in item and 'asset' not in item)
+        self.assertEqual(item['source_id'],'new-img')
+        self.assertEqual(item['history'][0]['asset'],'element-1')
+        self.assertEqual(item['history'][0]['libtv']['node_id'],'n1')
+
+    def test_split_after_parent_changed_requires_review_again(self):
+        b = self.get().bible
+        b['things']['ribbon'] = dict(name='缎带',sheet='@hat')
+        write(self.files[1], b)
+        split = dict(owner='things.ribbon', tag='@ribbon', expected_sheet='@hat', source='rain.png')
+        self.change(split)
+        self.change(dict(tag='@hat',status='approved',source='snow2.png',expected_version='v1'))
+        self.assertRaisesRegex(ar.AssetError,'older version',self.reg,'select','@ribbon','c01','--approve')
+        self.assertEqual(self.get().links['things.ribbon'],'@hat')
+        self.assertTrue(self.reg('show','@ribbon','--candidates')['assets'][0]['candidates'][0]['outdated'])
+        self.assertEqual(self.change(split)['results'][0]['id'],'c02')
+        self.reg('select','@ribbon','c02','--approve')
+        self.assertEqual(self.get().links['things.ribbon'],'@ribbon')
+
+    def test_first_picture_of_a_text_only_prop_invalidates_old_quick(self):
+        b=self.get().bible
+        b['things']['badge']=dict(name='徽章',design='铸铜校徽')
+        write(self.files[1],b)
+        self.d['props']={'badge':{'states':[['佩戴',0,9,'@a 胸前']]}}
+        dest,receipt=self.quick()
+        self.assertNotIn('@badge',receipt['reference_order'])
+        self.change(dict(owner='things.badge',source='rain.png'))
+        ar.guard_file(dest/'out',self.d['id'],dest/'spec.json')
+        self.reg('select','@badge','c01','--approve')
+        self.cli(SCENE/'g40.py','deliver',dest/'spec.json','--allow-stale',code=3)
+        dest,receipt=self.quick('new')
+        self.assertIn('@badge',receipt['reference_order'])
+        ar.guard_file(dest/'out',self.d['id'],dest/'spec.json')
+
+    def test_used_prop_stamp_and_legacy_coverage(self):
+        bible = self.get().bible
+        bible['things']['badge'] = dict(name='校徽',sheet='@hat',design='金属徽章')
+        write(self.files[1],bible)
+        spec=write(self.sc,dict(id='one',bible='../../bible.json',props={'hat':{}},beats=[dict(thing='hat')]))
+        old=ar.spec_stamp(spec)
+        whole=hashlib.md5(json.dumps(bible,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+        legacy=old.splitlines()[0]+'\n'+whole+'  ../../bible.json\n'
+        self.assertEqual(ar.spec_stamp(spec,legacy),legacy)
+        bible['things']['badge']['sheet']='@badge'
+        write(self.files[1],bible)
+        self.assertEqual(ar.spec_stamp(spec,old),old)
+        self.assertNotEqual(ar.spec_stamp(spec,legacy),legacy)
+        bible['things']['hat']['sheet']='@new'
+        write(self.files[1],bible)
+        self.assertNotEqual(ar.spec_stamp(spec,old),old)
+        bible['things']['hat']['sheet']='@hat'
+        bible['things']['badge']['design']='木制'
+        write(self.files[1],bible)
+        self.assertNotEqual(ar.spec_stamp(spec,old),old)
+
+    def test_split_unused_sheet_does_not_break_delivery(self):
+        b = self.get().bible
+        b['things']['ribbon'] = dict(name='缎带',sheet='@hat')
+        write(self.files[1], b)
+        spec=write(self.sc,dict(id='clip',mode='pass',brief='@b 戴着围巾。',lang='zh',aspect='16:9',
+                                  dur=5,bible='../../bible.json'))
+        self.upload('@b')
+        self.cli(SCENE/'g40.py','build',spec,'--fresh')
+        self.change(dict(owner='things.ribbon',tag='@ribbon',expected_sheet='@hat',source='rain.png'))
+        self.reg('select','@ribbon','c01','--approve')
+        self.cli(SCENE/'g40.py','deliver',spec)
+        self.cli(SCENE/'hf_request.py',spec,'--write',self.q/'params.json')
+        b = self.get().bible
+        b['things']['hat']['design']='改了创作设定'
+        write(self.files[1],b)
+        self.cli(SCENE/'g40.py','deliver',spec,code=3)
+        self.cli(SCENE/'hf_request.py',spec,'--write',self.q/'stop.json',code=3)
 
     def test_prevent_swapped_roles_and_cross_project(self):
         r = self.get()

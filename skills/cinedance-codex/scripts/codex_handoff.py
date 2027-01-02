@@ -132,7 +132,8 @@ def bundles(p,root,requested):
             if not item.is_file() or item.is_symlink() or not item.stat().st_size:
                 raise ValueError('missing or linked file: '+str(item))
             files.append(item)
-        if (out/(name+'.spec.md5')).read_text()!=check.spec_stamp(str(f)):
+        saved=(out/(name+'.spec.md5')).read_text()
+        if saved!=check.spec_stamp(str(f),saved):
             raise ValueError('wrong build stamp for '+sid)
         # All artifacts must come from one build, including its diagnostic report.
         report=out/(name+'.report.txt')

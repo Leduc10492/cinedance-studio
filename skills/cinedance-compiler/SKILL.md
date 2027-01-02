@@ -11,13 +11,15 @@ description: CineDance Studio Compiler。用户给了分镜一、镜头表、逐
 2. 具体动作已定时，打斗编排围绕该动作补清发力、受力与衔接。对白保留说话方式与听者的错拍反应。用户只改已有成稿的一处时，按指定范围复核并替换那一处，其余段落逐字保留。已有引擎规格需重建时遵循完整模式的编辑规则。
 3. 交付前与原文逐镜对照。报告仅概括本轮实际用过的模块及对应镜号，用户只要提示词时不在正文放日志。
 
-## 角色与场景资产
+## 项目资产
 
-已有项目先按本场人物、造型和地点查[项目资产](../cinedance-scene/references/project-assets.md#继续项目)。Quick 与完整模式共用 `bible.json` 和 `assets.json`，只取本场记录。批准后登记一次，平台操作前核对项目范围。没有项目的单次文本任务照常执行。
+已有项目先按本场人物、造型、道具和地点查[项目资产](../cinedance-scene/references/project-assets.md#继续项目)。Quick 与完整模式共用 `bible.json` 和 `assets.json`，只取本场记录。批准后登记一次，平台操作前核对项目范围。没有项目的单次文本任务照常执行。
 
 快速和完整模式共用以下判断。已有素材沿用已批准的标签、身份、场景状态与镜次。任务涉及新建或修改人物时读 cinedance-character 的 references/character-design.md，把故事功能、压力、动作与静止习惯分别转为可见比例、识别点和衣服的受力。新场景读 cinedance-location 的 references/art-direction.md。先锁空间与主光，再按距离、运动、照度、材质选能读到的细节。切换机位重算受光方向，不能复制母图左右。剧本没有的事件、情绪和道具不要加。只交付分镜时在内部应用判断，不额外生成资产。
 
-角色资产交给同插件 cinedance-character。新写实人物默认先用 Seedcast 选角，等用户选中再以同一演员做 Castkit 中性灰底三视图。明确要角色「影棚布光」或「蓝灰棚」时按 [蓝灰棚定装](../cinedance-character/references/studio-lighting.md) 交付单人全身照。胶片图可只作身份来源。保留已有待选步骤，场景光线单独处理。已定演员复用，动画沿用原流程。只做地点或多视角时直接使用 cinedance-location 的 Scenecraft 合并流程，指定粗颗粒时加 Seedplate。纯资产任务不运行分镜脚本。分镜任务复用已确认的资产，只在确有制作需求时补缺，保留原镜次、台词、画风与真实标签。三联图只代表一个角色，场景卡决定空间和光线。
+制作或修改独立物件时读[道具制作](../cinedance-scene/references/prop-design.md)。原创写实非人生物交给 [Creature](../cinedance-creature/SKILL.md)，手绘动物和人类扮演的角色仍走 Character。仅选图或换版时查[候选与选定](../cinedance-scene/references/project-assets.md#候选与选定)，不跑分镜。
+
+人类角色资产交给同插件 cinedance-character。新写实人物默认先用 Seedcast 选角，等用户选中再以同一演员做 Castkit 中性灰底三视图。明确要角色「影棚布光」或「蓝灰棚」时按 [蓝灰棚定装](../cinedance-character/references/studio-lighting.md) 交付单人全身照。胶片图可只作身份来源。保留已有待选步骤，场景光线单独处理。已定演员复用，动画沿用原流程。只做地点或多视角时直接使用 cinedance-location 的 Scenecraft 合并流程，指定粗颗粒时加 Seedplate。纯资产任务不运行分镜脚本。分镜任务复用已确认的资产，只在确有制作需求时补缺，保留原镜次、台词、画风与真实标签。三联图只代表一个角色，场景卡决定空间和光线。
 
 ## 选择执行范围
 

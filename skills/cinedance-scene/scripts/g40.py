@@ -15532,44 +15532,7 @@ def load_prev(out, sid):
 STAMP_EXT = '.spec.md5'
 
 
-def spec_stamp(path):
-    """The files a build reads, each with the md5 of its content: the spec, its acting file and its bible (a path in
-    the spec, or bible.json beside it). JSON is hashed in a canonical form, so spaces and key order do not count.
-    One line per file, `md5  name`; '' when the spec cannot be read."""
-    if not path or not os.path.isfile(path):
-        return ''
-    base = os.path.dirname(os.path.abspath(path))
-
-    def one(fp):
-        try:
-            with open(fp, 'rb') as f:
-                data = f.read()
-        except OSError:
-            return 'missing'
-        try:
-            data = json.dumps(json.loads(data.decode('utf-8-sig')), ensure_ascii=False, sort_keys=True).encode('utf-8')
-        except (ValueError, UnicodeDecodeError):
-            pass
-        return hashlib.md5(data).hexdigest()
-
-    rows = [(one(path), os.path.basename(path))]
-    try:
-        with open(path, encoding='utf-8-sig') as f:
-            raw = json.load(f)
-    except (OSError, ValueError):
-        raw = {}
-    if isinstance(raw, dict):
-        for key in ('acting', 'bible'):
-            v = raw.get(key)
-            if isinstance(v, str) and v.strip():
-                rows.append((one(os.path.join(base, v)), v))
-        if 'bible' not in raw and os.path.isfile(os.path.join(base, 'bible.json')):
-            rows.append((one(os.path.join(base, 'bible.json')), 'bible.json'))
-        elif 'bible' not in raw and not raw.get('quick') and raw.get('mode') != 'pass':
-            default = AR.default_bible(base)
-            if default:
-                rows.append((one(os.path.join(base, default)), default))
-    return ''.join('%s  %s\n' % r for r in rows)
+spec_stamp = AR.spec_stamp
 
 
 def stamp_diff(old, new):
@@ -15626,7 +15589,7 @@ def stale_reasons(spec_path, out, fid):
     except OSError:
         old = None
     if old is not None and spec_path:
-        ch = stamp_diff(old, spec_stamp(spec_path))
+        ch = stamp_diff(old, spec_stamp(spec_path, old))
         if ch:
             why.append('%s changed after %s was built' % (', '.join(ch), os.path.basename(ppath)))
     return why

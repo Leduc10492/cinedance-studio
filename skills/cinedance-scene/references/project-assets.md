@@ -55,6 +55,37 @@ python3 -IB "$R" bind "$P" --higgsfield-root-id "$ROOT_ID" --libtv-project-id "$
 {"tag":"@rider_winter","expected_version":"v1","source":"选片/冬装修订.png","status":"approved"}
 ```
 
+## 候选与选定
+
+需要留多张图、跨会话选片或追溯制作输入时使用。直接收到正式图仍可走上面的单次登记。只存在一份候选列表 `assets.json → @标签 → candidates[]`。不分配新版本，不生成临时主体，不改原 `sheet` 或 `card`。同一标签下按加入顺序给出稳定的 `c01`、`c02` 等，选片时同时指明项目、标签和编号。默认查询只带数量，审阅时才取详细列表。
+
+```json
+[
+  {"owner":"things.letter","source":"选片/甲.png","note":"右下角折痕清楚"},
+  {"owner":"things.letter","source":"选片/乙.png","note":"封口压纹更接近原图"}
+]
+```
+
+```sh
+python3 -IB "$R" register "$P" options.json
+python3 -IB "$R" show "$P" things.letter --candidates
+python3 -IB "$R" select "$P" @letter c02 --approve
+python3 -IB "$R" show "$P" @letter --history
+```
+
+- `register` 缺省为 `pending`。同批可加同一标签的多张图。`source` 收进项目的 `refs/candidates/`，`file` 就地登记。图片须能在项目内定位，或给出已核实且能区分各张图的真实媒体来源。用同一来源重放同一批不会增加编号。选图前核对实际画面、阶段与 `base_version`，不能按文件名、排序或最新时间代选。
+- `stage` 默认 `final`，只有用户已确认该张正式图才执行 `select … --approve`。它按原登记规则写文件、关联和历史，不再重复 `register`。明确淘汰才运行 `reject "$P" @letter c01`。其他候选和旧版仍可查看。原图被替换、依赖已改选、正式版或拆分依据已变时停止，基于当前版重新核对。查询中旧轮次的待选图带 `outdated: true`。旧版候选要重新使用时先重新登记为当前轮候选。
+- 中间图用 `casting / layout / sculpt / face / material / scale / detail`。例如 `{"owner":"people.@keeper","stage":"material","slot":"felt","source":"选片/毡.png"}`。同阶段同 `slot` 只选一个输入，多种材质各用一个稳定槽名。运行 `select "$P" @keeper c03` 仅标记 `selected`，不带 `--approve`。成图可用 `"inputs":["c01","c02","c03"]` 按实际顺序追溯同标签的所选来源。输入图、未选图和旧版本均不进入附件、平台参数和镜头快照。
+- 1.8.0 原有的单个 `candidate` 或尚无正式版的 `pending` 可直接查为 `c01`，不批量迁移。旧候选缺失角色或物件路径时，核对 Bible 后在首次选定时加 `--owner things.letter`。直接用 `tag` 更新整张共用图时保留原关联。
+
+## 拆出单件
+
+角色图、场景卡和组合道具图可以共用。例如 `things.key.sheet` 和 `people.@keeper.sheet` 都为 `@keeper`。共用图已够用就直接引用。若只给钥匙补一张特写主图，按[道具制作](prop-design.md)检查外观后登记下例，指定新标签与原共用标签。核准后仅钥匙改指 `@key`，不会覆盖角色图。要替换整张共用图则直接按原 `tag` 办理，省去单件 `owner`。项目会核对拆分时的原图版本。1.8.1 新构建按本场道具检查图片关联，仍保留创作记录、剧本和表演的完整校验。旧构建若只留有整份 Bible 的指纹，第一次改关联后仍按旧规则核验。
+
+```json
+{"owner":"things.key","tag":"@key","expected_sheet":"@keeper","source":"选片/钥匙.png"}
+```
+
 ## 平台绑定
 
 仅用户授权操作平台时使用对应平台工具，依当前接口核对项目、素材、节点、引用格式和结果。下列 JSON 是传给本地 `sync` 的回读摘录，示例占位符须替换为该次实际结果。保留请求范围和实际数据，禁止手填成功。`python3 -IB "$R" sync "$P" reply.json` 只更新本地记录。有差异会保存 `conflict` 并返回 3，不会自动换造型。

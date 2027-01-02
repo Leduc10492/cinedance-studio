@@ -44,7 +44,8 @@ metadata:
 - A card is made per place, hour and state before any clip of that place (`cinedance-direct` asks for it in D1; `cinedance-scene` lists it as an `ASSET:`). Use the project's approved look: a stylised project takes its `style` here (neon noir, pastel, sci-fi, mythic); a natural one stays `natural`.
 - The card owns the light: the scene engine never rewrites it. Another hour or weather is another card made by edit.
 - Write the place's plan (`references/plan.md`) when the card is approved: `cinedance-scene` reads `place.plan` to compute set-ups, sides and whose face each shot sees.
-- Keep existing handles. On approval, follow [project assets](../cinedance-scene/references/project-assets.md#一次登记) and run `asset_registry.py register` for `places.<place>` or its time card. Reuse `card` and the verified project library. Ordinary attachments need no Element.
+- 同一场地和时段的备选构图按[候选与选定](../cinedance-scene/references/project-assets.md#候选与选定)保存。平面草图用 `layout`，正式卡用 `final`，已有候选确认后只选定一次。时段变化保留独立场景卡。
+- Keep existing handles. For an approved card supplied directly, follow [project assets](../cinedance-scene/references/project-assets.md#一次登记) and run `asset_registry.py register` for `places.<place>` or its time card. Reuse `card` and the verified project library. Ordinary attachments need no Element.
 - A drawn, painted or animated project: this script's fixed sentences are photographic (a still photograph on 35mm film), so its card is written by hand in the project's style anchor with the same content (the view form for the kind of place, every way in and out, the landmarks, one visible source of light, the place empty), or the user's own picture is registered as the card. The plan (`references/plan.md`) is written here either way.
 - Use one optical treatment. For a later Anamorphic Lab pass set art.lens to neutral. Keep the plate’s approved look and physical light across cuts.
 
