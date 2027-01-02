@@ -80,8 +80,8 @@ description: CineDance 角色设计与定装。Joey Seedcast 胶片选角、Cast
 
 Register final approved assets only. A casting choice identifies the actor and does not register a second Element. For each approved production sheet or look:
 
-- a name the user or the project already uses wins: keep the @tag exactly as it stands on Higgsfield and in `00-project.md` (one person, one name: the name of their reference picture). Never rename, re-version, prefix, suffix or duplicate an existing element to fit a convention; a new look gets its own new element and the old one keeps its name;
-- only a new asset with no name yet is named with the project convention (`@char_<name>[_<state>]_v<N>`, `asset-references.md` in `cinedance-compiler`), and the name is proposed to the user before it is bound;
-- add it to `00-project.md`'s asset registry and to the project's `bible.json` (or the spec's) `elements` and `cast`;
+- Preserve an existing handle. A new state gets its own sheet. An approved revision of the same look advances its version and retains its history.
+- For a project, use [project assets](../cinedance-scene/references/project-assets.md#一次登记). On approval, run `asset_registry.py register` with the existing Bible owner and source. Keep category, display name, version and actual handle separate.
+- Reuse the selected `sheet`. The registry writes the summary. Only create Elements in the verified project library, then sync the actual ID and handle after a scoped read-back.
 - write the person's `voice` in `people` at the same time (language and accent, age, at most one timbre phrase; no volume, pace or damping word);
 - a look that holds only for some clips is a state of the person in those clips, with its own sheet.

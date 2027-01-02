@@ -95,7 +95,7 @@ def opening(d, request):
                 treatment=list(tr))
 
 
-def prepare(request, original, workflow):
+def prepare(request, original, workflow, registered=()):
     d = copy.deepcopy(original)
     require(isinstance(d, dict) and not any(k.startswith('_') for k in d), 'expected a scene spec without internal keys')
     for k, v in dict(quick=True, mode='scene', lang='zh', rewrite='advise', cuts='authored', opener=False).items():
@@ -108,7 +108,11 @@ def prepare(request, original, workflow):
     d.setdefault('cd_lens', False)
     d.setdefault('camera_style', 'plan')
     people = d.get('people', {})
-    require(set(d.setdefault('cast', list(people))) == set(people), 'cast must list the supplied people')
+    roster = set(d.setdefault('cast', list(people)))
+    if registered:
+        roster.update(d.get('extras', []))
+        roster.update(f['who'] for f in d.get('far', []) if f.get('who'))
+    require(roster == set(people), 'cast must list the supplied people')
     require(d.get('medium') in ('photo', 'drawn'), 'medium must be photo or drawn')
     for k in ('aspect', 'end', 'continuity'):
         text(d.get(k), k)
@@ -121,7 +125,7 @@ def prepare(request, original, workflow):
     require(place.get('light'), 'specify the actual source and lighting in place.light')
     opened = opening(d, request)
     opts = d.get('delivery', {})
-    refs = list(dict.fromkeys(TAG.findall(request)))
+    refs = list(dict.fromkeys([*TAG.findall(request), *registered]))
     require(set(d.setdefault('elements', refs)) == set(refs), 'elements must match the source tags')
     for word in opts.get('keep', []):
         require(text(word, 'keep') in request, 'locked control absent from request')
@@ -375,13 +379,21 @@ def compact(s):
     return re.sub(r'[\s，,。.!！?？]', '', s)
 
 
-def run(request, original, out, workflow='auto'):
+def run(request, original, out, workflow='auto', project=None):
     start = time.perf_counter()
     out = Path(out)
     require(not out.exists() and not out.is_symlink(), 'pick a new output directory')
     workflow = plan(request, workflow)['workflow']
-    doc, rows, opened, timing = prepare(request, original, workflow)
     sys.path.insert(0, str(SCENE))
+    import asset_registry as registry
+    destination = registry.locate(out.parent)
+    if project and destination:
+        require(project.root == destination.root, 'cannot write Quick into a different project')
+    project = project or destination
+    registered = ()
+    if project:
+        original, registered = project.quick(original)
+    doc, rows, opened, timing = prepare(request, original, workflow, registered)
     import g40
     require(Path(g40.__file__).resolve() == SCENE / 'g40.py' and
             Path(g40.WR.__file__).resolve() == SCENE / 'writer.py', 'unexpected engine source')
@@ -396,7 +408,7 @@ def run(request, original, out, workflow='auto'):
         require(not err, err)
         log = io.StringIO()
         with contextlib.redirect_stdout(log):
-            sc = g40.build_one(data, str(root), out=str(root / 'out'), fresh=True)
+            sc = g40.build_one(data, str(root), out=str(root / 'out'), fresh=True, project=project)
         require(not sc.lint_errors and sc.wrote, 'native build stopped: ' + str(sc.lint_errors[:3]))
         prompt, info = verify(root, sc, doc, rows)
         (root / 'prompt.txt').write_text(prompt, encoding='utf-8')
@@ -417,6 +429,8 @@ def run(request, original, out, workflow='auto'):
                        workflow=workflow, draft_format='scene', shots=rows, timing=timing, opening=opened,
                        code=code, files=files, engine_ms=round(sc.elapsed * 1000, 3),
                        local_ms=round((time.perf_counter()-start)*1000, 3), **info)
+        if sc.asset_snapshot is not None:
+            receipt['asset_snapshot'] = sc.asset_snapshot
         dump(root / 'receipt.json', receipt)
         root.rename(out)
     return receipt

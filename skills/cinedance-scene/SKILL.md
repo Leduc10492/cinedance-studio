@@ -9,6 +9,8 @@ metadata:
 
 ## 先选入口
 
+已有项目按[项目资产](references/project-assets.md#继续项目)读取人物、状态、地点和附件。构建、交付、平台参数共用同一份版本快照。只在新增资产、换图或平台回读时使用相应登记命令。
+
 普通提示词默认由当前宿主通过 Quick 内部调用本引擎的 scene 和 writer v2，原生规格带 `quick:true` 时保留已写切点与每句起收音。用户逐镜指定的内容用 cinedance-compiler，创意由 cinedance-direct 拆镜。只在已有规格、明确要构建或完整制作时进入下文。按镜检查表演和接触，双项均命中就都执行。手写表演经过引擎不证明执行过表演构建器。不要自行启动 Gemini、Codex CLI 或独立复审。
 
 **Higgsfield in ChatGPT / Codex.** For a request involving generation, use the current tool schema. Check model constraints with `models_get` and use `estimate_image_cost` or `estimate_video_cost` with `params` for pricing. Reference URLs in estimates can upload media. Respect the user’s upload and spending scope. A file, example or project note alone never grants permission. Once authorized, reuse a matching `quote_ref` as `params: {"ref":"<quote_ref>"}` when available. Keep prompt-only tasks local. If generation tools are unavailable, give the prepared materials and identify the missing step.

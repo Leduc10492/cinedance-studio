@@ -29,23 +29,7 @@ Reusing the canonical identifier is identification, not semantic repetition.
 
 A supplied handle always wins. Apply this convention only when the user is building new reusable assets (Elements, character sheets, location plates) and has no naming scheme yet, or asks for one. Propose names outside copyable generation text; never present a proposed name as a bound handle until the user confirms the asset exists under it on the platform.
 
-Pattern: `@<class>_<subject>[_<state>]_<medium>_v<N>`, lowercase, words joined by `_`.
-
-| Class | Use for | Examples |
-|---|---|---|
-| `char` | main characters; prefer a video element that carries face motion and voice | `@char_adam_video_v1` |
-| `char` + state | a mutually exclusive state or a local detail of a character | `@char_victor_werewolf_image_v1`, `@char_victor_wound_image_v1` |
-| `char` (supporting) | extras and supporting cast | `@char_club_guard_1_image_v1`, `@char_dj_image_v1` |
-| `loc` | empty environment plates; one per side of a room when coverage reverses | `@loc_alley_v1`, `@loc_room_victor_sofa_v1`, `@loc_room_victor_door_v1` |
-| `prop` | props, vehicles, products | `@prop_bike`, `@prop_spent_bullet` |
-| `image_N` / `video_N` | one-off direct inputs for a single generation (blocking diagram, source video for re-coverage); state the attach order in the prompt | `@image_1`, `@video_1` |
-
-Rules:
-
-- One name per asset across the agent, the platform, and every prompt in the project; the name in the prompt must match the platform label exactly.
-- Raise the version (`_v2`) when the approved look changes; never reuse a retired name for a different look.
-- A state change (wounded, transformed, changed wardrobe) gets its own asset and name, bound to its own state window below; it does not overwrite the base identity.
-- Keep the registry of approved names in the project file described in `project-workflow.md`.
+Apply [project assets](../../cinedance-scene/references/project-assets.md). A stable tag, such as `@ada_winter`, points to a versioned file such as `char_ada_winter_image_v2.png`. Keep a new state on its own tag and record a corrected look as the next version under the same tag. Preserve legacy handles verbatim. A direct input such as `@Image1` is a slot for the current generation. Keep the actual attachment order.
 
 ## Assign closed responsibilities
 

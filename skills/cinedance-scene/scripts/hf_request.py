@@ -31,6 +31,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import asset_registry as AR
+
 
 def latest_bundle(out, sid):
     best, bv = None, -1
@@ -79,6 +82,10 @@ def spec_stamp(path):
                 rows.append((one(os.path.join(base, v)), v))
         if 'bible' not in raw and os.path.isfile(os.path.join(base, 'bible.json')):
             rows.append((one(os.path.join(base, 'bible.json')), 'bible.json'))
+        elif 'bible' not in raw and not raw.get('quick') and raw.get('mode') != 'pass':
+            default = AR.default_bible(base)
+            if default:
+                rows.append((one(os.path.join(base, default)), default))
     return ''.join('%s  %s\n' % r for r in rows)
 
 
@@ -137,6 +144,8 @@ def not_the_delivery(out, sid, name):
     if fin is None:
         return ''
     diff = []
+    if AR.saved_snapshot(out, sid + '.final') != AR.saved_snapshot(out, name):
+        diff.append('project asset versions')
     if fin != read(name, '.prompt.txt'):
         diff.append('the prompt')
     fp, bp = read(sid + '.final', '.payload.json'), read(name, '.payload.json')
@@ -145,20 +154,13 @@ def not_the_delivery(out, sid, name):
     return ' and '.join(diff)
 
 
-def ref_order(path):
-    tags = []
-    with open(path, encoding='utf-8') as fh:
-        for ln in fh:
-            m = re.match(r'\s*\d+\s+(@\S+)', ln)
-            if m:
-                tags.append(m.group(1))
-    return tags
+ref_order = AR.ref_order
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='hf_request.py', description=__doc__.split('\n')[0])
     ap.add_argument('spec', help='the spec file, or the scene id')
-    ap.add_argument('--assets', required=True, help='assets.json: per @tag an `asset` id, or a `media` id with `kind`')
+    ap.add_argument('--assets', help='assets.json: per @tag an `asset` id, or a `media` id with `kind`')
     ap.add_argument('--out', help='the build folder (out/ beside the spec by default)')
     ap.add_argument('--model', default='seedance_2_5')
     ap.add_argument('--resolution', help="the request's resolution (the spec's `resolution` by default, when it states one)")
@@ -205,6 +207,9 @@ def main(argv=None):
     if why:
         print('hf_request: --allow-stale: %s is used as it was built (%s).' % (name, '; '.join(why)))
     nd = not_the_delivery(out, sid, name)
+    if 'project asset versions' in nd:
+        print('hf_request: asset versions differ from the delivery. Deliver again before making a request.')
+        return 3
     if nd and not a.latest:
         print('hf_request: NO request written. %s.final.* (the delivery) and the latest build %s differ in %s. Deliver again '
               '(g40.py deliver) so that what was delivered is what is requested, or pass --latest to use %s.'
@@ -219,8 +224,23 @@ def main(argv=None):
     rpath = os.path.join(out, name + '.refs.txt')
     order = ref_order(rpath) if os.path.exists(rpath) else list(settings.get('references') or [])
     try:
-        with open(a.assets, encoding='utf-8') as fh:
-            reg = json.load(fh)
+        project = AR.guard_bundle(settings, spec_path, a.assets)
+        if project:
+            AR.check(not project.meta.get('offline'), 'offline project: no generation request')
+            AR.check(os.path.isfile(rpath) and order == settings.get('references'),
+                     'missing references or order differs from the build')
+            reg = project.records
+            a.assets = str(project.root / 'assets.json')
+        else:
+            if not a.assets:
+                print('hf_request: provide --assets for an unmanaged project')
+                return 2
+            with open(a.assets, encoding='utf-8-sig') as fh:
+                reg = json.load(fh)
+            AR.check(not isinstance(reg, dict) or '_project' not in reg, 'unexpected managed project')
+    except AR.AssetError as e:
+        print('hf_request: NO request written. %s' % e)
+        return 3
     except (OSError, ValueError) as e:
         print('hf_request: the assets file %s could not be read (%s).' % (a.assets, e))
         return 2
@@ -231,13 +251,20 @@ def main(argv=None):
               'whether it is an asset or an uploaded picture.' % (a.assets, (' (%s)' % bad) if bad else '', FORM))
         return 2
 
-    used = [t for t in order if t in prompt]
+    used = [t for t in order if re.search(re.escape(t) + r'(?![A-Za-z0-9_-])', prompt)]
     extra = sorted(set(re.findall(r'@[A-Za-z][A-Za-z0-9_-]*', prompt)) - set(order))
+    if project and (extra or used != order):
+        print('hf_request: prompt and registered references disagree')
+        return 3
     medias, rows, missing = [], [], []
     slot = {'image': 0, 'video': 0}
     swap = {}
     for tag in used + extra:
         r = reg.get(tag) or {}
+        if project and (not project.active(tag) or r.get('conflict') or (r.get('asset') and (
+                not r.get('higgsfield_root_id') or r['higgsfield_root_id'] != project.meta.get('higgsfield_root_id')))):
+            print('hf_request: %s needs a verified, approved binding in this project' % tag)
+            return 3
         if r.get('asset'):
             swap[tag] = '<<<%s>>>' % r['asset']
             rows.append('%-36s asset   %s (referenced in the prompt; nothing attached)' % (tag, r['asset']))
@@ -305,4 +332,7 @@ def main(argv=None):
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except AR.AssetError as e:
+        sys.exit('hf_request: NO request written. ' + str(e))

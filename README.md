@@ -1,5 +1,9 @@
 # CineDance Studio
 
+## 1.8.0 · 项目资产
+
+单 Agent 的 Quick、完整模式和角色场景制作共用[项目资产](skills/cinedance-scene/references/project-assets.md)。`bible.json` 保存角色与造型关系，`assets.json` 保存选片、各版文件和平台绑定。切换会话后从项目路径按需查找。已登记项目按真实附件固定版本，换图后只重建涉及该图的片段。Higgsfield 主体限定在已核实的项目库。LibTV 节点独立核对。所有脚本都在本地读写，不会自行发送平台请求。
+
 ## 1.7.3 · 单 Agent 原生 Quick
 
 Direct 与 Compiler 共用[原生 Quick](skills/cinedance-direct/references/quick.md)。单个 Agent 写一份场景规格，Quick 核对原文和镜次，按镜调用表演与打斗模块。场景引擎 `g40.py` 解算一次，`writer.py` 的 v2 写出完整提示词。普通场景规格沿用原流程。

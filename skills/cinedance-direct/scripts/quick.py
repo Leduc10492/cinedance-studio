@@ -283,11 +283,11 @@ def render(doc,source,rows,beats,names):
     return prompt
 
 
-def run(source,doc,out,workflow='auto',full=False,*,legacy=None):
+def run(source,doc,out,workflow='auto',full=False,*,legacy=None,project=None):
     if 'beats' in doc:
         require(not full and not legacy, 'use the normal Quick entry with a native scene')
         from native import run as native_build
-        return native_build(source, doc, out, workflow)
+        return native_build(source, doc, out, workflow, project=project)
     tick=time.perf_counter()
     selected=plan(source,workflow)['workflow']
     original=doc
@@ -329,6 +329,8 @@ def run(source,doc,out,workflow='auto',full=False,*,legacy=None):
                      workflow=selected,mode='full' if full else 'quick',shots=rows,calls=calls,
                      files={n:digest(data) for n,data in artifacts.items()},
                      local_ms=round((time.perf_counter()-tick)*1000,3))
+        if full and 'asset_snapshot' in settings:
+            receipt['asset_snapshot'] = settings['asset_snapshot']
         receipt['build']='quick-single'
         receipt['draft_format']='1.7.2-replay' if legacy else 'studio'
         if not legacy:receipt.update(review)
@@ -343,6 +345,7 @@ def main():
     ap.add_argument('draft',type=Path,nargs='?',help='single native scene JSON')
     ap.add_argument('--workflow',choices=['auto','direct','compiler'],default='auto')
     ap.add_argument('--out',type=Path)
+    ap.add_argument('--project',type=Path,help='managed project for a new Quick scene (auto from the draft)')
     ap.add_argument('--replay',action='store_true',help='replay a previous studio shot draft')
     ap.add_argument('--legacy',action='store_true',help='Replay an existing 1.7.2 short draft only')
     ap.add_argument('--full',action='store_true',help='Compiler only: local g40 pass')
@@ -357,7 +360,17 @@ def main():
         ap.error('new Quick requires spec.json with beats. Use --replay or --legacy for old shots.json only')
     if a.replay and (a.legacy or a.full or 'beats' in doc):
         ap.error('--replay selects a previous studio draft only')
-    data=run(text,doc,a.out,a.workflow,a.full,legacy=a.legacy)
+    if a.project and 'beats' not in doc:
+        ap.error('place a pass draft inside its project, --project is for native Quick')
+    project = None
+    if 'beats' in doc:
+        sys.path.insert(0,str(SKILLS/'cinedance-scene/scripts'))
+        from asset_registry import locate
+        draft_project = locate(a.draft.parent)
+        project = locate(a.project,required=True) if a.project else draft_project
+        if draft_project and draft_project.root != project.root:
+            ap.error('draft and --project belong to different projects')
+    data=run(text,doc,a.out,a.workflow,a.full,legacy=a.legacy,project=project)
     summary=dict(workflow=data['workflow'],mode=data['mode'],draft_format=data['draft_format'],local_ms=data['local_ms'],
                  calls=[(r['skill'],r['shots']) for r in data['calls']],out=str(a.out))
     if data.get('writer')=='v2':

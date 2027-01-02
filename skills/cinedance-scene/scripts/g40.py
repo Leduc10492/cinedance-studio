@@ -50,6 +50,7 @@ try:
     sys.dont_write_bytecode = False
 except Exception:
     pass
+import asset_registry as AR  # noqa: E402
 import blocking as BK  # noqa: E402
 import acting as AC  # noqa: E402
 import lint40 as LN  # noqa: E402
@@ -11614,7 +11615,7 @@ def ref_order(sc, beats):
     """the references in
     one order for the whole film: the bible's people order, then the spec's own people in cast order."""
     present = first_appearance(sc, beats)
-    bible_order = list((sc.bible.get('people') or {}).keys())
+    bible_order = sc.spec.get('_project_order') or list((sc.bible.get('people') or {}).keys())
     rank = {p: i for i, p in enumerate(bible_order)}
     cast_rank = {p: i for i, p in enumerate(sc.cast + sc.extras + [f['who'] for f in sc.far])}
     return sorted(present, key=lambda p: (0, rank[p]) if p in rank else (1, cast_rank.get(p, 999), present.index(p)))
@@ -13871,6 +13872,8 @@ def norm_element(x):
 
 def have_inventory(sc):
     """(the made pictures, whether any inventory was given): spec `elements`, bible `elements`, --have."""
+    if '_registry' in sc.spec:
+        return {norm_element(t) for t in sc.spec['_registry']}, True
     items, given = [], False
     for src in (sc.spec.get('elements'), sc.bible.get('elements'), sc.spec.get('_have')):
         if isinstance(src, list):
@@ -13963,6 +13966,8 @@ def assets_attached(sc, attach):
             names.add(norm_element(owner))
         if role == 'place' and sc.place_key:
             names.add(norm_element(sc.place_key))
+        if '_registry' in sc.spec:
+            names = {norm_element(tag)}
         if names & have:
             continue
         P = sc.P(owner) if owner else {}
@@ -15560,6 +15565,10 @@ def spec_stamp(path):
                 rows.append((one(os.path.join(base, v)), v))
         if 'bible' not in raw and os.path.isfile(os.path.join(base, 'bible.json')):
             rows.append((one(os.path.join(base, 'bible.json')), 'bible.json'))
+        elif 'bible' not in raw and not raw.get('quick') and raw.get('mode') != 'pass':
+            default = AR.default_bible(base)
+            if default:
+                rows.append((one(os.path.join(base, default)), default))
     return ''.join('%s  %s\n' % r for r in rows)
 
 
@@ -15646,6 +15655,8 @@ def call_changes(sc, text, attach, out, v):
     if not isinstance(old, dict):
         return []
     out_ = []
+    if AR.saved_snapshot(out, name) != getattr(sc, 'asset_snapshot', None):
+        out_.append('project asset versions')
     for k in PAYLOAD_KEYS:
         if old.get(k) != new.get(k):
             if k == 'medias':
@@ -15939,7 +15950,8 @@ def refs_txt(sc, attach):
 
 
 def settings(sc, attach):
-    return {'id': sc.file_id, 'engine': ENGINE_VERSION, 'duration': sc.dur, 'aspect': sc.aspect, 'resolution': sc.res, 'model': 'Seedance 2.5',
+    snap = getattr(sc, 'asset_snapshot', None)
+    return {**({'asset_snapshot': snap} if snap is not None else {}), 'id': sc.file_id, 'engine': ENGINE_VERSION, 'duration': sc.dur, 'aspect': sc.aspect, 'resolution': sc.res, 'model': 'Seedance 2.5',
             'audio': 'off' if sc.spec.get('quick') is True and sc.spec.get('silent') else 'on: dialogue, ambience and effects', 'lang': sc.lang,
             'shots': len(brief_shots(sc)) if (sc.mode == 'pass' and len(brief_shots(sc)) > 1) else len(shot_rows(sc)),
             'cuts': [b.te for b in sc.beats[:-1]] if sc.mode == 'scene' else
@@ -16844,6 +16856,13 @@ def read_spec(path, bible_default=None):
         return None, str(e)
     if not isinstance(spec, dict):
         return None, 'the spec is not a JSON object'
+    if 'bible' not in spec and not spec.get('quick') and spec.get('mode') != 'pass':
+        try:
+            relative = AR.default_bible(os.path.dirname(os.path.abspath(path)))
+        except AR.AssetError as e:
+            return None, str(e)
+        if relative:
+            spec['bible'] = relative
     bad = check_spec(spec)
     if bad:
         return None, bad
@@ -16923,8 +16942,21 @@ def rel_path(p, base):
         return p
 
 
-def build_one(spec, base, lang=None, out=None, fresh=False, carry=None, dry=False, quiet=False, show_only=False):
+def build_one(spec, base, lang=None, out=None, fresh=False, carry=None, dry=False, quiet=False, show_only=False, project=None):
     t0 = time.perf_counter()
+    project = project or AR.locate(base)
+    if project:
+        project.validate_cast(spec)
+        spec = dict(spec)
+        bible = str(project.root / 'bible.json')
+        if not spec.get('quick') and spec.get('mode') != 'pass':
+            spec.setdefault('bible', os.path.relpath(bible, base))
+        if 'bible' in spec:
+            if not isinstance(spec['bible'], str) or os.path.realpath(os.path.join(base, spec['bible'])) != bible:
+                raise AR.AssetError('this scene belongs to a different Bible')
+        spec['_registry'] = [t for t in project.records if project.active(t)]
+        if spec.get('quick'):
+            spec['_project_order'] = [t for t in project.bible.get('people', {}) if t in spec.get('people', {})]
     # CineDance 1.2.1: the acting always goes through cinedance-acting's builder (acting_pass.py); its FIXes stop the build
     spec, act_errs, act_notes = AP.run(spec, base, lang or spec.get('lang') or default_lang(), rewrite_mode(spec))
     act_advice = list(getattr(AP, 'ADVICE', None) or [])
@@ -16964,6 +16996,8 @@ def build_one(spec, base, lang=None, out=None, fresh=False, carry=None, dry=Fals
             sc.checks.append(('prompt', 'F-WRITER', 'the five-part writer stopped (%s: %s); this build carries the block '
                               'form instead: tell the user it is an engine fault and give them the spec and the report'
                               % (type(e).__name__, e)))
+    if project and sc.mode == 'scene':
+        text, blocks = project.bind_text(sc.spec, {t[0] for t in attach}, text, blocks)
     budget_check(sc, text)           # 2.0.2: F-BUDGET for every layout (the classic writer and face mode too)
     method_check(sc, text)           # 2.3.0: F-METHOD in the paragraph acting mode
     place_thing_check(sc, text)      # 2.3.2: F-PLACE-THING, a place named after a thing, every mode
@@ -16972,6 +17006,7 @@ def build_one(spec, base, lang=None, out=None, fresh=False, carry=None, dry=Fals
     for f in (stranger_findings(sc) if sc.mode == 'scene' else []):
         if f not in sc.checks:
             sc.checks.append(f)
+    sc.asset_snapshot = project.snapshot(t[0] for t in attach) if project else None
     assets_attached(sc, attach)      # the inventory against what the prompt attaches
     unread = unread_findings(sc) + act_errs     # 2.3.2: ERROR A-UNREAD; 1.2.1: A-HAND, A-BUILD
     sc.tips = list(sc.tips or []) + list(act_notes or [])
@@ -17650,6 +17685,9 @@ def cmd_build(a, show_only=False):
         sc = build_one(spec, base, lang=a.lang, out=out, fresh=getattr(a, 'fresh', False), show_only=show_only)
         if getattr(sc, 'lint_errors', None):
             return 3        # hard lint errors; <id>.blocked.prompt.txt names the fields
+    except AR.AssetError as e:
+        print('scene: asset mismatch: %s' % e)
+        return 3
     except TemplateError as e:  # a hard build error, exit 3
         print('scene: HARD ERROR (L01) %s; no prompt written. This is a template bug: report it with the spec.' % e)
         return 3
@@ -17766,6 +17804,11 @@ def cmd_deliver(a):
         print('scene deliver: no built bundle of %s in %s; build it first.' % (fid, out))
         return 2
     name = bundle_name(fid, v)
+    try:
+        AR.guard_file(out, name, a.spec)
+    except AR.AssetError as e:
+        print('scene deliver: NOT delivered. %s' % e)
+        return 3
     why = stale_reasons(a.spec, out, fid)
     if why and not getattr(a, 'allow_stale', False):
         # cd 1.2.5: the latest bundle is not the build of this spec: nothing is copied
@@ -17994,6 +18037,9 @@ def cmd_film(a):
         skip = want and pid.upper() not in want
         try:
             sc = film_part(a, spec, folder, out, carry, skip, pid, tips_)
+        except AR.AssetError as e:
+            print('scene film: %s: asset mismatch: %s' % (pid, e))
+            return 3
         except Exception as e:  # one part that cannot build is a tip; the film goes on
             tips_.append('%s: the build stopped (%s: %s); this is an engine bug (exit 4): report it with the part.'
                          % (pid, type(e).__name__, e))

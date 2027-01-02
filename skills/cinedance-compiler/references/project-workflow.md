@@ -11,20 +11,17 @@ Use this module when the user is making a multi-scene film or series rather than
 3. **Locations.** Use art-direction.md in the location module. Keep one surveyed space and select material response, depth, night treatment and optical character per approved state. Use `cinedance-location` for a CineDance master card with Scenecraft v2 composition and wear. Keep one physical plan, set of exits and key light per approved state. Derive other views and edits from the master. Separate occupied images and Seedplate v1 texture studies from the clean geography reference. Change hour or weather by editing one variable at a time. Use the card for space, materials and light, without copying its view.
 4. **Props.** A picture for each prop the plot turns on or that returns, with its count and design; a prop with text on it carries the exact words in its picture prompt.
 5. **Optional looks.** For a separate Anamorphic Lab pass set art.lens to neutral first. For subsequent log work keep a clean source. Never double the optical treatment or bake the cast lighting into the location.
-6. **Register names.** Name every approved asset with the convention in `asset-references.md`, record it in the project file and in the spec's `references` with `status: approved`.
+6. **Record approved choices.** Use [project assets](../../cinedance-scene/references/project-assets.md). Register each chosen source once. Carry the selected tag and its creative role into the scene.
 
 Asset prompts are still-image prompts; write each as its own block, never inside a motion prompt.
 
 ## Project file
 
-Keep one file per project: `cinedance-runs/<project-slug>/00-project.md`. Scene runs live beside it as `cinedance-runs/<project-slug>/<scene-slug>/`. It holds:
+Keep scene decisions and the generated asset summary in `cinedance-runs/<project-slug>/00-project.md` beside the shared `bible.json` and `assets.json`. The project notes include the following sections.
 
 ```text
 ## Look
 <approved STYLE PREFIX, verbatim; when none is approved yet, ask the user for medium and look before the first scene>
-
-## Asset registry
-| Name | Class | What it controls | State window | Status (approved / pending) |
 
 ## Approved visual continuity
 Keep the original character tag, silhouette, landmark, costume back/closures, and rest or gesture notes. Record the master, its physical key, plan, surface responses and approved changes. Leave unconfirmed decisions out of the registry.
@@ -33,7 +30,7 @@ Keep the original character tag, silhouette, landmark, costume back/closures, an
 | # | Scene | Duration | Run folder | Selected takes |
 ```
 
-Every scene run reads `00-project.md` first: the STYLE PREFIX is copied verbatim and only registry names are used as handles. Update the registry when an asset is approved or versioned.
+Read the relevant scene notes, preserve the approved prefix and query only active references. Register approved changes once. Never maintain a second manual asset table.
 
 ## Stage 2 — Direct each scene
 
